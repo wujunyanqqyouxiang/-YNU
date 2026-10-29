@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+!.env.example
+data/campus.db
+data/campus_activities.json
+logs/
+runs/
+dist/
+_audit_out/
+*_backup*/
+*.tmp

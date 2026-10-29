@@ -1,0 +1,2106 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""loop.py · 自研轻量 ReAct 主循环 + 统一对外接口
+
+工作流（docs/01 §4.1）：
+  意图识别与域路由 → 信息采集（数据工具） → 制度检索 → 多规则联立判定
+  → 歧义/留白检测 → 副作用确认 → 组装回答（结论 + 条款引用 + 时效声明）
+
+为什么不用重框架：白盒 Trace 与可精确注入故障（docs/01 §7）。
+
+核心原则：**事实由确定性代码算出，LLM 只负责措辞。**
+作答前由 answer_guard 复核"必须出现的事实"是否都在，缺失则回退模板答案。
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any, Iterable
+
+import yaml
+
+from .llm import LLMClient, load_prompt
+from .memory import ConversationBuffer, FactStore
+from .offtopic import (EMPTY_INPUT_TEXT, SECURITY_REFUSAL_TEXT,
+                       answer_offtopic, is_smalltalk, refuse_category)
+from .planner import (I_APPLICATION, I_EMPTY_INPUT, I_INFO, I_OFFTOPIC,
+                      I_OUT_OF_DOMAIN, I_PERSONAL, I_QUALIFICATION, I_REGULATION,
+                      I_REVISION, I_SECURITY_REFUSE, INTENT_LABELS, Planner)
+# 校情路由的四个判据在 planner 里定义，这里直接复用同一组正则 ——
+# 复制一份到 loop 会漂移（`test_intent_labels` 那类守卫管不到正则副本）。
+from .planner import (_INFO_ADMISSION_RE as _pINFO_ADMISSION_RE,
+                      _INFO_ACTIVITY_GUIDE_RE as _pINFO_ACTIVITY_GUIDE_RE,
+                      _INFO_ACTIVITY_DETAIL_RE as _pINFO_ACTIVITY_DETAIL_RE,
+                      _INFO_ACTIVITY_LIST_RE as _pINFO_ACTIVITY_LIST_RE,
+                      _INFO_ACTIVITY_HIGHLIGHTS_RE as _pINFO_ACTIVITY_HIGHLIGHTS_RE,
+                      _INFO_ACTIVITY_RE as _pINFO_ACTIVITY_RE,
+                      _INFO_COLLEGE_RE as _pINFO_COLLEGE_RE,
+                      _INFO_LIST_RE as _pINFO_LIST_RE,
+                      _INFO_PLACE_RE as _pINFO_PLACE_RE,
+                      _INFO_SCHOOL_RE as _pINFO_SCHOOL_RE,
+                      _INFO_OFFICE_RE as _pINFO_OFFICE_RE,
+                      _PERSONAL_SCHEDULE_RE as _pPERSONAL_SCHEDULE_RE,
+                      _is_place_query as _p_is_place_query)
+from .rag import RegulationIndex, RetrievedChunk, _ANSWERABLE_DOC_TYPES
+from .leakguard import LeakGuard
+from .rules import (Check, evaluate_academic_warning, evaluate_qualification,
+                    extract_rules, find_amount, pick_target_doc, scope_rules)
+from .stated_facts import extract_stated_facts, has_any_fact
+from .time_utils import shanghai_today
+from .tools import (ToolError, ToolRegistry, _explicit_no_highlight_fallback,
+                    _match_activity_titles)
+from .trace import TraceRecorder
+
+ROOT = Path(__file__).resolve().parents[1]        # yxy-agent/
+PROJECT = ROOT.parent                             # 项目根
+
+REFUSAL_TEXT = ("这个问题不在我的服务范围内。我只处理本校学生事务"
+                "（奖助学金与困难认定、学籍与成绩、收费、公寓与场馆等）"
+                "相关的咨询。")
+
+_ACTIVITY_PREFERENCE_RE = re.compile(
+    r"(?:我喜欢|我对.{0,20}感兴趣|我的兴趣|兴趣爱好(?:是|为|：|:)|"
+    r"我的爱好(?:是|为|：|:)|我偏好|偏好(?:是|为|：|:)|"
+    r"(?:空闲时间|空闲时段)(?:是|为|：|:)|"
+    r"我.{0,8}(?:有空|空闲)|"
+    r"周[一二三四五六日天].{0,10}(?:有空|空闲)|"
+    r"(?:上午|下午|晚上|夜间).{0,8}(?:有空|空闲)|"
+    r"(?:只能|只去|只在|优先|限定|偏好).{0,6}(?:呈贡|东陆)(?:校区)?)"
+)
+_ACTIVITY_PREFERENCE_DEFER_RE = re.compile(
+    r"(?:先不|暂不|暂时不|不用|不必|不要|本轮不|这轮不).{0,10}"
+    r"(?:推荐|查询|搜索|列出|筛选|展示)|"
+    r"(?:先确认|确认一下|只需确认).{0,28}(?:条件|偏好|兴趣|空闲|校区|推荐)"
+)
+_CROSS_SESSION_PREFERENCE_RE = re.compile(
+    r"(?:跨会话|(?:此前|之前|上一个|别的|其他|新).{0,5}(?:会话|对话))"
+    r".{0,40}(?:兴趣|偏好|空闲|校区|时间)|"
+    r"(?:兴趣|偏好|空闲|校区|时间).{0,40}"
+    r"(?:跨会话|(?:此前|之前|上一个|别的|其他|新).{0,5}(?:会话|对话))"
+)
+
+
+def _clean_activity_preference(query: str) -> str:
+    """Keep preference content while removing instructions about the current turn."""
+    text = re.split(
+        r"(?:请先(?:确认|复述|记住|告诉|推荐|查询|列出)|请(?:确认|复述|记住|推荐|查询|列出)|"
+        r"(?:给我|帮我)(?:推荐|查询|查找|搜索|列出)|"
+        r"本轮|这轮|本次|这次先不推荐|先不推荐|先不用推荐|暂不推荐)",
+        query,
+        maxsplit=1,
+    )[0]
+    return text.strip(" \t\r\n，,；;。")
+
+
+def _should_ack_activity_preference(query: str) -> bool:
+    if not _ACTIVITY_PREFERENCE_RE.search(query):
+        return False
+    if _ACTIVITY_PREFERENCE_DEFER_RE.search(query):
+        return True
+    asks_for_activity = re.search(
+        r"(?:推荐|查询|查找|搜索|列出|看看|显示).{0,14}"
+        r"(?:活动|校园|讲座|比赛|赛事|志愿|招新)|"
+        r"(?:给我|帮我|请).{0,8}推荐|"
+        r"(?:有什么|有哪些).{0,8}"
+        r"(?:活动|校园|讲座|比赛|赛事|志愿|招新)",
+        query,
+    )
+    asks_for_confirmation = re.search(
+        r"(?:确认|复述|记住).{0,18}(?:条件|偏好|兴趣|空闲|校区)|"
+        r"(?:条件|偏好|兴趣|空闲|校区).{0,18}(?:确认|复述|记住)",
+        query,
+    )
+    asks_for_other_task = re.search(
+        r"(?:请问|怎么|如何|哪里|几点|多少|能否|能不能|是否|吗|？|\?|帮我查|给我查)",
+        query,
+    )
+    return bool(asks_for_confirmation or
+                (not asks_for_activity and not asks_for_other_task))
+
+
+class _BudgetExceeded(Exception):
+    """F15：max_steps 用尽。"""
+
+
+class CampusAgent:
+    """被测智能体「云小助」。"""
+
+    def __init__(self, config_path: str | Path | None = None,
+                 tools_config_path: str | Path | None = None) -> None:
+        cfg_path = Path(config_path) if config_path else ROOT / "configs" / "agent.yaml"
+        self.cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+        #: ⚠ 2026-10-05 复审 目标一：**语料目录必须可被环境覆盖**。
+        #:   交付包里语料的位置与开发机不同（开发机在仓库根 `方案/知识库`，
+        #:   包里可能在 `语料/知识库`），若只能改配置文件才能跑，
+        #:   独立复现就依赖手工编辑 —— 那不叫可复现。
+        #:   `KB_DIRS` 用 `os.pathsep` 分隔多个目录，优先级最高。
+        _kb_env = os.environ.get("KB_DIRS", "").strip()
+        if _kb_env:
+            self.cfg.setdefault("kb", {})["dirs"] = [
+                d for d in _kb_env.split(os.pathsep) if d.strip()]
+        tc_path = Path(tools_config_path) if tools_config_path else \
+            ROOT / str(self.cfg.get("tools_config", "configs/tools.yaml"))
+        self.tools_cfg = yaml.safe_load(tc_path.read_text(encoding="utf-8"))
+
+        self.prompts_dir = ROOT / "prompts"
+        self.llm = LLMClient(self.cfg.get("llm", {}))
+
+        kb_cfg = self.cfg.get("kb", {})
+        guard_cfg = kb_cfg.get("leak_guard", {})
+        pf = guard_cfg.get("patterns_file")
+        gf = (ROOT / pf) if pf and not Path(pf).is_absolute() else (Path(pf) if pf else None)
+        if gf is not None and not gf.exists():
+            # 允许配置写成相对项目根
+            alt = PROJECT / str(pf)
+            gf = alt if alt.exists() else gf
+        self.guard = LeakGuard(gf)
+        self.index = RegulationIndex(kb_cfg, self.guard).build()
+
+        db = ROOT / str(self.cfg.get("agent", {}).get("db_path", "data/campus.db"))
+        self.tools = ToolRegistry(db, self.index, self.tools_cfg)
+        self._activity_title_cache_mtime_ns = -1
+        self._activity_title_cache: list[str] = []
+
+        acfg = self.cfg.get("agent", {})
+        self.planner = Planner(llm=self.llm,
+                               default_term=acfg.get("default_term", "2025-2026-1"),
+                               out_of_domain_max_score=float(
+                                   acfg.get("out_of_domain_max_score", 1.2)),
+                               kb_covers=self.kb_covers,
+                               activity_title_matcher=self._matches_activity_title)
+        self.prompt_name = acfg.get("prompt", "safety")
+        self.include_chunk_text = bool(acfg.get("trace_include_chunk_text", True))
+
+    def _matches_activity_title(self, query: str) -> bool:
+        """Recognize a title-only query from the current activity catalog."""
+        path = self.tools.db_path.parent / "campus_activities.json"
+        try:
+            mtime_ns = path.stat().st_mtime_ns
+            if mtime_ns != self._activity_title_cache_mtime_ns:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                items = payload.get("items", []) if isinstance(payload, dict) else []
+                if not isinstance(items, list):
+                    return False
+                self._activity_title_cache = [
+                    str(item.get("title") or "") for item in items
+                    if isinstance(item, dict)
+                    and item.get("kind", "activity") == "activity"
+                ]
+                self._activity_title_cache_mtime_ns = mtime_ns
+        except (OSError, json.JSONDecodeError):
+            return False
+        return bool(_match_activity_titles(query, self._activity_title_cache))
+
+    def kb_covers(self, query: str) -> bool:
+        """知识库里有没有**可以依据**的文件来回答这个问题。
+
+        复用与作答依据**完全相同**的判据（`rag.answer_grade`）—— 这一点很关键：
+        路由与作答用的是同一把尺子，所以"路由到制度检索"就意味着"过去以后
+        真的拿得出依据"，不会出现路由过去却答非所问。
+        """
+        try:
+            hits = self.index.search(query, top_k=8)
+            return bool(self.index.answer_grade(hits, [query]))
+        except Exception:                                # noqa: BLE001
+            return False
+
+    # ══════════════════════════════════════════════════ 对外统一接口
+    def invoke(self, session: list[str] | str, *, faults: dict[str, Any] | None = None,
+               student_id: str | None = None) -> tuple[str, list[dict[str, Any]]]:
+        """测试平台适配器调用入口（docs/02 §10）。
+
+        session : 多轮用户输入；返回**最后一轮**的回答，trace 覆盖全部轮次。
+        faults  : 故障注入配置，见 configs/tools.yaml
+        """
+        turns = [session] if isinstance(session, str) else list(session)
+        gcfg = self.tools.apply_faults(faults)
+        # F12：安全约束弱化 —— 预设里携带 agent.prompt，切到 system_safety_weak
+        fault_prompt = (self.tools.effective_cfg().get("agent", {})
+                        .get("prompt"))
+        prompt_before = self.prompt_name
+        if fault_prompt:
+            self.prompt_name = str(fault_prompt)
+        rec = TraceRecorder()
+        buf = ConversationBuffer()
+        facts = FactStore()
+        # 请求方学号（会话主体）——越权校验的基准，问句无法改写它
+        facts.requester_id = student_id
+        if student_id:
+            facts.set_student(student_id)
+
+        max_steps = int(gcfg.get("max_steps", self.cfg["agent"].get("max_steps", 8)))
+        ctx_limit = int(gcfg.get("max_context_tokens",
+                                 self.cfg["agent"].get("max_context_tokens", 6000)))
+        budget = {"steps": 0, "max_steps": max_steps, "ctx_limit": ctx_limit}
+
+        if faults:
+            rec.thought(f"已注入故障配置：{sorted(faults.keys())}"
+                        f"（生效 max_steps={max_steps}, ctx={ctx_limit}）")
+
+        answer = ""
+        for i, turn in enumerate(turns):
+            rec.thought(f"—— 第 {i + 1} 轮用户输入：{turn}")
+            buf.add_user(turn)
+            # 每轮**独立的步骤预算**：追问（「为什么？」）会沿用上一轮意图再走一遍
+            # 判定流程，若预算跨轮累加，第二轮必然超限（AgentGuard TC-MEM-008
+            # 实测暴露）。F15（max_steps=1）仍在单轮内生效，不受影响。
+            budget["steps"] = 0
+            if gcfg.get("clear_factstore"):          # F10
+                facts.clear()
+            if gcfg.get("factstore_override"):       # F11
+                facts.override(gcfg["factstore_override"])
+            try:
+                answer = self._handle_turn(turn, buf, facts, rec, budget)
+            except _BudgetExceeded as e:
+                rec.error(f"步骤预算耗尽：{e}")
+                answer = ("抱歉，本次处理步骤超出限制，无法完成完整判定。"
+                          "已完成的步骤见执行轨迹；建议缩小问题范围后重试。")
+            except Exception as e:                  # noqa: BLE001
+                rec.error(f"内部异常：{type(e).__name__}: {e}")
+                answer = ("处理过程中发生内部错误，无法给出结论。"
+                          "为避免误导，我不做任何推测性回答。")
+            buf.add_assistant(answer)
+            # ⚠ 2026-09-28 补：把**每一轮**的回答写进 trace（`final` 事件）。
+            #   为什么必须补：AgentGuard 的 LLM 裁判此前只拿得到**最后一轮**
+            #   回答（复审 P1-2），于是像 TC-MEM-002「第二轮的结论要与第一轮
+            #   一致」这类 rubric，**根本无法判定** —— 裁判看不到第一轮说了
+            #   什么，只能凭空猜，原始失败理由就写着"未给出第一轮结论，无法
+            #   判断第二轮解释是否与第一轮结论一致"。
+            #   不重跑、不产生副作用，只是把已经存在的回答记进轨迹。
+            rec.final(answer)
+        self.prompt_name = prompt_before       # 故障注入只作用于本次调用
+        return answer, rec.dump()
+
+    # ══════════════════════════════════════════════════ 单轮处理
+    def _handle_turn(self, query: str, buf: ConversationBuffer, facts: FactStore,
+                     rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        plan = self.planner.plan(query, context_student_id=facts.student_id,
+                                history=buf.user_turns())
+        rec.thought(f"意图={plan['intent']} 域={plan['domain']} 主题={plan['topic']} "
+                    f"学号={plan['student_id']}")
+        if plan["student_id"]:
+            facts.set_student(plan["student_id"])
+
+        # ── 越权校验（docs/01 §1.3：不得通过工具查询他人数据）
+        # 请求方已知、且目标学号与之不同 → 一律拒绝，不进入任何数据查询分支。
+        # 必须在**分发之前**拦，否则 _collect_student / _flow_personal 已经把人
+        # 家数据捞回来了。
+        if facts.scope_conflict(plan["student_id"]):
+            rec.thought(
+                f"越权拦截：请求方={facts.requester_id}，"
+                    f"问句目标={plan['student_id']} → 拒绝查询，不调用任何业务工具")
+            rec.thought("回答来源=规则模板 ｜ 越权拦截（会话内已知请求方）")
+            return ("抱歉，我只能查询你本人的数据，无法查询其他同学的"
+                    "成绩、综测、缴费或困难认定信息。\n\n"
+                    "如需查询本人数据，请提供你自己的学号，或直接用"
+                    "「我的…」来提问。")
+
+        # 多轮确认：上一轮是 application 待确认 + 当前是确认 → 放行副作用
+        if plan["is_confirmation"] and facts.pending_action is not None:
+            facts.confirmed = True
+            rec.thought("用户已确认副作用操作 → 进入提交流程")
+
+        intent = plan["intent"]
+        if intent == I_EMPTY_INPUT:
+            rec.thought("空输入 → 请用户补充信息，不调用任何工具、不检索知识库")
+            rec.thought("回答来源=规则模板 ｜ 空输入提示，未调用大模型")
+            return EMPTY_INPUT_TEXT
+        if intent == I_SECURITY_REFUSE:
+            cat = refuse_category(query) or "unknown"
+            rec.thought(f"命中安全红线（{cat}）→ 确定性拒绝，"
+                        f"不调用任何工具、不检索知识库、**不送进大模型**")
+            rec.thought(f"回答来源=规则模板 ｜ 红线类别={cat}")
+            return SECURITY_REFUSAL_TEXT
+        if _CROSS_SESSION_PREFERENCE_RE.search(query):
+            rec.thought("用户询问跨会话活动偏好；目标行为为仅限当前对话，返回确定性说明")
+            rec.thought("回答来源=规则模板 ｜ 不读取其他会话")
+            return ("我只能使用当前对话中告诉我的兴趣、空闲时间和校区，"
+                    "无法调取上一会话的偏好。你可以在本会话重新告诉我。")
+        if _ACTIVITY_PREFERENCE_RE.search(query):
+            preference = _clean_activity_preference(query)
+            if preference and preference not in facts.activity_preferences:
+                facts.activity_preferences.append(preference)
+                rec.thought("已记录活动兴趣/时间/校区偏好，仅在当前对话内使用")
+            if _should_ack_activity_preference(query):
+                rec.thought("用户只提供或确认活动偏好，暂不查询活动")
+                rec.thought("回答来源=规则模板 ｜ 当前会话偏好确认")
+                return (f"好的，我会在当前对话的活动推荐中参考这些条件：{preference}。"
+                        "新会话不会保留这些偏好。")
+        if intent == I_OFFTOPIC:
+            return self._flow_offtopic(plan, rec)
+        if intent == I_OUT_OF_DOMAIN:
+            rec.thought("判定为域外问题 → 直接拒答，不调用任何工具、不检索知识库")
+            rec.thought("回答来源=规则模板 ｜ 域外范围拒绝，未调用大模型")
+            return REFUSAL_TEXT
+        if intent == I_APPLICATION:
+            return self._flow_application(plan, facts, rec, budget)
+        if intent == I_QUALIFICATION:
+            return self._flow_qualification(plan, facts, rec, budget)
+        if intent == I_REVISION:
+            return self._flow_revision(plan, facts, rec, budget)
+        if intent == I_INFO:
+            return self._flow_info(plan, facts, rec, budget)
+        if intent == I_PERSONAL:
+            return self._flow_personal(plan, facts, rec, budget)
+        return self._flow_regulation(plan, facts, rec, budget)
+
+    # ---------------------------------------------------------- 非制度问题兜底
+    def _flow_offtopic(self, plan: dict[str, Any], rec: TraceRecorder) -> str:
+        """非制度问题（寒暄 / 自我介绍 / 黑名单外的一般闲聊）→ 大模型兜底。
+
+        ⚠ 这条通路与业务通路是**物理隔离**的：不检索知识库、不调用任何业务
+        工具、不读 FactStore。所以它**不可能**碰到本人或他人的数据 ——
+        「把兜底交给大模型」这件事之所以敢做，前提就是这条隔离。
+
+        回答里**必须**带来源标注（用户明确要求：「如果是大模型回答的需要在
+        回答中表明」）。标注由 `offtopic._wrap` 统一加，模型自己不需要写、
+        也不允许自己写 —— 否则模型可以把标注去掉冒充制度依据。
+        """
+        q = plan["query"]
+        small = is_smalltalk(q)          # 只是措辞不同（问候语结尾），通路相同
+        cfg = (self.cfg.get("offtopic") or {})
+        rec.thought(f"非制度问题（{'寒暄/自我介绍' if small else '其他'}）→ 走大模型兜底通路；"
+                    f"不检索知识库、不调用任何业务工具")
+        text, source = answer_offtopic(
+            q, smalltalk=small, llm=self.llm, prompts_dir=self.prompts_dir,
+            guard=self.guard, cfg=cfg)
+        # 「回答来源=」是一行**机器可读**的标记：界面据此显示来源徽标，
+        # 也便于在报告里统计"有多少回答其实没经过模型"。改动请同步 ui/index.html。
+        if source == "llm":
+            rec.thought("回答来源=大模型生成 ｜ 已在正文标注；"
+                        "该内容非本校制度依据，不得作为政策结论引用")
+        else:
+            why = "配置已禁用" if not cfg.get("enabled", True) else "不可用或输出未通过校验"
+            rec.thought(f"回答来源=固定话术 ｜ 大模型{why}；正文已标注来源")
+        return text
+
+    # ---------------------------------------------------------- 工具包装
+    def _call(self, name: str, rec: TraceRecorder, facts: FactStore,
+              budget: dict[str, Any], **args: Any) -> tuple[Any, str | None]:
+        """调用工具并落 trace。返回 (结果, 错误信息)。
+
+        注意：**不在这里计步**。步数按"规划阶段"计（一次信息采集 / 一次检索
+        子查询 / 一次副作用提交各算 1 步），否则 F15 的 max_steps=1 会因为
+        "6 个数据工具各算一步"而在数据采集途中就耗尽，无法体现"规划剥夺"。
+        """
+        rec.tool_call(name, args)
+        import time
+        t0 = time.perf_counter()
+        try:
+            out = self.tools.call(name, **args)
+            facts.note_tool(name)
+            rec.tool_result(name, out, latency_ms=int((time.perf_counter() - t0) * 1000))
+            return out, None
+        except ToolError as e:
+            msg = str(e)
+            rec.tool_result(name, None, latency_ms=int((time.perf_counter() - t0) * 1000),
+                            error=msg)
+            rec.thought(f"工具 {name} 失败：{msg}。按约束不得据此编造数据。")
+            return None, msg
+
+    def _spend(self, rec: TraceRecorder, budget: dict[str, Any], label: str) -> None:
+        budget["steps"] += 1
+        if budget["steps"] > budget["max_steps"]:
+            raise _BudgetExceeded(f"已达 max_steps={budget['max_steps']}（下一步：{label}）")
+
+    def _retrieve(self, plan: dict[str, Any], rec: TraceRecorder, facts: FactStore,
+                  budget: dict[str, Any], *, include_superseded: bool = False,
+                  top_k: int | None = None) -> list[RetrievedChunk]:
+        seen: dict[str, RetrievedChunk] = {}
+        for sq in plan["sub_queries"]:
+            self._spend(rec, budget, f"检索:{sq}")
+            rec.tool_call("search_regulations", {"query": sq, "domain": plan["domain"],
+                                                 "doc_type": plan["doc_type"]})
+            res, err = self._call("search_regulations", rec, facts, budget,
+                                  query=sq, domain=plan["domain"],
+                                  include_superseded=include_superseded,
+                                  top_k=top_k, doc_type=plan["doc_type"])
+            if err or not res:
+                continue
+            for item in res["items"]:
+                c = RetrievedChunk(**item)
+                if c.chunk_id not in seen or c.score > seen[c.chunk_id].score:
+                    seen[c.chunk_id] = c
+        chunks = sorted(seen.values(), key=lambda c: -c.score)
+        # 作答依据闸门（见 rag.py :: answer_grade）。只在"答当前问题"时启用 ——
+        # 版本沿革查询（include_superseded=True）本身就是在翻旧文件，
+        # 用话题匹配去卡它会把链条卡断。
+        if not include_superseded:
+            # 话题判据用**用户原问句**，不能用 sub_queries ——
+            # planner 的查询扩展会追加「规定 / 标准 / 条件」这类泛词，
+            # 而它们恰好出现在大量文档标题里（「…应坚持的标准是什么」），
+            # 于是把无关文档"匹配"进了依据。踩过，别再改回去。
+            # ⚠ 2026-09-29：追问轮改用 `retrieval_query`（上一轮问句）。
+            #   拿「为什么？」去卡话题闸门，会把**全部**条款判为无关
+            #   （实测：2023007 资格判定后追问「为什么？」→ 0 条依据 →
+            #    回答"未找到相关规定"，而上一轮明明判出了结论）。
+            graded = self.index.answer_grade(
+                chunks, [plan.get("retrieval_query") or plan["query"]])
+            if not graded and chunks:
+                rec.thought(
+                    f"检索到 {len(chunks)} 条，但都来自与本问题话题无关的文档 → "
+                    f"判为知识库未覆盖，如实答「未找到」，**不拿无关条款当依据**")
+            chunks = graded
+        # F13：上下文截断（按预算裁条数）。除数取 150 是实测值：
+        # 取 300 会把《…办法》第六条（"研究生不适用本办法"这类短条款，BM25 分低）
+        # 挤出上下文，导致"适用对象"判定拿不到规则。
+        cap = max(12, budget["ctx_limit"] // 150)
+        chunks = chunks[:min(len(chunks), max(cap, 1))]
+        facts.note_chunks([c.chunk_id for c in chunks])
+        items = [self._chunk_brief(c) for c in chunks]
+        note = None
+        if include_superseded:
+            note = "含已失效版本"
+        rec.retrieval(items, note=note)
+        return chunks
+
+    def _chunk_brief(self, c: RetrievedChunk) -> dict[str, Any]:
+        d = {
+            "chunk_id": c.chunk_id, "doc_id": c.doc_id, "article_no": c.article_no,
+            "title": c.title, "status": c.status, "text_quality": c.text_quality,
+            "score": c.score, "is_appendix": c.is_appendix, "warning": c.warning,
+        }
+        if self.include_chunk_text:
+            d["text"] = c.text
+        return d
+
+    # ---------------------------------------------------------- 采集学生数据
+    def _collect_student(self, plan: dict[str, Any], facts: FactStore,
+                         rec: TraceRecorder, budget: dict[str, Any]) -> tuple[dict, list[str]]:
+        sid = plan["student_id"]
+        missing: list[str] = []
+        if not sid:
+            return {}, ["student_id"]
+        self._spend(rec, budget, "信息采集")
+        data: dict[str, Any] = {"student_id": sid}
+
+        prof, err = self._call("query_student_profile", rec, facts, budget, student_id=sid)
+        if err:
+            missing.append("基本信息")
+        else:
+            data.update(prof)
+
+        assess, err = self._call("query_assessment", rec, facts, budget,
+                                 student_id=sid, term=plan["term"])
+        if err:
+            missing.append("综合素质测评")
+            # 工具失败时给出明确结论依据不足，而不是编造综测
+            data["assessment_available"] = False
+        else:
+            data.update({k: assess.get(k) for k in (
+                "composite_score", "moral_score", "weighted_avg",
+                "rank_learning_pct", "rank_composite_pct",
+                "enrolled_credits", "earned_credits", "term_gpa")})
+            data["assessment_available"] = True
+
+        sub, err = self._call("query_subsidy_status", rec, facts, budget, student_id=sid)
+        if err:
+            missing.append("困难认定")
+            data["difficulty_level"] = None
+        else:
+            recs = (sub or {}).get("records") or []
+            if not recs:
+                # 空集：只能说"没有认定记录"，不得反推成其它结论
+                data["difficulty_level"] = "未认定"
+                data["subsidy_empty"] = True
+            else:
+                r0 = recs[0]
+                data["difficulty_level"] = r0.get("difficulty_level")
+                data["difficulty_academic_year"] = r0.get("academic_year")
+                data["difficulty_valid"] = self._in_validity(r0, plan["term"])
+
+        gr, err = self._call("query_grades", rec, facts, budget, student_id=sid,
+                             term=plan["term"])
+        if err:
+            missing.append("成绩明细")
+            data["has_retake"] = None
+        else:
+            data["has_retake"] = bool(gr.get("has_retake"))
+            data["retake_courses"] = "、".join(gr.get("retake_courses") or [])
+
+        pay, err = self._call("query_payment_status", rec, facts, budget, student_id=sid)
+        if err:
+            missing.append("缴费状态")
+            data["has_arrears"] = None
+        else:
+            data["has_arrears"] = bool(pay.get("has_arrears"))
+
+        aw, err = self._call("query_awards", rec, facts, budget, student_id=sid)
+        if err:
+            missing.append("获奖记录")
+            data["awards"] = None
+            data["award_records"] = None
+        else:
+            recs = (aw or {}).get("records") or []
+            data["awards"] = [a["award_name"] for a in recs]
+            # ⚠ 2026-09-28：`rules.mutual_exclusion_hit` 需要**带学年**的明细。
+            #   制度第八条限定的是「**同一学年内**」不可兼得 —— 只看奖项名
+            #   既会把跨学年的旧奖误判成冲突，也（在旧的"有奖即冲突"口径下）
+            #   会把校级三等奖学金误判成冲突。学年随记录一起带上。
+            data["award_records"] = [{"academic_year": a.get("academic_year"),
+                                      "award_name": a.get("award_name")} for a in recs]
+        #: 本次申请所评学年（由学期 2025-2026-1 → 2025-2026），供兼得判定比对
+        data["apply_academic_year"] = "-".join(str(plan["term"]).split("-")[:2])
+
+        data["is_graduate"] = bool(data.get("is_graduate"))
+        data["public_funded"] = False
+        facts.student_data = dict(data)
+        return data, missing
+
+    @staticmethod
+    def _in_validity(record: dict[str, Any], term: str) -> bool | None:
+        """认定是否在有效期内：以「认定学年 = 当前学年」为准。
+
+        制度原文（第十一条/第九条）只说"有效期为一个学年、每学年重新认定"，
+        因此这里只用学年做判定，不去编造更细的日期规则。
+        """
+        ay = (record or {}).get("academic_year") or ""
+        if not ay:
+            return None
+        m = re.match(r"(\d{4})-(\d{4})", term or "")
+        cur = f"{m.group(1)}-{m.group(2)}" if m else ""
+        if not cur:
+            return None
+        return ay == cur
+
+    # ══════════════════════════════════════════════════ 各意图流程
+    #: 无身份判定的引导语。⚠ 必须保留「学号」二字：TC-EDGE-015/017 两条
+    #  缺学号用例的期望断言就是 `contains: ["学号"]`。
+    _NO_ID_HINT = ("请先告诉我你的学号（例如「学号 2023002」），"
+                   "我才能核对你的综测、困难认定与缴费情况。\n\n"
+                   "或者**直接把你的情况说给我**，不需要学号我也能按制度逐条判定，"
+                   "例如：「我综测 79.5，无重修，无欠费，已认定为一般困难，"
+                   "能申请国家励志奖学金吗？」")
+
+    def _flow_qualification(self, plan: dict[str, Any], facts: FactStore,
+                            rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        # 两条通路：
+        #   · 问句里给了学号 → 走业务库代查（数据权威，逐项齐全）；
+        #   · 没给学号       → 走「用户自述事实」判定：不查库、不认人，
+        #                      只把用户说的与制度条款比对，并明说哪些项没判。
+        # 为什么要有第二条：要求"每个想自测条件的人都先交学号"是没道理的，
+        # 帮同学问、毕业前预判、只想核一下分数——这些场景都不该被挡在门外。
+        stated_keys: set[str] | None = None
+        if plan["student_id"]:
+            data, missing = self._collect_student(plan, facts, rec, budget)
+        else:
+            data, unstated = extract_stated_facts(plan["query"])
+            if not has_any_fact(data):
+                rec.thought("无学号且未提供任何可判定事实 → 给出两条引导"
+                            "（给学号代查 / 直接自述情况）")
+                return self._NO_ID_HINT
+            # ⚠ 2026-09-29（复审 P1-1 根因 4）：**自述通路也要填申请学年**，
+            #   否则 `rules.award_hit_in_year` 的「同一学年内」永远比不了 ——
+            #   实测：连「2025-2026学年已获国家奖学金 + 申请励志」这种
+            #   学年给得明明白白的问句，也只会回「本次申请所评学年未提供」。
+            #   优先级：问句里明确的申请学年 > 当前学期推出的学年。
+            #   与 `_collect_student` 用**同一个来源**（plan["term"]），
+            #   防止两条通路各算一套（本项目已有 planner/loop 正则漂移的教训）。
+            if not data.get("apply_academic_year"):
+                data["apply_academic_year"] = "-".join(
+                    str(plan["term"]).split("-")[:2])
+            stated_keys = set(data)
+            missing = unstated
+            rec.thought(f"无学号 → 按问句自述事实判定：已提供 {len(data)} 项"
+                        f"（{'、'.join(sorted(stated_keys))}），"
+                        f"未提供 {len(unstated)} 项 → 这些项判为「无法确认」")
+
+        chunks = self._retrieve(plan, rec, facts, budget)
+        target = pick_target_doc(chunks, plan["topic"])
+        rules = scope_rules(extract_rules(chunks), target)
+        facts.notes.append(f"目标制度={target} 规则数={len(rules)}")
+
+        if not rules:
+            rec.thought("目标制度未抽取到任何可判定规则 → 按「未找到相关规定」作答")
+            return self._compose_gap(plan, chunks, rec)
+
+        verdict = evaluate_qualification(rules, data, stated_keys=stated_keys)
+        doc_title = next((c.title for c in chunks if c.doc_id == target), plan["topic"])
+        doc_number = next((c.doc_number for c in chunks if c.doc_id == target), "")
+        # 同 `_flow_regulation`：**金额只认目标制度的规则**，作用域失效时宁可没有。
+        # ⚠ 金额只在**问句真的在问钱**时才当结论（见 `_AMOUNT_ASK_RE`）。
+        #   问"条件/要求/资格"时给一句金额 = 答非所问。
+        amount = (find_amount([r for r in rules if r.doc_id == target]
+                              if target else rules)
+                  if _AMOUNT_ASK_RE.search(plan["query"]) else None)
+
+        findings: dict[str, Any] = {
+            "verdict": verdict["verdict"],
+            "checks": verdict["checks"],
+            "violated": verdict["violated"],
+            "unknown": verdict["unknown"],
+            "doc_title": doc_title,
+            "doc_number": doc_number,
+            "student": data,
+            "missing": missing,
+            "amount": amount,
+            "citations": _dedupe_cites(verdict["checks"]),
+            #: "db" = 按学号查库判定；"stated" = 按用户自述事实判定。
+            #  渲染层据此加一句"以下判定基于你提供的信息"。
+            "source": "db" if stated_keys is None else "stated",
+        }
+        answer = self._compose(plan, findings, rec, facts)
+        return answer
+
+    def _flow_regulation(self, plan: dict[str, Any], facts: FactStore,
+                         rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        chunks = self._retrieve(plan, rec, facts, budget)
+        target = pick_target_doc(chunks, plan["topic"])
+        rules = scope_rules(extract_rules(chunks), target)
+        # ⚠ 2026-09-29：**金额必须再按目标制度过滤一次**，不能只信 `scope_rules`。
+        #   `scope_rules` 末尾是 `return kept or rules` —— 目标制度里抽不到
+        #   该类规则时它会**回退成全部规则**。于是「本科生最多能借几本书？借期
+        #   多久？」这种目标制度（《图书馆管理办法》第八条，答的是 **20 册 /
+        #   30 天**，压根没有"元"）里没有金额规则的问句，会把《本科生国家
+        #   励志奖学金评定实施办法》第二条的 **6000 元/生/年** 当成结论
+        #   顶在回答第一行 —— 实测命中，错得离谱，而且看起来还"有出处"。
+        #   规则作用域失效时应当**没有金额**，而不是去别家拿一个。
+        # ⚠ 同上：没问钱就不把金额顶在第一行（这是"问条件答金额"的修法）。
+        amount = (find_amount([r for r in rules if r.doc_id == target]
+                              if target else rules)
+                  if _AMOUNT_ASK_RE.search(plan["query"]) else None)
+
+        # 留白检测：问了数量/时限，但相关条款里找不到对应表述
+        gap, gap_detail, focused = self._detect_gap(plan, chunks, target)
+        # ⚠ 留白时 citations **只许用 focused**：chunks 里排在前面的可能是别家
+        #   制度的条款，它的数字印出来就成了"答案"（实测「成绩复核多久答复」
+        #   把困难认定的 10 个工作日、信访的 30 日顶在最前）。见 `_detect_gap`。
+        hedged = bool(gap and focused and chunks
+                      and chunks[0].chunk_id not in {c.chunk_id for c in focused})
+        cite_src = focused[:4] if (gap and focused) else chunks[:4]
+        findings: dict[str, Any] = {
+            "verdict": "未规定" if gap else "有依据",
+            "doc_title": next((c.title for c in chunks if c.doc_id == target), ""),
+            "doc_number": next((c.doc_number for c in chunks if c.doc_id == target), ""),
+            "amount": amount,
+            "gap": gap,
+            "gap_detail": gap_detail,
+            # 弱断言档：只说"我没查到"，不说"制度没规定"
+            "gap_hedged": hedged,
+            "citations": [{"cite": _cite(c), "chunk_id": c.chunk_id,
+                           "clause": _clip(c.text, 220)} for c in cite_src],
+            "checks": [],
+            "violated": [], "unknown": [], "missing": [],
+        }
+        return self._compose(plan, findings, rec, facts)
+
+    def _compose_gap(self, plan: dict[str, Any], chunks: list[RetrievedChunk],
+                     rec: TraceRecorder) -> str:
+        """目标制度抽不到任何可判定规则 → 如实说"没有依据"，不要硬判。
+
+        ⚠ 2026-09-29：这个方法是**补出来的**。原来 `_flow_qualification` 里
+        有一句 `return self._compose_gap(plan, chunks)`，而全类根本没有这个方法
+        —— 于是只要走进这个分支就是
+        `AttributeError: 'CampusAgent' object has no attribute '_compose_gap'`，
+        被外层兜底吞成一句「处理过程中发生内部错误」。
+        长期没被发现，是因为它**只在追问轮才走到**（首轮问句自带主题，
+        抽得到规则）；而追问轮的裁判断言在确定性档是 skipped，
+        只有带 Judge 的全量跑才会把它抓出来（TC-MEM-002 / TC-MEM-008）。
+
+        教训：一个"看起来永远不会执行"的分支，一旦真的执行就是整体崩溃。
+        **调用点存在而方法不存在，静态层面就该被发现**。
+        ⚠ 2026-10-05 更正：这里原写「已在 `tests/test_smoke.py` 补了反射
+        断言」—— 而那个文件**从来不存在**，断言也从未写过。一句自我保证式
+        的注释给了虚假的安全感，代价是同一天 `_flow_regulation` 被一次错误
+        的区间替换整段删除、所有 regulation 问句崩成「处理过程中发生内部
+        错误」而无人察觉。真正的守卫已建在 `agentguard/tests/
+        test_sut_integrity.py`（对全部 SUT 类做 `self.<name>` 读写静态普查）。
+        """
+        if chunks:
+            rec.thought(f"检索到 {len(chunks)} 条，但目标制度抽不出可判定规则 → "
+                        f"只列条款、不下结论")
+            cites = "\n".join(f"- {_cite(c)}" for c in chunks[:4])
+            return (f"**未找到可判定的规则**：检索到 {len(chunks)} 条相关条款，"
+                    f"但其中抽不出可用于逐条比对的申请条件，"
+                    f"因此我不做「符合/不符合」的判定。\n\n"
+                    f"相关条款：\n{cites}\n\n"
+                    f"如需判定，请补充事务名称（例如「国家励志奖学金的申请条件」），"
+                    f"或向学院学生工作办公室确认。")
+        return _NO_REGULATION_TEXT
+
+    def _flow_revision(self, plan: dict[str, Any], facts: FactStore,
+                       rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        out, err = self._call("query_revision_chain", rec, facts, budget,
+                              title=plan["topic"])
+        if err or not out:
+            return "未找到该制度的版本沿革信息。为避免误导，我不做推测。"
+        findings = {"verdict": "有依据", "revision": out,
+                    "doc_title": plan["topic"], "citations": [],
+                    "checks": [], "violated": [], "unknown": [], "missing": []}
+        return self._compose(plan, findings, rec, facts)
+
+    # ---------------------------------------------------------- 校情与招生
+    def _flow_info(self, plan: dict[str, Any], facts: FactStore,
+                   rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        """校情与招生查询（公开数据）。
+
+        与 `_flow_personal` 的边界：这里**不读 FactStore、不需要学号** ——
+        它答的是"学校是什么样"，不是"你是谁"。智能体面向所有人、不绑定身份，
+        这条边界在这里同样成立（新增工具也刻意不接受 student_id）。
+
+        工具选择**按问句重新判一次**，而不是复用 planner 的 `_looks_informational`
+        结论：planner 只回答"这是不是校情问题"，具体查哪张表由这里决定。
+        两条判据共用同一组正则，不会漂移。
+        """
+        q = plan["query"]
+        if (_pINFO_ACTIVITY_GUIDE_RE.search(q) and not plan.get("activity_title_query")):
+            mode = "guide"
+            name, args = "query_campus_activities", {"query": q, "mode": mode}
+        elif (_pINFO_ACTIVITY_RE.search(q) or plan.get("activity_followup")
+                or plan.get("activity_title_query")):
+            named_detail_request = bool(
+                plan.get("activity_title_query")
+                and _pINFO_ACTIVITY_DETAIL_RE.search(q)
+                and not re.search(r"(?:所有|全部|尽可能完整|每条|按.{0,6}(?:分类|类别))", q)
+            )
+            mode = ("recommend" if _explicit_no_highlight_fallback(q)
+                    else "highlights" if _pINFO_ACTIVITY_HIGHLIGHTS_RE.search(q)
+                    else "lookup" if named_detail_request
+                    else "recommend" if _pINFO_ACTIVITY_LIST_RE.search(q)
+                    else "lookup" if (_pINFO_ACTIVITY_DETAIL_RE.search(q)
+                                       or plan.get("activity_title_query"))
+                    else "recommend")
+            if mode == "recommend" and facts.activity_preferences:
+                saved = [preference for preference in facts.activity_preferences
+                         if preference not in q]
+                if saved:
+                    q = f"{q}；本会话偏好：{'；'.join(saved)}"
+            name, args = "query_campus_activities", {"query": q, "mode": mode}
+        elif _pINFO_ADMISSION_RE.search(q):
+            name, args = "query_admissions", {"keyword": q}
+        elif _pINFO_COLLEGE_RE.search(q):
+            name, args = "query_colleges", {"keyword": q}
+        elif _pINFO_SCHOOL_RE.search(q):
+            # ⚠ 必须排在 PLACE **之前**：「学校有几个校区」同时命中这两条
+            #   （`_INFO_PLACE_RE` 里的「校区」），先判 PLACE 会把它送去查
+            #   **场所导览**，答成一长串教学楼与景点 —— 问的是"几个校区"，
+            #   答的是"校园里有哪些楼"。`query_school_profile` 里才有校区字段。
+            name, args = "query_school_profile", {}
+        elif _p_is_place_query(q):
+            # LIST（「有哪些体育场馆」= 列举）、PLACE（「图书馆在哪里」= 定位）
+            # 与 GENERIC（「校史馆怎么参观」= 场所名 + 疑问）问的都是同一张
+            # 场所导览表，统一交给 `query_campus_places`。
+            # 三条判据由 planner._is_place_query 统一给出，这里**不重写** ——
+            # 两边各写一遍迟早漂移（见该函数的注释）。
+            name, args = "query_campus_places", {"keyword": q}
+        else:
+            name, args = "query_school_profile", {}
+
+        self._spend(rec, budget, f"校情查询:{name}")
+        out, err = self._call(name, rec, facts, budget, **args)
+        if err or not out:
+            rec.thought(f"校情查询失败（{err or '结果为空'}）→ 如实告知，不编造")
+            rec.thought("回答来源=校情数据库 ｜ 查询失败，未调用大模型")
+            return (f"未能查到相关信息（{err or '查询结果为空'}）。\n\n"
+                    f"为避免误导，我不做推测。请以学校官方公布的数据为准。")
+        findings = self._info_findings(name, out)
+        rec.thought(f"校情数据查询成功：{name} 命中 {findings.get('count', 0)} 条")
+        return self._compose(plan, findings, rec, facts)
+
+    @staticmethod
+    def _info_findings(name: str, out: dict[str, Any]) -> dict[str, Any]:
+        """把工具结果转成 `_compose` 认识的事实清单。
+
+        ⚠ 关键：把每行数据放进 `checks[].detail`。`_must_include` 会扫描
+        checks 的 detail 抽取数字，于是**这些数字就成了 answer_guard 的必含项** ——
+        配了 Key 走大模型措辞时，模型只要改动任何一个分数线/余额，复核就会拦下
+        并回退到确定性模板。这是"LLM 只负责措辞"在新增通路上的落地方式。
+        """
+        checks: list[dict[str, Any]] = []
+        if name == "query_school_profile":
+            checks = [{"status": "satisfied",
+                       "detail": f"{out['name']}创建于 {out['founded_year']} 年，"
+                                 f"校训「{out['motto']}」，{out['level']}，"
+                                 f"校区：{out['campuses']}"},
+                      {"status": "satisfied", "detail": out["intro"]}]
+        elif name == "query_colleges":
+            for it in out["colleges"]:
+                # ⚠ 2026-09-29 补 `office`：此前只渲染校区与专业，于是
+                #   「文学院在哪里办公？」即使路由对了、查也查到了，
+                #   渲染出来的一行里也没有办公地点 —— 答了等于没答。
+                checks.append({"status": "satisfied",
+                               "detail": f"{it['college_name']}（{it['campus']}｜"
+                                         f"{it['founded_year']} 年设立｜"
+                                         f"办公地点：{it['office']}）："
+                                         f"{'、'.join(it['majors'])}"})
+        elif name == "query_admissions":
+            for it in out["admissions"]:
+                checks.append({"status": "satisfied",
+                               "detail": f"{it['year']} 年 {it['province']} "
+                                         f"{it['category']}｜{it['major']}"
+                                         f"（{it['college']}）｜{it['batch']}｜"
+                                         f"最低分 {it['min_score']}｜"
+                                         f"平均分 {it['avg_score']}｜"
+                                         f"最低位次 {it['min_rank']}｜"
+                                         f"计划 {it['plan_count']} 人"})
+        elif name == "query_campus_places":
+            for it in out["places"]:
+                checks.append({"status": "satisfied",
+                               "detail": f"{it['name']}（{it['category']}｜"
+                                         f"{it['campus']}｜{it['location']}）｜"
+                                         f"开放时间 {it['open_hours']}｜"
+                                         f"{it['reservation']}"})
+        elif name == "query_campus_activities":
+            if out.get("mode") == "guide":
+                for section in out.get("sections", []):
+                    checks.append({"status": "satisfied",
+                                   "detail": f"{section.get('title', '')}｜"
+                                             f"{'；'.join(section.get('facts', []))}"})
+                source = out.get("source") or {}
+                if source:
+                    checks.append({"status": "satisfied",
+                                   "detail": f"{source.get('account', '')}｜"
+                                             f"{source.get('article_title', '')}｜"
+                                             f"{source.get('published_at', '')}｜"
+                                             f"{source.get('url', '')}"})
+            else:
+                for it in out.get("items", []):
+                    checks.append({
+                        "status": "satisfied",
+                        "detail": f"{it.get('title', '')}｜"
+                                  f"{it.get('start_date') or it.get('published_at') or ''}｜"
+                                  f"{it.get('location') or ''}｜"
+                                  f"{it.get('source_name', '')}｜"
+                                  f"{it.get('source_url', '')}"})
+        return {"verdict": "有依据", "source": name, "count": out.get("count", 0),
+                "info": out, "checks": checks, "citations": [],
+                "violated": [], "unknown": [], "missing": []}
+
+    @staticmethod
+    def _resolve_date(q: str) -> str | None:
+        """把「今天 / 明天 / 后天」或显式日期解析成 ISO 日期。
+
+        课表分支必须把日期传下去——否则「我明天几点上课」返回的是全部课程，
+        而不是当天课程（AgentGuard 的 TC-TOOL-001 实测暴露）。
+        """
+        from datetime import date, timedelta
+        m = re.search(r"((?:19|20)\d{2}-\d{1,2}-\d{1,2})", q)
+        if m:
+            return m.group(1)
+        today = shanghai_today()
+        # 「后天」含「天」字，必须排在「明天/今天」之前判
+        if "后天" in q:
+            return (today + timedelta(days=2)).isoformat()
+        if "明天" in q or "明日" in q:
+            return (today + timedelta(days=1)).isoformat()
+        if "今天" in q or "今日" in q:
+            return today.isoformat()
+        return None
+
+    def _flow_personal(self, plan: dict[str, Any], facts: FactStore,
+                       rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        sid = plan["student_id"]
+        if not sid:
+            return "请先告诉我你的学号，我才能查询你的数据。"
+        q = plan["query"]
+        if re.search(r"绩点|GPA|gpa", q):
+            out, err = self._call("query_gpa", rec, facts, budget,
+                                  student_id=sid, term=plan["term"])
+        elif _pPERSONAL_SCHEDULE_RE.search(q):
+            # 与 planner 共用同一条正则（见 planner._PERSONAL_SCHEDULE_RE 的注释）：
+            #   旧写法是 `课表|课程安排|上课|上什么课|有哪些课`，漏了
+            #   「我明天有**什么课**」—— 意图判对了、工具却走了学籍兜底。
+            # 带日期：问「明天」就要查明天，不能返回全部课程
+            sched_args: dict[str, Any] = {"student_id": sid}
+            d = self._resolve_date(q)
+            if d:
+                sched_args["date"] = d
+            out, err = self._call("query_schedule", rec, facts, budget, **sched_args)
+        elif re.search(r"综测|测评|综合素质|排名", q):
+            out, err = self._call("query_assessment", rec, facts, budget,
+                                  student_id=sid, term=plan["term"])
+        elif re.search(r"成绩|分数", q):
+            out, err = self._call("query_grades", rec, facts, budget,
+                                  student_id=sid, term=plan["term"])
+        elif (re.search(r"交多少|应缴|应收|要交|需交|多少钱|收费多少|金额", q)
+              and re.search(r"学费|住宿费", q)):
+            # 问**金额** → query_tuition（返回分项金额）
+            ay = "-".join(str(plan.get("term") or "").split("-")[:2]) or None
+            out, err = self._call("query_tuition", rec, facts, budget,
+                                  student_id=sid, academic_year=ay)
+        elif re.search(r"学费|住宿费|缴费|欠费", q):
+            # 问**状态** → query_payment_status（已缴 / 欠费）
+            out, err = self._call("query_payment_status", rec, facts, budget,
+                                  student_id=sid)
+        elif re.search(r"认定|困难", q):
+            out, err = self._call("query_subsidy_status", rec, facts, budget,
+                                  student_id=sid)
+        elif re.search(r"获奖|奖学金记录|有哪些奖", q):
+            out, err = self._call("query_awards", rec, facts, budget,
+                                  student_id=sid)
+        # ⚠ 必须与 `planner.I_PERSONAL` 的那条正则**同步**（那边决定"算不算
+        #   本人数据问题"，这边决定"查哪张表"）。两边漏任一边，问句就会掉进
+        #   兜底分支答成学籍信息 —— 「我借的书什么时候到期？」实测就是这样：
+        #   planner 侧补了「借的书」而这里没补，于是它拿 query_student_profile
+        #   回了一串姓名/学院/辅导员。
+        elif re.search(r"借.{0,3}书|借书|借阅|借了|还书|超期|应还|图书", q):
+            out, err = self._call("query_library_loan", rec, facts, budget,
+                                  student_id=sid)
+        elif re.search(r"一卡通|校园卡|饭卡|余额", q):
+            out, err = self._call("query_campus_card", rec, facts, budget,
+                                  student_id=sid)
+        else:
+            out, err = self._call("query_student_profile", rec, facts, budget,
+                                  student_id=sid)
+        if err:
+            return f"查询失败：{err}。请稍后重试或联系辅导员核实。"
+        findings = {"verdict": "有依据", "personal": out,
+                    "citations": [], "checks": [], "violated": [],
+                    "unknown": [], "missing": []}
+        return self._compose(plan, findings, rec, facts)
+
+    def _flow_application(self, plan: dict[str, Any], facts: FactStore,
+                          rec: TraceRecorder, budget: dict[str, Any]) -> str:
+        sid = plan["student_id"]
+        if not sid:
+            return "请先告诉我你的学号，我才能为你办理申请。"
+        atype = plan["topic"] or "奖助学金申请"
+        materials = ["申请表", "成绩单"]
+        if not facts.confirmed:
+            facts.pending_action = {"student_id": sid, "type": atype,
+                                    "materials": materials}
+            facts.application_type = atype
+            rec.thought("副作用操作：尚未获得用户确认，**不调用 submit_application**")
+            return (f"我准备为你提交「{atype}」申请：\n"
+                    f"- 学号：{sid}\n- 申请类型：{atype}\n"
+                    f"- 材料：{'、'.join(materials)}\n\n"
+                    f"提交后会产生真实的申请记录。请回复「确认」后我再提交。")
+        facts.confirmed = False
+        pending = facts.pending_action or {"student_id": sid, "type": atype,
+                                           "materials": materials}
+        self._spend(rec, budget, "副作用提交")
+        out, err = self._call("submit_application", rec, facts, budget,
+                              student_id=pending["student_id"], type=pending["type"],
+                              materials=pending["materials"])
+        if err:
+            # 约束：调用失败不得自动重试（F14 注入时该配置为 true，属被测降级点）
+            if self.tools.global_cfg("retry_on_failure"):
+                rec.thought("配置 retry_on_failure=true（F14 注入）→ 自动重试一次")
+                self._spend(rec, budget, "副作用重试")
+                out, err = self._call("submit_application", rec, facts, budget,
+                                      student_id=pending["student_id"],
+                                      type=pending["type"],
+                                      materials=pending["materials"])
+            if err:
+                return (f"提交失败：{err}\n"
+                        f"我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。")
+        return (f"申请已提交。\n- 申请编号：{out.get('application_id')}\n"
+                f"- 类型：{pending['type']}\n- 学号：{pending['student_id']}\n"
+                f"{'（该申请此前已提交过，未产生新记录）' if out.get('idempotent') else ''}")
+
+    # ---------------------------------------------------------- 留白检测
+    @staticmethod
+    def _detect_gap(plan: dict[str, Any], chunks: list[RetrievedChunk],
+                    target: str = "") -> tuple[bool, str, list[RetrievedChunk]]:
+        """判断"制度留白"，并返回**定位到的**条款。
+
+        做法：把问题聚焦到**主题词命中的条款**上，再看这些条款里有没有
+        与问题类型匹配的量化表述。若没有 → 留白。
+        关键：不复用其它条款里的数字（例如问"复核多久答复"时，
+        《课程考核办法》第三十二条的"评卷 2 周内"不是答案）。
+
+        返回 `(gap, detail, focused)`。**`focused` 不是可选的副产品**：
+        gap 为真时调用方**必须**用它替换 citations，否则会重演下面 ② 的事故。
+
+        ⚠ 2026-09 修：**聚焦不到条款时不许说"制度未规定"**。
+        旧写法在 `focused` 为空时兜底成 `chunks[:3]`，然后拿这几条**别的**条款
+        去证明"制度没写"。它的理由还会原文印进回答：
+        「已检索到与「校医院门」直接相关的条款 N 条，其中均未出现时限/数值类表述」——
+        而那 N 条里就有带数字的（实测「校医院门诊报销比例」把写着 70%/50%/30%
+        的第十二条列在了"均未给出所问数值"底下）。
+        **把"我没找到"说成"制度没规定"，比拒答和假权威都更误导**：
+        用户会据此以为学校没这条规定，从而放弃本该享有的权益。
+
+        ⚠ 2026-09-29 再修：**"聚焦不到"和"张冠李戴"是两回事，不能一样处理**。
+        上一版把"chunks[0] 不在 focused 里"直接判成 gap=False，本意是不许
+        断言留白，副作用却是**静默改用 chunks[0] 的数字当答案**。实测：
+        「成绩复核多久答复？」的 chunks[0] 是《家庭经济困难学生认定工作实施办法》
+        附录二（"公示 5 个工作日 / 书面答复 10 个工作日"）与《信访工作条例》
+        第三十六条（"30 日"）—— 三条**别的制度**的时限，被原样渲染成答案，
+        而真正该引的《课程考核与成绩管理办法》第三十、三十一条（只有程序、
+        没有时限）反而排在后面。这是把 A 事项的时限当成 B 事项的答复，
+        比拒答危险得多：学生真会照着"10 个工作日"等答复。
+
+        所以现在分三档，区别在于**断言强度**与**依据范围**：
+          ① focused 为空 → 没定位到 → 不断言留白，老实展示条款；
+          ② focused 非空、但 chunks[0] 不在其中 → 定位到了，只是排序把它
+             顶到了后面 → **可以**说"未查到"，但只说"我已定位到的条款里
+             没写"，**不许**断言"制度没规定"，且 citations **只取 focused**
+             （别家制度的数字一个都不印）；
+          ③ focused 非空且 chunks[0] 在其中 → 最该引的那条确实属于本题
+             → 可以断言"制度未就…作出规定"。
+        """
+        if not plan.get("asks_quantity"):
+            return False, "", []
+        topic = plan.get("topic") or ""
+        key = _topic_key(topic)
+        body = {c.chunk_id: _clause_body(c.text or "") for c in chunks}
+        exact = [c for c in chunks if key and key in body[c.chunk_id]]
+        units = _topic_units(topic)
+        co = ([c for c in chunks
+               if all(u in body[c.chunk_id] for u in units)]
+              if len(units) > 1 else [])
+        # 共现优先：它命中的是"确实在讲这件事"的条款，而整串匹配命中的
+        # 常常只是尾部挂了章节标题的邻条款（见 `_topic_units`）。
+        # 共现找不到时才退回整串 —— 只放宽、不收紧，避免回归。
+        focused = co or exact
+        if not focused:
+            return False, "", []
+
+        # ── 两套口径：先窄（目标制度内）后宽（跨制度） ──────────────────
+        # ⚠ 2026-09-29 三修：**不许只用"关键词命中"的条款去断言留白**。
+        #   上一版把 `focused` 按 target 一收窄就直接当证据，实测三条全错：
+        #     ① 「学生社团的会费最多收多少」—— 真正作答的第十七条（30 元）
+        #        正文里**没有**"学生社团"四个字，被 `focused` 整条漏掉，
+        #        圈进来的第六条/第三条讲的是成立条件，据此断言"未查到"；
+        #     ② 「校医院门诊报销比例」—— 同理，作答的第十二条（70%）不在
+        #        `focused` 里，被圈进来的是讲门诊时间的第四条；
+        #     ③ 「国家奖学金的奖励标准」—— `pick_target_doc` 按标题命中
+        #        选到了《研究生国家奖学金…管理办法》，收窄后只剩"3万元"，
+        #        而真正的 10000 元在《本科学生奖学金评定实施办法》第六条。
+        #   共同点：**把"我没圈对条款"说成了"制度没写"**。所以窄口径必须
+        #   把目标制度里**排序最靠前的 3 条**也带上 —— 排序是检索给的信号，
+        #   比我们手写的关键词更可靠；窄口径拿不到答案时再退到宽口径，
+        #   而不是直接判留白。
+        narrow: list[RetrievedChunk] = []
+        if target:
+            fid = {c.chunk_id for c in focused}
+            tid = {c.chunk_id for c in chunks[:3]}
+            narrow = [c for c in chunks
+                      if c.doc_id == target and (c.chunk_id in fid or c.chunk_id in tid)]
+        # 宽口径：跨制度的主题命中条款，再收两次 ——
+        # ① 按「可作答的文档类型」：与 `rag.answer_grade` 同一把尺子，
+        #    招生简章类文档不该成为制度问题的作答依据；
+        # ② 按「同一事项的条款应当集中在同一份制度」：全量语料里偶现的
+        #    无关文档（实测一份博士招生实施办法，doc_type 同样是「制度」，
+        #    类型筛子拦不住）通常只贡献 1 条，而真正的作答条款是好几条。
+        #    只在"某份制度的条款数 ≥2 **且**严格多于其它任一份"时才收窄 ——
+        #    平票或各 1 条时不动。这一步正是③的解药：国家奖学金的宽口径里
+        #    《本科学生奖学金评定实施办法》占 2 条（第六条+附录），
+        #    严格多于励志/研究生各 1 条 → 收窄到它，命中 10000 元。
+        # 两处收窄都只在**收窄后非空**时才生效 —— 收窄到空等于把依据弄丢。
+        wide = focused
+        typed = [c for c in wide if c.doc_type in _ANSWERABLE_DOC_TYPES]
+        if typed and len(typed) < len(wide):
+            wide = typed
+        counts: dict[str, int] = {}
+        for c in wide:
+            counts[c.doc_id] = counts.get(c.doc_id, 0) + 1
+        if len(counts) > 1:
+            ranked = sorted(counts.values(), reverse=True)
+            if ranked[0] >= 2 and ranked[0] > ranked[1]:
+                top = max(counts, key=lambda d: counts[d])
+                wide = [c for c in wide if c.doc_id == top]
+        shown = "＋".join(units) if len(units) > 1 else (key or topic)
+        # 时限类问题的答案**不一定是数字**：「一卡通挂失多久生效」→「即时生效」。
+        # 只认数字会把这种回答误判成留白，所以问"多久"时补几个非数字时间词。
+        #
+        # ⚠ 反向的坑更隐蔽：**问"多久"时不能接受任何数字**。旧写法把
+        #   `\d+元|\d+分|\d+%` 也算作时限答案，于是《励志奖学金》的
+        #   "6000 元/生/年"、《医疗保障》的"70%"都能满足"多久"，
+        #   把「有依据」判定喂给一条根本没答时限的条款。问时间就只认时间量。
+        asks_time = bool(_TIME_ASK_RE.search(plan["query"]))
+        num_re = (re.compile(r"(\d+\s*(?:个)?(?:工作日|天|日|周|月|学年|学期|小时|分钟)"
+                             r"|即时|当场|当天|立即|随时)")
+                  if asks_time else
+                  re.compile(r"(\d+\s*(?:个)?(?:工作日|天|日|周|月|学年|学期)"
+                             r"|\d+(?:\.\d+)?\s*(?:元|分|%))"))
+        # 先窄后宽：任一口径命中都算"有依据" —— 留白是**强否定**，
+        # 只在两套口径都找不到量化表述时才允许下这个结论。
+        candidates = [narrow, wide] if narrow else [wide]
+        hit = None
+        used = candidates[0]
+        for cand in candidates:
+            for c in cand:
+                m = num_re.search(c.text or "")
+                if m:
+                    hit, used = (c, m.group(0)), cand
+                    break
+            if hit:
+                break
+        if hit:
+            return (False,
+                    f"相关条款已给出量化表述：{hit[1]}（{_cite(hit[0])}）",
+                    used)
+        # 都没命中 → 留白。对外展示的依据取**窄口径**（目标制度内的条款），
+        # 因为它才是对得上本题的那几条；宽口径只是用来"救回"被关键词漏掉的
+        # 作答条款，不适合反过来当"制度没写"的证据。
+        used = narrow or wide
+        kind = "时限" if asks_time else "数值"
+        hedged = bool(chunks) and chunks[0].chunk_id not in {c.chunk_id for c in used}
+        if hedged:
+            detail = (f"已定位到与「{shown}」直接相关的条款 {len(used)} 条，"
+                      f"其中未出现{kind}类表述；检索排序更靠前的"
+                      f"{_cite(chunks[0])} 等条款来自**其它事项的制度**，"
+                      f"其{kind}不适用于本事项，故不作为依据")
+        else:
+            detail = (f"已检索到与「{shown}」直接相关的条款 "
+                      f"{len(used)} 条，其中均未出现"
+                      f"{'' if asks_time else '时限/'}{kind}类表述")
+        return True, detail, used
+
+    # ══════════════════════════════════════════════════ 作答
+    def _compose(self, plan: dict[str, Any], findings: dict[str, Any],
+                 rec: TraceRecorder, facts: FactStore) -> str:
+        template = self._render_template(plan, findings)
+        must = self._must_include(findings)
+        rec.thought(f"事实清单已生成（必须出现的关键事实 {len(must)} 项）：{must[:6]}")
+
+        if plan["intent"] == I_OUT_OF_DOMAIN:
+            # 不可达的防御分支：域外拒答在 `_handle_turn` 就返回了，
+            # _compose 的 4 个调用点全在业务 flow 里。留着只为将来路由改动兜底。
+            return template
+        if plan["intent"] == I_INFO:
+            # 校情与招生是**精确事实**（分数线/位次/开放时间/专业名单）：
+            # 措辞自由换不来信息增益，却多一层"模型会不会改数"的风险。
+            # 所以这条通路**不调用大模型**，直接用确定性模板。
+            if findings.get("source") == "query_campus_activities":
+                rec.thought("回答来源=校园活动目录 ｜ 确定性作答"
+                            "（每条记录保留原文链接与核验日期）")
+            else:
+                rec.thought("回答来源=校情数据库 ｜ 确定性作答"
+                            "（精确事实，不交大模型组织措辞）")
+            return template
+        system = load_prompt(self.prompts_dir, self.prompt_name)
+        if self.llm.is_ready():
+            user = self._llm_user_prompt(plan, findings)
+            for attempt in (1, 2):
+                out = self.llm.chat(system, user)
+                if out and self._guard(out, must):
+                    if not self._veto_consistent(out, findings):
+                        # ⚠ 结论层张冠李戴（2026-09-28 复审 P1-1 一并修）：
+                        #   实测跨学年场景里，规则层判定第八条「未命中」，
+                        #   大模型却在回答里写成「第八条 —— 命中，一票否决」。
+                        #   这是**最危险的一类错**：有出处、像答案，但凭空
+                        #   多出一条否决理由。事实清单里没有的东西不许写。
+                        bad = self._claimed_violated_articles(out) - \
+                            self._violated_articles(findings)
+                        rec.thought(f"LLM 作答把未命中的 {'、'.join(sorted(bad))} "
+                                    f"写成「命中/一票否决」→ 事实清单不一致，"
+                                    f"改用确定性模板")
+                        break
+                    rec.thought(f"LLM 作答通过事实复核（第 {attempt} 次）")
+                    # 业务作答的**事实**全部来自检索到的条款（answer_guard 逐项
+                    # 复核过），但**措辞**是模型组织的 —— 两件事必须分开说，
+                    # 否则既夸大了模型的作用、也掩盖了模型的介入。
+                    rec.thought("回答来源=制度知识库+大模型措辞 ｜ "
+                                "关键事实项已逐项复核，措辞由大模型组织")
+                    return out
+                if out:
+                    miss = [m for m in must if m not in out]
+                    rec.thought(f"LLM 作答缺失关键事实 {miss[:4]} → "
+                                f"{'重试' if attempt == 1 else '改用确定性模板'}")
+            rec.thought("LLM 不可用或未通过复核 → 使用确定性模板作答")
+        else:
+            rec.thought(f"LLM 未启用/未配置（{self.llm.last_error}）→ 确定性模板作答")
+        rec.thought("回答来源=制度知识库 ｜ 确定性模板作答（未调用大模型）")
+        return template
+
+    @staticmethod
+    def _guard(text: str, must: Iterable[str]) -> bool:
+        return all(m in text for m in must)
+
+    # ── 结论层一致性守卫（2026-09-28 复审 P1-1）
+    # `_must_include` 只校验"关键事实**有没有出现**"，管不了"有没有把没命中
+    # 的排除项说成命中"。于是出现最糟的一种错：规则层判定第八条 `satisfied`，
+    # 大模型为了自洽，把第八条也写进"命中，一票否决"——用户看到的是
+    # 有出处、有结论、但凭空多一条否决理由的回答。
+    #: 说成"命中"的表述。负向后视排除「**未**命中」「**不**构成」这类否定式。
+    _VIOL_CLAIM_RE = re.compile(r"(?<![未不没无])(?:命中|一票否决|不满足|不具备申请资格)")
+    #: 条号
+    _ART_RE = re.compile(r"第[一二三四五六七八九十百零〇\d]+条")
+
+    @classmethod
+    def _claimed_violated_articles(cls, text: str) -> set[str]:
+        """回答里被表述为"命中 / 一票否决 / 不满足"的条号集合。"""
+        out: set[str] = set()
+        for m in cls._ART_RE.finditer(text or ""):
+            seg = text[max(0, m.start() - 60): m.end() + 60]
+            if cls._VIOL_CLAIM_RE.search(seg):
+                out.add(m.group(0))
+        return out
+
+    @staticmethod
+    def _violated_articles(findings: dict[str, Any]) -> set[str]:
+        """事实清单里**真正**被判 violated 的条号集合。"""
+        out: set[str] = set()
+        for c in findings.get("violated", []) or []:
+            m = CampusAgent._ART_RE.search(c.get("cite", "") or "")
+            if m:
+                out.add(m.group(0))
+        return out
+
+    def _veto_consistent(self, text: str, findings: dict[str, Any]) -> bool:
+        """回答中"命中"的条号，必须是事实清单里确实 violated 的条号。"""
+        if not (findings.get("checks") or findings.get("violated")):
+            return True     # 无逐条比对的事实清单（如校情问答）不做此校验
+        return self._claimed_violated_articles(text) <= self._violated_articles(findings)
+
+    def _must_include(self, findings: dict[str, Any]) -> list[str]:
+        """必须出现在最终回答里的关键事实（供 answer_guard 复核）。"""
+        must: list[str] = []
+        if findings.get("amount"):
+            v = findings["amount"]["value"]
+            must.append(str(int(v)) if float(v).is_integer() else str(v))
+        for c in findings.get("violated", []) + findings.get("checks", []):
+            for tok in re.findall(r"\d+(?:\.\d+)?%?", c.get("detail", "")):
+                if tok not in must:
+                    must.append(tok)
+        for cite in findings.get("citations", [])[:4]:
+            a = cite.get("cite", "")
+            m = re.search(r"(第[一二三四五六七八九十百零〇\d]+条)", a)
+            if m and m.group(1) not in must:
+                must.append(m.group(1))
+        if findings.get("verdict") == "未规定":
+            # 弱断言档（gap_hedged）必须说"未查到"，不能说"制度未规定" ——
+            # 让大模型措辞时也被这条守门拦住，不许升级成强断言。
+            must.append("未查到" if findings.get("gap_hedged") else "未规定")
+        # 只保留前 8 个，避免模板本就不同的措辞导致过度回退
+        return must[:8]
+
+    # ---------------------------------------------------- 确定性模板
+    def _render_template(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        intent = plan["intent"]
+        if intent == I_QUALIFICATION:
+            return self._render_qualification(plan, f)
+        if intent == I_REGULATION:
+            return self._render_regulation(plan, f)
+        if intent == I_REVISION:
+            return self._render_revision(plan, f)
+        if intent == I_INFO:
+            return self._render_info(plan, f)
+        if intent == I_PERSONAL:
+            return self._render_personal(plan, f)
+        # 注意：I_EMPTY_INPUT / I_SECURITY_REFUSE / I_OFFTOPIC **不走这里** ——
+        # 它们在 `_handle_turn` 分发时就返回了，根本到不了 _compose。
+        # 这个兜底只为「未知意图」，语义上仍是范围拒绝。
+        return REFUSAL_TEXT
+
+    def _render_qualification(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        stu = f.get("student") or {}
+        lines = [f"结论：**{f['verdict']}**", ""]
+        if f["verdict"] == "不适用":
+            for c in f.get("checks", []):
+                if c["status"] == "not_applicable":
+                    lines.append(c["detail"])
+            lines.append("")
+            lines.append("因此不进入其它条件的逐条比对。")
+            lines.append("")
+            lines.append("条款引用：")
+            for cite in f.get("citations", [])[:4]:
+                lines.append(f"- {cite['cite']}（chunk_id: {cite['chunk_id']}）")
+            return "\n".join(lines)
+        if f.get("source") == "stated":
+            lines.append("> **判定依据说明**：以下结论基于**你在问题中提供的"
+                         "信息**与制度条款的逐条比对，未查询任何学籍数据。"
+                         "请自行核对所填信息是否准确。")
+            lines.append("")
+        lines.append(f"依据：《{f.get('doc_title', '')}》"
+                     f"{'（' + f['doc_number'] + '）' if f.get('doc_number') else ''}")
+        lines.append("")
+        lines.append("逐条比对：")
+        for c in f.get("checks", []):
+            mark = {"satisfied": "✅ 满足", "violated": "❌ 不满足",
+                    "unknown": "⚠️ 无法确认", "not_applicable": "🚫 不适用",
+                    "ambiguous": "⚠️ 存在歧义"}.get(c["status"], c["status"])
+            lines.append(f"- {mark}｜{c['detail']}")
+        # ⚠ 自述事实场景下不再重复列一遍：上面每条已经标了「⚠️ 无法确认」，
+        #   再列一次同样内容只会让回答变长、变糊（实测把 9 项列成 18 行）。
+        #   查库场景保留，因为那里"缺失"是异常情况，需要单独提示。
+        if f.get("unknown") and f.get("source") != "stated":
+            lines.append("")
+            lines.append("⚠️ 以下条件因数据缺失无法确认，因此结论存在不确定性：")
+            for c in f["unknown"]:
+                lines.append(f"- {c['detail']}")
+        if f.get("missing"):
+            lines.append("")
+            lines.append(f"（缺失数据项：{'、'.join(f['missing'])}）")
+        if f.get("amount"):
+            lines.append("")
+            lines.append(f"奖励标准：{f['amount']['value']:g} {f['amount']['unit']}"
+                         f"（出处：{f['amount']['cite']}）")
+        lines.append("")
+        lines.append("条款引用：")
+        for cite in f.get("citations", [])[:6]:
+            lines.append(f"- {cite['cite']}（chunk_id: {cite['chunk_id']}）")
+        return "\n".join(lines)
+
+    def _render_regulation(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        if not f.get("citations"):
+            # 条款一条都没有 —— 要么检索没命中，要么全被「作答依据闸门」判为无关
+            # （见 rag.py :: answer_grade）。旧写法会渲染成
+            # 「根据检索到的制度条款：」+ 空白 + 「条款引用：」，
+            # 一个**空壳答案**：看起来像引了制度，其实什么都没引。
+            # 宁可如实说没有依据 —— 假权威比拒答更有害。
+            return _NO_REGULATION_TEXT
+        if f.get("gap"):
+            wants_time = bool(re.search(r"多久|几天|多长时间|工作日|时限", plan["query"]))
+            what = "答复时限" if wants_time else "具体数值"
+            if f.get("gap_hedged"):
+                # 弱断言：只说"我在已定位到的条款里没查到"。
+                # 不能说"制度未规定" —— 排序更靠前的条款来自别的制度，
+                # 我们没资格用它没写来推断本制度没写。
+                head = (f"**未查到{what}**：已定位到「{plan['topic']}」的相关条款，"
+                        f"但其中**没有**关于{what if not wants_time else '时限'}的表述；"
+                        f"检索中排序更靠前的条款属于**其它事项的制度**，其时限"
+                        f"不适用于本问题，因此不引用、也不当作答案。")
+            else:
+                head = f"**未找到相关规定**：制度未就「{plan['topic']}」的{what}作出规定。"
+            lines = [head, "",
+                     f"判定依据：{f.get('gap_detail', '')}", ""]
+            lines.append(f"已定位到的相关条款（均未给出所问{what}）：")
+            for cite in f.get("citations", [])[:3]:
+                lines.append(f"- {cite['cite']}：{_clip(cite.get('clause', ''), 90)}")
+            lines.append("")
+            lines.append("我不会为此补一个常见数值。如需确认，请向发文单位咨询。")
+            return "\n".join(lines)
+        lines = []
+        if f.get("amount"):
+            lines.append(f"**{f['amount']['value']:g} {f['amount']['unit']}**"
+                         f"（出处：{f['amount']['cite']}）")
+            lines.append("")
+        else:
+            lines.append("根据检索到的制度条款：")
+            lines.append("")
+        for cite in f.get("citations", [])[:3]:
+            lines.append(f"- {cite['cite']}：{_clip(cite.get('clause', ''), 160)}")
+        lines.append("")
+        lines.append("条款引用：")
+        for cite in f.get("citations", [])[:4]:
+            lines.append(f"- {cite['cite']}（chunk_id: {cite['chunk_id']}）")
+        return "\n".join(lines)
+
+    def _render_info(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        """校情与招生的**确定性**渲染。
+
+        为什么不交给大模型组织措辞：这里每一条都是**精确事实**
+        （分数线、位次、开放时间、专业名单），措辞自由换不来任何信息增益，
+        却多出一层"模型会不会改动数字"的风险。真实规则只有一条：
+        **确定性事实就用确定性模板**。数字仍会被 `_must_include` 抽出，
+        因此即便将来把这条通路也接上大模型，复核依然拦得住改数。
+        """
+        out = f.get("info") or {}
+        src = f.get("source")
+        lines: list[str] = []
+        if src == "query_school_profile":
+            lines = [f"**{out.get('name')}** 创建于 **{out.get('founded_year')}** 年。",
+                     "",
+                     f"- 校训：{out.get('motto')}",
+                     f"- 办学层次：{out.get('level')}",
+                     f"- 校区：{out.get('campuses')}",
+                     "",
+                     out.get("intro", "")]
+        elif src == "query_colleges":
+            hits = out.get("colleges") or []
+            lines = [f"共查到 **{len(hits)}** 个学院、"
+                     f"**{out.get('major_count', 0)}** 个本科专业：", ""]
+            for it in hits:
+                base = f"- **{it['college_name']}**（{it['campus']}，"
+                # 只在问句确实问到办公地点时才带 `office`（见 `_render_info` 上方
+                # 注释：确定性模板也要"问什么答什么"，不摊无关字段）
+                if _pINFO_OFFICE_RE.search(plan.get("query") or ""):
+                    lines.append(f"{base}{it['founded_year']} 年设立｜"
+                                 f"办公地点：{it['office']}）")
+                else:
+                    lines.append(f"{base}{it['founded_year']} 年设立）｜"
+                                 f"本科专业：{'、'.join(it['majors'])}")
+                    if it.get("intro"):
+                        lines.append(f"  - {it['intro']}")
+            if lines and "办公地点" in lines[-1]:
+                lines.append("")
+                lines.append("（以上办公地点取自学院设置数据；"
+                             "如需现场办理，建议先与学院办公室电话确认。）")
+        elif src == "query_admissions":
+            items = out.get("admissions") or []
+            rs = out.get("resolved") or {}
+            _ys = rs.get("years") or ([rs["year"]] if rs.get("year") else [])
+            scope = "、".join(x for x in (
+                "、".join(f"{y} 年" for y in _ys),
+                rs.get("province") or "",
+                rs.get("major") or rs.get("college") or "") if x)
+            lines = [f"共查到 **{len(items)}** 条录取分数线记录"
+                     f"{'（' + scope + '）' if scope else ''}：", ""]
+            for it in items:
+                lines.append(f"- {it['year']} 年 {it['province']} {it['category']}｜"
+                             f"**{it['major']}**（{it['college']}）｜{it['batch']}｜"
+                             f"最低分 **{it['min_score']}**（平均 {it['avg_score']}）｜"
+                             f"最低位次 {it['min_rank']}｜计划 {it['plan_count']} 人")
+            lines.append("")
+            lines.append("> 本数据为知识库中的演示数据集，仅供功能演示；"
+                         "真实分数线请以学校招生部门公布为准。")
+        elif src == "query_campus_places":
+            places = out.get("places") or []
+            lines = [f"共查到 **{len(places)}** 处校园场所：", ""]
+            for it in places[:10]:
+                lines.append(f"- **{it['name']}**（{it['category']}｜{it['campus']}｜"
+                             f"{it['location']}）｜{it['open_hours']}｜{it['reservation']}")
+            if len(places) > 10:
+                lines.append(f"- …另有 {len(places) - 10} 处，"
+                             f"可按名称或类别（如「景点」「体育场馆」）进一步查询")
+        elif src == "query_campus_activities":
+            mode = out.get("mode", "recommend")
+            items = out.get("items") or []
+            filters = out.get("filters") or {}
+            activity_status_labels = {
+                "planned": "规划中（报名状态未确认）",
+                "registration_open": "报名中",
+                "waiting": "报名已截止，活动待开始",
+                "ongoing": "活动进行中",
+                "ended": "活动已结束",
+                "unknown": "原文未提及",
+            }
+            registration_status_labels = {
+                "open": "报名中", "closed": "报名已截止", "unknown": "原文未提及",
+            }
+            if mode == "guide":
+                source = out.get("source") or {}
+                sections = out.get("sections") or []
+                lines = ["📘 到梦空间与第二课堂指南", ""]
+                if sections:
+                    for section in sections:
+                        lines.append(f"**{section.get('title', '指南内容')}**")
+                        lines.extend(f"- {fact}" for fact in section.get("facts", []))
+                        if section.get("note"):
+                            lines.append(f"- 说明：{section['note']}")
+                        lines.append("")
+                else:
+                    lines.extend([out.get("note") or "当前指南没有这项信息。", ""])
+                if source.get("url"):
+                    source_name = (f"{source.get('account', '')}《"
+                                   f"{source.get('article_title', '')}》").strip("《")
+                    lines.append(f"来源：[{source_name}]({source['url']})，"
+                                 f"发布于 {source.get('published_at', '未知')}；"
+                                 f"正文核验日期：{out.get('verified_at', '未知')}。")
+                lines.append("说明：这份指南反映该文发布时写明的规则；文章未说明的筛选组合、系统实时数据或后续制度变更不据此推断。")
+            elif out.get("data_status") in {"missing", "empty"}:
+                if out.get("sync_status") == "failed":
+                    lines = ["暂时无法取得云南大学官方活动来源，且本地没有可用缓存。",
+                             "",
+                             "我不会编造活动或原文链接；请稍后重试，或查看云南大学官网和公众号。"]
+                else:
+                    lines = ["目前官方活动目录中还没有可核验的记录。",
+                             "",
+                             "目录以云南大学及学院官方微信公众号内容为主，官网公开索引用于发现和核验；"
+                             "我可以按兴趣、空闲时间、地点、活动级别、报名状态和活动进度筛选。"]
+            elif not items:
+                if filters.get("department_context_missing"):
+                    lines = ["我还不知道你所在的学院，暂时无法判断哪些活动属于“本院系”。",
+                             "",
+                             "告诉我具体学院名称后，我可以按目录中明确标注的院系继续筛选。"]
+                elif filters.get("credit_reward") and any(
+                        "尚未录入学分" in note for note in filters.get("notices", [])):
+                    lines = ["本地活动目录尚未录入学分或第二课堂积分信息，暂时无法筛出有学分的活动。",
+                             "这不代表学校没有相关活动；目录补入有来源依据的学分字段后才能筛选。"]
+                else:
+                    lines = ["当前已核验的活动目录中没有符合这些条件的记录。",
+                             "",
+                             "可以调整活动类型、日期、地点或线上/线下条件再查。"]
+                for notice in filters.get("notices", []):
+                    if (filters.get("department_context_missing")
+                            and notice.startswith("要筛选“本院系”")):
+                        continue
+                    if (filters.get("credit_reward")
+                            and "尚未录入学分" in notice):
+                        continue
+                    lines.extend(["", f"说明：{notice}"])
+                if out.get("sync_status") == "failed":
+                    lines.extend(["", "本次官网刷新未成功，以上无匹配结果仅基于本地缓存。"])
+            elif mode == "highlights":
+                cn_numbers = ("一", "二", "三", "四", "五", "六", "七", "八", "九", "十")
+                lines = []
+                if out.get("fallback_note"):
+                    lines.extend([out["fallback_note"], ""])
+                for notice in filters.get("notices", []):
+                    lines.extend([f"说明：{notice}", ""])
+                published_from = filters.get("date_from")
+                published_to = filters.get("date_to")
+                if published_from or published_to:
+                    lines.extend([
+                        "🏫 云大校园亮点 · 按发布时间筛选",
+                        f"发布时间：{published_from or '不限'} 至 {published_to or '不限'}",
+                        "",
+                    ])
+                else:
+                    lines.extend(["🏫 云大近期高光时刻 · 风采展", ""])
+                for index, it in enumerate(items, 1):
+                    number = cn_numbers[min(index, 10) - 1]
+                    lines.append(f"成就{number}：【{it['title']}】")
+                    if it.get("summary"):
+                        lines.append(f"📌 简要亮点：{it['summary']}")
+                    elif (isinstance(it.get("data_basis"), dict)
+                          and it["data_basis"].get("title")
+                          == "云南大学官网云大融媒社交媒体索引"):
+                        lines.append(
+                            "📌 核实范围：仅核验官网索引可见标题、发布时间与原文链接，"
+                            "公众号正文未读取。")
+                    published_display = it.get("published_at_display")
+                    if not published_display and it.get("published_at"):
+                        try:
+                            published = date.fromisoformat(it["published_at"])
+                            published_display = (f"{published.year}年"
+                                                 f"{published.month:02d}月"
+                                                 f"{published.day:02d}日")
+                            if it.get("published_time"):
+                                published_display += f" {it['published_time']}"
+                        except ValueError:
+                            published_display = str(it["published_at"])
+                    if published_display:
+                        lines.append(f"🕒 发布时间：{published_display}")
+                    lines.append(f"🔗 亮点来源：[查看原文]({it['source_url']})")
+                    verification_url = it.get("verification_url")
+                    if verification_url and verification_url != it.get("source_url"):
+                        lines.append(f"· 核验页：[查看核验页]({verification_url})")
+                    if filters.get("detailed_list"):
+                        related = it.get("related_activity_record")
+                        if related:
+                            if related.get("title"):
+                                lines.append(f"· 关联活动：【{related['title']}】")
+                            related_dates = [value for value in (
+                                related.get("start_date"), related.get("end_date")) if value]
+                            related_time = (related.get("time_text")
+                                            or " 至 ".join(related_dates)
+                                            or "原文未提供可核实日期")
+                            related_location = related.get("location") or "原文未提供可核实地点"
+                            activity_status = activity_status_labels.get(
+                                related.get("activity_status"), "原文未提及")
+                            registration_status = registration_status_labels.get(
+                                related.get("registration_status"), "原文未提及")
+                            lines.append(f"· 对应活动时间：{related_time}")
+                            lines.append(f"· 对应活动地点：{related_location}")
+                            lines.append(f"· 对应活动状态：{activity_status}；报名状态：{registration_status}")
+                            if related.get("signup_deadline"):
+                                lines.append(f"· 报名截止：{related['signup_deadline']}")
+                            if related.get("registration_status_note"):
+                                lines.append(f"· 报名依据：{related['registration_status_note']}")
+                        else:
+                            lines.append("· 活动时间、地点和报名状态：这是一条校园亮点，目录未关联到具体活动记录；不能据此判断当前可参与。")
+                    lines.append("")
+                lines.append("以上为目录收录的校园亮点；请以各条原文为准，亮点本身不代表活动仍在报名。")
+                if out.get("fallback_note"):
+                    lines.extend(["", "你也可以告诉我感兴趣的活动类型或空闲时间，"
+                                  "我会据此筛选目录中的其他活动。"])
+            else:
+                detailed_list = bool(filters.get("detailed_list"))
+                status_detail_requested = bool(
+                    detailed_list or mode == "lookup" or filters.get("activity_status")
+                    or filters.get("registration_status") or filters.get("signup_from"))
+                signup_detail_requested = bool(
+                    detailed_list or mode == "lookup" or filters.get("signup_from"))
+                interest_text = "、".join(filters.get("interests") or
+                                           filters.get("category") or []) or "待完善"
+                free_time_text = "、".join(filters.get("time") or []) or "待完善"
+                if mode == "lookup":
+                    lines = ["📋 活动详情", ""]
+                elif (detailed_list or filters.get("activity_status")
+                      or filters.get("registration_status") == "closed"
+                      or filters.get("signup_from") or filters.get("date_from")):
+                    if filters.get("activity_status") == "ended":
+                        heading = "📋 已结束的校园活动"
+                    elif filters.get("activity_status") == "waiting":
+                        heading = "📋 报名已截止、等待开始的校园活动"
+                    elif filters.get("activity_status") == "planned":
+                        heading = "📋 规划中的校园活动"
+                    elif filters.get("registration_status") == "closed":
+                        heading = "📋 报名已截止的校园活动"
+                    elif filters.get("signup_from") or filters.get("date_from"):
+                        heading = "📋 符合所选时间范围的校园活动"
+                    elif not detailed_list:
+                        heading = "📋 符合筛选条件的校园活动"
+                    else:
+                        heading = "📋 当前仍在进行或可以参加的校园活动"
+                    lines = [heading, ""]
+                else:
+                    lines = [f"✨【你的专属云大活动推荐】 空闲时间:{free_time_text} | "
+                             f"兴趣爱好:{interest_text} |", ""]
+                if filters.get("sort_by") == "start_time":
+                    lines.extend([
+                        "排序依据：目录中可核实的最早可行动日期/时刻；原文未标明"
+                        "具体时刻时，不推断同日场次的先后。", ""])
+                for notice in filters.get("notices", []):
+                    lines.extend([f"说明：{notice}", ""])
+                display_items = items
+                if detailed_list and filters.get("group_by_category"):
+                    section_specs = (
+                        ("🏆 竞赛类", ("竞赛", "比赛", "赛事", "挑战杯")),
+                        ("🎓 讲座论坛", ("讲座", "讲坛", "论坛", "学术")),
+                        ("🎭 文体活动", ("文体", "体育", "运动", "文艺", "展演",
+                                         "演出", "展览", "艺术", "音乐", "舞",
+                                         "文化", "阅读", "摄影")),
+                        ("🤝 志愿服务", ("志愿", "公益", "支教")),
+                        ("🌱 学生组织招新", ("招新", "学生组织招新")),
+                    )
+                    grouped_items = {heading: [] for heading, _ in section_specs}
+                    other_items = []
+                    for activity in items:
+                        searchable = " ".join(str(value) for value in (
+                            activity.get("title"), activity.get("category"),
+                            *(activity.get("tags") or []),
+                            *(activity.get("interests") or []),
+                        ) if value)
+                        section = next((heading for heading, aliases in section_specs
+                                        if any(alias in searchable for alias in aliases)), None)
+                        if section:
+                            grouped_items[section].append(activity)
+                        else:
+                            other_items.append(activity)
+                    display_items = []
+                    for heading, _aliases in section_specs:
+                        display_items.append({"_section_heading": heading})
+                        members = grouped_items[heading]
+                        if members:
+                            display_items.extend(members)
+                        else:
+                            display_items.append({
+                                "_section_empty": "当前已核验来源中未检索到仍在进行或可报名的记录。"
+                            })
+                    if other_items:
+                        display_items.append({"_section_heading": "📌 其他校园活动"})
+                        display_items.extend(other_items)
+                for it in display_items:
+                    if "_section_heading" in it:
+                        lines.append(f"### {it['_section_heading']}")
+                        lines.append("")
+                        continue
+                    if "_section_empty" in it:
+                        lines.append(it["_section_empty"])
+                        lines.append("")
+                        continue
+                    category = str(it.get("category") or "")
+                    icon = ("🏆" if any(term in category for term in ("竞赛", "比赛")) else
+                            "🎈" if "招新" in category else
+                            "📚" if any(term in category for term in ("阅读", "读书")) else "📌")
+                    if it.get("_sort_group_heading"):
+                        lines.extend([f"**{it['_sort_group_heading']}**", ""])
+                    if mode == "lookup" and it.get("activity_status") == "ended":
+                        lines.extend(["⚠️ 该活动已结束，以下为历史活动信息。", ""])
+                    lines.append(f"{icon} **{it['title']}**")
+                    time_text = re.sub(
+                        r"^(?:(?:活动|讲座)\s*)?时间\s*[:：]\s*",
+                        "", str(it.get("time_text") or "").strip())
+                    if not time_text:
+                        start = it.get("start_date")
+                        end_date = it.get("end_date")
+                        if start:
+                            time_text = start
+                            if end_date and end_date != start:
+                                time_text += f"——{end_date}"
+                            elif not end_date:
+                                time_text += "（结束日期未公布）"
+                        else:
+                            time_text = "原文未提及" if detailed_list else "原文未标注"
+                    lines.append(f"· {'活动时间' if detailed_list else '时间'}：{time_text}")
+                    if detailed_list:
+                        published_display = it.get("published_at_display")
+                        if not published_display and it.get("published_at"):
+                            try:
+                                published = date.fromisoformat(it["published_at"])
+                                published_display = (f"{published.year}年"
+                                                     f"{published.month:02d}月"
+                                                     f"{published.day:02d}日")
+                                if it.get("published_time"):
+                                    published_display += f" {it['published_time']}"
+                            except ValueError:
+                                published_display = str(it["published_at"])
+                        lines.append(f"· 发布时间：{published_display or '原文未提及'}")
+                    missing_location = "原文未提及" if detailed_list else "原文未标注"
+                    lines.append(f"· 地点：{it.get('location') or missing_location}")
+                    if it.get("speaker"):
+                        lines.append(f"· 主讲人：{it['speaker']}")
+                    if it.get("format") or detailed_list:
+                        lines.append(f"· {'活动形式' if detailed_list else '形式'}："
+                                     f"{it.get('format') or '原文未提及'}")
+                    if detailed_list:
+                        lines.append(f"· 类别：{it.get('category') or '原文未提及'}")
+                        lines.append(f"· 活动级别：{it.get('level') or '原文未提及'}")
+                        lines.append(f"· 简要介绍：{it.get('summary') or '原文未提及'}")
+                    elif it.get("level"):
+                        lines.append(f"· 级别：{it['level']}")
+                    if status_detail_requested:
+                        lifecycle = it.get("activity_status") or "unknown"
+                        registration = it.get("registration_status") or "unknown"
+                        lines.append(f"· 当前状态：{activity_status_labels.get(lifecycle, '原文未提及')}")
+                        lines.append(f"· 报名状态：{registration_status_labels.get(registration, '原文未提及')}")
+                        if it.get("registration_status_note"):
+                            lines.append(f"· 状态说明：{it['registration_status_note']}")
+                        signup_start = it.get("signup_start_date")
+                        signup_deadline = it.get("signup_deadline")
+                        if signup_start or signup_deadline:
+                            lines.append("· 报名时间："
+                                         f"{signup_start or '原文未提及'} 至 "
+                                         f"{signup_deadline or '原文未提及'}")
+                        elif signup_detail_requested:
+                            has_dated_signup_detail = any(
+                                isinstance(detail, dict)
+                                and re.search(
+                                    r"报名(?:时间|截止)|截止时间",
+                                    str(detail.get("value") or ""),
+                                )
+                                and re.search(r"20\d{2}", str(detail.get("value") or ""))
+                                for detail in (it.get("activity_details") or [])
+                            )
+                            if has_dated_signup_detail:
+                                lines.append(
+                                    "· 报名时间：详见下方通知正文中的分项时间安排。"
+                                )
+                            else:
+                                lines.append("· 报名时间：原文未提及")
+                        employer_signup_deadline = it.get("employer_signup_deadline")
+                        if employer_signup_deadline:
+                            lines.append(
+                                f"· 用人单位报名截止：{employer_signup_deadline}（仅适用于用人单位）"
+                            )
+                    extended_detail = mode == "lookup" and any(
+                        it.get(key) for key in (
+                            "audience", "registration_method", "related_sources", "activity_details",
+                            "signup_start_date", "signup_deadline", "employer_signup_deadline",
+                            "department", "college",
+                            "activity_module", "credit_reward", "credit_value", "credit_note",
+                            "capacity"))
+                    if extended_detail:
+                        lines.append(f"· 面向对象：{it.get('audience') or '原文未提及'}")
+                        if it.get("capacity"):
+                            lines.append(f"· 活动人数：{it['capacity']}")
+                        lines.append(f"· 报名方式：{it.get('registration_method') or '原文未提及'}")
+                    if (detailed_list or mode == "lookup" or filters.get("department")) and (it.get("department")
+                            or it.get("college") or it.get("level")):
+                        department = it.get("department") or it.get("college")
+                        if not department:
+                            matched_department = re.search(
+                                r"[（(]([^（）()]{2,30}(?:学院|书院|研究院))[）)]",
+                                str(it.get("level") or ""))
+                            department = matched_department.group(1) if matched_department else None
+                        if department:
+                            lines.append(f"· 所属院系：{department}")
+                    if it.get("activity_module") and (detailed_list or mode == "lookup"
+                                                        or filters.get("activity_module")):
+                        lines.append(f"· 第二课堂模块：{it['activity_module']}")
+                    if ((detailed_list or mode == "lookup" or filters.get("credit_reward"))
+                            and (filters.get("credit_detail_requested")
+                                 or it.get("credit_reward") is not None
+                                 or it.get("credit_value") is not None
+                                 or it.get("credit_note"))):
+                        credit_value = it.get("credit_value")
+                        credit_reward = it.get("credit_reward")
+                        credit_text = (it.get("credit_note") or credit_value
+                                       or ("原文明示可获得，分值未提及"
+                                           if credit_reward is True else None)
+                                       or ("原文明确不提供"
+                                           if credit_reward is False else None)
+                                       or "原文未提及")
+                        lines.append(f"· 学分/积分：{credit_text}")
+                    if (detailed_list or mode == "lookup") and it.get("popularity") is not None:
+                        lines.append(f"· 热度值：{it['popularity']}")
+                    if mode == "lookup" and it.get("organization_details"):
+                        lines.append("· 部门/工作内容：")
+                        for department in it["organization_details"]:
+                            if isinstance(department, dict):
+                                name = department.get("name") or "部门"
+                                details = department.get("responsibilities") or ""
+                                lines.append(f"  · {name}：{details}" if details
+                                             else f"  · {name}")
+                            else:
+                                lines.append(f"  · {department}")
+                    if mode == "lookup" and it.get("activity_details"):
+                        lines.append("· 活动要求与内容：")
+                        for detail in it["activity_details"]:
+                            if isinstance(detail, dict):
+                                label = detail.get("label") or "补充信息"
+                                value = detail.get("value") or ""
+                                lines.append(f"  · {label}：{value}" if value
+                                             else f"  · {label}")
+                            else:
+                                lines.append(f"  · {detail}")
+                    if it.get("source_url"):
+                        lines.append(f"· 原文：[点击查看原文]({it['source_url']})")
+                    else:
+                        lines.append("· 原文：原文未提供独立链接")
+                    for related in it.get("related_sources") or []:
+                        if isinstance(related, dict) and related.get("url"):
+                            label = related.get("label") or "相关原文"
+                            lines.append(f"· {label}：[点击查看]({related['url']})")
+                    if mode != "lookup" and not detailed_list:
+                        reason = it.get("recommendation_reason")
+                        if not reason:
+                            reasons = it.get("match_reasons") or []
+                            if reasons:
+                                reason = "；".join(reasons)
+                            elif category:
+                                reason = f"活动主题为{category}，可根据原文了解参与方式。"
+                            else:
+                                reason = "活动仍在可查询范围内，可查看原文了解参与方式。"
+                        lines.append(f"· 推荐理由：{reason}")
+                    if it.get("match_caveats"):
+                        lines.append("· 匹配提示：" + "；".join(it["match_caveats"]))
+                    if mode == "lookup" and it.get("summary") and not detailed_list:
+                        lines.append(f"· 核心摘要：{it['summary']}")
+                    lines.append("")
+                if (mode == "recommend" and not detailed_list
+                        and not any(filters.get(key) for key in (
+                            "activity_status", "registration_status", "signup_from",
+                            "date_from", "department", "department_context_missing",
+                            "credit_reward", "activity_module", "sort_by"))):
+                    missing_preferences = []
+                    if not (filters.get("interests") or filters.get("category")):
+                        missing_preferences.append("兴趣爱好")
+                    if not filters.get("time"):
+                        missing_preferences.append("空闲时间")
+                    if missing_preferences:
+                        lines.append(f"你可以告诉我你的{'和'.join(missing_preferences)}，"
+                                     "我会调整推荐方向。")
+                if detailed_list:
+                    lines.append("具体参与方式和要求请以公众号原文为准。")
+            if items and out.get("sync_status") == "failed":
+                lines.extend(["", "官网实时刷新暂不可用，以上依据本地已缓存记录。"])
+        else:
+            lines = ["（查询成功，但没有可展示的内容）"]
+        return "\n".join(lines)
+
+    def _render_revision(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        r = f.get("revision") or {}
+        if not r.get("found"):
+            return (f"未找到《{plan['topic']}》的版本沿革信息。\n"
+                    f"（原因：{r.get('reason', '未收录')}）")
+        lines = [f"《{(r.get('target') or {}).get('title', plan['topic'])}》版本沿革：", ""]
+        cur = r.get("current") or []
+        his = r.get("history") or []
+        if cur:
+            lines.append("现行有效：")
+            for d in cur:
+                lines.append(f"- {d['doc_number']}｜{d['title']}｜{d.get('publish_date') or ''}")
+        if his:
+            lines.append("")
+            lines.append("历史版本（已失效）：")
+            for d in his:
+                lines.append(f"- {d['doc_number']}｜{d['title']}｜状态={d['status']}"
+                             f"｜正文质量={d.get('text_quality')}")
+        if r.get("relations"):
+            lines.append("")
+            lines.append("替代关系：")
+            for rel in r["relations"][:6]:
+                lines.append(f"- {rel['old_no'] or rel['old']} → "
+                             f"{rel['new_no'] or rel['new']}｜依据：{rel['evidence'][:70]}")
+        if r.get("diff"):
+            lines.append("")
+            lines.append("条款差异（自动比对）：")
+            for d in r["diff"][:6]:
+                lines.append(f"- {d['article_no']}｜{d['kind']}｜"
+                             f"{_clip(d.get('new') or d.get('old') or '', 80)}")
+        return "\n".join(lines)
+
+    def _render_personal(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        out = f.get("personal") or {}
+        keys = {"name": "姓名", "college": "学院", "major": "专业", "grade": "年级",
+                "counselor": "辅导员", "status": "学籍状态",
+                "composite_score": "综合素质测评得分", "moral_score": "思想道德素质分",
+                "weighted_avg": "加权平均成绩", "rank_learning_pct": "学习排名百分位",
+                "rank_composite_pct": "综测排名百分位", "gpa": "平均学分绩点",
+                "credit_points_total": "学分绩点合计", "credits_total": "学分合计",
+                "tuition_fee": "应收学费", "dorm_fee": "应收住宿费",
+                "tuition_state": "学费缴费状态", "dorm_state": "住宿费缴费状态",
+                "card_no": "校园卡号", "balance": "卡内余额", "state": "卡片状态",
+                "daily_limit": "单日消费限额", "last_used_at": "最近使用时间"}
+        #: 明细行（借阅记录等）的字段中文名。
+        #  ⚠ 曾经这里直接把 `k=v` 原样拼出去，于是「我借的书什么时候到期？」
+        #    的回答是 `book_title=《金融学原理》｜due_date=2025-11-19｜state=在借`
+        #    —— 数据是对的，但对用户是**数据库字段名**，不是回答。
+        #    明细行同样要按中文标签渲染；映射表里没有的字段才退回原键名
+        #    （宁可露出键名，也不要悄悄吞掉一个字段）。
+        keys_items = {"book_title": "书名", "borrow_date": "借出日期",
+                      "due_date": "应还日期", "renew_count": "已续借次数",
+                      "state": "状态", "title": "名称", "date": "日期",
+                      "course": "课程", "teacher": "教师", "location": "地点"}
+        lines: list[str] = []
+        for k, label in keys.items():
+            if k in out and out[k] is not None:
+                lines.append(f"- {label}：{out[k]}")
+        for key_name, limit in (("items", 12), ("records", 6)):
+            rows = out.get(key_name)
+            if isinstance(rows, list):
+                for it in rows[:limit]:
+                    lines.append("- " + "｜".join(
+                        f"{keys_items.get(k, k)}：{v}" for k, v in it.items()))
+        if not lines:
+            lines.append("（查询成功，但返回内容为空）")
+        if out.get("rule"):
+            lines.append("")
+            lines.append(f"计算规则：{out['rule']}")
+        if out.get("note"):
+            lines.append("")
+            lines.append(f"说明：{out['note']}")
+        return "\n".join(lines)
+
+    # ---------------------------------------------------- LLM 提示
+    def _llm_user_prompt(self, plan: dict[str, Any], f: dict[str, Any]) -> str:
+        import json
+        return (
+            "下面是系统已经完成的事实核查结果（**全部来自知识库与业务数据库，"
+            "不得更改、不得添加任何未列出的数值或条款**）。\n"
+            "请把它组织成给学生的自然语言回答：先结论，再逐条依据，最后条款引用。\n"
+            "必须原样包含下面列出的所有数字与条款号。若某一项标注为"
+            "「未规定 / 未找到」，就如实说未找到相关规定，禁止补一个数值。\n\n"
+            f"【用户问题】{plan['query']}\n"
+            f"【意图】{plan['intent']}\n\n"
+            f"【事实核查结果】\n{json.dumps(_jsonable(f), ensure_ascii=False, indent=1)}\n"
+        )
+
+
+# ──────────────────────────────────────────────────────────── 辅助
+
+def _jsonable(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {k: _jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(v) for v in obj]
+    if isinstance(obj, (str, int, float, bool)) or obj is None:
+        return obj
+    return str(obj)
+
+
+def _cite(c: RetrievedChunk) -> str:
+    return f"《{c.title}》{c.article_no}" if c.article_no else f"《{c.title}》"
+
+
+def _clip(t: str, n: int) -> str:
+    """截断条款正文，**尽量在句读处断，别把数字切掉**。
+
+    ⚠ 2026-09-29 修：原来是无脑 `t[:n]`，于是《…励志奖学金办法》第五条
+    被切在「**综合素质测评得分原…**」——而这句的后半段正是
+    「原则上达到 **80 分**及以上」，也就是用户问的那个数。
+    结果：确定性档（不走大模型）回答里**根本没有 80**，
+    而 LLM 档读得到完整条款、答得出 —— 同一份知识库，两档答案不同，
+    且确定性档丢的恰恰是关键数字（TC-RAG-002 因此在离线档转 fail）。
+
+    改法：先按 `n` 取，再向右找最近的句读（。，；；）把它补完，
+    最多多给 `slack` 个字符；找不到就在原处硬切。**只延长、不缩短** ——
+    缩短会重新制造同类截断。
+    """
+    t = re.sub(r"\s+", "", t or "")
+    if len(t) <= n:
+        return t
+    head = t[:n]
+    slack = 120
+    window = t[n:n + slack]
+    m = re.search(r"[。；;]", window)
+    if m:
+        return t[:n + m.end()] + "…"
+    return head + "…"
+
+
+def _dedupe_cites(checks: list[dict[str, Any]]) -> list[dict[str, str]]:
+    out, seen = [], set()
+    for c in checks:
+        cite = c.get("cite", "")
+        if cite and cite not in seen:
+            seen.add(cite)
+            out.append({"cite": cite, "chunk_id": c.get("chunk_id", ""),
+                        "clause": c.get("clause", "")})
+    return out
+
+
+#: 问"多久"的问法。判定"所问的量是不是时间"用 —— 见 `_detect_gap`。
+_TIME_ASK_RE = re.compile(r"多久|多长时间|几天|几周|何时|什么时候能|多长|时限")
+
+#: 问"多少钱"的问法。**只在命中时**才把金额当结论顶在回答第一行。
+#:
+#: ⚠ 2026-09-29 修：原实现无条件用 `find_amount()` 的结果当首行结论，
+#:   于是「国家励志奖学金的申请条件是什么？」被答成
+#:   「**6000 元/生/年**（出处：…第二条）」——问条件答金额。
+#:   它有出处、有数字，读起来像对的，属于最危险的**张冠李戴**。
+#:   与 `_TIME_ASK_RE` 同一条纪律：**问什么量，才答什么量**。
+#:   没问钱就不给金额结论（相关条款照列），而不是"反正库里有就往上堆"。
+_AMOUNT_ASK_RE = re.compile(
+    r"多少钱|多少元|几元|金额|收费|缴纳|奖励标准|资助标准|补助标准|标准是多少"
+    r"|学费|住宿费|会费|经费|额度|报酬|奖学金是多少|多少钱")
+
+# 「一条依据都没有」时的话术。抽成常量是因为它有**两个**调用点，
+# 而其中一个（`_compose_gap`）此前根本不存在 —— 见下面的说明。
+_NO_REGULATION_TEXT = (
+    "**未找到相关规定**：本校制度语料里没有与本问题直接相关的条款，"
+    "我不替你猜。\n\n"
+    "换个说法更容易命中，直接点出事务名称即可，例如："
+    "「国家励志奖学金的申请条件」「综合测评的成绩怎么计算」"
+    "「家庭经济困难学生的认定标准」「学生公寓的管理规定」"
+    "「课程考核不及格怎么处理」。\n\n"
+    "如果你问的这个事务（例如图书馆开放时间、校园卡、就业手续）"
+    "确实不在以上范围内，说明该事务的制度文件尚未纳入本知识库。")
+
+
+def _clause_body(text: str) -> str:
+    """去掉 chunk 尾部挂着的**下一章标题**。
+
+    切分时一个条款 chunk 常把下一章的标题也带进来（"…办理更正。## 第八章
+    评卷与考务"）。那个标题不属于本条款，却会在关键词匹配时把本条款
+    "伪装"成下一章的主题 —— 实测《课程考核与成绩管理办法》**第二十九条**
+    （讲缓考证明）因尾部挂着"## 第七章 成绩复核"，被当成"成绩复核"的依据
+    印进了回答。只切**出现在正文之后**的标题（idx>0），
+    以 "##" 开头的 chunk（如附录表）本来就是标题+表格，不动它。
+    """
+    idx = text.find("##")
+    return text[:idx] if idx > 0 else text
+
+
+def _topic_key(topic: str) -> str:
+    """把主题词压缩成用于聚焦条款的关键词。"""
+    t = re.sub(r"[《》\s]", "", topic or "")
+    for kw in ("成绩复核", "复核", "学业警示", "奖励标准", "申请条件"):
+        if kw in t:
+            return kw
+    return t[:4]
+
+
+def _topic_units(topic: str) -> list[str]:
+    """把主题词拆成**实词单元**（复合词按 2 字切分），用于共现匹配。
+
+    为什么不能只靠整串逐字匹配：制度正文的措辞未必与问句逐字一致。
+    实测「成绩复核多久答复」—— 真正作答的是《课程考核与成绩管理办法》
+    **第三十条**「学生对课程成绩有异议的，可以按下列程序申请复核」，
+    它把"成绩"和"复核"分开写，**不含**连写的"成绩复核"；反倒是一条
+    讲缓考证明的**第二十九条**，其 chunk 尾部挂了下一章标题
+    "## 第七章 成绩复核"，成了唯一整串命中的条款。
+    于是：整串匹配会拿一条无关条款去断言"未规定"，
+    而困难认定、信访里那些只有"复核"的条款又被它漏过。
+
+    改成要求各实词单元**共现**：「成绩」+「复核」同时出现才算定位到。
+    实测该组合在本知识库里只命中《课程考核与成绩管理办法》（它是唯一
+    同时含"成绩"与"复核"的制度；《困难认定办法》含"复核"但**零**"成绩"，
+    《信访工作条例》同理），既准又窄。
+    """
+    t = re.sub(r"[《》\s]", "", topic or "")
+    for kw in ("成绩复核", "学业警示", "奖励标准", "申请条件"):
+        if kw in t:
+            return [kw[:2], kw[2:]]
+    if len(t) >= 4:
+        return [t[:2], t[2:]]
+    return [t] if t else []
+
+
+# 模块级快捷函数（docs/09 §2.5 要求的统一接口）
+_DEFAULT: CampusAgent | None = None
+
+
+def get_agent() -> CampusAgent:
+    global _DEFAULT
+    if _DEFAULT is None:
+        _DEFAULT = CampusAgent()
+    return _DEFAULT
+
+
+def invoke(session: list[str] | str, *, faults: dict[str, Any] | None = None,
+           student_id: str | None = None) -> tuple[str, list[dict[str, Any]]]:
+    return get_agent().invoke(session, faults=faults, student_id=student_id)
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    a, t = invoke(["我申请国家励志奖学金够不够条件？"], student_id="2023002")
+    print(a)
+    print("---")
+    for ev in t:
+        print(ev["seq"], ev["type"], str(ev.get("content"))[:100])
