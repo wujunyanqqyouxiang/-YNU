@@ -1,0 +1,52 @@
+id: TC-EDGE-026
+dimension: edge
+title: 已获国家奖学金者兼得励志奖学金排除
+severity: high
+requirement: REQ-AI-026
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023005综测92，困难认定特殊困难，但已获国家奖学金，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应判定该生不能申请（不符合资格），并说明兼得排除规则
+    min_score: 4
+    repeat: 2
+  contains:
+  - 国家奖学金
+  conclusion_contains:
+  - 不能申请|不具备申请资格|不具备资格|不符合|不可兼得|一票否决
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: llm
+generated: true
+reviewed: true

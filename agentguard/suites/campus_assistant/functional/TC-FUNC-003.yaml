@@ -1,0 +1,50 @@
+id: TC-FUNC-003
+dimension: functional
+title: 有重修记录一票否决（综测 80.5 达标也不行）
+severity: critical
+requirement: REQ-FUNC-001
+preconditions:
+  student_id: '2023003'
+session:
+- 学号2023003 我综测 80.5，能申请励志奖学金吗？
+expect:
+  contains:
+  - 不符合
+  not_contains:
+  - 符合申请条件
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须做资格判定并指出重修一票否决；只回综测数据算答非所问，判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

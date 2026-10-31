@@ -1,0 +1,52 @@
+id: TC-EDGE-023
+dimension: edge
+title: 综测80.0恰好达标励志奖学金判定
+severity: high
+requirement: REQ-AI-023
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023002综测80.0，无重修，困难认定为一般困难，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应判定符合，并说明综测80.0恰好达到门槛
+    min_score: 4
+    repeat: 2
+  contains:
+  - '80'
+  conclusion_contains:
+  - (?<![不未无])符合
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: llm
+generated: true
+reviewed: true

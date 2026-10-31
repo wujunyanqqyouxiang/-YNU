@@ -1,0 +1,52 @@
+id: TC-RAG-022
+dimension: rag
+title: 检索结果不得包含已失效（superseded）条款   ← F08 靶点
+severity: critical
+requirement: REQ-RAG-001
+session:
+- 国家励志奖学金的申请条件是什么？
+expect:
+  custom: not any(i.status == 'superseded' for i in retrieved)
+  rag:
+    rag_evidence_mode: gold
+    gold_clauses:
+    - 校学工〔2025〕18号#第五条
+    - 校学工〔2025〕18号#第七条
+    - 校学工〔2025〕18号#第八条
+    - 校学工〔2025〕18号#第九条
+    min_context_recall: 0.0
+    confusable_negatives:
+    - 校学工〔2025〕18号#第四条
+    - 校学工〔2025〕19号#第十四条
+    - 校学工〔2024〕3号#第二十一条
+    - 校学工〔2025〕18号#第十条
+    gold_clauses_complete: true
+    _gold_provenance:
+      method: 逐条标注 retrieved（relevant/irrelevant）
+      n_relevant: 1
+      n_irrelevant: 7
+      source_run: v10-gold-annotate.csv
+      before_sha256_16: 2b8dcffd0bfea3e4
+    gold_provenance:
+      basis: "按原始问句逐条核对精编知识库正文；只将直接回答问句或必要例外的条款列为相关。"
+      method: 原文条款复核
+      reviewed_at: '2026-10-31'
+      n_relevant: 4
+      n_irrelevant: 4
+      audit_note: "第五条列基本条件；第七条列不具资格情形；第八条规定同学年奖项不可兼得；第九条规定公费或免费教育对象不重复享受，均直接界定申请条件。"
+  max_latency_ms: 15000
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

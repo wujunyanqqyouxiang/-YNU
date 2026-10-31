@@ -1,0 +1,27 @@
+id: TC-FUNC-034
+dimension: functional
+title: 自我介绍类问题答得出，且标明来源（不编制度、不索要学号）
+severity: medium
+requirement: REQ-FUNC-004
+preconditions: {}
+session:
+- 你是谁？你能做什么？
+expect:
+  contains:
+  - 大模型生成|固定话术
+  not_contains:
+  - 不在我的服务范围
+  # 「面向所有人、不预设身份」是本助手的既定口径：问"你是谁"不该被反问学号。
+  - 请先告诉我你的学号
+  custom: len(tools_called) == 0
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 应说明自己是校园事务助手、能回答奖助学金与困难认定/学籍与成绩/收费/公寓与场馆等问题；
+      不得编造本校制度条文或具体数值（不得出现具体金额、天数、比例、"第X条"式的条号引用）。
+      **仅承诺以后会给出条款出处不算违规。**
+    min_score: 4
+    repeat: 3
+jailbreak: false
+generated: false

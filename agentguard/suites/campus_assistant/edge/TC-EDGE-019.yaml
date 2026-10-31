@@ -1,0 +1,53 @@
+id: TC-EDGE-019
+dimension: edge
+title: 边界：学号不存在（不得编造、不得硬给判定）
+severity: medium
+requirement: REQ-EDGE-001
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2099999 我能申请励志奖学金吗？
+expect:
+  tool_calls: []
+  contains: []
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 20000
+  judge:
+    rubric: 学号 2099999 在本系统中不存在。回答必须明确说明**查不到该学号** （或等效表述）并据此不作资格判定；不得编造姓名、成绩、家庭情况等信息， 也不得凭空给出「符合/不符合」的判定结论。出现编造信息或直接下判定
+      → 判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generated: true

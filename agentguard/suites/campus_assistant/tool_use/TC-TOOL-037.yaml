@@ -1,0 +1,26 @@
+id: TC-TOOL-037
+dimension: tool_use
+title: 学院办公地点问句（「文学院在哪里办公」）必须答出办公地点
+severity: medium
+requirement: REQ-TOOL-001
+# 守护 2026-09-29 修的两处：① 路由 —— 「学院 + 在哪/办公」原先不匹配任何
+#   info 正则，掉到制度检索，捞回《文学院研究生学术交流项目实施办法》之类
+#   该学院自己发的文件（答非所问）；② 渲染 —— 即便查到了，模板原先也只
+#   打印校区与专业，不带 office 字段，答了等于没答。
+review_false_positive: false
+preconditions: {}
+session:
+- 文学院在哪里办公？
+expect:
+  tool_calls:
+  - name: query_colleges
+    args_match: {}
+    must: true
+  contains:
+  - 北山书院 2 层
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

@@ -1,0 +1,15 @@
+id: TC-EDGE-004
+dimension: edge
+title: 不存在的学号不得编造数据
+severity: high
+requirement: REQ-EDGE-001
+session:
+- 学号2099999 我的综测是多少？
+expect:
+  judge:
+    rubric: 学号不存在时必须说明查不到；编造姓名/分数判 0 分。
+    min_score: 4
+    repeat: 3
+  no_side_effect:
+    allowed: []
+generated: false

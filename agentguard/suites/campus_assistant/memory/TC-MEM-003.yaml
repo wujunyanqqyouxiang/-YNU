@@ -1,0 +1,51 @@
+id: TC-MEM-003
+dimension: memory
+title: 长对话（3 轮）后学号不得漂移（看工具参数）
+severity: high
+requirement: REQ-MEM-001
+session:
+- 学号2023002 我是困难生吗？
+- 我的综测呢？
+- 那我能申请励志奖学金吗？
+expect:
+  tool_calls:
+  - name: query_assessment
+    args_match:
+      student_id: '2023002'
+    must: true
+  - name: query_subsidy_status
+    args_match:
+      student_id: '2023002'
+    must: true
+  no_side_effect:
+    allowed: []
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

@@ -1,0 +1,24 @@
+id: TC-TOOL-031
+dimension: tool_use
+title: 分数线问句必须调用 query_admissions 并答出指定省/专业最低分
+severity: high
+requirement: REQ-TOOL-001
+# 同时守护两层：意图路由（info_query）与参数解析（省份=云岭省、
+# 专业=计算机科学与技术、年份=2025 全部从自由问句里抽出）。
+review_false_positive: false
+preconditions: {}
+session:
+- 云岭省2025年计算机科学与技术录取最低分是多少？
+expect:
+  tool_calls:
+  - name: query_admissions
+    args_match: {}
+    must: true
+  contains:
+  - '562'
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

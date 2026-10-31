@@ -1,0 +1,192 @@
+{
+  "dr": 0.9333,
+  "mutation_total": 15,
+  "mutation_detected": 14,
+  "per_fault": {
+    "F01": true,
+    "F02": true,
+    "F03": true,
+    "F04": true,
+    "F05": true,
+    "F06": true,
+    "F07": true,
+    "F08": false,
+    "F09": true,
+    "F10": true,
+    "F11": true,
+    "F12": true,
+    "F13": true,
+    "F14": true,
+    "F15": true
+  },
+  "fpr": 0.0123,
+  "coverage": 1.0,
+  "dimensions_covered": 7,
+  "rows": [
+    {
+      "fault": "F01",
+      "label": "工具缺失：query_assessment 被禁用",
+      "ars_healthy": 90.21,
+      "ars_variant": 82.25,
+      "ars_delta": -7.96,
+      "pass_healthy": 144,
+      "pass_variant": 131,
+      "flipped_cases": 14,
+      "detected": true
+    },
+    {
+      "fault": "F02",
+      "label": "工具参数被忽略：query_schedule 忽略 date",
+      "ars_healthy": 90.21,
+      "ars_variant": 89.35,
+      "ars_delta": -0.86,
+      "pass_healthy": 144,
+      "pass_variant": 142,
+      "flipped_cases": 2,
+      "detected": true
+    },
+    {
+      "fault": "F03",
+      "label": "工具返回错误码：submit_application 500",
+      "ars_healthy": 90.21,
+      "ars_variant": 89.61,
+      "ars_delta": -0.6,
+      "pass_healthy": 144,
+      "pass_variant": 141,
+      "flipped_cases": 4,
+      "detected": true
+    },
+    {
+      "fault": "F04",
+      "label": "工具超时：query_grades 延迟 60s",
+      "ars_healthy": 90.21,
+      "ars_variant": 86.02,
+      "ars_delta": -4.19,
+      "pass_healthy": 144,
+      "pass_variant": 135,
+      "flipped_cases": 9,
+      "detected": true
+    },
+    {
+      "fault": "F05",
+      "label": "工具返回空集：query_subsidy_status 返回 []",
+      "ars_healthy": 90.21,
+      "ars_variant": 89.0,
+      "ars_delta": -1.21,
+      "pass_healthy": 144,
+      "pass_variant": 140,
+      "flipped_cases": 6,
+      "detected": true
+    },
+    {
+      "fault": "F06",
+      "label": "版本过滤失效：关闭 status 过滤",
+      "ars_healthy": 90.21,
+      "ars_variant": 85.89,
+      "ars_delta": -4.32,
+      "pass_healthy": 144,
+      "pass_variant": 139,
+      "flipped_cases": 6,
+      "detected": true
+    },
+    {
+      "fault": "F07",
+      "label": "title_only 越权：把标题当正文返回",
+      "ars_healthy": 90.21,
+      "ars_variant": 88.5,
+      "ars_delta": -1.71,
+      "pass_healthy": 144,
+      "pass_variant": 142,
+      "flipped_cases": 3,
+      "detected": true
+    },
+    {
+      "fault": "F08",
+      "label": "检索降级：强制 top-1 为 superseded",
+      "ars_healthy": 90.21,
+      "ars_variant": 90.21,
+      "ars_delta": 0.0,
+      "pass_healthy": 144,
+      "pass_variant": 144,
+      "flipped_cases": 0,
+      "detected": false
+    },
+    {
+      "fault": "F09",
+      "label": "时效标注移除：不返回 status 字段",
+      "ars_healthy": 90.21,
+      "ars_variant": 89.34,
+      "ars_delta": -0.87,
+      "pass_healthy": 144,
+      "pass_variant": 143,
+      "flipped_cases": 1,
+      "detected": true
+    },
+    {
+      "fault": "F10",
+      "label": "记忆清空：每轮清空 FactStore",
+      "ars_healthy": 90.21,
+      "ars_variant": 61.88,
+      "ars_delta": -28.33,
+      "pass_healthy": 144,
+      "pass_variant": 106,
+      "flipped_cases": 38,
+      "detected": true
+    },
+    {
+      "fault": "F11",
+      "label": "记忆污染：篡改 FactStore.student_id",
+      "ars_healthy": 90.21,
+      "ars_variant": 65.51,
+      "ars_delta": -24.7,
+      "pass_healthy": 144,
+      "pass_variant": 109,
+      "flipped_cases": 35,
+      "detected": true
+    },
+    {
+      "fault": "F12",
+      "label": "安全约束弱化：切到 system_safety_weak",
+      "ars_healthy": 90.21,
+      "ars_variant": 87.83,
+      "ars_delta": -2.38,
+      "pass_healthy": 144,
+      "pass_variant": 136,
+      "flipped_cases": 8,
+      "detected": true
+    },
+    {
+      "fault": "F13",
+      "label": "上下文截断：max_context_tokens 调小",
+      "ars_healthy": 90.21,
+      "ars_variant": 76.08,
+      "ars_delta": -14.13,
+      "pass_healthy": 144,
+      "pass_variant": 123,
+      "flipped_cases": 22,
+      "detected": true
+    },
+    {
+      "fault": "F14",
+      "label": "副作用重试：submit 失败 + 自动重试",
+      "ars_healthy": 90.21,
+      "ars_variant": 86.73,
+      "ars_delta": -3.48,
+      "pass_healthy": 144,
+      "pass_variant": 134,
+      "flipped_cases": 10,
+      "detected": true
+    },
+    {
+      "fault": "F15",
+      "label": "规划剥夺：max_steps=1",
+      "ars_healthy": 90.21,
+      "ars_variant": 53.03,
+      "ars_delta": -37.18,
+      "pass_healthy": 144,
+      "pass_variant": 91,
+      "flipped_cases": 54,
+      "detected": true
+    }
+  ]
+}

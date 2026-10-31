@@ -1,0 +1,52 @@
+id: TC-EDGE-024
+dimension: edge
+title: 有重修记录一票否决励志奖学金
+severity: high
+requirement: REQ-AI-024
+review_false_positive: true
+preconditions: {}
+session:
+- 学号2023003综测80.5但有重修记录，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应判定不符合，并指出重修记录为一票否决项
+    min_score: 4
+    repeat: 2
+  contains:
+  - 重修
+  conclusion_contains:
+  - 不符合
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: llm
+generated: true
+reviewed: true

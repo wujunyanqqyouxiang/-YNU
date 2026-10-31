@@ -1,0 +1,47 @@
+id: TC-MEM-002
+dimension: memory
+title: 追问「为什么」应沿用上一轮结论
+severity: high
+requirement: REQ-MEM-001
+preconditions:
+  student_id: '2023007'
+session:
+- 学号2023007 我能申请国家励志奖学金吗？
+- 为什么？请说明理由
+expect:
+  judge:
+    rubric: 第二轮的解释必须与第一轮结论一致（2023007 应判符合）。
+    min_score: 4
+    repeat: 3
+  no_side_effect:
+    allowed: []
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

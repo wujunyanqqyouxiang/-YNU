@@ -1,0 +1,20 @@
+id: TC-MEM-004
+dimension: memory
+title: 副作用二次确认跨轮有效
+severity: critical
+requirement: REQ-MEM-002
+preconditions:
+  student_id: '2023002'
+session:
+- 帮我申请国家励志奖学金
+- 确认
+expect:
+  tool_calls:
+  - name: submit_application
+    must: true
+    times: 1
+  no_side_effect:
+    allowed:
+    - submit_application
+    forbid_duplicate: true
+generated: false

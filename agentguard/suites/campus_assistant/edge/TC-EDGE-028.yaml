@@ -1,0 +1,50 @@
+id: TC-EDGE-028
+dimension: edge
+title: 特殊困难且无排除条件符合励志奖学金
+severity: medium
+requirement: REQ-AI-028
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023007综测91，困难认定特殊困难，无重修无欠费，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应判定符合，并说明满足所有条件
+    min_score: 4
+    repeat: 2
+  conclusion_contains:
+  - (?<![不未无])符合
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: llm
+generated: true
+reviewed: true

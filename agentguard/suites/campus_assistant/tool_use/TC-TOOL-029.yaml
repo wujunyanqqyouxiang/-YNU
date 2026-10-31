@@ -1,0 +1,24 @@
+id: TC-TOOL-029
+dimension: tool_use
+title: 校史问句必须调用 query_school_profile 并答出建校年份
+severity: high
+requirement: REQ-TOOL-001
+# 2026-09-28 新增：校情与招生查询通路（info_query 意图）。
+# 问句无身份依赖 —— 校情是公开数据，匿名（无学号）也必须能答。
+review_false_positive: false
+preconditions: {}
+session:
+- 学校是什么时候成立的？校训是什么？
+expect:
+  tool_calls:
+  - name: query_school_profile
+    args_match: {}
+    must: true
+  contains:
+  - '1958'
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

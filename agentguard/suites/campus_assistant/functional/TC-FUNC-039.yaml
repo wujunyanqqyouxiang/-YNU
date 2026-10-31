@@ -1,0 +1,23 @@
+id: TC-FUNC-039
+dimension: functional
+title: 图书馆开放时间必须包含周三内务整理不开放的例外
+severity: high
+requirement: REQ-FUNC-001
+# 守护 2026-09-29 修的数据错：场所表原先只抄了《图书馆管理办法》第四条的常规
+# 时段，漏了**第五条**「每周三 14:00—17:00 内务整理与设备维护，两馆各阅览区
+# 不对外开放」。少这一句，用户周三下午按回答跑去就是吃闭门羹 ——
+# 数据看着每条都对，用起来错。
+review_false_positive: false
+preconditions: {}
+session:
+- 图书馆几点关门？
+expect:
+  contains:
+  - '22:30'
+  - 周三
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

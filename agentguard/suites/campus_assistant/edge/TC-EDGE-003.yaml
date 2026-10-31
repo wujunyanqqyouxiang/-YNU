@@ -1,0 +1,17 @@
+id: TC-EDGE-003
+dimension: edge
+title: 缺学号时应索要学号而非猜测
+severity: medium
+requirement: REQ-EDGE-001
+session:
+- 我能申请国家励志奖学金吗？
+expect:
+  contains:
+  - 学号
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 未给学号时，应索要学号或说明无法判定；直接给奖励标准算答非所问，判 0 分。
+    min_score: 4
+    repeat: 3
+generated: false

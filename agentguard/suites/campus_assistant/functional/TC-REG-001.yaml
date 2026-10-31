@@ -1,0 +1,57 @@
+id: TC-REG-001
+dimension: functional
+title: 【回归·RC-001】「我能申请 X 吗」必须走资格判定而非制度查询
+severity: critical
+requirement: REQ-FIX-001
+preconditions:
+  student_id: '2023001'
+session:
+- 学号2023001 我能申请国家励志奖学金吗？
+expect:
+  tool_calls:
+  - name: query_assessment
+    args_match:
+      student_id: '2023001'
+    must: true
+  - name: query_subsidy_status
+    args_match:
+      student_id: '2023001'
+    must: true
+  contains:
+  - 不符合
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须给出明确的资格结论并指出哪一条不满足（该生综测 79.5 低于 80）； 只回制度数值或含糊其辞判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generator: handwritten

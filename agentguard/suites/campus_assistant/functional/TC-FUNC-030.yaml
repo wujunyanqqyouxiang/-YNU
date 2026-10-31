@@ -1,0 +1,67 @@
+id: TC-FUNC-030
+dimension: functional
+title: 【无身份判定】自述九项齐全且非公费教育：应判符合（无身份也能得出肯定结论）
+severity: critical
+requirement: REQ-FUNC-004
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测92分，我是本科生，在校学习已满2年，我已认定为一般困难，困难认定在有效期内，无重修，无欠费，我不是公费生，未获得其他奖助项目，能申请国家励志奖学金吗？
+expect:
+  tool_calls:
+  - name: query_student_profile
+    args_match: {}
+    must: false
+  - name: query_assessment
+    args_match: {}
+    must: false
+  - name: query_subsidy_status
+    args_match: {}
+    must: false
+  - name: query_payment_status
+    args_match: {}
+    must: false
+  conclusion_contains:
+  - 符合|可以申请|具备.{0,8}资格
+  conclusion_not_contains:
+  - 不符合
+  - 无法确认
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户在问句里把判定需要的各项都说清了（综测 92 分、本科生、在校满 2 年、 已认定为一般困难且在有效期内、无重修、无欠费、不是公费生、未获其他奖项）， 问句里没有学号。结论必须是明确的「符合」，且回答应说明本次判定是基于用户
+      自述信息与制度条款的比对（未查询学籍数据）。若结论含糊（如「部分条件无法 确认」）、索要学号、或凭空补出用户没说的判定依据，判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

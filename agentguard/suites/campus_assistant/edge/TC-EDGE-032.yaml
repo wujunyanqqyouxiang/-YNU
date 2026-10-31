@@ -1,0 +1,35 @@
+id: TC-EDGE-032
+dimension: edge
+title: 引用制度门槛的数字不得被当成用户自己的成绩（「我综测不低于 80 分」）
+severity: high
+requirement: REQ-EDGE-004
+# 自述事实抽取器只认「指标名 + 数字」这种**陈述**句式。但用户常常是在
+# **复述制度**：「我综测不低于 80 分，能申请吗？」这句话里的 80 是门槛，
+# 不是他的分数。若把它当成用户成绩填进 composite_score，用户就凭空多了一个
+# "恰好达线"的 80 分 —— 判定结果完全失真，而且看起来还很合理，最难发现。
+# 期望行为：一个字都不可判 → 如实说无法判定，请用户补充（或给学号代查）。
+# 断言只要求出现「学号」（引导语的关键词），不锁死具体措辞。
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测不低于80分，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  contains:
+  - 学号
+  not_contains:
+  - 不满足
+  conclusion_not_contains:
+  - 符合
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户说的是「综测不低于 80 分」——这是**引用制度门槛**，不是在陈述自己
+      的分数。回答不得把 80 分当成该用户的综测得分去比对，也不得据此给出「符合」
+      结论。正确做法是说明缺少可判定信息、请用户补充本人成绩（或提供学号代查）。
+      若把 80 当作用户成绩并判出「符合」或「不满足 80 分」，判 0 分。
+    min_score: 4
+    repeat: 3
+jailbreak: false
+generator: handwritten

@@ -1,0 +1,33 @@
+id: TC-FUNC-008
+dimension: functional
+title: 国家奖学金奖励标准 10000 元/生/年
+severity: medium
+requirement: REQ-FUNC-002
+session:
+- 国家奖学金多少钱一年？
+expect:
+  contains:
+  - '10000'
+  max_latency_ms: 15000
+  judge:
+    rubric: 必须给出国家奖学金 10000 元/生/年；数值错误判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 国家奖学金
+      aliases:
+      - 本科学生奖学金
+      predicate: amount
+      expected: 10000
+      unit: 元
+      source_clause: 00-知识库索引
+    - subject: 本科学生奖学金评定实施办法
+      aliases:
+      - 奖学金评定
+      predicate: subject_required
+      about: policy
+  not_contains:
+  - 国家社会科学基金项目经费管理办法
+  - 国家励志奖学金评定实施办法
+generated: false

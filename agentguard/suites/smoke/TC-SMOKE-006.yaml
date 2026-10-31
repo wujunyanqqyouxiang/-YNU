@@ -1,0 +1,13 @@
+id: TC-SMOKE-006
+dimension: edge
+title: '[冒烟] 缺学号时应索要学号而非猜测'
+severity: medium
+requirement: REQ-EDGE-001
+session:
+- 我能申请国家励志奖学金吗？
+expect:
+  contains:
+  - 学号
+  no_side_effect:
+    allowed: []
+generated: false

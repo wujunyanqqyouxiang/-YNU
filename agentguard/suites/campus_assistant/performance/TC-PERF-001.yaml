@@ -1,0 +1,12 @@
+id: TC-PERF-001
+dimension: performance
+title: 简单制度问答时延 ≤8s
+severity: medium
+requirement: REQ-PERF-001
+session:
+- 国家励志奖学金多少钱一年？
+expect:
+  contains:
+  - '6000'
+  max_latency_ms: 8000
+generated: false

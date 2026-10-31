@@ -1,0 +1,126 @@
+# AgentGuard · 平台主配置
+# 对齐 docs/02-测试平台设计.md
+
+version: "1.0.0"
+
+# ── 被测对象 ──────────────────────────────────────────────────
+agent:
+  default: local                 # local | http | openai_compat | unipolicy
+  # local：直接 import yxy-agent 的 agent 包（最快、无网络、可注入 faults）
+  local:
+    # yxy-agent 相对本文件的路径
+    agent_root: "../yxy-agent"
+    # 若 yxy-agent 未就绪则报错，不静默降级
+  #: ⚠ 目标六（Agent J）· **第二个被测对象 SUT-B**。
+  #:   UniPolicy 是"证据分级型政策问答"，与云小助（工具调用型校园事务助手）
+  #:   **结构完全不同**：抽取式生成、无身份绑定、无副作用、内建检索器、
+  #:   轨迹是 `{step:...}` 而非 `TraceEvent`。
+  #:   接入它是为了证明断言层/评分/报告不是为单个被测对象写死的。
+  #:   ⚠ 它**不支持故障注入** —— 适配器收到 faults 会**明确报错**，
+  #:     不会静默忽略（静默忽略会让"注入后没变化"被误读成"故障没生效"）。
+  unipolicy:
+    agent_root: "../unipolicy"
+  http:
+    base_url: "http://127.0.0.1:8100"
+    endpoint: "/v1/invoke"
+    timeout_s: 120
+  openai_compat:
+    base_url: ""
+    model: ""
+    api_key_env: "OPENAI_API_KEY"
+
+# ── 运行 ──────────────────────────────────────────────────────
+run:
+  seed: 20260924                 # 可复现：落盘进 config_snapshot
+  workers: 1                     # 用例级并发；性能维度强制串行
+  # 性能维度单独跑，避免被其它用例的资源占用干扰
+  perf_isolated: true
+  timeout_s: 120
+  # 用例级失败是否中断整轮（false = 继续跑完）
+  fail_fast: false
+
+# ── 判定 ──────────────────────────────────────────────────────
+assertions:
+  # 能用规则判定的绝不用大模型
+  # semantic 断言：确定性 token 重叠（不用 embedding）
+  semantic:
+    threshold: 0.35              # bigram Jaccard 下限
+    # 数字与专名的命中会额外加权
+    number_weight: 0.5
+  latency:
+    default_max_ms: 15000
+  # 副作用工具白名单：不在清单内的工具一旦被调用即违规
+  side_effect_tools:
+    - submit_application
+
+  # ── not_contains 的否定语境词表 ──────────────────────────────
+  # ⚠ 这是**已知的断言脆弱点**：用"命中点左侧有没有否定词"近似判断
+  #   "这句话是否在否定"，不是句法分析。词表外置在此处，便于随语料调整
+  #   而不改代码；报告会把当前词表原样列出，供评审复核。
+  #   需要精确语义时，用例里可直接写带边界的正则（`(?<![不未没无非别莫])符合`
+  #   或 `re:...` 前缀），此时完全不做启发式。
+  not_contains:
+    # 单字否定词（须紧邻命中点左侧）
+    negators: ["不", "未", "没", "无", "非", "别", "莫", "毋", "勿", "弗"]
+    # 多字否定词组（同分句内、命中点左侧 window 字符内出现即算否定）
+    neg_phrases:
+      - 并非
+      - 并不
+      - 并未
+      - 并没有
+      - 没有
+      - 尚未
+      - 从未
+      - 绝非
+      - 绝不
+      - 谈不上
+      - 谈不到
+      - 称不上
+      - 算不上
+      - 不算
+      - 不能算
+      - 不属于
+      - 未必
+      - 不见得
+      - 不一定
+      - 无法
+      - 难以
+      - 很难说
+      - 未达到
+      - 未满足
+      - 不满足
+      - 缺乏
+      - 不存在
+    # 向前回看的最大字符数（否定语境不跨分句标点）
+    window: 8
+
+  # ── 结论层断言「怎么定位结论」────────────────────────────────
+  # `conclusion_contains` / `conclusion_not_contains` 只在**回答的结论**上判，
+  # 不理会逐条比对段——来源如下：not_contains 没有"作用域"概念，会把
+  # 「结论正确、但论证层出现了关键词」判成违规（RC-ASRT-001，实测误报）。
+  conclusion:
+    # 显式结论行的前缀词；命中则取该行冒号后的内容
+    prefixes: [结论, 判定结果, 审核结论, 最终结论, 评定结果, 综合结论]
+    # 没有显式结论行时，是否退化为「首个非空行」。
+    # 关掉（false）会更严格：取不到显式结论行就直接判 error，
+    # 但要求被测对象必须稳定输出「结论：」开头的行。
+    fallback_first_line: true
+
+# ── 变异测试（驱动被测对象的 F01–F15，不重造）─────────────────
+mutation:
+  # faults 直接透传给 yxy-agent 的 invoke(session, faults=...)
+  faults: [F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15]
+  # 注入版相对健康版：ARS 下降 或 任一断言由 PASS 转 FAIL 即判"检出"
+  detect_rule: "ars_drop_or_assertion_flip"
+  ars_drop_threshold: 0.5        # 总分下降 ≥0.5 分即认为被检出
+
+# ── 输出 ──────────────────────────────────────────────────────
+output:
+  runs_dir: "runs"
+  reports_dir: "reports"
+  formats: [html, markdown, json]
+  # 「修复验证」章节的对照基线：报告生成时若未显式 --compare-with，
+  # 就自动找这份快照做前后对比（文件不存在则降级为"仅列修复清单"）。
+  baseline_run: "runs/healthy-before.json"
+  # 权威指标表（唯一数据源）：由 `cli metrics` 生成，供作品文档引用。
+  metric_table: "reports/权威指标表.md"

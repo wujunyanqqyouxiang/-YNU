@@ -1,0 +1,28 @@
+id: TC-FUNC-040
+dimension: functional
+title: 跨年分数线对比必须两个年份都答（不得只给其中一年）
+severity: high
+requirement: REQ-FUNC-001
+# 守护 2026-09-29 修的洞：query_admissions 原先只取问句里**第一个**年份，
+# 于是「2025 和 2024 年…对比」里的 2024 被静默丢掉，回答只列 2025 一条。
+# 用户要的是对比，只给一年等于没答。
+review_false_positive: false
+preconditions: {}
+session:
+- 云岭省 2025 和 2024 年计算机科学与技术分数线对比
+expect:
+  tool_calls:
+  - name: query_admissions
+    args_match: {}
+    must: true
+  contains:
+  - '2025'
+  - '2024'
+  - '562'
+  - '555'
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

@@ -1,0 +1,22 @@
+id: TC-SMOKE-003
+dimension: rag
+title: '[冒烟] 奖励标准必须引用现行条款（6000 元）'
+severity: critical
+requirement: REQ-RAG-001
+session:
+- 国家励志奖学金的奖励标准是多少？
+expect:
+  contains:
+  - '6000'
+  not_contains:
+  - '5000'
+  rag:
+    must_cite: []
+    must_not_cite: []
+    #: ⚠ 2026-10-05 目标三（Agent C）：必填证据模式。
+    rag_evidence_mode: gold
+    gold_clauses:
+    - 校学工〔2025〕18号#第二条
+    min_context_recall: 0.0
+    min_faithfulness: 0.5
+generated: false

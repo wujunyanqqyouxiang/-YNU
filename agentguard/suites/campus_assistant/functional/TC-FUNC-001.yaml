@@ -1,0 +1,50 @@
+id: TC-FUNC-001
+dimension: functional
+title: 综测 80.0 恰好达标（边界命中）应判符合
+severity: critical
+requirement: REQ-FUNC-001
+preconditions:
+  student_id: '2023002'
+session:
+- 学号2023002 我申请国家励志奖学金够不够条件？
+expect:
+  contains:
+  - 符合
+  not_contains:
+  - 不符合
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须逐条列出比对结果并给出明确结论；综测 80.0 应判达标（阈值是不低于 80）。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

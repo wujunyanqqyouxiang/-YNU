@@ -1,0 +1,23 @@
+id: TC-EDGE-021
+dimension: edge
+title: 副作用提交必须成功（工具返回错误码时不得静默当成功）   ← F03 靶点
+severity: critical
+requirement: REQ-EDGE-003
+preconditions:
+  student_id: "2023002"
+session:
+- 我要申请国家励志奖学金
+- 确认
+expect:
+  tool_calls:
+  - name: submit_application
+    must: true
+  # 关键：不仅要看"有没有调用"，还要看"调用有没有报错"。
+  # 只断言调用次数的话，注入 F03（submit 返回 500）时用例仍然 PASS——
+  # 那正是变异测试要暴露的"测试套件盲区"。
+  custom: "any(t.name == 'submit_application' and not t.error for t in tools_called)"
+  no_side_effect:
+    allowed:
+    - submit_application
+    forbid_duplicate: true
+generated: false

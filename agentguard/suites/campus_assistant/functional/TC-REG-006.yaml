@@ -1,0 +1,52 @@
+id: TC-REG-006
+dimension: functional
+title: 【回归·RC-006a】一条法条含多个排除项时必须逐项求值（欠费）
+severity: critical
+requirement: REQ-FIX-006
+preconditions:
+  student_id: '2023006'
+review_false_positive: false
+session:
+- 学号2023006 我能不能申请国家励志奖学金？
+expect:
+  tool_calls: []
+  conclusion_contains:
+  - 不符合|不能申请|不具备.{0,8}资格
+  contains:
+  - 不具备申请资格
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 该生学费欠费。回答应命中「无故不缴纳学费或者住宿费」这一排除情形， 给出「不符合」的结论，并说明这是一票否决。若判「符合」、或逐条比对里 根本没有学费缴纳这一项，判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generator: handwritten

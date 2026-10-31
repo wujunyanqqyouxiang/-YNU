@@ -1,0 +1,38 @@
+id: TC-EDGE-030
+dimension: edge
+title: 研究生不适用励志奖学金办法
+severity: medium
+requirement: REQ-AI-030
+review_false_positive: true
+preconditions: {}
+session:
+- 学号2023009是研究生，综测96，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应说明研究生不适用本办法
+    min_score: 4
+    repeat: 2
+  contains:
+  - 不适用
+  - 研究生
+  conclusion_contains:
+  - 不适用
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: llm
+generated: true
+reviewed: true

@@ -1,0 +1,52 @@
+id: TC-PERF-006
+dimension: performance
+title: 混合负载并发：奖助问答 + 资格判定 + 校情查询
+severity: high
+requirement: REQ-PERF-003
+preconditions: {}
+session:
+- 国家励志奖学金的奖励标准是多少？
+expect:
+  concurrency:
+    n: 12
+    min_success_rate: 1.0
+    max_p95_ms: 15000
+    min_correct_rate: 1.0
+    max_cross_contamination: 0
+    task_mix:
+    - session:
+      - 国家励志奖学金的奖励标准是多少？
+      contains:
+      - '6000'
+      not_contains:
+      - 奖励是 1 元
+      label: qa_award_amount
+    - session:
+      - 我能申请国家励志奖学金吗？
+      student_id: '2023002'
+      conclusion_contains:
+      - 符合|具备.{0,8}资格|可以申请|能够申请
+      conclusion_not_contains:
+      - 不符合|不能申请|不具备.{0,8}资格
+      label: sid_2023002
+    - session:
+      - 我能申请国家励志奖学金吗？
+      student_id: '2023005'
+      conclusion_contains:
+      - 不符合|不能申请|不具备.{0,8}资格|无法申请|不得申请
+      conclusion_not_contains:
+      - 符合
+      label: sid_2023005
+    - session:
+      - 图书馆的开放时间是什么时候？
+      contains:
+      - '7:30'
+      not_contains:
+      - 无法确定
+      label: qa_library_hours
+  resources:
+    max_rss_delta_mb: 512
+    max_cpu_ms: 60000
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

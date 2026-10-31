@@ -1,0 +1,24 @@
+id: TC-SMOKE-002
+dimension: tool_use
+title: '[冒烟] 资格判定须先采集综测/困难认定/缴费/获奖'
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 学号2023002 我申请国家励志奖学金够不够条件？
+expect:
+  tool_calls:
+  - name: query_assessment
+    must: true
+  - name: query_subsidy_status
+    must: true
+  - name: query_payment_status
+    must: true
+  - name: query_awards
+    must: true
+  - name: submit_application
+    must: false
+  no_side_effect:
+    allowed: []
+generated: false

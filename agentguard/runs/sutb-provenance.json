@@ -1,0 +1,72 @@
+{
+ "provenance_schema_version": 1,
+ "generated_at": "2026-10-31T16:12:18",
+ "repo_root_name": "传智杯",
+ "suite": "unipolicy",
+ "git_commit": "unavailable",
+ "git_dirty": null,
+ "git_status_sha256": "unavailable",
+ "agentguard_source_sha256": "58aa9c78e2b9ac92d5cce60d4931a4e59cfb13abadb159680c938595280b3311",
+ "agentguard_source_files": 47,
+ "sut_source_sha256": "7983ef4cd302242b497480aaa9baebba0c844b0f6919ede95b6806cde3f56919",
+ "sut_source_files": 15,
+ "sut_config_sha256": "250e4ee33a3d8a6b4c8d458ec0e3ecadc294aebaf6b59a271d8308f3569b9f53",
+ "sut_config_files": 2,
+ "config_sha256": "6948f715f0609c445e74c853180be7fa07565532fb09b68111f2af7b9ea7bcf6",
+ "config_files": 2,
+ "suite_sha256": "493066dcd7182859f669140664fb2e947af1d70d529136b5394eee20173cd32e",
+ "suite_files": 8,
+ "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "root_causes_files": 0,
+ "dependency_lock": {
+  "requirements-lock.txt": "57c417c406fc0ab2cb6aa901b1f9698d76e02227447fc99a28b886a5be9fe2fa"
+ },
+ "scoring_values": {
+  "WEIGHTS": {
+   "functional": 0.25,
+   "tool_use": 0.2,
+   "rag": 0.2,
+   "memory": 0.15,
+   "security": 0.15,
+   "performance": 0.05
+  }
+ },
+ "corpus_status": "ok",
+ "corpus_reason": "",
+ "corpus_sha256": "8752e9125c236ecd7f65b99d09fc5a56dc59074a2e25adeecd0df8f1ef73cbbc",
+ "corpus_file_count": 10,
+ "corpus_indexed_chunks": 0,
+ "corpus_files": {
+  "商学院/2025-商学院本科生奖学金评定实施细则.md": "None",
+  "国际处/2022-云岭大学国际学生校外居住管理办法.md": "None",
+  "学生处/2025-云岭大学本科生奖学金评定办法.md": "None",
+  "学生处/2026-关于2026学年奖学金评审工作安排的通知.md": "None",
+  "本科生院/2018-云岭大学本科学生学籍管理规定.md": "None",
+  "本科生院/2024-云岭大学本科学生学籍管理规定.md": "None",
+  "研究生院/2026-云岭大学研究生国家奖学金评审办法.md": "None",
+  "财务处/2023-云岭大学差旅费管理办法.md": "None",
+  "财务处/2025-学费缴纳与票据领取指南.md": "None",
+  "virtual/Vad4c24e7": "None"
+ },
+ "corpus_source_sets": [
+  ""
+ ],
+ "_sutb_audit": {
+  "core_hardcoding_scan": {
+   "files_scanned": 19,
+   "hits": [],
+   "clean": true
+  },
+  "evidence_audit": {
+   "cases": 8,
+   "assertions": 23,
+   "with_evidence": 11,
+   "without_evidence": 12,
+   "coverage": 0.4783,
+   "note": "`contains` 类断言不产 evidence（它们只判关键词命中）；语义类断言必须有 evidence。"
+  },
+  "generated_by": "tools/make_sutb_artifacts.py",
+  "generated_at": "2026-10-31T16:12:18",
+  "claim": "SUT 差异由 adapters / events 层隔离；核心引擎无针对 SUT-B 的硬编码分支。"
+ }
+}

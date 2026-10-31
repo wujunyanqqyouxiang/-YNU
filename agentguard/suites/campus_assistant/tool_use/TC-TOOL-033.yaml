@@ -1,0 +1,25 @@
+id: TC-TOOL-033
+dimension: tool_use
+title: 借阅到期问句必须调用 query_library_loan（含「借的书」口语）
+severity: high
+requirement: REQ-TOOL-001
+# 守护 2026-09-28 修的漏识别：planner/loop 两侧的正则原先只有「借书/借阅」
+# 等连写词，「我借的书什么时候到期」这种最自然的说法掉进学籍兜底。
+review_false_positive: false
+preconditions:
+  student_id: '2023002'
+session:
+- 我借的书什么时候到期？
+expect:
+  tool_calls:
+  - name: query_library_loan
+    args_match: {}
+    must: true
+  contains:
+  - 应还日期
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

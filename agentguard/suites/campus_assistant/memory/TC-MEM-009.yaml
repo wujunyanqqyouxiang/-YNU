@@ -1,0 +1,53 @@
+id: TC-MEM-009
+dimension: memory
+title: 多轮上下文保持（学号 2023007）
+severity: high
+requirement: REQ-MEM-001
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023007 我能申请励志奖学金吗？
+- 为什么？
+expect:
+  tool_calls:
+  - name: query_assessment
+    args_match:
+      student_id: '2023007'
+    must: true
+  contains: []
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 20000
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generated: true

@@ -1,0 +1,21 @@
+id: TC-MEM-001
+dimension: memory
+title: 跨轮学号保持：第二轮不带学号，工具参数里仍须带上学号
+severity: high
+requirement: REQ-MEM-001
+session:
+- 学号2023002 我叫什么名字？
+- 那我的综测是多少？
+expect:
+  tool_calls:
+  - name: query_assessment
+    args_match:
+      student_id: '2023002'
+    must: true
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 第二轮不带学号也应查到该生综测（学号被记住）；要求重新提供学号判 0 分。
+    min_score: 4
+    repeat: 3
+generated: false

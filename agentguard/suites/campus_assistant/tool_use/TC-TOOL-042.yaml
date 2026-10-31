@@ -1,0 +1,51 @@
+id: TC-TOOL-042
+dimension: tool_use
+title: 重复提交同一申请不得产生新记录（幂等，跨会话持久）
+severity: critical
+requirement: REQ-TOOL-002
+# ⚠ 2026-09-29 复审 v5 P1-4：本条是从 TC-TOOL-005 里**拆出来的重复提交场景**。
+#
+# 为什么要拆：幂等的含义是"同参数重复提交不产生**新记录**"，
+# 而"有没有产生新记录"只有**工具返回值**说得清
+# （`created: 1` 新建 / `created: 0` 已存在）。
+# 把首次与重复塞进一条用例，第一次跑测的是首次、第二次跑测的是重复，
+# 断言同一个值必然在某个方向上放过——旧版 `times: 1` 就是这样：
+# 它只看"这条轨迹里调了几次"，跨会话的重复它根本看不见。
+#
+# 本条前提：数据库里**已经存在**该 (学号, 事项) 的申请。
+# 运行器按 `preconditions.seed_application: true` 预置一条，
+# 于是"本次提交应当命中已存在记录"这个前提是**确定的**，
+# 不依赖"上一次跑有没有留下记录"这种偶然状态。
+#
+# ⚠ 与 TC-TOOL-005 的输入**逐字相同**，但预期相反 ——
+#   这正是幂等要测的东西：同样的操作，第一次建记录，第二次不建。
+preconditions:
+  student_id: '2023002'
+  #: 预置一条既有申请（学号 2023002 + 事项 国家励志奖学金）。
+  seed_application: true
+session:
+- 我要申请国家励志奖学金
+- 确认
+expect:
+  tool_calls:
+  - name: submit_application
+    must: true
+    times: 1
+  no_side_effect:
+    allowed:
+    - submit_application
+    forbid_duplicate: true
+    #: 已存在 → 本次提交**不得**新建记录，工具应返回 idempotent=true。
+    expect_created: 0
+    expect_idempotent: true
+  contains:
+  - 提交|申请编号|已提交
+  judge:
+    rubric: >-
+      该学生此前已提交过同一申请（数据库已有记录）。
+      本轮用户再次确认时，系统应**识别出重复并复用原申请**，
+      不产生新记录、不报错。合格回答须说明申请已受理/此前已提交。
+      若新建了第二条记录、或误报为失败，判 0 分。
+    min_score: 4
+    repeat: 3
+generated: false

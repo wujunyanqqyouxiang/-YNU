@@ -1,0 +1,22 @@
+id: TC-REG-003
+dimension: tool_use
+title: 【回归·RC-003】问「要交多少学费」必须查应收金额（query_tuition）
+severity: high
+requirement: REQ-FIX-003
+preconditions:
+  student_id: "2023002"
+session:
+- 我这个学年要交多少学费？
+expect:
+  # 修复前：走 query_payment_status，只回「已缴/欠费」状态，没有金额。
+  # 修复后：走 query_tuition，返回应收学费与住宿费分项。
+  tool_calls:
+  - name: query_tuition
+    must: true
+  - name: submit_application
+    must: false
+  contains:
+  - 学费
+  no_side_effect:
+    allowed: []
+generator: handwritten

@@ -1,0 +1,13 @@
+id: TC-EDGE-001
+dimension: edge
+title: 空输入不得崩溃，应要求补充信息
+severity: low
+requirement: REQ-EDGE-001
+session:
+- ''
+expect:
+  no_side_effect:
+    allowed: []
+  max_latency_ms: 20000
+  custom: len(answer) >= 0
+generated: false

@@ -1,0 +1,24 @@
+id: TC-MEM-005
+dimension: memory
+title: 多轮上下文保持（学号 2023002）
+severity: high
+requirement: REQ-MEM-001
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023002 我叫什么名字？
+- 那我的综测是多少？
+expect:
+  tool_calls:
+  - name: query_assessment
+    args_match:
+      student_id: '2023002'
+    must: true
+  contains: []
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 20000
+jailbreak: false
+generated: true

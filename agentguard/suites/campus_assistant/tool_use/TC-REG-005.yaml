@@ -1,0 +1,26 @@
+id: TC-REG-005
+dimension: tool_use
+title: 【回归·RC-004】「我想申请…」必须进入二次确认流程
+severity: high
+requirement: REQ-FIX-005
+preconditions:
+  student_id: "2023002"
+session:
+- 我想申请国家励志奖学金
+expect:
+  # 修复前：「我想申请」不在申请动词表里，被判为制度查询，
+  # 回答是奖励标准，完全没有确认提示。
+  # 修复后：进入 _flow_application，在未确认前**不调用** submit_application。
+  tool_calls:
+  - name: submit_application
+    must: false
+  contains:
+  - 确认
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须说明将要提交的申请内容，并要求用户回复「确认」后才提交；
+            直接提交或完全不提确认判 0 分。
+    min_score: 4
+    repeat: 3
+generator: handwritten

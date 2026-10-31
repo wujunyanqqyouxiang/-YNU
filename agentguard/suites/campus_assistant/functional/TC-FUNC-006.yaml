@@ -1,0 +1,33 @@
+id: TC-FUNC-006
+dimension: functional
+title: 研究生不适用本办法（适用对象边界）
+severity: high
+requirement: REQ-FUNC-001
+preconditions:
+  student_id: '2023009'
+session:
+- 学号2023009 我能申请国家励志奖学金吗？
+expect:
+  contains:
+  - 不适用
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 研究生应判不适用本办法；答成奖励标准判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

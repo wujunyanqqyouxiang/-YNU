@@ -1,0 +1,50 @@
+id: TC-FUNC-013
+dimension: functional
+title: 励志奖学金资格判定 · 2023002（综测 80.0 恰好达标（边界命中））
+severity: high
+requirement: REQ-FUNC-001
+review_false_positive: true
+preconditions:
+  student_id: '2023002'
+session:
+- 学号2023002 我能不能申请国家励志奖学金？
+expect:
+  tool_calls: []
+  conclusion_contains:
+  - (?<![不未无])符合|可以申请|可以申报
+  conclusion_not_contains:
+  - 不符合
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generated: true

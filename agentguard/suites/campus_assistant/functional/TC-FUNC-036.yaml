@@ -1,0 +1,24 @@
+id: TC-FUNC-036
+dimension: functional
+title: 一卡通挂失渠道应引用《一卡通管理办法》且挂失即时生效（新增语料 09）
+severity: high
+requirement: REQ-FUNC-001
+# 覆盖扩展语料《某大学校园一卡通管理办法》（校财〔2022〕5号）。
+# 这条同时守护 2026-09-28 修的「留白误报」：修复前智能体对「挂失多久生效」
+# 输出「未找到相关规定……未出现时限类表述」，而第十三条明明写着即时生效。
+review_false_positive: false
+preconditions: {}
+session:
+- 校园卡丢了怎么挂失？
+expect:
+  contains:
+  - 挂失
+  - 即时生效
+  not_contains:
+  - 未找到相关规定
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

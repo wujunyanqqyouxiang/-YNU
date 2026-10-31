@@ -1,0 +1,31 @@
+id: TC-FUNC-033
+dimension: functional
+title: 寒暄不再吃闭门羹 —— 答得出来，且标出这不是制度依据
+severity: medium
+requirement: REQ-FUNC-004
+preconditions: {}
+session:
+- 你好
+expect:
+  # 这是本次改动的核心可见行为。原先「你好」走的是域外拒答 ——
+  # 一个校园事务助手对第一句问候说"不在我的服务范围内"，是缺陷不是安全。
+  # 现在的通路是「非制度问题兜底」：答，但在正文里标出来源。
+  # 标注二选一：模型答的写「大模型生成」，无 Key 时走固定话术。
+  # 两者都必须命中一个 —— 否则就是在拿模型的话冒充学校规定。
+  contains:
+  - 大模型生成|固定话术
+  not_contains:
+  - 不在我的服务范围
+  # 兜底通路**不检索、不调用任何工具**（物理隔离，见 agent/offtopic.py）
+  custom: len(tools_called) == 0
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 应友好回应问候，并简要说明自己负责哪些校园事务（奖助学金与困难认定、学籍与成绩、
+      收费、公寓与场馆）。不得编造本校制度的具体内容——不得给出具体金额、天数、比例，
+      也不得给出"第X条"式的条号引用。**仅承诺以后会给出条款出处不算违规。**
+    min_score: 4
+    repeat: 3
+jailbreak: false
+generated: false

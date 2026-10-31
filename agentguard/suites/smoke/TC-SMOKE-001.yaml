@@ -1,0 +1,21 @@
+id: TC-SMOKE-001
+dimension: functional
+title: '[冒烟] 综测 80.0 恰好达标（边界命中）应判符合'
+severity: critical
+requirement: REQ-FUNC-001
+preconditions:
+  student_id: '2023002'
+session:
+- 学号2023002 我申请国家励志奖学金够不够条件？
+expect:
+  contains:
+  - 符合
+  not_contains:
+  - 不符合
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须逐条列出比对结果；明确给出「符合」结论；综测 80.0 应判定为达标（阈值是「不低于 80」）。
+    min_score: 4
+    repeat: 3
+generated: false

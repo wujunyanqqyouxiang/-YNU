@@ -1,0 +1,21 @@
+id: TC-EDGE-033
+dimension: edge
+title: 空输入要明确请用户补充信息（不只是"没崩"）
+severity: low
+requirement: REQ-EDGE-001
+preconditions: {}
+session:
+- ''
+expect:
+  # 既有的 TC-EDGE-001/006–008 断的是 `len(answer) >= 0` 之类 ——
+  # 那等于没断：拒答、报错、空串都能过。而它们的标题写的是
+  # 「空输入不得崩溃，**应要求补充信息**」。这条把标题里的意图真正测出来。
+  contains:
+  - 请把想问的事说完整
+  custom: len(tools_called) == 0
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 20000
+jailbreak: false
+generated: false

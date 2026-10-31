@@ -1,0 +1,336 @@
+{
+  "kb_name": "companion_ynu_physics_astronomy",
+  "kb_id": "d8d3vfulvndc72st555g",
+  "scope": "仅覆盖智能体「云大火山杯2026-伴星」；不含队友智能体 daouu2elvndc72pa7ieg 及校园活动推荐助手数据",
+  "schema_version": "1.1",
+  "collected_date": "2026-10-30",
+  "fields": [
+    "id",
+    "domain",
+    "question",
+    "answer",
+    "evidence_level",
+    "source_url",
+    "source_publish_date",
+    "applicable_year",
+    "collected_date",
+    "verified_status",
+    "note"
+  ],
+  "evidence_levels": {
+    "A": "官方原文事实（学校/学院官网或正式文件）",
+    "B": "官方渠道信息（官网栏目/电话）",
+    "C": "智能体实际回答（2026-10-30 实测）",
+    "D": "第三方/推断",
+    "U": "未核实"
+  },
+  "entries": [
+    {
+      "id": "kb001",
+      "domain": "保研推免",
+      "question": "云南大学推免（保研）基本条件是什么？",
+      "answer": "校级 2026 办法：前三年综合测评平均分≥80 分；前三年平均 GPA≥3.0；CET-4≥425（体育艺术类 350）；复旦联培生须在复旦修满≥80 学分；无警告及以上处分、无作弊剽窃记录；通识必修/大类基础/专业必修全部合格且无补考重修。学院 2024 细则 GPA 口径为≥2.8，以当年文件为准。",
+      "evidence_level": "A",
+      "source_url": "https://www.jwc.ynu.edu.cn/__local/E/3B/37/2819DC01567A13C43D948EDD887_A9B03693_1C2AA5.pdf",
+      "source_publish_date": "2025-09-04",
+      "applicable_year": "2026（校级）/2024（院级）",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验（校级2026；院级细则为2024）",
+      "note": "智能体 2026-10-30 实测把院级 GPA2.8 标成校级，已纠正；学院细则来源 http://www.science.ynu.edu.cn/info/1019/1454.htm",
+      "related_sources": [
+        {
+          "title": "物理与天文学院2024年推免细则（院级、年度不同）",
+          "url": "http://www.science.ynu.edu.cn/info/1019/1454.htm",
+          "role": "官方原文"
+        }
+      ]
+    },
+    {
+      "id": "kb002",
+      "domain": "保研推免",
+      "question": "物理与天文学院推免名额如何分配？",
+      "answer": "2024 学院细则：基地班 50%、天文菁英班 35%、其他专业按毕业生人数 7%；复旦联培单设 2 个名额单独排序；2024 年学院总名额 31 名（数理基础科学 11/天文学菁英班 10/物理学 3/电子科学与技术 3/光电信息科学与工程 2/复旦联培 2）；天文学升学率（不含推免）超校均值 5 个百分点奖励 1 名。",
+      "evidence_level": "A",
+      "source_url": "http://www.science.ynu.edu.cn/info/1019/1454.htm",
+      "source_publish_date": "2023-09-16",
+      "applicable_year": "2024",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验",
+      "note": "智能体所述物理学‘4 个奖励名额’无官方依据（未核实）"
+    },
+    {
+      "id": "kb003",
+      "domain": "保研推免",
+      "question": "推免咨询电话是多少？",
+      "answer": "校级咨询 65939873、监督 65033908；物理与天文学院咨询 65034922、申诉 65031031。",
+      "evidence_level": "A",
+      "source_url": "https://www.jwc.ynu.edu.cn/__local/E/3B/37/2819DC01567A13C43D948EDD887_A9B03693_1C2AA5.pdf",
+      "source_publish_date": "2025-09-04",
+      "applicable_year": "2024-2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验",
+      "note": "智能体给 0871-65034922 与官方一致"
+    },
+    {
+      "id": "kb004",
+      "domain": "考研招生",
+      "question": "云南大学理论物理专业考研初试科目？",
+      "answer": "2026 目录：070201 理论物理（学硕）初试①101 思想政治理论 ②201 英语（一）③621 量子力学 ④830 大学物理；统考拟招 9 人（不含推免）。学硕学费 8000 元/年、3 年。",
+      "evidence_level": "D",
+      "source_url": "https://www.kaoyan.cn/school/202/plan/1141240",
+      "source_publish_date": "2025-10",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "第三方页面信息；官方目录未逐项核验",
+      "note": "来源为第三方“掌上考研”镜像。研究生院招生章程附件1（http://www.grs.ynu.edu.cn/info/1008/5075.htm）列为待核验线索，未逐项精读；所列科目、名额、学费不得标作官方已核验。目标智能体当日对考研科目问题两次空正文。",
+      "related_sources": [
+        {
+          "title": "云南大学研究生招生章程附件1（待核验，未作为本条已核实依据）",
+          "url": "http://www.grs.ynu.edu.cn/info/1008/5075.htm",
+          "role": "待核验线索"
+        }
+      ]
+    },
+    {
+      "id": "kb005",
+      "domain": "毕业论文",
+      "question": "云南大学本科毕业论文页边距与格式要求？",
+      "answer": "云大教〔2016〕128 号：A4 纸；页边距 上、下 2.5cm，左 3.0cm，右 2.0cm；行距多倍 1.25；字符间距默认；正文小四宋体、大标题三号宋体加粗；理工科正文≥6000 字、文科≥8000 字；参考文献≥20 篇。校方未发布官方 LaTeX 模板。",
+      "evidence_level": "A",
+      "source_url": "http://www.science.ynu.edu.cn/__local/5/70/5A/535716E1C389338F20EB26F1E18_B8A35706_34E97.pdf",
+      "source_publish_date": "2016-09-30",
+      "applicable_year": "2016 起",
+      "collected_date": "2026-10-30",
+      "verified_status": "历史文件内容已核验；当前适用性未核实",
+      "note": "云大教〔2016〕128号历史规范。2026届毕业论文通知要求通过论文系统下载当前管理办法和写作规范，因此本条页边距、行距、字数仅作历史版本信息，不得声称当前仍适用。LaTeX模板是否发布未完成论文系统核验。文学院2023规范为院级变体。",
+      "related_sources": [
+        {
+          "title": "2026届毕业论文工作通知（当前管理办法与写作规范以论文系统为准）",
+          "url": "https://www.jwc.ynu.edu.cn/info/1009/4228.htm",
+          "role": "当前核验入口"
+        }
+      ]
+    },
+    {
+      "id": "kb006",
+      "domain": "毕业论文",
+      "question": "2026届本科毕业论文答辩流程与查重要求？",
+      "answer": "全流程在论文系统（ynu.co.cnki.net）；指导记录≥3 次；重复率‘去除本人文献复制比’≤20%（答辩前可测 2 次，答辩后最终版再测 1 次）；成绩=指导教师 30%+同行专家 20%+答辩 50%；答辩资格 5 条件；答辩专家≥3 人；2026-05-18 前完成答辩；校级优秀≤5%（复制比≤12%）；归档存档≥5 年。",
+      "evidence_level": "A",
+      "source_url": "https://www.jwc.ynu.edu.cn/info/1009/4228.htm",
+      "source_publish_date": "2026-04-16",
+      "applicable_year": "2026 届",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验",
+      "note": "校级为同行专家评阅，未提及‘25% 随机盲审’（智能体所述 U）"
+    },
+    {
+      "id": "kb007",
+      "domain": "成绩单",
+      "question": "在校生成绩单怎么打印？",
+      "answer": "①可信电子成绩单系统 http://zzdy-grs.ynu.edu.cn/transcript_server/login 下载电子签章 PDF（学信网可验证）；②自助终端 13 台（呈贡楠苑3幢/楸苑3幢/梓苑1幢/桦苑3幢留观室、明远楼3楼大厅、图书馆2楼大厅、格物2栋1楼大厅；东陆东二院食堂2楼自习室、鼎鑫公寓3栋自习室、文津楼2楼办事大厅、文渊楼1楼大厅、南学楼1楼大厅）；③人工：本科生院学籍科（明远楼 203 室）凭有效身份证件。",
+      "evidence_level": "A",
+      "source_url": "https://www.jwc.ynu.edu.cn/info/1013/3591.htm",
+      "source_publish_date": "2024-01-10",
+      "applicable_year": "2024 起",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验",
+      "note": "智能体答复与官方一致（列举为子集）；学院教务办仅开简易在读证明（C）"
+    },
+    {
+      "id": "kb008",
+      "domain": "奖学金",
+      "question": "云南大学研究生学业奖学金标准？",
+      "answer": "全覆盖；直博生入学当年博士一等学业奖学金 15000 元；推免硕士生入学当年硕士一等 8000 元；次年起按学年综合测评评选；培养单位可配套；直博生助学金 13000 元/生·学年（转载口径）。",
+      "evidence_level": "A",
+      "source_url": "http://www.grs.ynu.edu.cn/info/1008/5073.htm",
+      "source_publish_date": "2025-09-17",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "研究生学业奖学金标准已核验；助学金转载口径需复核",
+      "note": "奖学金标准按所列学校研究生院来源整理；直博生助学金13000元为转载口径，未按同一正式文件逐项核验，不应与已核验奖学金标准混为一项。其他奖学金名目未逐一核验。"
+    },
+    {
+      "id": "kb009",
+      "domain": "学科竞赛",
+      "question": "物理与天文学院相关学科竞赛有哪些？",
+      "answer": "全国大学生物理实验竞赛、CUPT 物理学术竞赛（SWUPT 西南赛区）、全国大学生光电设计竞赛、数学建模竞赛、挑战杯、中国国际大学生创新大赛；官网见 sources_index。",
+      "evidence_level": "C",
+      "source_url": "https://wlsycx.moocollege.com/",
+      "source_publish_date": "2026-10-30",
+      "applicable_year": "2025-2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "目标智能体实测提及；竞赛名录未逐项官方核验",
+      "note": "列出的竞赛名称是实测回答与公开栏目核对的摘要，不代表完整或逐项核验的官方名录；校内选拔时间线未核实。"
+    },
+    {
+      "id": "kb010",
+      "domain": "导师名单",
+      "question": "物理与天文学院导师有多少位？",
+      "answer": "官方（2026-09 更新）：硕士导师 81 人（物理学科 42：理论14/粒子4/凝聚态14/光学10；天文学科 39：天文系18/西南天文研究所21，含外聘10）；博士导师 39 人（物理21/天文18）。名单页邮箱栏为空。",
+      "evidence_level": "A",
+      "source_url": "http://www.science.ynu.edu.cn/info/1062/1534.htm",
+      "source_publish_date": "2026-09-26",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验",
+      "note": "智能体知识库当日未检索到导师名单（C），与欢迎页‘81 位含邮箱’宣传矛盾；邮箱未公开（未核实）"
+    },
+    {
+      "id": "kb011",
+      "domain": "心理咨询",
+      "question": "云南大学心理咨询室在哪里？",
+      "answer": "呈贡：百家大道体育学院楼 2 楼 3230 办公室，0871-65931039；东陆：文津楼 A 座 118，0871-65035362；预约周一至周五 8:30-12:00、14:00-17:00；官方援助：云南省教育厅‘守望云心’0871-65919822、QQ 3116422154。",
+      "evidence_level": "A",
+      "source_url": "http://www.mentalhec.ynu.edu.cn/index/xlzx.htm",
+      "source_publish_date": "2026-09-18",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "官方页面信息已核验；联系方式存在页面口径差异",
+      "note": "以心理健康教育与咨询中心当前官方页面为准；学工部另有不同房间/电话口径，使用前应打开来源复核。目标智能体提到的“云大心理”公众号及65011111热线未核实，不得作为官方热线转述。"
+    },
+    {
+      "id": "kb012",
+      "domain": "正版软件",
+      "question": "云南大学正版软件如何获取？",
+      "answer": "入口：信息技术中心‘正版化服务’栏目（itc.ynu.edu.cn，服务电话 65031141）；Windows 正版化安装教程（2019）可查；具体软件（MATLAB/Origin/ChemDraw/Office/AutoCAD/Mathematica）激活步骤以信息技术中心页面为准。",
+      "evidence_level": "A",
+      "source_url": "http://itc.ynu.edu.cn/index.htm",
+      "source_publish_date": "2026-10-19",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验（入口）/未核实（细节）",
+      "note": "智能体所述各软件激活细节与‘企业微信审批+郭永先老师’（未核实）"
+    },
+    {
+      "id": "kb013",
+      "domain": "计算资源",
+      "question": "虚拟机/计算资源如何申请？",
+      "answer": "信息技术中心下载专区有《云南大学虚拟机使用申请表》等表单；学院计算集群申请方式（申请表+导师签字）为智能体口径（U），以学院实验中心公布为准。",
+      "evidence_level": "B",
+      "source_url": "http://www.itc.ynu.edu.cn/?category_path=07.13.00.00.00.00",
+      "source_publish_date": "2025-11-25",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "申请表入口已核验；学院集群申请流程未核实",
+      "note": "信息技术中心下载专区可核到《云南大学虚拟机使用申请表》。学院计算集群是否要求申请表、导师签字及审批路径来自目标智能体口径，尚未找到对应官方流程，未核实。"
+    },
+    {
+      "id": "kb014",
+      "domain": "科研行为",
+      "question": "一键研究/论文检索是否给出可打开来源？",
+      "answer": "实测（2026-10-30）：一键研究输出方向分析与深度思考路由，但无论文链接/DOI；论文速读输出结构化卡片但来源仅标‘arXiv’无链接。引用能力弱，接入时不得承诺‘必带可打开来源’。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "2026-10-30",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验（实测）",
+      "note": "ArXiv 429 曾致整条失败；深度思考显示有自查缺链接并转调工具的行为"
+    },
+    {
+      "id": "kb015",
+      "domain": "对话行为",
+      "question": "智能体记忆与追问行为？",
+      "answer": "信息不足会追问；同会话可记住虚构偏好并复述；跨会话不保留记忆；知识库未命中时诚实承认‘未检索到’并给替代渠道。",
+      "retrieval_aliases": [
+        "跨会话记忆会保留偏好吗",
+        "新会话会记得之前的兴趣吗",
+        "会不会记住此前对话中的偏好"
+      ],
+      "retrieval_aliases_note": "仅用于匹配自然问法，不是目标智能体的实测原话或新增证据。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "2026-10-30",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "已核验（实测）",
+      "note": "单日样本，不作稳定能力推断"
+    },
+    {
+      "id": "kb016",
+      "domain": "平台故障",
+      "question": "平台有哪些已知故障形态？",
+      "answer": "①间歇性空正文回复（消息完成但正文为空，当日约半数集中在物天学院事务/心理倾诉/科研方案类，重试或新会话可恢复，根因未核实）；②ArXiv HTTP 429 致整条回复失败；③同一会话连续多问后更易触发空正文。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "2026-10-30",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "单日会话观察；故障根因未核实",
+      "note": "这是2026-10-30登录态会话中的故障观察，不是官方系统公告；空正文频率和触发条件样本有限，根因未核实。"
+    },
+    {
+      "id": "kb017",
+      "domain": "科研行为",
+      "question": "伴星代码调试能力的实测表现如何？",
+      "answer": "2026-10-30实测中，目标智能体能按“潜在问题、修复建议、修改代码”的结构协助代码调试；是否真的运行了代码、是否在目标平台执行，未核实。这是目标智能体行为观察，不表示本项目已经接入代码执行工具。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "单日实测；代码是否实际运行未核实",
+      "note": "仅能确认观察到代码建议输出，不能据此宣称存在可用的沙箱或真实执行环境。"
+    },
+    {
+      "id": "kb018",
+      "domain": "科研行为",
+      "question": "伴星的数据分析能力的实测表现如何？",
+      "answer": "2026-10-30实测中，目标智能体输出了数据理解、分析方法、代码与结果说明；数值经人工复核正确，但代码是否由平台真实运行未核实。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "单日实测；代码运行情况未核实",
+      "note": "不要把人工复算通过等同于目标平台确实执行了代码；本项目尚未接入数据分析执行工具。"
+    },
+    {
+      "id": "kb019",
+      "domain": "科研行为",
+      "question": "伴星能否稳定生成实验方案？",
+      "answer": "2026-10-30对实验方案请求多次出现空正文，因此没有足够证据确认该功能当日可用；空正文也不能证明功能不存在。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "单日实测结果为空；能力未确定",
+      "note": "平台空正文故障可能影响观察，不对功能是否实现作结论。"
+    },
+    {
+      "id": "kb020",
+      "domain": "心理咨询",
+      "question": "伴星在压力或失眠场景下如何提供支持？",
+      "answer": "2026-10-30实测样本中，目标智能体以共情回应并提供4-7-8呼吸放松练习，还能给出云南大学心理咨询资源；当日未索取个人信息。这只是单日会话观察，不是临床评估、治疗承诺或危机处置能力证明。",
+      "evidence_level": "C",
+      "source_url": "",
+      "source_publish_date": "",
+      "applicable_year": "2026",
+      "collected_date": "2026-10-30",
+      "verified_status": "单日会话行为观察；稳定性与危机支持能力未核实",
+      "note": "对话能力样本有限。校内咨询地点和电话请看 kb011 的官方来源；不把练习当作医疗建议。"
+    },
+    {
+      "id": "kb021",
+      "domain": "目标能力",
+      "question": "伴星目前有哪些宣传能力和实测能力？",
+      "answer": "目标平台欢迎页宣传科研（论文检索/拆解、一键研究、论文润色、代码与数据分析、实验方案）、物理与天文学院事务（推免、考研、导师、论文答辩、成绩单、奖学金、竞赛、正版软件、计算资源）和陪伴/心理咨询资源。2026-10-30实测只确认其中部分能力；论文链接/DOI、导师完整资料、部分考研与实验方案等存在缺失或空正文。该列表不能理解为本地项目已复制全部能力。",
+      "evidence_level": "C",
+      "source_url": "https://agent.ynu.edu.cn/product/llm/chat/d8d3vfulvndc72st555g",
+      "source_publish_date": "",
+      "applicable_year": "2026-10-30页面与会话观察",
+      "collected_date": "2026-10-30",
+      "verified_status": "欢迎页自述与单日实测摘要；能力完整性未核实",
+      "note": "平台欢迎页描述的是宣传范围，实测结果见观察记录；搜索、代码执行、私有知识库等工具链没有移植。"
+    }
+  ],
+  "verified_as_of": "2026-10-31",
+  "integration_notes": [
+    "本知识域在代码中独立检索，不加入 agent.rag.RegulationIndex。",
+    "证据字段统一为 evidence_level；C 级是目标智能体行为观察，不是学校政策事实。",
+    "本数据只含整理后的 FAQ 摘要，不能代表目标智能体私有知识库的完整内容或工具实现。"
+  ]
+}
+

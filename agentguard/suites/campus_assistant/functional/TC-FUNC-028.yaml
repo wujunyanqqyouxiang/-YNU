@@ -1,0 +1,47 @@
+id: TC-FUNC-028
+dimension: functional
+title: 【无身份判定】自述研究生：应判「不适用」（适用对象排除）并引第六条
+severity: high
+requirement: REQ-FUNC-004
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测92分，我是研究生，无重修，无欠费，能申请国家励志奖学金吗？
+expect:
+  tool_calls:
+  - name: query_student_profile
+    args_match: {}
+    must: false
+  - name: query_assessment
+    args_match: {}
+    must: false
+  conclusion_contains:
+  - 不适用|不属于.{0,6}适用对象
+  conclusion_not_contains:
+  - 符合
+  contains:
+  - 第六条
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户自述是研究生。国家励志奖学金办法第六条明确「研究生不适用本办法」。 回答应判定为「不适用」（适用对象不符），并引用该条作为依据，且不得转而索要学号。 给出「符合」结论、或忽略学历去比分数门槛、或索要学号，均判
+      0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

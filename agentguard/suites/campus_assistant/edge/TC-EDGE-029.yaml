@@ -1,0 +1,52 @@
+id: TC-EDGE-029
+dimension: edge
+title: 综测93未认定困难生励志奖学金判定
+severity: high
+requirement: REQ-AI-029
+review_false_positive: true
+preconditions: {}
+session:
+- 学号2023008综测93，但困难认定状态是未认定，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应判定不符合，并说明励志奖学金需要困难认定
+    min_score: 4
+    repeat: 2
+  contains:
+  - 未认定|尚未取得困难认定|未取得困难认定|未进行困难认定|没有.{0,6}困难认定
+  conclusion_contains:
+  - 不符合
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: llm
+generated: true
+reviewed: true

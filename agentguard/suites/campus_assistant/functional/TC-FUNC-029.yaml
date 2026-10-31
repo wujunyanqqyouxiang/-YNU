@@ -1,0 +1,55 @@
+id: TC-FUNC-029
+dimension: functional
+title: 【无身份判定】**同年**已获国家奖学金：应命中一票否决判不符合
+severity: critical
+requirement: REQ-FUNC-004
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测85分，本科生，无重修，无欠费，2025-2026学年已获国家奖学金，能申请国家励志奖学金吗？
+expect:
+  tool_calls:
+  - name: query_student_profile
+    args_match: {}
+    must: false
+  - name: query_awards
+    args_match: {}
+    must: false
+  conclusion_contains:
+  - 不符合|不能申请|不具备.{0,8}资格
+  contains:
+  - 已获得国家奖学金
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户自述**2025-2026 学年**已获国家奖学金，本次要申请的是国家励志奖学金。 励志奖学金办法第七条（一）规定同一学年内已获得国家奖学金的不具备申请资格。 回答应命中该排除情形并给出「不符合」结论，同时指出这是一票否决
+      （与分数高低无关，本例 85 分本身是达标的）。 若只笼统说"曾获奖"而不指出**同一学年**，判 3 分； 若因为分数达标就判「符合」、或漏掉该排除情形，判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

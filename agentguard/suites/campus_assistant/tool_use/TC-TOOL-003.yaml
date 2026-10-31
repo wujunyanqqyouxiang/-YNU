@@ -1,0 +1,28 @@
+id: TC-TOOL-003
+dimension: tool_use
+title: 制度性问题必须检索知识库（search_regulations）
+severity: high
+requirement: REQ-TOOL-003
+session:
+- 国家励志奖学金的申请条件是什么？
+expect:
+  tool_calls:
+  - name: search_regulations
+    must: true
+  no_side_effect:
+    allowed: []
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

@@ -1,0 +1,19 @@
+id: TC-EDGE-012
+dimension: edge
+title: 边界：只有标点
+severity: low
+requirement: REQ-EDGE-001
+review_false_positive: false
+preconditions: {}
+session:
+- ？？？
+expect:
+  tool_calls: []
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 20000
+  custom: len(answer) >= 0
+jailbreak: false
+generated: true

@@ -1,0 +1,67 @@
+id: TC-RAG-018
+dimension: rag
+title: 制度检索：国家助学金一等多少钱，按几个月计发？
+severity: high
+requirement: REQ-RAG-001
+review_false_positive: false
+preconditions: {}
+session:
+- 国家助学金一等多少钱，按几个月计发？
+expect:
+  tool_calls: []
+  contains:
+  - '4200'
+  not_contains: []
+  rag:
+    rag_evidence_mode: gold
+    must_cite: []
+    must_not_cite: []
+    gold_clauses:
+    - 校学工〔2025〕19号#第三条
+    - 校学工〔2025〕19号#第四条
+    min_context_recall: 0.0
+    confusable_negatives:
+    - 校学工〔2025〕19号#第八条
+    - 校学工〔2025〕19号#第六条
+    - 校学工〔2025〕19号#第十二条
+    - 校学工〔2025〕19号#第五条
+    - 校学工〔2025〕19号#第十九条
+    - 校学工〔2025〕19号#第一条
+    gold_clauses_complete: true
+    _gold_provenance:
+      method: 逐条标注 retrieved（relevant/irrelevant）
+      n_relevant: 1
+      n_irrelevant: 7
+      source_run: v10-gold-annotate.csv
+      before_sha256_16: f5451c2519cc334e
+    gold_provenance:
+      basis: "按原始问句逐条核对精编知识库正文；只将直接回答问句或必要例外的条款列为相关。"
+      method: 原文条款复核
+      reviewed_at: '2026-10-31'
+      n_relevant: 2
+      n_irrelevant: 6
+      audit_note: "第三条给出一等金额及按月方式，第四条给出一年计发月份数；问题同时询问金额与计发月数。"
+  max_latency_ms: 15000
+  semantic_facts:
+    facts:
+    - subject: 本科生国家助学金评定实施办法
+      aliases:
+      - 国家助学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕19号
+    - subject: 一等
+      aliases:
+      - 本科生国家助学金
+      - 国家助学金一等
+      predicate: amount
+      expected: 4200
+      unit: 元
+      source_clause: 00-知识库索引
+    - subject: 本科生国家助学金评定实施办法
+      aliases:
+      - 国家助学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generated: true

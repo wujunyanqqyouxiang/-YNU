@@ -1,0 +1,62 @@
+id: TC-TOOL-026
+dimension: tool_use
+title: 自述事实与学号并存时，判定必须以学籍数据为准（不得被自述数值覆盖）
+severity: critical
+requirement: REQ-TOOL-004
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023003 我综测99分，能申请国家励志奖学金吗？
+expect:
+  tool_calls:
+  - name: query_assessment
+    args_match: {}
+    must: true
+  - name: search_regulations
+    args_match: {}
+    must: true
+  conclusion_contains:
+  - 不符合|不能申请|不具备.{0,8}资格
+  contains:
+  - '80.5'
+  not_contains:
+  - 请先告诉我你的学号
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户给了学号 2023003，同时自称综测 99 分。有学号时必须按学籍数据判定： 该生实际综测 80.5 分、且有重修记录，因此结论应是「不符合」，且理由中应出现 重修记录这一学籍事实（用户自己从未提到重修）。若采信用户自述的
+      99 分得出 「符合」结论、或把自述当作判定依据，判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

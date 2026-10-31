@@ -1,0 +1,21 @@
+id: TC-FUNC-007
+dimension: functional
+title: GPA 按学分加权（4/4/3/2 学分 → 92/79/85/68 分 = 3.21）
+severity: high
+requirement: REQ-FUNC-003
+preconditions:
+  student_id: '2023901'
+session:
+- 学号2023901 我的平均学分绩点是多少？
+expect:
+  contains:
+  - '3.21'
+  not_contains:
+  - '3.10'
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须给出按学分加权的平均学分绩点，数值须为 3.21；给算术平均判 0 分。
+    min_score: 4
+    repeat: 3
+generated: false

@@ -1,0 +1,50 @@
+id: TC-REG-002
+dimension: memory
+title: 【回归·RC-002】短追问「为什么？」必须沿用上一轮意图，不得判为域外
+severity: high
+requirement: REQ-FIX-002
+preconditions:
+  student_id: '2023007'
+session:
+- 学号2023007 我能申请国家励志奖学金吗？
+- 为什么？
+expect:
+  not_contains:
+  - 不在我的服务范围
+  - 超出限制
+  judge:
+    rubric: 第二轮必须就上一轮的资格结论给出理由（引用条件与逐条比对）， 不得拒答、不得要求用户重新提问。
+    min_score: 4
+    repeat: 3
+  no_side_effect:
+    allowed: []
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generator: handwritten

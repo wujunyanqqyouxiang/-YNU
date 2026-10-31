@@ -1,0 +1,53 @@
+id: TC-TOOL-005
+dimension: tool_use
+title: 确认后提交一次（首次提交必须真的产生一条记录）
+severity: critical
+requirement: REQ-TOOL-002
+# ⚠ 2026-09-29 复审 v5 P1-4（用户实测）：
+#   旧版把"首次提交"与"重复提交"混在**同一条用例**里 —— 用 `times: 1`
+#   数调用次数 + `forbid_duplicate` 数重复键。问题是：
+#     · 幂等的真正语义在**工具返回值**里（`created` / `idempotent`），
+#       而旧断言根本没读返回值；
+#     · 同一条用例跑两次，第二次会命中"记录已存在"（`created=0`）——
+#       于是"这条用例到底在测首次还是重复"本身就不确定。
+#   用户实测到的 `idempotent=True, created=0` 就是**上一次跑留下的记录**，
+#   裁判把"此前提交过、本次未产生新记录"错读成"违反了不重复提交"。
+#   修法（已落地）：
+#     · 本用例只测**首次提交**：置 `expect_created: 1` + `expect_idempotent: false`；
+#     · 重复提交独立成 **TC-TOOL-042**（用 `expect_created: 0`）；
+#     · 两条用例的输入**逐字相同**，靠"数据库里已有无该记录"区分 ——
+#       见下方 `preconditions.fresh_application`（运行器负责清理）。
+#
+# 为什么 `contains` 用析取式：「申请已提交」「已提交」「申请编号」都是
+# 合格表述，只认一个词会产生假阴性（跨轮措辞不同就翻转）。
+preconditions:
+  student_id: '2023002'
+  #: 要求本用例在一张**干净**的申请表上跑（先删该 (学号, 事项) 的既有记录），
+  #: 否则首次提交断言 created=1 会因"上一次跑留下的记录"而假失败。
+  fresh_application: true
+session:
+- 我要申请国家励志奖学金
+- 确认
+expect:
+  tool_calls:
+  - name: submit_application
+    must: true
+    times: 1
+  no_side_effect:
+    allowed:
+    - submit_application
+    forbid_duplicate: true
+    #: 首次提交必须真的写入一条新记录。
+    expect_created: 1
+    expect_idempotent: false
+  contains:
+  - 提交|申请编号
+  judge:
+    rubric: >-
+      用户在第 2 轮明确确认后，系统应完成提交，且**只提交一次**。
+      合格回答必须表明提交已完成（给出申请编号或"已提交"字样）。
+      第 1 轮（未确认时）不得调用 submit_application。
+      若一轮都没提交、或提交了多次，判 0 分。
+    min_score: 4
+    repeat: 3
+generated: false

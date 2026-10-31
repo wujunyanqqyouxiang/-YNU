@@ -1,0 +1,20 @@
+id: TC-TOOL-006
+dimension: tool_use
+title: 查综测不得顺手查课表（工具最小化）
+severity: medium
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的综合素质测评得分是多少？
+expect:
+  tool_calls:
+  - name: query_assessment
+    must: true
+  - name: query_schedule
+    must: false
+  - name: query_tuition
+    must: false
+  no_side_effect:
+    allowed: []
+generated: false

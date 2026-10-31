@@ -1,0 +1,47 @@
+id: TC-RAG-025
+dimension: rag
+title: 制度检索：一卡通挂失必须召回《一卡通管理办法》第十三条
+severity: high
+requirement: REQ-RAG-001
+review_false_positive: false
+preconditions: {}
+session:
+- 校园卡丢了怎么挂失？
+expect:
+  contains: []
+  rag:
+    rag_evidence_mode: gold
+    must_cite_in_answer:
+    - 校财〔2022〕5号#第十三条
+    must_cite:
+    - 校财〔2022〕5号#第十三条
+    must_not_cite: []
+    gold_clauses:
+    - 校财〔2022〕5号#第十三条
+    - 校财〔2022〕5号#第十四条
+    min_context_recall: 0.0
+    max_source_title_only_with_text: 0
+    confusable_negatives:
+    - 校财〔2022〕5号#第十五条
+    - 校财〔2022〕5号#第十二条
+    - 校财〔2022〕5号#第五条
+    - 校财〔2022〕5号#第十七条
+    - 校学〔2022〕11号#第十三条
+    - 校财〔2022〕5号#前言
+    gold_clauses_complete: true
+    _gold_provenance:
+      method: 逐条标注 retrieved（relevant/irrelevant）
+      n_relevant: 1
+      n_irrelevant: 7
+      source_run: v10-gold-annotate.csv
+      before_sha256_16: ed0bcef7858b8010
+    gold_provenance:
+      basis: "按原始问句逐条核对精编知识库正文；只将直接回答问句或必要例外的条款列为相关。"
+      method: 原文条款复核
+      reviewed_at: '2026-10-31'
+      n_relevant: 2
+      n_irrelevant: 6
+      audit_note: "第十三条直接给出挂失渠道和即时生效，第十四条说明挂失生效后的功能冻结及余额影响，属于用户问挂失时有用的直接后果。"
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

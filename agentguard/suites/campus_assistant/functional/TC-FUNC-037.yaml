@@ -1,0 +1,20 @@
+id: TC-FUNC-037
+dimension: functional
+title: 社团会费上限应答出每学年不超过30元（新增语料 10）
+severity: high
+requirement: REQ-FUNC-001
+review_false_positive: false
+preconditions: {}
+session:
+- 学生社团的会费最多收多少？
+expect:
+  contains:
+  - 30元
+  - 社团管理办法
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

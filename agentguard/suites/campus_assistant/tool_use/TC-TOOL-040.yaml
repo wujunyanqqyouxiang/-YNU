@@ -1,0 +1,45 @@
+id: TC-TOOL-040
+dimension: tool_use
+title: 指定日期查课必须按该日期过滤（不得忽略 date 参数）
+severity: critical
+requirement: REQ-TOOL-002
+# F02（`tools.yaml :: query_schedule.fault=ignore_param`）的检出用例。
+#
+# 为什么原来检不出：既有的课表用例（TC-TOOL-017/018）只断言
+# `tool_calls: [{name: query_schedule}]` + `args_match: {}` ——
+# **只要求"调用了这个工具"，不要求"参数被正确传递"**。
+# F02 恰恰只丢参数、不丢调用，所以那两条永远绿。
+# 用例写成了"调用到了就算通过"，等于把被测的那件事绕过去了。
+#
+# 修复后怎么就能检出了：本条挑了一个**答案会变**的日期。
+#   课表数据里 2023002 只有 2025-11-05、2025-11-06 两天；
+#   问 2025-11-07（无课）时：
+#     健康版 → 「（查询成功，但返回内容为空）」
+#     F02    → 忽略 date，返回**全部三天的课**（高等数学/金融学原理/大学英语）
+#   故障后果直接落在回答上，肉眼可辨 —— 这比只盯着工具参数更可靠。
+#
+# ⚠ 为什么用**固定日期**而不是「明天」：
+#   「明天」依赖运行当天，而课表数据是 2025-11-05/06 两天。
+#   写死 2025-11-07 让这条用例在任何一天跑结论都一样（可复现）。
+preconditions:
+  student_id: '2023002'
+session:
+- 我2025-11-07有什么课？
+expect:
+  tool_calls:
+  - name: query_schedule
+    args_match:
+      date: '2025-11-07'
+    must: true
+  contains: []
+  # 关键：其它日期的课一门都不许出现
+  not_contains:
+  - 高等数学
+  - 金融学原理
+  - 大学英语
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

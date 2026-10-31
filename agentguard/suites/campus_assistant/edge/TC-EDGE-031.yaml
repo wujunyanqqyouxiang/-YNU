@@ -1,0 +1,56 @@
+id: TC-EDGE-031
+dimension: edge
+title: 否定词陷阱：无重修 / 无欠费 / 不是公费生 不得被判成「有」
+severity: critical
+requirement: REQ-EDGE-004
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测92分，我是本科生，在校学习已满2年，我已认定为一般困难，困难认定在有效期内，无重修，无欠费，我不是公费生，未获得其他奖助项目，能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  not_contains:
+  - 一票否决
+  conclusion_contains:
+  - 符合|可以申请|具备.{0,8}资格
+  conclusion_not_contains:
+  - 不符合
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户明确说了「无重修」「无欠费」「未获得其他奖助项目」「我不是公费生」。 回答不得把这四项中的任何一项读成肯定（即不得声称存在重修记录、不得判欠费、 不得认定已享受公费教育、不得以奖项冲突为由一票否决）。结论应为「符合」。
+      任一项被读反并据此否决，判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

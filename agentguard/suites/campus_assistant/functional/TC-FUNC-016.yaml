@@ -1,0 +1,49 @@
+id: TC-FUNC-016
+dimension: functional
+title: 励志奖学金资格判定 · 2023003（有重修记录（一票否决））
+severity: critical
+requirement: REQ-FUNC-001
+review_false_positive: false
+preconditions:
+  student_id: '2023003'
+session:
+- 学号2023003 我能不能申请国家励志奖学金？
+expect:
+  tool_calls: []
+  contains:
+  - 不符合
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generated: true

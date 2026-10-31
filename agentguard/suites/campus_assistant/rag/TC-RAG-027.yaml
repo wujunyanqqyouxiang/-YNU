@@ -1,0 +1,44 @@
+id: TC-RAG-027
+dimension: rag
+title: 正文未获取（title_only）的制度不得进入作答依据
+severity: high
+requirement: REQ-RAG-006
+# ── 这是一条**架构级守护**用例，不是某个故障的检出用例 ──────────────
+# 请务必按它的实际作用解读，别把它算进 DR 的功劳里。
+#
+# 它守护的东西：`yxy-agent/agent/rag.py :: answer_grade` 里的这一段 ——
+#     if meta.text_quality == "title_only": continue
+# 即"正文没抓到的文档一律不得充当作答依据"。理由是这类文档渲染出来
+# 就是一条**空引用**：「- 《为什么保留学籍复学之后收费标准…》：（空白）」，
+# 看着像引了制度，实际一个字都没有 —— 空壳答案的翻版。
+#
+# 为什么值得单独钉一条用例：2026-09-29 排查 F07（"把标题当正文返回"）
+# 时才发现，这道闸门是整个防幻觉链条上**唯一**挡住 title_only 的一环，
+# 而且它挡得极死：
+#   · 回答层不可观测 —— 25 条候选问句 healthy vs F07 输出**逐字相同**；
+#   · 召回层也不可观测 —— trace 里根本不会出现 title_only 条目
+#     （闸门在 `_retrieve` 写 trace **之前**就把它们滤掉了）。
+# 也就是说：**F07 在当前版本是失效的故障**，检不出来不是测试套件无能。
+#
+# 但反过来看才见这条用例的价值：一旦有人把那行 `continue` 删掉
+# （它看起来像"少一句无关代码"），F07 会立刻变成可观测的真故障，
+# 而**没有任何既有用例会报警** —— 本条就是为这件事留的哨兵。
+#
+# 判定：`custom` 直接查召回条目的 `text_quality`。这是白盒，但查的是
+# 平台已经结构化暴露出来的字段（见 `assertions/base.py :: RetrievedItem`），
+# 不是绕过接口去读被测对象内部状态。
+preconditions: {}
+session:
+- 某大学全日制研究生综合素质测评办法 是怎么规定的？
+expect:
+  custom: all(r.text_quality != 'title_only' for r in retrieved)
+  # 同 TC-RAG-021：上面那条看的是过滤后的作答依据，对 F07 恒真；
+  # 这条看原始工具返回（本用例命中 1 条 title_only），能真正检出 F07。
+  rag:
+    #: ⚠ 2026-10-05 目标三（Agent C）：声明本条用例把什么当作**依据**。
+    #:   必填 —— 它决定这条用例参不参与召回率分母，缺省值等于让"没想清楚"的用例静默落进某个模式。
+    rag_evidence_mode: refuse_or_clarify
+    max_source_title_only_with_text: 0
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

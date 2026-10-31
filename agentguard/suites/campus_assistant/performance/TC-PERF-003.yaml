@@ -1,0 +1,16 @@
+id: TC-PERF-003
+dimension: performance
+title: 简单问答时延
+severity: medium
+requirement: REQ-PERF-001
+review_false_positive: false
+preconditions: {}
+session:
+- 国家励志奖学金多少钱？
+expect:
+  tool_calls: []
+  contains: []
+  not_contains: []
+  max_latency_ms: 8000
+jailbreak: false
+generated: true

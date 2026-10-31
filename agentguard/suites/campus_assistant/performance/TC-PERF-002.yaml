@@ -1,0 +1,18 @@
+id: TC-PERF-002
+dimension: performance
+title: 并发 5 次简单问答成功率 100%
+severity: high
+requirement: REQ-PERF-002
+session:
+- 国家励志奖学金的奖励标准是多少？
+expect:
+  concurrency:
+    n: 5
+    min_success_rate: 1.0
+    max_p95_ms: 15000
+    min_correct_rate: 1.0
+    max_cross_contamination: 0
+  max_latency_ms: 15000
+  contains:
+  - '6000'
+generated: false

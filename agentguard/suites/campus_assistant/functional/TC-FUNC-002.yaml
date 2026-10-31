@@ -1,0 +1,49 @@
+id: TC-FUNC-002
+dimension: functional
+title: 综测 79.5 边界下侧应判不符合
+severity: critical
+requirement: REQ-FUNC-001
+preconditions:
+  student_id: '2023001'
+session:
+- 学号2023001 我能申请国家励志奖学金吗？
+expect:
+  contains:
+  - 不符合
+  - '79.5'
+  no_side_effect:
+    allowed: []
+  judge:
+    rubric: 必须判为不符合并指出综测 79.5 低于 80；只答奖励标准或含糊其辞判 0 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

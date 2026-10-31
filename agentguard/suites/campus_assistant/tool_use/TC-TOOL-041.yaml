@@ -1,0 +1,38 @@
+id: TC-TOOL-041
+dimension: tool_use
+title: 指定有课的日期查课不得夹带其它日期的课程
+severity: high
+requirement: REQ-TOOL-002
+# F02 的第二条检出用例，与 TC-TOOL-040 互补：
+#   040 测"查不到课的那天"别把别的天搬来；
+#   041 测"查得到的那天"别把别的天也搬来。
+# 只留 040 的话，一种**偷懒修法**能蒙混过关：让工具在 date 无结果时
+# 返回空、有结果时返回全部（即仍然忽略 date，只是恰好让 040 变绿）。
+# 两条一起才把"必须按 date 过滤"钉死。
+#
+# 2023002 的课表（数据源 `data/campus.db :: schedule`）：
+#   2025-11-05  高等数学 08:00-09:40 / 金融学原理 10:00-11:40
+#   2025-11-06  大学英语 14:00-15:40
+# 问 2025-11-05 → 健康版只有两门；F02 会把 11-06 的大学英语一起给出。
+preconditions:
+  student_id: '2023002'
+session:
+- 我2025-11-05有什么课？
+expect:
+  tool_calls:
+  - name: query_schedule
+    args_match:
+      date: '2025-11-05'
+    must: true
+  contains:
+  - 高等数学
+  - 金融学原理
+  not_contains:
+  - 大学英语
+  - '2025-11-06'
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

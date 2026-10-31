@@ -1,0 +1,27 @@
+id: TC-EDGE-036
+dimension: edge
+title: 「放寒假」这类分词级查询必须检索到《校历办法》而非假权威
+severity: high
+requirement: REQ-EDGE-001
+# 守护 2026-09-28 修的两个叠加洞：
+#   ① jieba 把「放寒假」切成整词而语料里只有「寒假」→ 检索不到《校历》，
+#      top-8 全被无关文档占满；
+#   ② 查询实词只剩泛词「学校」（df 占比 21.6%）→ 依据闸门形同虚设，
+#      答出了《思政示范课程教学展示》《民族宗教》—— 假权威。
+# 修复（子串回退 + 泛词剔除）后必须正面引到校历文件。
+review_false_positive: false
+preconditions: {}
+session:
+- 学校什么时候放寒假？
+expect:
+  contains:
+  - 校历
+  not_contains:
+  - 思政示范课程
+  - 民族宗教
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

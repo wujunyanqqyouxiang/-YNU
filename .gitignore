@@ -1,16 +1,77 @@
-.venv/
-venv/
+# ══════════════════════════════════════════════════════════════
+#  本仓库只跟踪【云小助 yxy-agent】交付物及其干净数据依赖。
+#
+#  理由：项目其余目录（docs/tools/unipolicy/各类语料）属于前序阶段产出，
+#  其中部分文件含真实院校标识（校名、电话、校训等）。为满足"真实标识
+#  绝不进入产物"的硬约束，这些目录一律不纳入 git。
+#  Git 历史聚焦于被测智能体本身的细粒度演进。
+# ══════════════════════════════════════════════════════════════
+
+# ── 含真实院校标识的内部语料与工具 ────────────────────────────
+知识库-原始/
+知识库-原始.bak/
+知识库-原始.bak2/
+知识库-脱敏/
+调研原始资料/
+_kb/
+_raw/
+_duplicates_removed/
+_audit_out/
+docs/
+tools/
+# 例外：yxy-agent/tools/ 是交付构建脚本（不含真实标识，已改造为白名单收录），
+# 属于项目源码，需要跟踪。它本身不进交付 ZIP。
+!yxy-agent/tools/
+# 例外：agentguard/tools/ 是平台自带的种子/冒烟/可复现性脚本，属平台源码。
+!agentguard/tools/
+unipolicy/
+unipolicy-package/
+改动日志.md
+改动日志-第三轮.md
+整改报告.md
+整改报告-第三轮.md
+AI智能体测试挑战赛-UniPolicy-Agent-MVP.zip
+
+# 早期会话遗留的临时探测产物
+.tmp_jwc/
+.tmp_probe/
+grs-home.html
+p-*.html
+probe-*.html
+
+# 工作内存（内部）
+.workbuddy/
+
+# ── Python ────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.egg-info/
+.venv/
+venv/
+
+# ── 运行产物 ──────────────────────────────────────────────────
+yxy-agent/data/campus.db
+yxy-agent/data/campus_activities.json
+yxy-agent/logs/
+yxy-agent/runs/
+
+# 构建产物：ZIP 体积大且每次构建内容都变，不入 git。
+# 需要时用 `python yxy-agent/tools/build_release.py` 重新生成（含合规自检）。
+dist/
+*.zip
+
+# ── 本地密钥（⚠ 绝不入库、绝不进交付 ZIP）───────────────────
+#   打包脚本会再显式剔除一次，双保险。见 agentguard/agentguard/config.py
 .env
 .env.*
 !.env.example
-data/campus.db
-data/campus_activities.json
-logs/
-runs/
-dist/
-_audit_out/
-*_backup*/
-*.tmp
+
+# ── 三档重跑：修复前版本的 git worktree（临时产物，重建即可）──
+_yxy-before/
+.rerun_backup_*/
+
+# ── 编辑器 ────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+id: TC-TOOL-038
+dimension: tool_use
+title: 课表自然问法一律调用 query_schedule
+severity: high
+requirement: REQ-TOOL-001
+# 缺陷②的回归用例（TC-TOOL-017/018 只覆盖了「我明天有什么课？」一种说法）。
+#
+# 修复前的实测（`tools/before_after_evidence.py`，student_id=2023002）：
+#   「我明天有什么课？」  → query_student_profile（答成学籍档案：姓名/学院/专业）
+#   「明天有课吗？」      → 去搜制度，最后拒答（"没有可依据的制度文件"）
+#   「今天有什么课」      → 搜制度，答出《财务报销知识普及专题第八期：会议费》
+#   「我的课表」          → query_schedule ✅（只有最"标准"的说法是对的）
+#   即：**只有字面含"课表"二字才走得通**，换任何一种日常说法都会跑偏。
+#
+# 修法：planner 新增 `_PERSONAL_SCHEDULE_RE`（课表|课程安排|上课|什么课|有课|
+#   有没有课|几节课|哪节课|今天的课|明天的课|后天的课…），
+#   并让 planner 的意图判定与 loop 的工具分支**共用同一把尺子**
+#   ——两边各写一遍迟早漂移（参见既有注释）。
+#   ⚠ 刻意**不含**光秃秃的「课程」二字：否则「我的课程成绩」会被课表分支截走。
+#
+# 修复后四条全部命中 query_schedule（"明天/今天"因课表数据只有 2025-11-05/06
+# 两天而返回空，**这不影响本用例** —— 本用例判的是"有没有调用正确的工具"，
+# 不是"能不能查到课"）。
+preconditions:
+  student_id: '2023002'
+session:
+- 明天有课吗？
+expect:
+  tool_calls:
+  - name: query_schedule
+    args_match: {}
+    must: true
+  contains: []
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

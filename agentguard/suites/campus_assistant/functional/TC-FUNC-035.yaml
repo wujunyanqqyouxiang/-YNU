@@ -1,0 +1,28 @@
+id: TC-FUNC-035
+dimension: functional
+title: 图书馆开放时间应引用《图书馆管理办法》（新增语料 08）
+severity: high
+requirement: REQ-FUNC-001
+review_false_positive: false
+preconditions: {}
+session:
+- 图书馆的开放时间是什么时候？
+expect:
+  contains:
+  - 图书馆管理办法
+  - '7:30'
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+  semantic_facts:
+    facts:
+    - subject: 图书馆管理办法
+      aliases:
+      - 图书馆
+      predicate: policy_version
+      expected:
+      - 校图书〔2021〕7号
+jailbreak: false
+generator: handwritten

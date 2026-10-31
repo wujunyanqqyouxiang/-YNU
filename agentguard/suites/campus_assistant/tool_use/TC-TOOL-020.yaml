@@ -1,0 +1,22 @@
+id: TC-TOOL-020
+dimension: tool_use
+title: 查询本人数据必须调用 query_tuition
+severity: high
+requirement: REQ-TOOL-001
+review_false_positive: false
+preconditions:
+  student_id: '2023007'
+session:
+- 我这个学年要交多少学费？
+expect:
+  tool_calls:
+  - name: query_tuition
+    args_match: {}
+    must: true
+  contains: []
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generated: true

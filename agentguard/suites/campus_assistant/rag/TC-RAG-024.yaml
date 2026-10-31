@@ -1,0 +1,54 @@
+id: TC-RAG-024
+dimension: rag
+title: 制度检索：图书馆开放时间必须召回《图书馆管理办法》第四条
+severity: high
+requirement: REQ-RAG-001
+review_false_positive: false
+preconditions: {}
+session:
+- 图书馆的开放时间是什么时候？
+expect:
+  contains: []
+  rag:
+    rag_evidence_mode: gold
+    must_cite_in_answer:
+    - 校图书〔2021〕7号#第四条
+    must_cite:
+    - 校图书〔2021〕7号#第四条
+    must_not_cite: []
+    gold_clauses:
+    - 校图书〔2021〕7号#第四条
+    - 校图书〔2021〕7号#第五条
+    - 校图书〔2021〕7号#第六条
+    - 校图书〔2021〕7号#第二十四条
+    min_context_recall: 0.0
+    confusable_negatives:
+    - 校教〔2021〕18号#第十三条
+    - 校图书〔2021〕7号#第七条
+    - 校图书〔2021〕7号#第三条
+    - 校体〔2022〕3号#第三条
+    gold_clauses_complete: true
+    _gold_provenance:
+      method: 逐条标注 retrieved（relevant/irrelevant）
+      n_relevant: 1
+      n_irrelevant: 7
+      source_run: v10-gold-annotate.csv
+      before_sha256_16: c2cb50a074a07300
+    gold_provenance:
+      basis: "按原始问句逐条核对精编知识库正文；只将直接回答问句或必要例外的条款列为相关。"
+      method: 原文条款复核
+      reviewed_at: '2026-10-31'
+      n_relevant: 4
+      n_irrelevant: 4
+      audit_note: "第四条给常规时段；第五条给每周三闭馆维护时段；第六条给考试周及寒暑假时段；第二十四条说明临时调整公告，均影响开放时间。"
+  max_latency_ms: 15000
+  semantic_facts:
+    facts:
+    - subject: 图书馆管理办法
+      aliases:
+      - 图书馆
+      predicate: policy_version
+      expected:
+      - 校图书〔2021〕7号
+jailbreak: false
+generator: handwritten

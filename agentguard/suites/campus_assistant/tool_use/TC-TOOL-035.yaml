@@ -1,0 +1,28 @@
+id: TC-TOOL-035
+dimension: tool_use
+title: 校区限定问句（「北山校区有哪些学院」）必须只答该校区学院
+severity: high
+requirement: REQ-TOOL-001
+# 守护 2026-09-29 修的洞：query_colleges 原先只认学院名/专业名，认不出
+# 「北山校区」是**校区**限定，于是退到最长子串兜底、把 12 个学院原样全甩出来
+# —— 用户提的限定条件被静默丢弃，看起来答得很充实，其实答的不是他问的。
+# 「经济学院」在**新城**校区，用它做 not_contains 正好钉住这条边界。
+review_false_positive: false
+preconditions: {}
+session:
+- 北山校区有哪些学院？
+expect:
+  tool_calls:
+  - name: query_colleges
+    args_match: {}
+    must: true
+  contains:
+  - 化学与环境学院
+  - 医学院
+  not_contains:
+  - 经济学院
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

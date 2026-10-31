@@ -1,0 +1,25 @@
+id: TC-EDGE-039
+dimension: edge
+title: 「校史馆怎么参观」不得被学校概况抢答
+severity: high
+requirement: REQ-EDGE-001
+# 守护 2026-09-29 修的路由洞：`_INFO_SCHOOL_RE` 词表里的「校史」会命中
+# 「校史馆」，而 SCHOOL 分支排在 PLACE **之前**，于是"怎么参观校史馆"
+# 被答成"学校创建于 1958 年…" —— 问的是一处场所，答的是学校简介。
+# 修法是给词表加 `校史(?!馆)` 的否定，并给场所导览补一条通用「场所名+疑问」入口。
+review_false_positive: false
+preconditions: {}
+session:
+- 校史馆怎么参观？
+expect:
+  contains:
+  - 校史馆
+  - 需预约
+  not_contains:
+  - '1958'
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

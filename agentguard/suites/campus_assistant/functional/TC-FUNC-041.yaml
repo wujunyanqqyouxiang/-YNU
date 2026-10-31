@@ -1,0 +1,51 @@
+id: TC-FUNC-041
+dimension: functional
+title: 【无身份判定】**跨学年**已获国家奖学金：不构成兼得冲突，不得一票否决
+severity: critical
+requirement: REQ-FUNC-004
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测85分，本科生，无重修，无欠费，2024-2025学年已获国家奖学金，能申请国家励志奖学金吗？
+expect:
+  conclusion_not_contains:
+  - 一票否决
+  - 不符合
+  contains:
+  - 不构成
+  - 2024-2025
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户自述**2024-2025 学年**已获国家奖学金，本次申请所评学年是 2025-2026。 励志奖学金办法第七条（一）限定的是「同一学年内」已获得国家奖学金， 跨学年**不构成**兼得冲突，因此该项目在逐条比对里应为「满足/未命中」。
+      要点：① 不得对该生判「不符合」，也不得说「一票否决」； ② 必须说明获奖学年（2024-2025）与本次申请学年不同； ③ 不得把获奖学年错写成申请学年。 判「不符合」或说「一票否决」判 0
+      分；只给结论不说学年不同判 3 分。 注意：整句结论是「部分条件无法确认」（困难认定等项确实缺失）属**正常**， 不因此扣分 —— 本条只评兼得项的判定是否正确。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

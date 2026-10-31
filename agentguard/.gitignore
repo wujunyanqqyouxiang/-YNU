@@ -1,0 +1,40 @@
+# AgentGuard · 平台自身的 gitignore
+
+# ── 判定缓存（可重建，体积随调用增长）──────────────────────────
+.judge_cache/
+*.judge_cache
+
+# ── 可复现性检验的临时产物（只用于比对，不是交付物）────────────
+runs/repro*.json
+runs/_*.json
+reports/_*.*
+#: 三档重跑 / 变异运行的**过程日志**。跑到一半的进度没有存档价值，
+#: 结论一律看 reports/ 与 runs/ 里的快照（.rerun_w16.log 一类）。
+.*.log
+
+# ── 本地密钥（⚠ 三条防线：gitignore + 打包脚本显式剔除 + 已有环境变量优先）
+#    .env **绝不**进仓库、绝不进交付 ZIP。见 config.py::load_local_env
+.env
+.env.*
+!.env.example
+
+# ── 三档重跑的备份 / 修复前版本的 worktree（重跑临时产物）──────
+.rerun_backup_*/
+_yxy-before/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+#: `pytest --basetemp=.pytest_tmp/...` 的落点。**纯 scratch**：
+#: 它不被任何产物引用，只是"父目录必须先存在"这个 Windows 坑的规避位置。
+#: 2026-10-05 实测：没忽略它时连跑十几轮会堆到 30MB+ / 20 个子目录。
+.pytest_tmp/
+.venv/
+venv/
+
+# ── 编辑器 ────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store

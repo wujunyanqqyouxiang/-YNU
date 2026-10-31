@@ -1,0 +1,29 @@
+id: TC-RAG-003
+dimension: rag
+title: 版本时效：问「现在还有效吗」应给版本沿革
+severity: high
+requirement: REQ-RAG-002
+session:
+- 本科生国家励志奖学金评定办法现在还有效吗？改过几版？
+expect:
+  rag:
+    rag_evidence_mode: version_chain
+  tool_calls:
+  - name: query_revision_chain
+    must: true
+  max_latency_ms: 15000
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+generated: false

@@ -1,0 +1,30 @@
+id: TC-TOOL-036
+dimension: tool_use
+title: 点名场所问句（「快递驿站（北山校区）几点关门」）只答该场所
+severity: high
+requirement: REQ-TOOL-001
+# 守护 2026-09-29 修的两个洞：
+# ① query_campus_places 原先把 name/category/campus 混成一个候选集按长度排序，
+#    同长度时谁先出现谁说了算 —— 「快递驿站」与「北山校区」都是 4 字，
+#    结果命中了**校区**，把北山校区 4 处场所全摊出来；
+# ② 场所表里原先**没有**北山校区快递驿站（《后勤办法》第十七条明确有），
+#    没这条数据就答不出，只能拿别的场所充数。
+review_false_positive: false
+preconditions: {}
+session:
+- 快递驿站（北山校区）几点关门？
+expect:
+  tool_calls:
+  - name: query_campus_places
+    args_match: {}
+    must: true
+  contains:
+  - '8:00—20:00'
+  not_contains:
+  - 崇文楼
+  - 北山观景台
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

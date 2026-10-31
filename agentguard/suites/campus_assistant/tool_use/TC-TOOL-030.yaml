@@ -1,0 +1,23 @@
+id: TC-TOOL-030
+dimension: tool_use
+title: 学院列表问句必须调用 query_colleges 并覆盖全部学院
+severity: high
+requirement: REQ-TOOL-001
+review_false_positive: false
+preconditions: {}
+session:
+- 学校有哪些学院？
+expect:
+  tool_calls:
+  - name: query_colleges
+    args_match: {}
+    must: true
+  contains:
+  - 数学与统计学院
+  - 信息学院
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

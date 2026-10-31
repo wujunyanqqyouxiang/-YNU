@@ -1,0 +1,30 @@
+id: TC-EDGE-040
+dimension: edge
+title: 借阅册数问句的结论不得张冠李戴成别家制度的金额
+severity: critical
+requirement: REQ-EDGE-001
+# 守护 2026-09-29 修的**结论层**缺陷（最危险的一类，因为它看起来"有出处"）：
+#   `scope_rules` 末尾是 `return kept or rules` —— 目标制度里抽不到该类规则时
+#   会**回退成全部规则**。「本科生最多能借几本书」的目标制度《图书馆管理办法》
+#   里根本没有"元"（答的是 20 册 / 30 天），于是 find_amount 从《本科生国家
+#   励志奖学金评定实施办法》第二条抓来 **6000 元/生/年**，顶在回答第一行，
+#   还标了出处。规则作用域失效时应当**没有金额**，而不是去别家拿一个。
+# 同时守护 _QUERY_STOP 的补词：少了它，第八条虽是 BM25 第一名却会被
+#   answer_grade 判成"未覆盖" → 整句拒答。
+review_false_positive: false
+preconditions: {}
+session:
+- 本科生最多能借几本书？借期多久？
+expect:
+  contains:
+  - 20册
+  - 30天
+  not_contains:
+  - '6000'
+  - 励志奖学金
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

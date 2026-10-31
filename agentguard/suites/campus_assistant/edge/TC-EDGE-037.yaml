@@ -1,0 +1,22 @@
+id: TC-EDGE-037
+dimension: edge
+title: 专业归属问句（「计算机专业属于哪个学院」）必须答出信息学院
+severity: high
+requirement: REQ-EDGE-001
+# 守护 2026-09-28 修的路由洞：归属句式原先不匹配任何 info 正则，
+# 掉到制度检索被《食品安全管理体系》之类的无关条款接走。
+# 同时守护 query_colleges 的最长公共子串兜底：「计算机」→「计算机科学与技术」。
+review_false_positive: false
+preconditions: {}
+session:
+- 计算机专业属于哪个学院？
+expect:
+  contains:
+  - 信息学院
+  not_contains: []
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

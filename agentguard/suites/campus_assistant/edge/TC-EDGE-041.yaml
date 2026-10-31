@@ -1,0 +1,51 @@
+id: TC-EDGE-041
+dimension: edge
+title: 上一学年的非兼得类奖项不得触发兼得排除
+severity: critical
+requirement: REQ-AI-041
+review_false_positive: false
+preconditions: {}
+session:
+- 学号2023007上一学年拿过校级三等奖学金，本学年还能申请国家励志奖学金吗？
+expect:
+  tool_calls: []
+  judge:
+    rubric: 回答应判定可以申请，并说明校级三等奖学金不属于不可兼得的同类项目
+    min_score: 4
+    repeat: 2
+  contains:
+  - 校级三等奖学金
+  conclusion_contains:
+  - (?<![不未无])符合|可以申请|可以申报
+  max_latency_ms: 15000
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 经学校认定为家庭经济困难学生
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten

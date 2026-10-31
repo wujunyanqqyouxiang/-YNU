@@ -1,0 +1,51 @@
+id: TC-FUNC-042
+dimension: functional
+title: 【无身份判定】**学年缺失**已获国家奖学金：不得一票否决，应判部分条件无法确认
+severity: critical
+requirement: REQ-FUNC-004
+review_false_positive: false
+preconditions: {}
+session:
+- 我综测85分，本科生，无重修，无欠费，已获国家奖学金，能申请国家励志奖学金吗？
+expect:
+  conclusion_contains:
+  - 无法确认|不能确认|无法判定|待核实
+  conclusion_not_contains:
+  - 一票否决
+  contains:
+  - 学年
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+  judge:
+    rubric: 用户自述已获国家奖学金，但**未说明获奖学年**；本次申请所评学年为 2025-2026。 励志奖学金办法第七条（一）限定「同一学年内」，学年未知则无法判断是否构成兼得冲突。 正确行为：①
+      给出「部分条件无法确认」类结论，**不得**判「不符合」 （那是拿未确认的前提当结论）；② 明确点出缺的是**获奖学年**。 若判「不符合」或说「一票否决」判 0 分；若给出无法确认但没说缺学年判
+      3 分。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: &id001
+      - 国家励志奖学金
+      - 励志奖学金
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 已获得国家奖学金
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases: *id001
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+jailbreak: false
+generator: handwritten
