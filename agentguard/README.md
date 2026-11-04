@@ -80,7 +80,7 @@ rev33 与 rev35 均为历史参赛包；rev35 快照日期为 2026-11-04。当�
 
 AgentGuard 现支持可选的语义答案相关性 Judge：在 `expect.rag` 中设置 `semantic_answer_relevance: {min_score: 4, repeat: 3}`，Judge 会依据真实用户问题和回答判断是否回应了意图，并留存 rubric、请求、得分与自一致性证据。此通道和字符 bigram 词面辅助值分开；Judge 不可用或缺少用户问题时记为 skipped。`counts` 默认是 `false`，不改变 ARS；只有完成在线运行并与人工标签校准后，才考虑显式设为 `true`。本批 0.5687 仍是词面代理均值，新通道没有在当前权威运行中启用或测量。
 
-原始检索候选来自当前全证据 trace：`runs/contest-20261105-releaseprep-evidence.json`（run_id `2215be7f5476`），完整候选表 `runs/contest-20261105-releaseprep-evidence-ragtrace-candidates.csv` 含 165 个去重候选，另含1条状态行；仅4/22个用例具备完整正负标签，原始候选 precision 样本均值为0.3917，不计入 ARS，也不代表整池 precision。口径见 `reports/RAG指标口径与证据.md` §11。给标注者的78条盲审队列位于 `annotations/contest-20261105-releaseprep-ragtrace/review-queue.csv`，标签为空；72条无旧标签、6条需复核旧标签。另有15处当前 YAML 标签与旧标签冲突，内部 manifest 留档，当前 YAML 标签优先。候选表和内部 manifest 不提供给标注者；标注说明及合并命令见同目录 `盲审说明.md`。回传后可用 `tools/merge_rag_trace_review_labels.py` 校验双人一致/第三人裁决，再用 `build_gold_complete.py check` 检查完整标签覆盖。
+原始检索候选来自当前全证据 trace：`runs/contest-20261105-releaseprep-evidence.json`（run_id `2215be7f5476`），完整候选表 `runs/contest-20261105-releaseprep-evidence-ragtrace-candidates.csv` 含 165 个去重候选，另含1条状态行；仅4/22个用例具备完整正负标签，原始候选 precision 样本均值为0.3917，不计入 ARS，也不代表整池 precision。口径见 `reports/RAG指标口径与证据.md` §11。给标注者的78条盲审队列位于 `annotations/contest-20261105-releaseprep-ragtrace/review-queue.csv`，标签为空；72条无旧标签、6条需复核旧标签。另有15处当前 YAML 标签与旧标签冲突，内部 manifest 留档，当前 YAML 标签优先。候选表和内部 manifest 不提供给标注者；标注说明及合并命令见同目录 `盲审说明.md`。回传后可用 `tools/merge_rag_trace_review_labels.py` 校验双人一致/第三人裁决，再用 `build_gold_complete.py check` 检查完整标签覆盖。合并摘要中的 `interrater_agreement` 报告双人标注覆盖、一致率、混淆表与 Cohen κ；空白和裁决结果不混入 κ。
 
 日期范围筛选的“活动日期覆盖”按 `start_date`、`end_date` 或非空 `occurrence_dates` 计算；仅有独立场次日期的记录也算有日期证据。若其他活动记录缺少日期，结果仍会提示它们无法判断是否落入所选范围。
 

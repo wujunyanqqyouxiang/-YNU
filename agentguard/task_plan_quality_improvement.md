@@ -212,3 +212,12 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Export the packaged DOCX read-only through WPS Office 12.1 to PDF; visually inspect all three A4 pages and confirm no blank final page, stranded heading, or stale 2026-11-04 review-queue path.
 - [x] Rebuild rev41 and independently verify ZIP, staging tree, extracted tree, manifest, full pytest, and all 17 current-batch provenance records. Acceptance: 2,218 payload files; 656 tests, 655 passed, 1 conditional skip, 0 failures/errors; provenance 17/17; archive SHA-256 `abbda74a7d4fa535f359d0bf36a626a2022a38415bf239f681bcb322b8ea0c3e`. See `docs/参赛包验收-20261105-rev41.md`.
 - [ ] Continue closing independent human RAG labels, valid online semantic Judge coverage, private knowledge and WeChat coverage, and other competition-quality evidence gaps.
+
+### RAG blind-review reliability reporting — 2026-11-05
+
+- [x] Add pair coverage, raw agreement, a 2×2 confusion table, reviewer label counts, and Cohen κ to the internal merge summary. Agreement is calculated only from both reviewers’ nonblank `yes/no` labels; adjudication and current YAML labels are excluded.
+- [x] Cover paired labels, blanks, zero-pair, and single-category cases; undefined κ is `null` with an explicit reason.
+- [x] Document metric scope in the current blind-review guide. Focused RAG annotation/metrics/source-diagnostic tests: 51 passed.
+- [ ] Rebuild and independently verify the package, then push source/docs and archive as separate completed parts.
+
+- The first focused run found that blank counts were compared to the literal word `blank`; changed this to count empty labels and reran the module successfully.

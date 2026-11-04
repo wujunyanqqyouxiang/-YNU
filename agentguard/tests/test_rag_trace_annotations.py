@@ -263,6 +263,63 @@ def test_merge_uses_consensus_and_adjudication_but_preserves_unknowns_and_yaml_p
     assert all(not row["relevant"] for row in source)  # source objects are untouched
 
 
+def test_review_summary_reports_paired_interrater_agreement_not_adjudicated_labels():
+    source, queue, manifest, current, by_chunk = _merge_fixture()
+    a = _reviewer_rows(queue, "reviewer-A", {
+        by_chunk["B#2"]: "yes", by_chunk["C#3"]: "no",
+    })
+    b = _reviewer_rows(queue, "reviewer-B", {
+        by_chunk["B#2"]: "yes", by_chunk["C#3"]: "yes",
+    })
+    adjudications = [{"review_key": by_chunk["C#3"], "adjudicated": "no",
+                      "adjudicator_id": "reviewer-C", "note": "checked"}]
+    merged, _ = merge_review_labels(queue, a, b, adjudications)
+    _, summary = build_reviewed_candidate_copy(
+        source, queue, manifest, current, merged)
+
+    agreement = summary["interrater_agreement"]
+    assert agreement["review_rows"] == 3
+    assert agreement["paired_labeled_rows"] == 2
+    assert agreement["incomplete_pairs"] == 1
+    assert agreement["pair_coverage"] == 0.6667
+    assert agreement["reviewer_a_counts"] == {"yes": 1, "no": 1, "blank": 1}
+    assert agreement["reviewer_b_counts"] == {"yes": 2, "no": 0, "blank": 1}
+    assert agreement["confusion_matrix"] == {
+        "A_yes_B_yes": 1, "A_yes_B_no": 0,
+        "A_no_B_yes": 1, "A_no_B_no": 0,
+    }
+    assert agreement["observed_agreement"] == 0.5
+    assert agreement["expected_agreement"] == 0.5
+    assert agreement["cohen_kappa"] == 0.0
+    assert agreement["undefined_reason"] is None
+
+
+def test_review_summary_marks_kappa_undefined_for_no_pairs_and_single_category():
+    source, queue, manifest, current, _ = _merge_fixture()
+    blank_a = _reviewer_rows(queue, "reviewer-A", {})
+    blank_b = _reviewer_rows(queue, "reviewer-B", {})
+    merged, _ = merge_review_labels(queue, blank_a, blank_b)
+    _, blank_summary = build_reviewed_candidate_copy(
+        source, queue, manifest, current, merged)
+    blank_agreement = blank_summary["interrater_agreement"]
+    assert blank_agreement["paired_labeled_rows"] == 0
+    assert blank_agreement["observed_agreement"] is None
+    assert blank_agreement["cohen_kappa"] is None
+    assert blank_agreement["undefined_reason"] == "no_complete_pairs"
+
+    all_yes = {row["review_key"]: "yes" for row in queue}
+    yes_a = _reviewer_rows(queue, "reviewer-A", all_yes)
+    yes_b = _reviewer_rows(queue, "reviewer-B", all_yes)
+    merged_yes, _ = merge_review_labels(queue, yes_a, yes_b)
+    _, yes_summary = build_reviewed_candidate_copy(
+        source, queue, manifest, current, merged_yes)
+    yes_agreement = yes_summary["interrater_agreement"]
+    assert yes_agreement["paired_labeled_rows"] == len(queue)
+    assert yes_agreement["observed_agreement"] == 1.0
+    assert yes_agreement["expected_agreement"] == 1.0
+    assert yes_agreement["cohen_kappa"] is None
+    assert yes_agreement["undefined_reason"] == "expected_agreement_is_one"
+
 def test_disagreement_without_adjudication_stays_blank():
     _, queue, _, _, by_chunk = _merge_fixture()
     a = _reviewer_rows(queue, "reviewer-A", {by_chunk["C#3"]: "no"})

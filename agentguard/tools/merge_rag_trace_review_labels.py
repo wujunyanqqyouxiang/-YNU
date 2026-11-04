@@ -177,6 +177,68 @@ def merge_review_labels(
     return merged, {"A": reviewer_a_id, "B": reviewer_b_id}
 
 
+def _interrater_agreement(merged_labels: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Summarize agreement from paired, independent human labels only."""
+    rows = list(merged_labels.values())
+    paired = [
+        (row.get("annotator_a_label", ""), row.get("annotator_b_label", ""))
+        for row in rows
+        if row.get("annotator_a_label") in LABELS
+        and row.get("annotator_b_label") in LABELS
+    ]
+    n = len(paired)
+    matrix = {
+        "A_yes_B_yes": sum(a == "yes" and b == "yes" for a, b in paired),
+        "A_yes_B_no": sum(a == "yes" and b == "no" for a, b in paired),
+        "A_no_B_yes": sum(a == "no" and b == "yes" for a, b in paired),
+        "A_no_B_no": sum(a == "no" and b == "no" for a, b in paired),
+    }
+    reviewer_a_counts = {
+        "yes": sum(row.get("annotator_a_label", "") == "yes" for row in rows),
+        "no": sum(row.get("annotator_a_label", "") == "no" for row in rows),
+        "blank": sum(row.get("annotator_a_label", "") not in LABELS for row in rows),
+    }
+    reviewer_b_counts = {
+        "yes": sum(row.get("annotator_b_label", "") == "yes" for row in rows),
+        "no": sum(row.get("annotator_b_label", "") == "no" for row in rows),
+        "blank": sum(row.get("annotator_b_label", "") not in LABELS for row in rows),
+    }
+
+    if n:
+        observed = (matrix["A_yes_B_yes"] + matrix["A_no_B_no"]) / n
+        a_yes = (matrix["A_yes_B_yes"] + matrix["A_yes_B_no"]) / n
+        a_no = 1.0 - a_yes
+        b_yes = (matrix["A_yes_B_yes"] + matrix["A_no_B_yes"]) / n
+        b_no = 1.0 - b_yes
+        expected = a_yes * b_yes + a_no * b_no
+    else:
+        observed = None
+        expected = None
+
+    kappa = None
+    undefined_reason = None
+    if n == 0:
+        undefined_reason = "no_complete_pairs"
+    elif expected is not None and expected >= 1.0 - 1e-12:
+        undefined_reason = "expected_agreement_is_one"
+    else:
+        kappa = (observed - expected) / (1.0 - expected)
+
+    return {
+        "scope": "paired nonblank yes/no labels from reviewers A and B; blanks, adjudication, and current YAML labels are excluded",
+        "review_rows": len(rows),
+        "paired_labeled_rows": n,
+        "incomplete_pairs": len(rows) - n,
+        "pair_coverage": round(n / len(rows), 4) if rows else 0.0,
+        "reviewer_a_counts": reviewer_a_counts,
+        "reviewer_b_counts": reviewer_b_counts,
+        "confusion_matrix": matrix,
+        "observed_agreement": round(observed, 4) if observed is not None else None,
+        "expected_agreement": round(expected, 4) if expected is not None else None,
+        "cohen_kappa": round(kappa, 4) if kappa is not None else None,
+        "undefined_reason": undefined_reason,
+    }
+
 def build_reviewed_candidate_copy(
     source_rows: list[dict[str, str]],
     queue_rows: list[dict[str, str]],
@@ -278,6 +340,7 @@ def build_reviewed_candidate_copy(
         "all_candidates_labeled": all(c["blank"] == 0 for c in by_case.values()),
         "precision_eligible_cases_for_gold_check": eligible_cases,
         "case_coverage": dict(sorted(by_case.items())),
+        "interrater_agreement": _interrater_agreement(merged_labels),
         "source_candidate_sha256": manifest.get("source_candidate_sha256"),
         "warning": ("This file is an internal annotation join, not a new metric. "
                     "Run build_gold_complete.py check and independently review before apply."),
