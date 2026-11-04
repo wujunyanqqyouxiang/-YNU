@@ -131,3 +131,12 @@ The verifier refuses to overwrite an extraction, test database, JUnit file, or J
 - [x] Compile-check the verifier and its tests with Python's bytecode compiler.
 
 These maintainer tests are not included in the contestant ZIP. The repository ignores the root `tools/` directory, so this test file must be explicitly force-added when committing it.
+
+## Extraction helper hardening — 2026-11-05
+
+- [x] Make `extract_archive()` run the complete ZIP safety and manifest-hash gate itself, even when imported and called without the CLI.
+- [x] Refuse an existing extraction path including a symbolic link; add direct-call regressions for ZIP symlinks and manifest-hash mismatch, confirming no destination is created on rejection.
+- [x] Focused verifier suite: 12 passed, 0 failed; compile-check passed.
+- [x] Recheck the rev35 package and stage after the change: 2,192 payload hashes match; archive SHA-256 remains `7bf4235b41585589869cf3f2770a74cd754c6faaff34f3e3a2ef4f356c503d1f`; forbidden entries 0, duplicate paths 0.
+
+The contest ZIP itself was not rebuilt because this patch only hardens maintainer-side verification tooling.

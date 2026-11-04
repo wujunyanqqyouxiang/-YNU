@@ -253,9 +253,14 @@ def verify_extraction(extraction: Path, manifest: dict[str, str]) -> int:
 
 
 def extract_archive(archive_path: Path, destination: Path) -> Path:
-    destination = destination.expanduser().resolve()
-    if destination.exists():
+    # Keep this helper safe when imported and called outside the CLI, whose
+    # normal flow already inspected the archive before reaching extraction.
+    archive_path = archive_path.expanduser().resolve()
+    inspect_archive(archive_path)
+    destination = destination.expanduser()
+    if destination.exists() or destination.is_symlink():
         raise VerificationError(f"refusing to overwrite existing extraction: {destination}")
+    destination = destination.resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive_path) as archive:
         for info in archive.infolist():

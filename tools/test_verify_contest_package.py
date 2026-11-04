@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import stat
 import warnings
 import zipfile
 from pathlib import Path
@@ -97,3 +98,30 @@ def test_archive_rejects_duplicate_paths(tmp_path: Path) -> None:
             output.writestr(verifier.MANIFEST_NAME, b"SHA-256 manifest; fixture.\n")
     with pytest.raises(verifier.VerificationError, match="duplicate ZIP path"):
         verifier.inspect_archive(archive)
+
+
+def test_extract_helper_rejects_symlink_archive_before_creating_destination(tmp_path: Path) -> None:
+    archive = tmp_path / "symlink.zip"
+    link = zipfile.ZipInfo("linked.txt")
+    link.create_system = 3
+    link.external_attr = (stat.S_IFLNK | 0o777) << 16
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr(link, b"../outside.txt")
+        output.writestr(verifier.MANIFEST_NAME, b"SHA-256 manifest; fixture.\n")
+
+    destination = tmp_path / "extracted"
+    with pytest.raises(verifier.VerificationError, match="symbolic link is not allowed"):
+        verifier.extract_archive(archive, destination)
+    assert not destination.exists()
+
+
+def test_extract_helper_rejects_manifest_mismatch_before_creating_destination(tmp_path: Path) -> None:
+    archive = _archive(
+        tmp_path / "invalid-manifest.zip",
+        {"payload.txt": b"actual"},
+        manifest=("SHA-256 manifest; fixture.\n" + "0" * 64 + "  payload.txt\n").encode(),
+    )
+    destination = tmp_path / "extracted"
+    with pytest.raises(verifier.VerificationError, match="SHA-256 mismatch"):
+        verifier.extract_archive(archive, destination)
+    assert not destination.exists()
