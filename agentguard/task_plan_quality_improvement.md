@@ -35,7 +35,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 
 ## Current status — 2026-11-05
 
-**In progress.** Current published artifact is rev41. Independent acceptance verified 2,218 payload files and hashes, 656 tests (655 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. Archive SHA-256: `abbda74a7d4fa535f359d0bf36a626a2022a38415bf239f681bcb322b8ea0c3e`; see `docs/参赛包验收-20261105-rev41.md`. Earlier sections are chronological release snapshots. Remaining quality evidence includes independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review. DOCX visual layout review is complete and recorded in the rev41 acceptance report.
+**In progress.** rev42 package bytes are published on the remote feature branch in seven parts under commit 345dc99372c49b3186258d8173e3910d9f7ddf8d. All 7 Git blob IDs and byte lengths match the local ZIP slices. rev42 contains 2,218 payload files, 658 tests (657 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. The reconstructed archive SHA-256 is d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558; see docs/参赛包验收-20261105-rev42.md. Release pointers and acceptance report are being published. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -218,6 +218,10 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Add pair coverage, raw agreement, a 2×2 confusion table, reviewer label counts, and Cohen κ to the internal merge summary. Agreement is calculated only from both reviewers’ nonblank `yes/no` labels; adjudication and current YAML labels are excluded.
 - [x] Cover paired labels, blanks, zero-pair, and single-category cases; undefined κ is `null` with an explicit reason.
 - [x] Document metric scope in the current blind-review guide. Focused RAG annotation/metrics/source-diagnostic tests: 51 passed.
-- [ ] Rebuild and independently verify the package, then push source/docs and archive as separate completed parts.
+- [x] Rebuild and independently verify rev42: 2,218 payload files, full pytest 658 (657 passed, 1 conditional skip), provenance 17/17, and WPS 3-page DOCX visual review. Acceptance report: `docs/参赛包验收-20261105-rev42.md`.
+- [x] Publish archive bytes as seven 8,388,608-byte GitHub parts (last part 6,299,034 bytes), with a PowerShell reassembly and SHA-256 checker; package commit 345dc99372c49b3186258d8173e3910d9f7ddf8d.
+- [x] Run both helper modes against local parts: streaming verification and archive reconstruction each report 56,630,682 bytes with SHA-256 d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558.
+- [ ] Publish release pointers and the acceptance report as a separate commit, then confirm remote readback.
 
 - The first focused run found that blank counts were compared to the literal word `blank`; changed this to count empty labels and reran the module successfully.
+- Direct Git pushes to github.com:443 reset repeatedly. The verified archive was published instead through the GitHub Git Database API in seven parts; the remote tree readback confirmed all seven part SHAs and sizes match the local ZIP slices.

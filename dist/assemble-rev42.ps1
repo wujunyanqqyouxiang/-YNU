@@ -1,6 +1,7 @@
 param(
     [string]$PartDirectory = $PSScriptRoot,
-    [string]$OutputPath = (Join-Path $PSScriptRoot 'AI智能体测试挑战赛-云小助与AgentGuard-20261105-rev42-reassembled.zip')
+    [string]$OutputPath = (Join-Path $PSScriptRoot 'AI智能体测试挑战赛-云小助与AgentGuard-20261105-rev42-reassembled.zip'),
+    [switch]$VerifyOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,6 +21,36 @@ for ($i = 1; $i -le $expectedSizes.Count; $i++) {
         throw "分卷大小不符：$partName；预期 $($expectedSizes[$i - 1]) 字节，实际 $actualSize 字节"
     }
     $partPaths += $partPath
+}
+
+if ($VerifyOnly) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $buffer = New-Object byte[] 1048576
+    try {
+        foreach ($partPath in $partPaths) {
+            $inputStream = [IO.File]::OpenRead($partPath)
+            try {
+                while (($read = $inputStream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+                    [void]$sha.TransformBlock($buffer, 0, $read, $buffer, 0)
+                }
+            }
+            finally {
+                $inputStream.Dispose()
+            }
+        }
+        $empty = New-Object byte[] 0
+        [void]$sha.TransformFinalBlock($empty, 0, 0)
+        $actualSha256 = [BitConverter]::ToString($sha.Hash).Replace('-', '').ToLowerInvariant()
+    }
+    finally {
+        $sha.Dispose()
+    }
+    if ($actualSha256 -ne $expectedSha256) {
+        throw "分卷 SHA-256 不符：$actualSha256"
+    }
+    Write-Output "分卷校验通过；总字节数：$([int64](($expectedSizes | Measure-Object -Sum).Sum))"
+    Write-Output "SHA-256：$actualSha256"
+    return
 }
 
 if (-not [IO.Path]::IsPathRooted($OutputPath)) {
