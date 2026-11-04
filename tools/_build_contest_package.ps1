@@ -2,10 +2,14 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dist = [IO.Path]::GetFullPath((Join-Path $root 'dist'))
 if (!(Test-Path -LiteralPath $dist -PathType Container)) { throw "缺少输出目录：$dist" }
-$archivePattern = '^AI智能体测试挑战赛-云小助与AgentGuard-20261104-rev(\d+)\.zip$'
-$existingRevisions = @(Get-ChildItem -LiteralPath $dist -File | ForEach-Object { if ($_.Name -match $archivePattern) { [int]$Matches[1] } })
+$archivePattern = '^AI智能体测试挑战赛-云小助与AgentGuard-\d{8}-rev(\d+)\.zip$'
+$stagePattern = '^AgentGuard-参赛包-\d{8}-rev(\d+)$'
+$existingRevisions = @(
+  Get-ChildItem -LiteralPath $dist -File | ForEach-Object { if ($_.Name -match $archivePattern) { [int]$Matches[1] } }
+  Get-ChildItem -LiteralPath $dist -Directory | ForEach-Object { if ($_.Name -match $stagePattern) { [int]$Matches[1] } }
+)
 $revision = if ($existingRevisions.Count) { ($existingRevisions | Measure-Object -Maximum).Maximum + 1 } else { 2 }
-$packageLeaf = "AgentGuard-参赛包-20261104-rev$revision"
+$packageLeaf = "AgentGuard-参赛包-20261105-rev$revision"
 $stage = [IO.Path]::GetFullPath((Join-Path $dist $packageLeaf))
 if (!$stage.StartsWith($dist + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在 dist 以外打包：$stage" }
 if ((Split-Path -Leaf $stage) -ne $packageLeaf) { throw '参赛包目录名不符' }
@@ -46,6 +50,7 @@ $runsTarget = Join-Path $project 'agentguard/runs'
 New-Item -ItemType Directory -Force -Path $runsTarget | Out-Null
 foreach ($file in Get-ChildItem -LiteralPath $runsSource -File) {
   $include = ($file.Name -match '^contest-20261104-perfopt-final-(healthy|evidence|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -match '^contest-20261104-ragfinal-(healthy|mutation-summary|F\d{2})\.json$') -or ($file.Name -eq 'contest-20261104-ragfix-healthy.json') -or ($file.Name -eq 'contest-20261104-titleonly-final-healthy.json') -or ($file.Name -eq 'contest-20261104-ragfix-healthy-ragtrace-candidates.csv') -or ($file.Name -match '^contest-20261104-activityrefresh-(healthy|evidence|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -in @('sutb-run.json','sutb-report.md','sutb-provenance.json','codex-20261104-perfbaseline-20261104-062128-3da0970bfa60.json','contest-20261104-perfopt-final-20261104-094949-9da222440734.json'))
+  $include = $include -or ($file.Name -match '^contest-20261105-releaseprep-(evidence|healthy|mutation-summary|F\d{2})\.json$')
   $include = $include -or ($file.Name -in @('v10-det.json','v10-mut-healthy.json','healthy-before.json','healthy.json','healthy-nojudge.json','mutation-summary.json','v5-mut-healthy.json','v5-mut-F12.json','v5-llm-healthy.json','v5-llm-F12.json','v8-judge-benchmark.json','v8-judge-score.json','contest-20261103-ragtrace-label-conflicts.csv','contest-20261103-freshness2-http-soak-20261103-223121-f1c3243b0f07.json','contest-20261103-ragtrace-candidates.csv','contest-20261103-freshness2-blind-evidence-v3-benchmark.json','contest-20261104-ragchainfaith-safe.json','contest-20261104-ragchainfaith-safe-ragtrace-candidates.csv'))
   $include = $include -or ($file.Name -match '^contest-20261104-policy-title-route-final3-(?:mut-)?(healthy|mutation-summary|F\d{2})\.json$') -or ($file.Name -eq 'contest-20261104-policy-title-route-final3-healthy-ragtrace-candidates.csv')
   $include = $include -or ($file.Name -match '^contest-20261104-activity-dedupe-(?:evidence|provenance)\.json$') -or ($file.Name -match '^contest-20261104-activity-dedupe-mut-(?:healthy|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -eq 'contest-20261104-activity-dedupe-evidence-ragtrace-candidates.csv')
@@ -55,6 +60,7 @@ $reportsSource = Join-Path $root 'agentguard/reports'
 $reportsTarget = Join-Path $project 'agentguard/reports'
 New-Item -ItemType Directory -Force -Path $reportsTarget | Out-Null
 $reportNames = @('权威指标表.md','RAG指标口径与证据.md','contest-20261104-ragfinal-healthy.md','contest-20261104-ragfinal-healthy.html','contest-20261104-ragfinal-mutation-summary.md','contest-20261104-ragfinal-mutation-summary.html','contest-20261104-ragfix-healthy.md','contest-20261104-titleonly-final-healthy.md','contest-20261104-titleonly-f07-followup.md','contest-20261104-rag-multihop-repair.md','contest-20261104-ragtrace-refresh-final.md','contest-20261104-online-rag-smoke.md','contest-20261104-rag-evaluability-followup.md','contest-20261103-final-validation-freshness2.md','contest-20261103-freshness2-evidence-healthy.md','contest-20261103-freshness2-mutation-summary.md','contest-20261103-freshness2-provenance-all-check.json','contest-20261103-freshness2-http-soak-20261103-223121-f1c3243b0f07.md','contest-20261104-ragtrace-refresh-audit.json','contest-20261104-polarity-followup.md','contest-20261104-perfopt-followup.md','contest-20261104-perfopt-final-evidence.md','contest-20261104-perfopt-final-evidence.html','contest-20261104-perfopt-final-evidence.json','contest-20261104-perfopt-final-healthy.md','contest-20261104-perfopt-final-mutation-summary.md','contest-20261104-perfopt-final-20261104-094949-9da222440734.md','contest-20261104-activityfresh-followup.md','contest-20261104-activityrefresh-followup.md','contest-20261104-activityrefresh-healthy.md','contest-20261104-activityrefresh-evidence.md','contest-20261104-activityrefresh-evidence.html','contest-20261104-activityrefresh-evidence.json','contest-20261104-activityrefresh-mutation-summary.md','codex-20261104-perfbaseline-20261104-062128-3da0970bfa60.md')
+$reportNames += @('contest-20261105-releaseprep-evidence.md','contest-20261105-releaseprep-evidence.html','contest-20261105-releaseprep-healthy.md','contest-20261105-releaseprep-healthy.html','contest-20261105-releaseprep-mutation-summary.md','contest-20261105-releaseprep-mutation-summary.html','contest-20261105-releaseprep-provenance.json')
 $reportNames += @('contest-20261104-activity-dedupe-fix.md','contest-20261104-activity-dedupe-evidence.md','contest-20261104-activity-dedupe-evidence.html','contest-20261104-activity-dedupe-evidence.json','contest-20261104-activity-dedupe-mut-healthy.md','contest-20261104-activity-dedupe-mut-healthy.html','contest-20261104-activity-dedupe-mut-healthy.json','contest-20261104-activity-dedupe-mut-mutation-summary.md','contest-20261104-activity-dedupe-mut-mutation-summary.html','contest-20261104-activity-dedupe-mut-mutation-summary.json','contest-20261104-policy-title-route-fix.md','contest-20261104-policy-title-route-final3-healthy.md','contest-20261104-policy-title-route-final3-healthy.html','contest-20261104-policy-title-route-final3-healthy.json','contest-20261104-policy-title-route-final3-mut-healthy.md','contest-20261104-policy-title-route-final3-mut-healthy.html','contest-20261104-policy-title-route-final3-mut-mutation-summary.md','contest-20261104-policy-title-route-final3-mut-mutation-summary.html','contest-20261104-policy-title-route-final3-provenance-17.json')
 foreach ($name in $reportNames) {
   $src = Join-Path $reportsSource $name
@@ -124,7 +130,7 @@ $outerGuideText = $outerGuideText.Replace('](yxy-agent/','](../项目/yxy-agent/
 
 $docGenerator = Join-Path $root 'tools/_create_contest_doc.py'
 if (!(Test-Path -LiteralPath $docGenerator -PathType Leaf)) { throw '缺少作品介绍 DOCX 生成脚本' }
-& python $docGenerator
+& python $docGenerator --revision $revision
 if ($LASTEXITCODE -ne 0) { throw "作品介绍 DOCX 生成失败，退出码：$LASTEXITCODE" }
 $docxPath = Join-Path $stage '文档/01-作品介绍.docx'
 if (!(Test-Path -LiteralPath $docxPath -PathType Leaf) -or (Get-Item -LiteralPath $docxPath).Length -lt 10000) { throw '参赛包缺少有效的作品介绍 DOCX' }
@@ -155,7 +161,7 @@ foreach ($file in $allFiles) {
   $hashLines += "$hash  $relative"
 }
 [IO.File]::WriteAllLines($manifestPath, [string[]]$hashLines, [Text.UTF8Encoding]::new($false))
-$zipName = "AI智能体测试挑战赛-云小助与AgentGuard-20261104-rev$revision.zip"
+$zipName = "AI智能体测试挑战赛-云小助与AgentGuard-20261105-rev$revision.zip"
 $zipPath = Join-Path $dist $zipName
 if (Test-Path -LiteralPath $zipPath -PathType Leaf) { throw "版本压缩包已存在，拒绝覆盖：$zipPath" }
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zipPath -CompressionLevel Optimal

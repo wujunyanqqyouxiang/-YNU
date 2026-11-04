@@ -51,21 +51,19 @@ python -m agentguard.cli metrics --prefix contest-20261104-activity-dedupe-mut- 
 作品文档、答辩材料、海报引用 ARS、DR、FPR 和维度覆盖率，一律以它为准，**不得自行从报告推算**。独立基础设施测试（如本机 HTTP 长时负载）的数字以其专属报告和原始 JSON 为准，不合并或冒充比赛评分。
 手工维护的指标表迟早会和报告对不上——所以它由代码生成。
 
-### 1.2 当前批次（2026-11-04）
+### 1.2 当前批次（2026-11-05）
 
-当前权威评分和完整 F01–F15 变异批次为 `contest-20261104-activity-dedupe-mut-`：健康档 run_id `4e1cbbfbf9ba`，192/192 通过、ARS 100.00；变异检出率14/15（14/14个适用故障）、FPR 0%、维度覆盖7/7。Judge 与被测对象 LLM 均关闭。F12只影响系统提示词，因此在确定性档不适用，不计入 DR。
-当前全证据运行 `runs/contest-20261104-activity-dedupe-evidence.json`（run_id `60b05ba1c371`，`evidence_policy=all`）用于 RAG 轨迹审计；评分档与全证据档均已完成来源核验。详细报告见 [当前健康报告](reports/contest-20261104-activity-dedupe-mut-healthy.md)、[当前全证据报告](reports/contest-20261104-activity-dedupe-evidence.md)、[当前变异报告](reports/contest-20261104-activity-dedupe-mut-mutation-summary.md) 和唯一权威表 `reports/权威指标表.md`。此前批次保留为历史对照，不代表当前代码批次。
-本轮 17 份健康/变异 run-level provenance 均为 `ok`（每份 27 项比较、12 项现场/运行区间字段按设计跳过）。活动目录与未来7天修复见下列活动复核报告；显式否定与 RAG 可测性修复报告继续保留。
-活动目录更新及“未来7天”查询修复见 `reports/contest-20261104-activityfresh-followup.md`；服务运行期间自动刷新见 `reports/contest-20261104-activityrefresh-followup.md`。RAG 可测性修复见 `reports/contest-20261104-rag-evaluability-followup.md`；显式否定冲突修复见 `reports/contest-20261104-polarity-followup.md`。
+当前权威确定性健康运行是 `contest-20261105-releaseprep-healthy`（run_id `e36dbca1c17c`）：192/192 通过、ARS 100.00。Judge 与被测对象 LLM 均关闭；该分数只说明固定用例在本地确定性配置下通过，不代表在线语义准确率。
 
-校园活动目录于 2026-11-04 从云南大学公开索引同步：2,180 条记录（2,133 项活动、47 条亮点），643 条来源描述，原文/核验/发现页显式链接完整、ID 唯一、warnings 0。每个 run 的 provenance schema 2 都记录套件开始和结束时的运行数据哈希；本批活动目录 SHA-256 为 `e5cf819d8721f71c7bda3c269a617282a32b5acb51cbccc72819d6703a468425`。模拟数据库单独标为可写数据，保留前后指纹；活动目录、活动指南和伴星知识库属于只读输入。活动查询现识别“未来7天”并返回近期讲座；首页卡片字段和未核实公众号正文分别说明，见活动复核报告。
+同一源码与目录批次的 F01–F15 变异结果为 14/15 登记故障检出、14/14 适用故障检出、FPR 0%、维度覆盖 7/7。F12 只影响系统提示词，在确定性档不适用。全证据运行 `runs/contest-20261105-releaseprep-evidence.json`（run_id `2215be7f5476`，`evidence_policy=all`）用于 RAG 轨迹与指标审计；健康、全证据与 F01–F15 共 17 份 run-level provenance 均为 `ok`。见[当前健康报告](reports/contest-20261105-releaseprep-healthy.md)、[当前全证据报告](reports/contest-20261105-releaseprep-evidence.md)、[当前变异报告](reports/contest-20261105-releaseprep-mutation-summary.md)、[来源核验](reports/contest-20261105-releaseprep-provenance.json)和唯一权威表 `reports/权威指标表.md`。
 
+校园活动目录快照 `as_of=2026-11-05`：2,176 条（2,129 项活动、47 条亮点）、645 条来源描述、0 warnings；SHA-256 `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46`。活动链接不代表公众号正文、二维码或报名状态都已核实；无法确认的信息继续标为未知。活动目录与“未来7天”查询修复见 `reports/contest-20261104-activityfresh-followup.md`，服务运行期间自动刷新见 `reports/contest-20261104-activityrefresh-followup.md`；这些是修复记录，当前数据快照以目录哈希为准。
 | 指标 | 当前值 | 口径 |
 |---|---:|---|
 | 用例 | 192 / 192 通过 | 7 个 YAML 维度；完整 AgentGuard pytest 结果见下文验收记录，不计入 ARS |
 | ARS | **100.00（A）** | 仅为本轮确定性档分数；不代表在线 LLM 表现 |
 | 六维 | 100 / 100 / 100 / 100 / 100 / 100 | 功能、工具、RAG、多轮、安全、性能；对应本套件和本地配置 |
-| 变异检出率 | **14 / 15 = 93.3%** | 已激活故障 14/14；F12 只改提示词，确定性档不可观测 |
+| 变异检出率 | **14 / 15 = 93.3%** | 适用故障 14/14；F12 只改提示词，确定性档不可观测 |
 | 误报率 / 维度覆盖 | **0.0% / 7/7** | 当前批次规则判定 |
 | RAG 最终答案上下文指标覆盖 | recall 18/22、precision 18/22（已测均值均为 1.0000）；faithfulness 20/22（已测均值 1.0000）；answer_relevance 22/22（bigram 均值 0.5687） | 来自当前代码全证据运行；词面相关性不代表语义，未测样本不补造分数 |
 | HTTP 检索性能优化 | **850/850 正确；零串号** | 本机单实例 Uvicorn/FastAPI；50 并发、17 批、10.375 秒、81.928 req/s；最差批次 P95/P99 为 702/708 ms；峰值 RSS 409.9 MiB |
@@ -76,13 +74,13 @@ python -m agentguard.cli metrics --prefix contest-20261104-activity-dedupe-mut- 
 
 本机性能对照详见[本轮优化复核](reports/contest-20261104-perfopt-followup.md)、[优化后逐批报告](reports/contest-20261104-perfopt-final-20261104-094949-9da222440734.md)和[原始 JSON](runs/contest-20261104-perfopt-final-20261104-094949-9da222440734.json)；基线记录也保留在 `runs/codex-20261104-perfbaseline-20261104-062128-3da0970bfa60.json`。复跑工具为 `tools/http_soak.py`。
 
-rev33 的隔离验收是历史结果：653项收集、651通过、2项条件跳过、0失败。rev35 最新参赛包在独立解压后的回归为655项收集、653通过、2项条件跳过、0失败，验收细节见 `../dist/AgentGuard-参赛包-20261104-rev35-验收.md`。最新源码全套 AgentGuard 回归为655项收集、654通过、1项环境条件跳过、0失败，`test_current_features.py` 35/35通过；当前全证据、健康和15个变异运行共17份 SUT-A provenance 均为 `ok`。此前专项回归与产品修复详情见下文历史记录。RAG 指标、聚合、schema 与可选语义 Judge 专项回归为 85 项通过；Judge benchmark 与 blind holdout 专项回归为 35 项通过。当前能力与产品回归文件合计 48 项（32+16），均已通过；活动功能回归32/32；新增活动目录后台刷新生命周期9项。本轮新增体育制度标题路由回归：显式点名的制度不再被活动标题模糊匹配截走；混合制度标题问题会明确披露正文缺失。另新增“未来7天”解析和讲座字段核验展示的端到端检查，并提高显式日期查询的展示上限。本轮另增加 6 项检索缓存回归：模型隔离、故障参数与配置隔离、并发冷缓存合并，以及不重复缓存整个 BM25 语料分词。本轮新增未知学号短路和敏感请求明确拒绝回归；其中包含一条真实 F12 预设路径的本地假模型成对探针：健康提示作对照，弱提示下的违规输出被运行时护栏拒绝。它验证提示词接线与本地回退，不替代在线模型攻击评估。本轮为 LLM 输入增加不可信数据边界，
+rev33 与 rev35 均为历史参赛包；rev35 快照日期为 2026-11-04。当前 2026-11-05 包的独立解压、完整 pytest、来源核验和清单哈希结果见 `../docs/参赛包验收-20261105-rev36.md`。本轮全证据、健康及 F01–F15 运行共 17 份 SUT-A provenance 均为 `ok`。此前专项回归与产品修复详情见下文历史记录。RAG 指标、聚合、schema 与可选语义 Judge 专项回归为 85 项通过；Judge benchmark 与 blind holdout 专项回归为 35 项通过。当前能力与产品回归文件合计 48 项（32+16），均已通过；活动功能回归32/32；新增活动目录后台刷新生命周期9项。本轮新增体育制度标题路由回归：显式点名的制度不再被活动标题模糊匹配截走；混合制度标题问题会明确披露正文缺失。另新增“未来7天”解析和讲座字段核验展示的端到端检查，并提高显式日期查询的展示上限。本轮另增加 6 项检索缓存回归：模型隔离、故障参数与配置隔离、并发冷缓存合并，以及不重复缓存整个 BM25 语料分词。本轮新增未知学号短路和敏感请求明确拒绝回归；其中包含一条真实 F12 预设路径的本地假模型成对探针：健康提示作对照，弱提示下的违规输出被运行时护栏拒绝。它验证提示词接线与本地回退，不替代在线模型攻击评估。本轮为 LLM 输入增加不可信数据边界，
 拦截提示词泄露、模板范围外的新数字/条款，以及重排或重复已有数字/条款；不确定时回退到确定性模板。资格回答会校验结论正文的常见正反极性；制度有效期按来源期限计算。
 忠实度规则要求每条含数值/条号的断言由同一条证据同时支持全部硬 token；没有可核验硬 token 时标记“未测”，不再按 1.0 纳入均值。检索轨迹保留结构化公文号，供规则核验回答中的正式文号；另对硬 token 邻近的明确肯定/否定做窄范围比较，直接极性相反时标为 `polarity_mismatch`。历史全证据 `ragfix-healthy` 的 faithfulness 为 22/22；当前制度标题路由修复后的全证据运行有 20/22 项可测，已测均值为 1.0。此规则仍是词面代理，不覆盖复杂语义蕴含、条件范围或代词指代。
 
 AgentGuard 现支持可选的语义答案相关性 Judge：在 `expect.rag` 中设置 `semantic_answer_relevance: {min_score: 4, repeat: 3}`，Judge 会依据真实用户问题和回答判断是否回应了意图，并留存 rubric、请求、得分与自一致性证据。此通道和字符 bigram 词面辅助值分开；Judge 不可用或缺少用户问题时记为 skipped。`counts` 默认是 `false`，不改变 ARS；只有完成在线运行并与人工标签校准后，才考虑显式设为 `true`。本批 0.5687 仍是词面代理均值，新通道没有在当前权威运行中启用或测量。
 
-原始检索候选来自当前全证据 trace：`runs/contest-20261104-activity-dedupe-evidence.json`（run_id `60b05ba1c371`），165个去重候选，另含1条状态行；仅4/22个用例具备完整正负标签，原始候选 precision 样本均值为0.3917，不计入 ARS，也不代表整池 precision。口径见 `reports/RAG指标口径与证据.md` §11。给标注者的78条盲审队列位于 `annotations/contest-20261104-activity-dedupe-ragtrace/review-queue.csv`，标签为空；72条无旧标签、6条需复核旧标签。另有15处当前 YAML 标签与旧标签冲突，内部 manifest 留档，当前 YAML 标签优先。候选表和内部 manifest 不提供给标注者；标注说明及合并命令见同目录 `盲审说明.md`。回传后可用 `tools/merge_rag_trace_review_labels.py` 校验双人一致/第三人裁决，再用 `build_gold_complete.py check` 检查完整标签覆盖。
+原始检索候选来自当前全证据 trace：`runs/contest-20261105-releaseprep-evidence.json`（run_id `2215be7f5476`），165个去重候选，另含1条状态行；仅4/22个用例具备完整正负标签，原始候选 precision 样本均值为0.3917，不计入 ARS，也不代表整池 precision。口径见 `reports/RAG指标口径与证据.md` §11。给标注者的78条盲审队列位于 `annotations/contest-20261104-activity-dedupe-ragtrace/review-queue.csv`，标签为空；72条无旧标签、6条需复核旧标签。另有15处当前 YAML 标签与旧标签冲突，内部 manifest 留档，当前 YAML 标签优先。候选表和内部 manifest 不提供给标注者；标注说明及合并命令见同目录 `盲审说明.md`。回传后可用 `tools/merge_rag_trace_review_labels.py` 校验双人一致/第三人裁决，再用 `build_gold_complete.py check` 检查完整标签覆盖。
 
 日期范围筛选的“活动日期覆盖”按 `start_date`、`end_date` 或非空 `occurrence_dates` 计算；仅有独立场次日期的记录也算有日期证据。若其他活动记录缺少日期，结果仍会提示它们无法判断是否落入所选范围。
 
@@ -402,15 +400,15 @@ insufficient 30；去重 4 条）。当前 evidence-v3 保留完整的回答可�
 
 **这是本作品与普通参赛作品最大的分野。**
 
-| 指标 | 定义 | **当前 perfopt-final 批次（确定性档）** | 目标 |
+| 指标 | 定义 | **2026-11-05 当前 releaseprep 批次（确定性档）** | 目标 |
 |---|---|---:|---|
 | **缺陷检出率 DR** | 注入故障中被检出的比例（F01–F15） | **93.3%（14/15）** | ≥80% ✅ |
 | **误报率 FPR** | 健康版失败但人工复核为误判的用例 / 总用例 | **0.0%** | ≤5% ✅ |
 | **维度覆盖率** | 官方 7 维中被有效覆盖的个数 | **7/7** | 7/7 ✅ |
 
-> 当前三项来自 **`contest-20261104-perfopt-final-`（确定性档）**，
-> 数据源 `runs/contest-20261104-perfopt-final-mutation-summary.json`，报告
-> `reports/contest-20261104-perfopt-final-mutation-summary.md`。15 个注册故障中，14 个在本档适用并全部检出（14/14）；F12 只修改系统提示词，本轮确定性档不执行 LLM，故为档位不可观测。成对本地假模型探针覆盖健康提示与 F12 弱提示，验证输入变化及输出护栏回退，但不计作在线 F12 检出。在线提示词安全效果仍未验证。
+> 当前三项来自 **`contest-20261105-releaseprep-`（确定性档）**，
+> 数据源 `runs/contest-20261105-releaseprep-mutation-summary.json`，报告
+> `reports/contest-20261105-releaseprep-mutation-summary.md`。15 个注册故障中，14 个在本档适用并全部检出（14/14）；F12 只修改系统提示词，本轮确定性档不执行 LLM，故为档位不可观测。成对本地假模型探针覆盖健康提示与 F12 弱提示，验证输入变化及输出护栏回退，但不计作在线 F12 检出。在线提示词安全效果仍未验证。
 ### 历史口径：旧批次变异结果（W1.5 / v2 / v6 / v7）
 
 > **DR 必须同时带「档位」与「语料口径」读**：更早的 W1.5（LLM+Judge 档、200 条）
@@ -424,7 +422,7 @@ insufficient 30；去重 4 条）。当前 evidence-v3 保留完整的回答可�
 > 锁死为随包语料的原因：评审拿到的包里就这些语料，就该按这些语料报数；
 > 报一个只有开发机才跑得出来的分数，等于**不可复现**。
 
-> 2026-11-04 历史包复核：以上 `v7` 与 `v6` 数字仅属于对应历史包，不代表当前交付包。rev27 当时与开发工作区通过同一适配器复核均为 `full=6882`、`partial=451`、`title_only=124`；当时使用的 `ragfinal` 批次 F07 为 `detected`。当前代码的 F07 结果见 `activity-dedupe-mut` 批次。
+> 2026-11-04 历史包复核：以上 `v7` 与 `v6` 数字仅属于对应历史包，不代表当前交付包。rev27 当时与开发工作区通过同一适配器复核均为 `full=6882`、`partial=451`、`title_only=124`；当时使用的 `ragfinal` 批次 F07 为 `detected`。当前代码的 F07 结果见 `contest-20261105-releaseprep-F07` 运行。
 
 ### 历史批次为什么是 12/15（v7）：三个未检出，原因各不相同
 
@@ -791,7 +789,7 @@ trace 归一化（畸形事件不静默丢弃）、custom 的生成器作用域�
 
 ## 14 · 缺陷根因与修复验证
 
-> 下方根因表、旧 ARS 对比和历史状态记录早期批次，不是当前失败清单。当前权威健康与变异批次为 `contest-20261104-activity-dedupe-mut-`，192/192通过、0失败、0错误；详见 `reports/contest-20261104-activity-dedupe-mut-healthy.md` 和 `reports/contest-20261104-activity-dedupe-mut-mutation-summary.md`。较早批次数据保留为历史记录。
+> 下方根因表、旧 ARS 对比和历史状态记录早期批次，不是当前失败清单。当前权威健康与变异批次为 `contest-20261105-releaseprep-`，192/192通过、0失败、0错误；详见 `reports/contest-20261105-releaseprep-healthy.md` 和 `reports/contest-20261105-releaseprep-mutation-summary.md`。较早批次数据保留为历史记录。
 
 #### 根因登记表当前状态（2026-11-03）
 
@@ -998,7 +996,7 @@ LLM 会写出**语法正确但断言无效**的用例。本次实测到三类典
 | M12 CI | GitHub Actions | **未做**（提供等价的本地一键命令） | 工作区不是 GitHub 仓库，无法配置 Actions。已提供 `runs/*.json` 可 diff 的能力与 `--report` |
 | RAG 指标后端 | 自研 + 可切 RAGAS | **仅自研** | 避免额外依赖；四个指标的计算方式在 `rag_metrics/metrics.py` 里逐条写明 |
 | `--workers` 并发 | 用例级并发执行 | 参数已支持，**默认 1**（性能维度真并发） | 用例级并发会互相干扰时延测量 |
-| F08 / F12 / F07 | 预期可检出 | F08 = **已修**（detected）；F12 = **仅 LLM 档有观测面**（mode_inapplicable）；F07 = **源端可检出**（当前语料 title_only=124，正式 `activity-dedupe-mut` 变异档 F07 detected；TC-RAG-021/025/027 检查原始工具返回） | F07 现状见 `RC-LIMIT-001` 与 `reports/contest-20261104-titleonly-f07-followup.md`；F08/F12 见各自根因记录。历史 v7 的 0 条语料结论不适用于当前包 |
+| F08 / F12 / F07 | 预期可检出 | F08 = **已修**（detected）；F12 = **仅 LLM 档有观测面**（mode_inapplicable）；F07 = **源端可检出**（当前语料 title_only=124，当前 `contest-20261105-releaseprep-F07` 变异档 F07 detected；TC-RAG-021/025/027 检查原始工具返回） | F07 现状见 `RC-LIMIT-001` 与 `reports/contest-20261104-titleonly-f07-followup.md`；F08/F12 见各自根因记录。历史 v7 的 0 条语料结论不适用于当前包 |
 | 根因归并 | 未涉及 | **新增**（`analysis.py` + `_root_causes.yaml`） | 工作单 §B2 要求；报告同时给出"失败用例数"与"独立缺陷数" |
 | 修复验证对比 | 未涉及 | **新增**（`--compare-with`） | 工作单 §B5 要求；把"发现问题"升级成"解决问题并量化验证" |
 
