@@ -1,12 +1,12 @@
 {
  "provenance_schema_version": 2,
- "generated_at": "2026-11-04T22:32:02",
- "repo_root_name": "项目",
+ "generated_at": "2026-11-05T04:07:49",
+ "repo_root_name": "传智杯",
  "suite": "unipolicy",
- "git_commit": "unavailable",
- "git_dirty": null,
- "git_status_sha256": "unavailable",
- "agentguard_source_sha256": "f40416b0f4a0d99fd33d1d9d43a851cb0852e0d955644de7ca3663405b53ab42",
+ "git_commit": "bf7ad8bab6aaf58d1ee9259041807c5724cb0666",
+ "git_dirty": true,
+ "git_status_sha256": "9e1c6ed85b2ff9b0233f8566a97bfd43f28fea075eb3aaf56f36862041910cf1",
+ "agentguard_source_sha256": "058ed12c162f8e715ffce71a98c2f413b75aa375ece4af988c3fbf2030c5d33e",
  "agentguard_source_files": 47,
  "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
  "sut_source_files": 14,
@@ -96,7 +96,7 @@
    "note": "全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。"
   },
   "generated_by": "tools/make_sutb_artifacts.py",
-  "generated_at": "2026-11-04T22:32:02",
+  "generated_at": "2026-11-05T04:07:49",
   "claim": "SUT 差异由 adapters / events 层隔离；核心引擎无针对 SUT-B 的硬编码分支。"
  }
 }

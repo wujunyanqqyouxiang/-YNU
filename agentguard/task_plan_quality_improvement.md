@@ -181,3 +181,9 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Verify current evidence, healthy run, and F01–F15 provenance: 17/17 `ok`; 27 fields compared and 12 environment/interval fields skipped by policy.
 - [x] Regenerate the authority table from the matching healthy/noJudge/mutation batch. DR 14/15 (93.3% registered; F12 mode-inapplicable), applicable DR 14/14 (100%), FPR 0%, dimension coverage 7/7. This is deterministic fault-detection evidence, not online-model security evidence.
 - [ ] Keep online semantic Judge and independent human RAG labels as explicit limits; neither is supplied by this batch.
+
+## Rev36 package candidate review and SUT-B freshness repair — 2026-11-05
+
+- [x] Independent full validation of the first package candidate found two failures: both were the SUT-B canonical freshness gates, because `runs/sutb-run.json` still carried an older AgentGuard source digest. The candidate is rejected and will not be published as the release package.
+- [x] Re-run the canonical SUT-B suite against the current source: 8/8 cases passed, 23/23 assertions have evidence, 0 hard-coded SUT-specific branches; regenerated `sutb-run.json`, `sutb-report.md`, and `sutb-provenance.json`; dedicated canonical tests passed and provenance verified `ok`.
+- [ ] Rebuild as rev37 and run independent full verification from an ASCII path on C: to avoid intermittent F: device disconnects observed during a separate source-tree pytest run. Publish only the verified candidate.
