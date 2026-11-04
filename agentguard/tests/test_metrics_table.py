@@ -146,6 +146,11 @@ def test_unmeasured_mutation_is_rendered_as_unmeasured(tmp_path):
     assert "未测" in txt, "未跑变异时必须出现「未测」字样"
     assert "0.0%（0/0）" not in txt, "不能把「没测」渲染成「0.0%（0/0）」"
     assert "**0/7**" not in txt, "不能把「没测覆盖率」渲染成「0/7」"
+    assert "—（本轮未运行变异；未生成变异报告）" in txt
+    assert "本轮未执行变异，因此没有未检出故障明细" in txt
+    for label in ("缺陷检出率 DR", "误报率 FPR", "维度覆盖率"):
+        row = next(line for line in txt.splitlines() if f"| {label} |" in line)
+        assert "`reports/mutation-summary.md`" not in row
 
 
 def test_measured_mutation_still_shows_numbers(tmp_path):

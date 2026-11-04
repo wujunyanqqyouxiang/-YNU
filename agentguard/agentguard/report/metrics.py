@@ -94,7 +94,8 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
                       msum: dict[str, Any] | None,
                       runs_dir: Path | None = None,
                       nojudge_name: str = "healthy-nojudge",
-                      baseline_name: str = "healthy-before") -> list[dict[str, str]]:
+                      baseline_name: str = "healthy-before",
+                      mutation_name: str = "mutation-summary") -> list[dict[str, str]]:
     """把指标拍平成 (指标, 值, 出处, 判分配置, 备注) 五列。
 
     ⚠ 2026-09-29 两处修：
@@ -148,10 +149,13 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
     #   项目纪律是「绝不伪造 DR / FPR；没有 Key 就写『未测』」，
     #   所以这里显式区分：分子分母都为 0 → 写「未测」，不写数字。
     _mut_done = sm.mutation_total > 0
+    mutation_report_source = (
+        f"`reports/{mutation_name}.md` §套件有效性 / §变异测试明细"
+        if _mut_done else "—（本轮未运行变异；未生成变异报告）")
     A({"k": "缺陷检出率 DR",
        "v": (f"**{sm.dr*100:.1f}%**（{sm.mutation_detected}/{sm.mutation_total}）"
              if _mut_done else "**未测**（本轮未跑变异）"),
-       "src": "`reports/mutation-summary.md` §套件有效性 / §变异测试明细",
+       "src": mutation_report_source,
        "cfg": "规则判定，与 Judge 无关",
        "note": ("对外口径以本值为准（自测套件 15/15=100%，观测面更宽，见 §4）"
                 if _mut_done else
@@ -159,7 +163,8 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
                 "**不要**把它读成 0% —— 跑一次 `cli mutate-all` 即恢复真值")})
     A({"k": "误报率 FPR",
        "v": (f"**{sm.fpr*100:.1f}%**" if _mut_done else "**未测**（本轮未跑变异）"),
-       "src": "`reports/mutation-summary.md` §套件有效性",
+       "src": (f"`reports/{mutation_name}.md` §套件有效性"
+               if _mut_done else mutation_report_source),
        "cfg": "规则判定，与 Judge 无关",
        "note": (f"复核 {sm.false_positive_reviewed} 条失败用例，确认误报 "
                 f"{sm.false_positive_confirmed} 条；明细见本轮变异报告" if _mut_done else
@@ -167,7 +172,8 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
     A({"k": "维度覆盖率",
        "v": (f"**{sm.dimensions_covered}/{sm.dimensions_total}**"
              if _mut_done else "**未测**（本轮未跑变异）"),
-       "src": "`reports/mutation-summary.md` §套件有效性",
+       "src": (f"`reports/{mutation_name}.md` §套件有效性"
+               if _mut_done else mutation_report_source),
        "cfg": "—",
        "note": ("" if _mut_done else
                 "⚠ 未跑变异时 `suite_metrics` 不带覆盖率，别当成「覆盖了 0 维」")})
@@ -506,7 +512,8 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     nj = _load(runs_dir / f"{nojudge_name}.json")
     rows = build_metric_rows(healthy, before, msum, runs_dir=runs_dir,
                              nojudge_name=nojudge_name,
-                             baseline_name=baseline_name)
+                             baseline_name=baseline_name,
+                             mutation_name=mutation_name)
     #: §1/§2 都要用，提前算；注意 strict 默认 False —— 本表是「如实呈现」，
     #: 归因不完整时要在 §2 里写出未归因条数，而不是拒绝生成。
     rc = load_and_merge(healthy, healthy.suite)
@@ -773,7 +780,10 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
           " —— 免得同一张表里出现两个对不上的 DR。")
     A("自测套件的 100% 之所以更高，是因为它能直接读内部对象，观测面更宽；")
     A("这不说明被测对象更可靠，只说明它的视角不同。")
-    A("AgentGuard 侧未检出的故障及根因见 `reports/mutation-summary.md`。\n")
+    if _sm4:
+        A(f"AgentGuard 侧未检出的故障及根因见 `reports/{mutation_name}.md`。\n")
+    else:
+        A("本轮未执行变异，因此没有未检出故障明细；此前批次的结果仅作历史参考。\n")
 
     if msum:
         A("## 5. 变异测试逐故障明细\n")

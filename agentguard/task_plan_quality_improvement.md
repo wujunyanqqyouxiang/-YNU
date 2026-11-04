@@ -160,3 +160,9 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Confirm provenance records the new activity catalog hash `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46` before, after, and in the read-only snapshot; runtime data status `ok`, inputs stable, no unexpected changes. The mocked campus database is an expected mutable file.
 - [ ] This is a no-Judge, no-mutation baseline; it does not refresh mutation detection or online semantic Judge evidence. The run records `answer_relevance=0.5687` as a lexical proxy and a raw candidate-pool precision diagnostic of `0.3917`; RAG label coverage/ranking still needs work. `git_dirty=true` also records the workspace's pre-existing untracked material.
 - [ ] Refresh the independent semantic and mutation evidence, improve measurable retrieval precision with reviewed labels, and only then regenerate the release package. rev35 remains the 2026-11-04 snapshot.
+
+## Unmeasured mutation metric source fix — 2026-11-05
+
+- [x] Fix the authority table so unmeasured DR/FPR/coverage rows state that no mutation report was generated instead of linking to a nonexistent current-batch report.
+- [x] Add regression assertions for those three exact rows; `tests/test_metrics_table.py`: 13 passed.
+- [ ] Regenerate the current evidence run after this source change before packaging; the previously published run remains a snapshot of commit `76fea1e` and does not fingerprint this reporting fix.
