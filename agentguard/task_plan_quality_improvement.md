@@ -159,7 +159,7 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Save the reproducible run at `runs/catalog-20261105-nojudge.json` and its Markdown/HTML reports. Run ID `e09ff89a5a61`, commit `80cb5cb85bd17e7c35e0538b1793e295ee5873f4`.
 - [x] Confirm provenance records the new activity catalog hash `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46` before, after, and in the read-only snapshot; runtime data status `ok`, inputs stable, no unexpected changes. The mocked campus database is an expected mutable file.
 - [ ] This is a no-Judge, no-mutation baseline; it does not refresh mutation detection or online semantic Judge evidence. The run records `answer_relevance=0.5687` as a lexical proxy and a raw candidate-pool precision diagnostic of `0.3917`; RAG label coverage/ranking still needs work. `git_dirty=true` also records the workspace's pre-existing untracked material.
-- [ ] Refresh the independent semantic and mutation evidence, improve measurable retrieval precision with reviewed labels, and only then regenerate the release package. rev35 remains the 2026-11-04 snapshot.
+- [ ] Refresh independent semantic evidence, improve measurable retrieval precision with reviewed labels, and only then regenerate the release package. rev35 remains the 2026-11-04 snapshot.
 
 ## Unmeasured mutation metric source fix — 2026-11-05
 
@@ -171,5 +171,13 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 
 - [x] Run the complete `campus_assistant` suite with `--no-judge --evidence all`: 192/192 passed, 0 failures/errors; deterministic ARS 100.0 (A) across six dimensions. Run ID `2215be7f5476`, output `runs/contest-20261105-releaseprep-evidence.json`.
 - [x] Verify provenance against current source: 27 items matched, 12 environment/interval fields skipped by policy, corpus 1,440 files / 7,457 chunks, no unexpected runtime data changes; only the expected mock `data/campus.db` changed. Run fingerprint commit is `d61c14acc604d52c6c01bb9d62eaa76baf769054`.
-- [x] Regenerate `reports/权威指标表.md` from this batch. DR/FPR/mutation coverage and online Judge remain explicitly unmeasured; RAG raw candidate precision remains a low-coverage diagnostic and is excluded from ARS.
-- [ ] This deterministic run does not establish semantic answer quality, and the 100.0 score must always be reported with its no-Judge/LLM-off mode. Independent semantic Judge evaluation, mutation evidence, human-reviewed RAG labels, and knowledge-source coverage review are still required before final claims/package sign-off.
+- [x] Regenerate `reports/权威指标表.md` from this batch. Online Judge remains explicitly unmeasured; RAG raw candidate precision remains a low-coverage diagnostic and is excluded from ARS.
+- [x] Run the paired current-catalog deterministic mutation batch: 14/15 registered faults detected (F12 is inapplicable with the LLM off), 14/14 applicable faults detected, FPR 0%, coverage 7/7; all 17 evidence/healthy/fault run provenance records verify `ok`.
+- [ ] The deterministic results do not establish semantic answer quality, and the 100.0 score must always be reported with its no-Judge/LLM-off mode. Independent semantic Judge evaluation, human-reviewed RAG labels, and knowledge-source coverage review remain required before final claims/package sign-off.
+
+## Current-catalog mutation evidence — 2026-11-05
+
+- [x] Run `mutate-all` against the 2026-11-05 activity catalog and current source with Judge disabled, using the unique `contest-20261105-releaseprep-` prefix. F01–F15 raw runs and the mutation summary are retained.
+- [x] Verify current evidence, healthy run, and F01–F15 provenance: 17/17 `ok`; 27 fields compared and 12 environment/interval fields skipped by policy.
+- [x] Regenerate the authority table from the matching healthy/noJudge/mutation batch. DR 14/15 (93.3% registered; F12 mode-inapplicable), applicable DR 14/14 (100%), FPR 0%, dimension coverage 7/7. This is deterministic fault-detection evidence, not online-model security evidence.
+- [ ] Keep online semantic Judge and independent human RAG labels as explicit limits; neither is supplied by this batch.
