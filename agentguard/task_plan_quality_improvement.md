@@ -35,7 +35,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 
 ## Current status — 2026-11-05
 
-**In progress.** Current published artifact is rev39. Independent acceptance verified 2,218 payload files and hashes, 656 tests (655 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. Archive SHA-256: `8fbc5183e873cf4f88d0092ddac7815230b9946895f03ecdf5a805ead460a656`; see `docs/参赛包验收-20261105-rev39.md`. Earlier sections are chronological release snapshots. Remaining quality evidence includes independent human RAG labels, a valid online semantic Judge run, private knowledge/WeChat coverage review, and visual DOCX inspection.
+**In progress.** Current published artifact is rev41. Independent acceptance verified 2,218 payload files and hashes, 656 tests (655 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. Archive SHA-256: `abbda74a7d4fa535f359d0bf36a626a2022a38415bf239f681bcb322b8ea0c3e`; see `docs/参赛包验收-20261105-rev41.md`. Earlier sections are chronological release snapshots. Remaining quality evidence includes independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review. DOCX visual layout review is complete and recorded in the rev41 acceptance report.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -205,3 +205,10 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Regenerate the blinded review queue and internal manifest from that CSV. The 78 public rows remain blank (72 never labeled, 6 legacy-only labels to recheck); 15 disagreements remain governed by current YAML. The public fields match the prior queue exactly, while the internal manifest now binds to the current run. This is a provenance refresh, not a human labeling result.
 - [x] Update documentation and the package builder to include the current candidate CSV, public queue, and guide; keep `review-queue-internal.json` excluded from the contestant package.
 - [x] Build rev39 and independently verify the archive, stage, extraction, full pytest, and all 17 provenance records; update release pointers. Acceptance: 656 tests, 655 passed, 1 conditional skip, 0 failures/errors; archive SHA-256 `8fbc5183e873cf4f88d0092ddac7815230b9946895f03ecdf5a805ead460a656`. See `docs/参赛包验收-20261105-rev39.md`.
+
+### DOCX visual layout review and rev41 release — 2026-11-05
+
+- [x] Remove the duplicate outdated evidence list from the generated DOCX; keep the current report, trace, and blind-review queue pointers together on page one.
+- [x] Export the packaged DOCX read-only through WPS Office 12.1 to PDF; visually inspect all three A4 pages and confirm no blank final page, stranded heading, or stale 2026-11-04 review-queue path.
+- [x] Rebuild rev41 and independently verify ZIP, staging tree, extracted tree, manifest, full pytest, and all 17 current-batch provenance records. Acceptance: 2,218 payload files; 656 tests, 655 passed, 1 conditional skip, 0 failures/errors; provenance 17/17; archive SHA-256 `abbda74a7d4fa535f359d0bf36a626a2022a38415bf239f681bcb322b8ea0c3e`. See `docs/参赛包验收-20261105-rev41.md`.
+- [ ] Continue closing independent human RAG labels, valid online semantic Judge coverage, private knowledge and WeChat coverage, and other competition-quality evidence gaps.

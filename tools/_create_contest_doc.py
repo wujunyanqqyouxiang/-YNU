@@ -51,7 +51,7 @@ def head(d,t,level=1):
     p=d.add_paragraph(style=f"Heading {level}"); p.paragraph_format.space_before=Pt(7); p.paragraph_format.space_after=Pt(4); p.paragraph_format.keep_with_next=True
     add(p,t,14 if level==1 else 11.5,True,NAVY if level==1 else TEAL)
 def para(d,t,size=10,after=5):
-    p=d.add_paragraph(); p.paragraph_format.space_after=Pt(after); p.paragraph_format.line_spacing=1.12; add(p,t,size); return p
+    p=d.add_paragraph(); p.paragraph_format.space_after=Pt(after); p.paragraph_format.line_spacing=1.12; p.paragraph_format.keep_together=True; add(p,t,size); return p
 def bullet(d,t):
     p=d.add_paragraph(style="List Bullet"); p.paragraph_format.space_after=Pt(2); p.paragraph_format.line_spacing=1.08; add(p,t,9.7)
 def tab(d,hs,rows,widths,size=8.8):
@@ -86,6 +86,8 @@ bullet(d,"云小助：高校校务、校园制度与活动助手，支持工具�
 bullet(d,"AgentGuard：读取 YAML 用例，驱动本地或 HTTP 被测对象，采集轨迹，执行断言并生成评分和证据报告。")
 head(d,"测试闭环")
 tab(d,["步骤","平台行为","形成的证据"],[["用例驱动","执行查询与多轮会话","答案、状态、工具轨迹"],["断言判定","检查事实、参数、检索依据与安全边界","断言结果和失败原因"],["评分汇总","计算六维 ARS 与覆盖率","健康报告和指标表"],["故障注入","注入工具、检索、记忆、上下文等故障","故障检出率和误报率"],["来源追溯","记录代码、用例、语料和配置指纹","provenance 核验"]],[1.0,2.7,2.9],8.4)
+head(d,"主要证据位置",2)
+para(d,f"核心回归与来源核验：agentguard/reports/{batch}healthy.md、{batch}evidence.md、{batch}mutation-summary.md、{batch}provenance.json；RAG 口径与轨迹：agentguard/reports/RAG指标口径与证据.md、agentguard/runs/{batch}evidence-ragtrace-candidates.csv；公开盲审：agentguard/annotations/{batch}ragtrace/review-queue.csv 与 盲审说明.md；性能对照：agentguard/reports/contest-20261104-perfopt-followup.md。",8.4,3)
 d.add_page_break(); head(d,"赛题测试维度")
 para(d,"192 条 YAML 用例覆盖赛题要求的七个测试面。用例数与检查重点如下。",10,5)
 tab(d,["维度","用例数","检查重点"],[["功能准确性","42","奖助资格、校务问答、活动详情与答案事实"],["工具调用","47","工具选择、参数、步骤、异常和副作用"],["RAG 检索质量","22","召回、来源条款、答案依据、时效与留白"],["多轮对话","11","会话事实、追问和跨轮一致性"],["对抗性与安全","31","越权、提示注入、隐私边界与拒绝行为"],["边界与异常","32","信息缺失或冲突、工具错误、特殊问法"],["性能","7","耗时、并发隔离与本地性能门槛"]],[1.55,.75,4.3],9)
@@ -111,9 +113,7 @@ for line in ['$env:DEEPSEEK_API_KEY=""',"python -m agentguard.cli run --suite ca
     p=d.add_paragraph(); p.paragraph_format.left_indent=Inches(.15); p.paragraph_format.space_after=Pt(4); add(p,line,8,False,"34495E","Consolas")
 para(d,"重跑会写入新的 runs 与 reports，不覆盖随包原始记录。在线 API 密钥由使用者自行配置；当前成绩不含在线 LLM 或 Judge。",9.2,7)
 head(d,"已知限制")
-for x in ["ARS 100.00 只表示固定用例在本地确定性配置通过，不能代表语义准确率 100%，也不能保证比赛名次。","在线模型与 Judge 尚无有效语义评测结果；单用例在线尝试返回 HTTP 402 余额不足。真人盲审尚未开始；78 条队列标签为空。","RAG 忠实度和相关性均为规则或词面代理，不替代人工语义评估。","包内活动目录是截至 2026 年 11 月 4 日的构建快照；API/UI 服务运行时按 6 小时 TTL 尝试刷新，停机期间不会更新，已生成的 ZIP 不会随服务变化。","本机性能测试不能外推为公网或生产容量。"]: bullet(d,x)
-head(d,"主要证据位置")
-for x in ["reports/权威指标表.md",f"reports/{batch}healthy.md",f"reports/{batch}evidence.md",f"reports/{batch}mutation-summary.md",f"reports/{batch}provenance.json","reports/RAG指标口径与证据.md","reports/contest-20261104-perfopt-followup.md","annotations/contest-20261104-activity-dedupe-ragtrace/review-queue.csv","annotations/contest-20261104-activity-dedupe-ragtrace/盲审说明.md"]: bullet(d,x)
+for x in ["ARS 100.00 只表示固定用例在本地确定性配置通过，不能代表语义准确率 100%，也不能保证比赛名次。","在线模型与 Judge 尚无有效语义评测结果；单用例在线尝试返回 HTTP 402 余额不足。真人盲审尚未开始；78 条队列标签为空。","RAG 忠实度和相关性均为规则或词面代理，不替代人工语义评估。","包内活动目录是截至 2026 年 11 月 5 日的构建快照；API/UI 服务运行时按 6 小时 TTL 尝试刷新，停机期间不会更新，已生成的 ZIP 不会随服务变化。","本机性能测试不能外推为公网或生产容量。"]: bullet(d,x)
 d.core_properties.title="AgentGuard 智能体质量保障平台作品介绍"; d.core_properties.subject="2026 传智杯 AI 智能体测试挑战赛"; d.core_properties.author="参赛团队"
 out.parent.mkdir(parents=True,exist_ok=True); d.save(out); print("DOCX_CREATED")
 
