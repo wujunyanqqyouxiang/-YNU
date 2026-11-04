@@ -1,0 +1,120 @@
+# Task Plan: Contest Agent Quality Improvement
+
+## Goal
+
+Improve the campus assistant and AgentGuard through reproducible defect fixes. Keep deterministic results, online model results, official-source coverage, and human review clearly separated.
+
+## Phases
+
+- [x] Review the current batch and select a high-impact reproducible gap.
+- [x] Repair the multi-hop scholarship eligibility retrieval, evidence selection, and deterministic answer.
+- [x] Update TC-RAG-002 with audited positive/negative evidence and answer assertions.
+- [x] Preserve document numbers in retrieval traces and use that metadata in rule-based faithfulness checks.
+- [x] Run the broader regression suite and inspect prior metrics/provenance; full pytest passed in a stable ASCII path copy.
+- [x] Regenerate the authoritative health + mutation batch and refresh the metrics table after full regression passed.
+- [x] Rebuild and verify the rev23 competition package; confirm extracted-package tests and file hashes.
+- [x] Align stale current-batch regression references with ragfinal/ragfix and SUT-B current snapshots; add a curated fixture allowlist for portable tests (7 targeted checks passed).
+- [x] Build and verify rev25, including the extracted package test gate (641 passed, 2 intentional skips).
+- [x] Refresh the blind RAG queue from the final version full-evidence trace; preserve blank labels and internal-source separation.
+- [ ] Obtain two independent human label sets and a valid online model/Judge semantic evaluation.
+
+## Decisions
+
+- The special answer is emitted only when both the award threshold and hardship-grade evidence are retrieved.
+- The local policy corpus supports “no minimum hardship grade is listed in the retrieved award rule”; it does not justify promising approval for any grade.
+- Rule-based faithfulness verifies hard tokens using one retrieved clause plus its structured document/article numbers. It does not establish semantic entailment.
+- The authoritative run keeps Judge disabled. A separate one-case online attempt returned HTTP 402 insufficient balance and is not a valid semantic result; human review remains unmeasured.
+- Existing unrelated worktree changes are preserved; this task will not stage, commit, or remove them.
+
+## Errors Encountered
+
+- The F drive briefly reported the device as unavailable; a retry confirmed it was mounted.
+- The first rev25 integrity-audit script tried to read an open ZIP after leaving its context; corrected the verifier, then all stage/ZIP/manifest hashes matched.
+- A duplicate retry during the rev23 build created a rev24 archive without the DOCX. The removal attempt was blocked by tool policy; rev25 supersedes both earlier builds, while rev24 remains an unverified local draft.
+- The first full-case run exposed missing source excerpts and document numbers in answer/trace; these were added and the case passed.
+
+## Status
+
+**In progress.** Rev32 is built and independently verified: 651 tests collected, 649 passed, 2 conditional skips, 0 failures; SUT-A provenance is 17/17 and UniPolicy provenance is ok. Human RAG labels, valid online Judge evaluation, UniPolicy runtime-data manifest, and DOCX visual inspection remain open.
+## Superseded validation snapshot — 2026-11-04
+
+The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
+
+## rev29 continuation — 2026-11-04 (historical)
+
+- [x] Fix direct policy-title questions when the named source has title metadata but no body; prevent unrelated similar-policy citations.
+- [x] Add final-answer assertions to TC-RAG-021/027 and deterministic refusal assertions to TC-RAG-005.
+- [x] Run full deterministic health suite (192/192); inject F07 for both title-only cases and confirm detection.
+- [x] Build rev29 with the supplementary run, F07 targeted report, corrected README and test documentation; independently verify the package and run isolated pytest (642 passed, 2 conditional skips).
+- [ ] Obtain two independent human RAG label sets and a valid online model/Judge semantic evaluation; visually inspect DOCX when a renderer is available.
+
+
+## rev28 delivery closure — 2026-11-04
+
+- rev28 SHA-256 `898a655d9395bf959fcef3678b1e58accd5f269526c4dbe2d39e09abb27d8eb3`; 34,646,453 bytes; 2,132 payload hashes. ZIP and staging hashes match.
+- Isolated full pytest: 644 collected, 642 passed, 2 conditional skips, 0 failures/errors. The new title-only regression and F07 source-observability tests both pass.
+- Run `da9b789cc609` provenance is `ok` (27 checks, 12 dynamic skips); report attribution/template check passes.
+- Current package and dev workspace both report 124 title-only source records. Historical v7 zero-record statement remains labeled as historical only.
+- Still open: 78 blank human review labels, valid online semantic Judge results, and DOCX visual rendering. No GitHub push.
+
+
+## rev29 delivery closure — 2026-11-04
+
+- rev29 SHA-256 `f7e7b6259547f9fe53054e8250a24e7c5be00837f7a795f58ce51cd19e43cf0b`; 34,646,594 bytes; 2,132 payload hashes. ZIP and stage match exactly.
+- Isolated pytest: 644 collected, 642 passed, 2 conditional skips, 0 failures, 0 errors. Title-only answer regression and F07 observability test both pass.
+- Supplement run `da9b789cc609`: provenance `ok` (27 comparisons, 12 intentional dynamic skips); report strict attribution/template check passed.
+- Human review labels, valid online Judge evaluation, and visual DOCX rendering remain open. No GitHub push.
+
+
+## Superseded continuation — policy title routing repair — 2026-11-04
+
+- [x] Reproduce and repair explicit sports-policy titles being intercepted by fuzzy activity-title routing; mixed body/title-only answers disclose the missing source body.
+- [x] Add `test_explicit_policy_titles_outweigh_activity_title_collision`; current capability regressions are 32/32.
+- [x] Historical pre-rev32 run: 645 collected, 643 passed, 2 conditional skips; superseded by the rev32 independent result below.
+- [x] Historical pre-final2 full-evidence batch; superseded by final2 run 36f0f8893daa and the rev32 verification below.
+- [x] Run current-source F01–F15 mutations: 14/15 detected, 14/14 applicable detected, FPR 0%, 7/7 dimensions; F12 not applicable to deterministic mode. All 17 run provenances are `ok`.
+- [x] Refreshed the candidate trace and blind queue again for final2; 78 labels remain blank.
+- [x] Align root README, AgentGuard README, current contest guide, RAG evidence report, blind-review guide, and package builder with current run IDs and measured RAG coverage (18/22 recall, 18/22 precision, 20/22 faithfulness, 0.5687 character-bigram proxy).
+- [x] Packaging, archive/staging hashes, isolated full tests, and provenance checks were completed in rev32; see the closure below.
+- [ ] Obtain two independent human RAG label sets and a valid online model/Judge semantic evaluation; visually inspect DOCX when a renderer is available.
+
+Current deterministic and proxy metrics do not establish open-domain semantic accuracy or competition placement. The online smoke request received HTTP 402 and was discarded; no accepted result uses an online model or Judge.
+## Rev32 delivery closure — 2026-11-04
+
+- [x] Rebuilt and independently extracted rev32; SHA-256 09c5f8a96b81429bb5670c9a44e8098e4cad938d7b1dff3e33b6e27951f34444, 42,244,585 bytes.
+- [x] Verified 2,161 manifest-covered payload files against the staging directory, ZIP, and independent extraction; 0 missing, extra, or mismatched files. No database, real .env, or internal blind-review manifest is present.
+- [x] Rebuilt the synthetic test database only in the isolated extraction and ran full pytest: 651 collected, 649 passed, 2 conditional skips, 0 failures/errors. The 14 UniPolicy canonical checks pass.
+- [x] Verified current SUT-A provenance 17/17 and UniPolicy sutb-run provenance ok. UniPolicy runtime-data manifest remains unavailable and is explicitly disclosed.
+- [x] Added dist/AgentGuard-参赛包-20261104-rev32-验收.md with hashes, test results, source evidence and remaining limits.
+- [ ] Obtain independent human RAG labels, a valid online semantic Judge evaluation, UniPolicy runtime-data manifest, and visual DOCX review.
+
+rev32 is locally validated. This does not establish open-domain semantic accuracy or competition placement.
+
+## Rev33 continuation — UniPolicy runtime-data provenance
+
+- [x] Implement a privacy-safe runtime-data manifest for UniPolicy configuration, effective config fingerprint, active version-clue file, and active index cache.
+- [x] Add regression gates for manifest path/hash safety and fresh SUT-B runtime provenance; update canonical SUT-B report generation.
+- [x] Regenerate SUT-B evidence and verify provenance; refresh affected SUT-A health and F01–F15 runs because adapter source changes affect source-tree fingerprints.
+- [x] Build a new immutable rev33 package and independently verify its manifest, extracted test suite, provenance, and disclosure boundaries; preserve rev32 as history.
+- [x] Record unresolved external semantic review, human RAG labels, target-agent private knowledge coverage, and DOCX visual review.
+
+## Rev33 delivery closure — 2026-11-04
+
+- [x] Independent package regression: 653 collected, 651 passed, 2 conditional skips, 0 failures/errors.
+- [x] Archive SHA-256 `5b39b4700921338dadf460fea54b1a9d4fc470ecde0cd3bf8b6dc575ada07726`; 2,162 packaged files; 2,161 payload hashes match the staging directory, ZIP, and fresh extraction.
+- [x] SUT-A and SUT-B provenance: 18/18 `ok`; SUT-B runtime manifest covers five read-only inputs and records no unexpected changes.
+- [x] Secret and package-boundary scans pass; no database, private blind-review manifest, private labels, or credentials in the ZIP.
+- [x] Added `dist/AgentGuard-参赛包-20261104-rev33-验收.md` with test counts, evidence, package hash, and remaining limits.
+- [ ] Obtain two independent human RAG label sets and a valid online semantic Judge evaluation; complete private knowledge/WeChat coverage review; visually inspect the DOCX when a renderer can run.
+
+Status: rev33 is locally validated and packaged. The workspace contains pre-existing uncommitted changes; preserve them.
+
+## Post-rev33 continuation — activity source deduplication — 2026-11-04
+
+- [x] Fix duplicate activity/index rows without collapsing distinct same-title sessions; preserve merged source provenance and discovery URLs.
+- [x] Back up the 2,184-row catalog before the new official sync; sync to 2,176 rows with 0 warnings, 0 duplicate IDs/source IDs, and 0 missing item-reference/discovery URLs.
+- [x] Add activity merge regressions; `test_current_features.py` 35/35 passed; full current AgentGuard suite 655 collected, 654 passed, 1 conditional skip, 0 failures.
+- [x] Verify three live deterministic catalog queries with the LLM disabled.
+- [x] Refresh SUT-A health/mutation run provenance for the updated source tree and data snapshot; rebuild and independently validate rev35 before calling it the current packaged result.
+
+The rev33 ZIP remains a validated historical snapshot, but it does not contain this latest activity sync or merge fix. rev35 is the current locally packaged result; its independent test, hash, provenance, and boundary evidence is in `../dist/AgentGuard-参赛包-20261104-rev35-验收.md`. Human RAG labels, a calibrated online semantic Judge, full target-private knowledge coverage, and DOCX visual inspection remain open competition-quality limitations.

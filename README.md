@@ -10,7 +10,7 @@
 ## 当前验证批次（2026-11-04）
 
 - [当前参赛说明](agentguard/赛题参赛说明-当前批次.md)
-- 公开参赛包 rev34（独立验收中）：`dist/AI智能体测试挑战赛-云小助与AgentGuard-20261104-rev34.zip`；验收记录将在隔离测试完成后补齐。rev33为历史版本，不含本轮活动目录修复。
+- 参赛包 rev35 已完成独立验收；ZIP 在本地 `dist/` 生成（该目录不提交），验收数据、哈希、测试范围与限制见[rev35 验收记录](dist/AgentGuard-参赛包-20261104-rev35-验收.md)。rev33为历史版本，不含本轮活动目录修复。
 - [体育制度标题误路由修复](agentguard/reports/contest-20261104-policy-title-route-fix.md)：显式制度标题优先于活动标题模糊匹配；混合正文可用度会披露 title-only 缺口。
 - [最新 192 条健康回归](agentguard/reports/contest-20261104-activity-dedupe-mut-healthy.md)：192/192 通过、ARS 100.0，run_id `4e1cbbfbf9ba`。
 - [权威指标表](agentguard/reports/权威指标表.md)：当前确定性档 ARS 100.00；Judge 未启用。
@@ -30,7 +30,7 @@
 - [第二个被测智能体报告](agentguard/runs/sutb-report.md)
 - [Judge 盲评表（116 条；待真人标注）](agentguard/annotations/contest-20261103-freshness2-blind-evidence-v3/labels.csv)
 
-当前全证据 RAG 报告记录 context recall 18/22、context precision 18/22、faithfulness 20/22，answer relevance 0.5687（字符 bigram 词面代理）。盲审队列来自 run_id `60b05ba1c371`，共78条：72条无旧标签、6条需复核旧标签；人工标签仍为空。另有15处当前 YAML 标签与旧标签冲突，评测采用当前 YAML 标签，冲突只留在内部 manifest，不混入盲审队列。最新活动目录快照为2,176条，SHA-256 `548688b10fdec0372048fa674786f6974b951748f20a2ed19000f0057cd53f74`；当前评分与变异结果的17份 provenance 全部为 `ok`。源码全套回归为655项收集、654通过、1项环境条件跳过、0失败；rev33隔离包旧统计为653项收集、651通过、2项跳过。曾尝试的在线 Judge 冒烟返回 HTTP 402 余额不足，没有有效在线语义评测结果，也未计入权威分数。活动缺日期记录仍会提示无法判断。确定性档分数、规则代理和本机性能数据不能外推为在线 LLM 的语义准确率、生产容量或比赛名次保证；已知覆盖边界见参赛说明与各专项报告。
+当前全证据 RAG 报告记录 context recall 18/22、context precision 18/22、faithfulness 20/22，answer relevance 0.5687（字符 bigram 词面代理）。盲审队列来自 run_id `60b05ba1c371`，共78条：72条无旧标签、6条需复核旧标签；人工标签仍为空。另有15处当前 YAML 标签与旧标签冲突，评测采用当前 YAML 标签，冲突只留在内部 manifest，不混入盲审队列。最新活动目录快照为2,176条，SHA-256 `548688b10fdec0372048fa674786f6974b951748f20a2ed19000f0057cd53f74`；当前评分与变异结果的17份 provenance 全部为 `ok`。源码全套回归为655项收集、654通过、1项环境条件跳过、0失败；rev35独立解压回归为655项收集、653通过、2项条件跳过、0失败，细节见验收记录。曾尝试的在线 Judge 冒烟返回 HTTP 402 余额不足，没有有效在线语义评测结果，也未计入权威分数。活动缺日期记录仍会提示无法判断。确定性档分数、规则代理和本机性能数据不能外推为在线 LLM 的语义准确率、生产容量或比赛名次保证；已知覆盖边界见参赛说明与各专项报告。
 
 
 ## 配置与数据

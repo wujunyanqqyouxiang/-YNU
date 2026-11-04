@@ -31,4 +31,4 @@
 
 11 月 5 日讲座的时间、地点等可见字段来自[云南大学官网首页](https://www.ynu.edu.cn/index.htm)公开活动卡；学校首页当前索引列出 Lipid Droplet 讲座与东陆讲坛第九期的 11 月 5 日安排。咖啡节的目录记录保留其[微信公众号原文链接](https://mp.weixin.qq.com/s/8gsK8-5o5QtRZs08YPknTA)。微信公众号正文未读取，报名状态仍未知；首页或索引条目不等于公众号全文或目标助手私有知识库的完整覆盖。
 
-AgentGuard rev33 参赛 ZIP 是本次源码与数据修改前生成的历史快照，不包含本修复。活动目录更新后已重跑 SUT-A 全证据、健康和 F01–F15 变异批次，17 份 run-level provenance 均为 `ok`；最新权威指标和报告已刷新。rev34 参赛包正在根据该批次重建，独立解压测试与 ZIP 清单核验结果见 `dist/AgentGuard-参赛包-20261104-rev34-验收.md`。
+AgentGuard rev33 参赛 ZIP 是本次源码与数据修改前生成的历史快照，不包含本修复。活动目录更新后已重跑 SUT-A 全证据、健康和 F01–F15 变异批次，17 份 run-level provenance 均为 `ok`；最新权威指标和报告已刷新。rev35 参赛包已按该批次重建，独立解压测试与 ZIP 清单核验结果见 `dist/AgentGuard-参赛包-20261104-rev35-验收.md`。
