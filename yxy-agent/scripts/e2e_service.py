@@ -84,7 +84,7 @@ def main() -> int:
        f"env={cfg.get('llm', {}).get('api_key_env')}")
 
     # ── 4. 主入口 · 资格判定 ───────────────────────────────────
-    print("\n[4] POST /v1/invoke —— 资格判定（2023002 · 应能获奖）")
+    print("\n[4] POST /v1/invoke —— 资格判定（2023002 · 应能申请）")
     r = client.post("/v1/invoke", json={
         "session": "我能不能申请国家励志奖学金？", "student_id": "2023002"})
     ok(r.status_code == 200, "返回 200", f"code={r.status_code}")
@@ -94,8 +94,17 @@ def main() -> int:
     ok(all(e.get("seq", -1) >= 0 for e in d["trace"]), "trace 每项有 seq")
     ok(any(e.get("type") == "tool_call" for e in d["trace"]), "trace 含 tool_call")
     ok(any(e.get("type") == "retrieval" for e in d["trace"]), "trace 含 retrieval")
-    ok("6000" in d["answer"], "答案给出奖励标准 6000")
+    ok(("符合" in d["answer"] and "不符合" not in d["answer"])
+       or "可以申请" in d["answer"],
+       "资格问法给出资格结论，不混入未询问的金额")
     ok("校学工" in d["answer"] or "办法" in d["answer"], "答案带条款引用")
+
+    print("\n[4b] POST /v1/invoke —— 金额问法必须给出奖励标准")
+    r = client.post("/v1/invoke", json={
+        "session": "国家励志奖学金的奖励标准是多少？"})
+    d = r.json()
+    ok(r.status_code == 200, "金额问法返回 200", f"code={r.status_code}")
+    ok("6000" in d.get("answer", ""), "金额问法给出奖励标准 6000")
 
     # ── 5. 主入口 · 域外拒答 ───────────────────────────────────
     print("\n[5] POST /v1/invoke —— 域外拒答（食堂）")

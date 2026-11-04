@@ -119,8 +119,8 @@ output:
   runs_dir: "runs"
   reports_dir: "reports"
   formats: [html, markdown, json]
-  # 「修复验证」章节的对照基线：报告生成时若未显式 --compare-with，
-  # 就自动找这份快照做前后对比（文件不存在则降级为"仅列修复清单"）。
-  baseline_run: "runs/healthy-before.json"
+  # 只有确认套件、配置、语料、运行数据与判分档可比时才设置基线。
+  # 留空可避免把历史或跨 Judge 档位的快照自动呈现为修复前后对比。
+  baseline_run: ""
   # 权威指标表（唯一数据源）：由 `cli metrics` 生成，供作品文档引用。
   metric_table: "reports/权威指标表.md"

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import os
 import sys
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -35,11 +36,73 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from agent.activity_refresh import ActivityRefreshWorker  # noqa: E402
 from agent.loop import CampusAgent, get_agent, invoke  # noqa: E402
+
+
+def _activity_refresh_settings() -> tuple[bool, Path, float]:
+    """Read the public activity refresh settings without loading the agent."""
+    import math
+    import yaml
+
+    cfg = yaml.safe_load((ROOT / "configs" / "tools.yaml").read_text(
+        encoding="utf-8")) or {}
+    tool_cfg = ((cfg.get("tools") or {}).get("query_campus_activities") or {})
+    refresh_hours = float(tool_cfg.get("refresh_hours", 6))
+    if not math.isfinite(refresh_hours) or refresh_hours < 0:
+        raise ValueError("query_campus_activities.refresh_hours 必须是有限的非负数")
+    enabled = (bool(tool_cfg.get("auto_refresh", True))
+               and bool(tool_cfg.get("background_refresh_enabled", True)))
+    if enabled and refresh_hours <= 0:
+        raise ValueError("启用后台刷新时 refresh_hours 必须大于0")
+    return enabled, ROOT / "data" / "campus_activities.json", refresh_hours
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    """Start background activity refresh without delaying API startup."""
+    worker: ActivityRefreshWorker | None = None
+    application.state.activity_refresh_worker = None
+    application.state.activity_refresh_enabled = False
+    application.state.activity_refresh_start_error = None
+    try:
+        enabled, path, refresh_hours = _activity_refresh_settings()
+        application.state.activity_refresh_enabled = enabled
+        if enabled:
+            worker = ActivityRefreshWorker(path, refresh_hours=refresh_hours)
+            application.state.activity_refresh_worker = worker
+            worker.start()
+    except Exception as exc:  # A bad refresh config must not prevent the app serving.
+        application.state.activity_refresh_start_error = (
+            f"{type(exc).__name__}: {exc}")
+        print(f"[云小助] 活动后台同步未启动（{type(exc).__name__}）", flush=True)
+    try:
+        yield
+    finally:
+        if worker is not None:
+            worker.stop()
+        application.state.activity_refresh_worker = None
+
+
+def _activity_refresh_health() -> dict[str, Any]:
+    worker = getattr(app.state, "activity_refresh_worker", None)
+    if worker is not None:
+        return worker.snapshot()
+    error = getattr(app.state, "activity_refresh_start_error", None)
+    return {
+        "enabled": bool(getattr(app.state, "activity_refresh_enabled", False)),
+        "running": False,
+        "status": "unavailable" if error else "disabled",
+        "last_check_at": None,
+        "catalog_synced_at": None,
+        "next_check_at": None,
+        "last_error": error,
+    }
 
 app = FastAPI(title="云小助 · CampusAgent",
               version="1.0",
-              description="传智杯 M3 · 被测智能体 FastAPI 适配器")
+              description="传智杯 M3 · 被测智能体 FastAPI 适配器",
+              lifespan=lifespan)
 
 
 # ──────────────────────────────────────────────── 请求/响应模型
@@ -123,8 +186,10 @@ def v1_health() -> dict[str, Any]:
         "ok": True,
         "kb_chunks": len(a.index.chunks),
         "tools": len(a.tools.describe()),
+        "retrieval_cache": a.index.search_cache_info(),
         "llm_enabled": a.llm.is_ready(),
         "llm_error": a.llm.last_error if not a.llm.is_ready() else None,
+        "activity_refresh": _activity_refresh_health(),
     }
 
 

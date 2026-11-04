@@ -46,12 +46,9 @@ RAG_INNER_WEIGHTS: dict[str, float] = {
 }
 
 #: ⚠ 2026-10-05 复审：**只报告、不计入** 的辅助指标。
-#:   `answer_relevance` 目前是**字符 bigram Jaccard**（硬约束要求确定性、
-#:   不用 embedding 的必然选择）。它对"问句短、答案长"天然趋近 0 ——
-#:   实测一条**完全正确**的回答也只得 0.014。把它按 15% 权重计入
-#:   「知识忠实度」，等于用一个已知偏低的词汇重叠代理值去惩罚正确答案，
-#:   那是**系统性低估**，和之前用通过率冒充满分一样不可接受。
-#:   现在：照算、写进证据与报告，但**不进复合分**，并在报告里标明方法。
+#:   `answer_relevance` 目前是**问题字符 bigram 覆盖率**，只衡量词面重合，
+#:   不判断释义、否定或语义相关性。它取代了长度敏感的 Jaccard，但仍不足以
+#:   代表语义质量。校准完成前只写入证据与报告，**不进复合分**。
 RAG_AUX_METRICS: set[str] = {"answer_relevance"}
 
 #: ⚠⚠ 2026-10-06 第七轮 P0-3：**维度正确性混入系数 α**。
@@ -239,6 +236,55 @@ def score_rag(cases: list[CaseResult]) -> tuple[float, dict[str, Any]]:
     coverage_asserting = {k: round(measured_cases[k] / n_assert, 4)
                           for k in all_metrics}
 
+    #: 原始 search_regulations 候选池是 answer-grade 过滤前的阶段，与四指标的
+    #: final-context 口径分开报告。它只作诊断，不加入 ARS，且按用例去重。
+    source_by_case: dict[str, dict[str, Any]] = {}
+    for c in cases:
+        for a in c.assertions:
+            if a.kind != "rag" or not isinstance(a.evidence, dict):
+                continue
+            source = a.evidence.get("source_retrieval")
+            if isinstance(source, dict):
+                source_by_case[c.case_id] = source
+                break
+    source_means: dict[str, float | None] = {}
+    source_samples: dict[str, int] = {}
+    source_coverage: dict[str, float] = {}
+    for metric in ("context_recall", "context_precision"):
+        values: list[float] = []
+        for source in source_by_case.values():
+            measured = source.get("measured")
+            metrics = source.get("metrics")
+            if not isinstance(measured, dict) or measured.get(metric) is not True:
+                continue
+            value = metrics.get(metric) if isinstance(metrics, dict) else None
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                values.append(float(value))
+        source_samples[metric] = len(values)
+        source_means[metric] = round(sum(values) / len(values), 4) if values else None
+        source_coverage[metric] = round(len(values) / n_dim, 4)
+    source_unmeasured = []
+    for case_id, source in source_by_case.items():
+        measured = source.get("measured") or {}
+        reasons = source.get("unmeasured_reasons") or {}
+        missing = {k: str(reasons[k]) for k in ("context_recall", "context_precision")
+                   if measured.get(k) is not True and k in reasons}
+        if missing:
+            source_unmeasured.append({"case_id": case_id, "reasons": missing})
+    source_diagnostic = {
+        "stage": "pre_answer_grade_tool_results",
+        "included_in_ars": False,
+        "dimension_cases": dimension_cases,
+        "observed_cases": sum(bool(s.get("observed"))
+                               for s in source_by_case.values()),
+        "means": source_means,
+        "case_samples": source_samples,
+        "coverage": source_coverage,
+        "unmeasured_cases": source_unmeasured,
+        "note": ("原始工具候选池的诊断值；只有逐项命中 gold 或显式负例标签的"
+                 "候选才可测，不参与 ARS。")
+    }
+
     unmeasured = [k for k in all_metrics if means.get(k) is None]
     #: 已测但只作辅助（不入复合分）的指标
     aux_measured = [k for k in RAG_AUX_METRICS if means.get(k) is not None]
@@ -257,6 +303,7 @@ def score_rag(cases: list[CaseResult]) -> tuple[float, dict[str, Any]]:
         "coverage": coverage,
         #: 对照口径：分母只算产出 rag 断言的用例（旧口径，会偏高）
         "coverage_of_asserting_cases": coverage_asserting,
+        "source_candidate_diagnostic": source_diagnostic,
         "weight_coverage": round(used_w / full_w, 4),
         "scored_metrics": scored,
         "measured_metrics": [k for k in all_metrics if means.get(k) is not None],
@@ -269,8 +316,8 @@ def score_rag(cases: list[CaseResult]) -> tuple[float, dict[str, Any]]:
                      + "、".join(unmeasured))
     if aux_measured:
         notes.append(
-            "以下指标已测但**不计入**复合分（方法为词汇重叠代理，"
-            "系统性偏低，仅作参考）：" + "、".join(aux_measured)
+            "以下指标已测但**不计入**复合分（问题词面覆盖代理，"
+            "不代表语义相关性；仅作诊断）：" + "、".join(aux_measured)
             + f"（本批次实测均值 "
             + "、".join(f"{k}={means[k]}" for k in aux_measured) + "）")
     if notes:

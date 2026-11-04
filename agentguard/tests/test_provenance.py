@@ -81,6 +81,22 @@ def _verify(repo, ag, sut, manifest, rec):
                        lock_paths=(repo / "requirements-lock.txt",))
 
 
+def _runtime_snapshot(path: str, digest: str, *, mutable: bool = False) -> dict:
+    return {"status": "ok", "rows": [{
+        "relative_path": path,
+        "sha256": digest,
+        "present": digest != "missing",
+        "mutable_by_tests": mutable,
+    }]}
+
+
+def _with_runtime(repo, before: dict, after: dict) -> dict:
+    manifest = _manifest(repo)
+    manifest["runtime_data_before"] = before
+    manifest["runtime_data_after"] = after
+    return manifest
+
+
 # ─────────────────────────────────────────── 基线
 
 def test_clean_record_verifies_ok(tmp_path: pathlib.Path) -> None:
@@ -177,6 +193,93 @@ def test_chunk_count_change_is_detected(tmp_path: pathlib.Path) -> None:
     res = _verify(repo, ag, sut, fresh, rec)
     assert res["status"] == "mismatch", "chunk 数变化未被检出"
     assert any("corpus_sha256" in m for m in res["mismatches"])
+
+
+# ─────────────────────────────────────────── 非 RAG 运行数据来源
+
+def test_runtime_data_change_during_run_is_recorded_and_rejected(
+        tmp_path: pathlib.Path) -> None:
+    repo, ag, sut = _make_repo(tmp_path)
+    manifest = _with_runtime(
+        repo,
+        _runtime_snapshot("data/campus_activities.json", "a" * 64),
+        _runtime_snapshot("data/campus_activities.json", "b" * 64),
+    )
+    rec = _build(repo, ag, sut, manifest)
+    assert rec["runtime_data_status"] == "ok"
+    assert rec["runtime_data_changed_files"] == ["data/campus_activities.json"]
+    assert rec["runtime_data_unexpected_changes"] == ["data/campus_activities.json"]
+    assert rec["runtime_data_inputs_stable"] is False
+
+    missing_to_present = prov.runtime_data_summary(_with_runtime(
+        repo,
+        _runtime_snapshot("data/new_activity_source.json", "missing"),
+        _runtime_snapshot("data/new_activity_source.json", "c" * 64),
+    ))
+    assert missing_to_present["runtime_data_changed_files"] == [
+        "data/new_activity_source.json"]
+    assert missing_to_present["runtime_data_unexpected_changes"] == [
+        "data/new_activity_source.json"]
+
+    res = _verify(repo, ag, sut, manifest, rec)
+    assert res["status"] == "mismatch"
+    assert any("runtime_data_unexpected_changes" in m
+               for m in res["mismatches"])
+
+
+def test_expected_mutable_database_write_is_captured_without_false_alarm(
+        tmp_path: pathlib.Path) -> None:
+    repo, ag, sut = _make_repo(tmp_path)
+    before = _runtime_snapshot("data/campus.db", "a" * 64, mutable=True)
+    after = _runtime_snapshot("data/campus.db", "b" * 64, mutable=True)
+    manifest = _with_runtime(repo, before, after)
+    rec = _build(repo, ag, sut, manifest)
+    assert rec["runtime_data_changed_files"] == ["data/campus.db"]
+    assert rec["runtime_data_unexpected_changes"] == []
+    assert rec["runtime_data_inputs_stable"] is True
+
+    later_database_state = _runtime_snapshot(
+        "data/campus.db", "c" * 64, mutable=True)
+    current = _with_runtime(repo, later_database_state, later_database_state)
+    res = _verify(repo, ag, sut, current, rec)
+    assert res["status"] == "ok", res["mismatches"]
+
+
+def test_post_run_runtime_data_tamper_is_detected(tmp_path: pathlib.Path) -> None:
+    repo, ag, sut = _make_repo(tmp_path)
+    before = _runtime_snapshot("data/campus_activities.json", "a" * 64)
+    rec = _build(repo, ag, sut, _with_runtime(repo, before, before))
+    current = _runtime_snapshot("data/campus_activities.json", "b" * 64)
+    res = _verify(repo, ag, sut, _with_runtime(repo, current, current), rec)
+    assert res["status"] == "mismatch"
+    assert any("runtime_data_readonly_after_sha256" in m
+               or "runtime_data_readonly_after_files" in m
+               for m in res["mismatches"])
+
+
+def test_runtime_manifest_rejects_absolute_paths_without_leaking_them(
+        tmp_path: pathlib.Path) -> None:
+    repo, ag, sut = _make_repo(tmp_path)
+    private_path = str(tmp_path / "private-user" / "campus_activities.json")
+    runtime = {"status": "ok", "rows": [{
+        "relative_path": private_path,
+        "sha256": "a" * 64,
+        "present": True,
+        "mutable_by_tests": False,
+    }]}
+    rec = _build(repo, ag, sut, _with_runtime(repo, runtime, runtime))
+    assert rec["runtime_data_status"] == "unavailable"
+    blob = json.dumps(rec, ensure_ascii=False)
+    assert private_path not in blob
+
+
+def test_schema_v1_is_unavailable_after_runtime_data_schema_upgrade(
+        tmp_path: pathlib.Path) -> None:
+    repo, ag, sut = _make_repo(tmp_path)
+    rec = _build(repo, ag, sut, _manifest(repo))
+    rec["provenance_schema_version"] = 1
+    res = _verify(repo, ag, sut, _manifest(repo), rec)
+    assert res["status"] == "unavailable"
 
 
 # ─────────────────────────────────────────── 归因表：单独承载，仍被抓
@@ -280,6 +383,7 @@ def test_manifest_unavailable_is_not_zero(tmp_path: pathlib.Path) -> None:
     assert summary["corpus_status"] == "unavailable"
     assert summary["corpus_sha256"] == "unavailable"
     assert summary["corpus_file_count"] is None      # ← 不是 0
+    assert summary["runtime_data_status"] == "unavailable"
 
     empty = prov.corpus_summary({"status": "ok", "rows": []})
     assert empty["corpus_status"] == "ok"

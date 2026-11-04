@@ -51,7 +51,6 @@ venv/
 
 # ── 运行产物 ──────────────────────────────────────────────────
 yxy-agent/data/campus.db
-yxy-agent/data/campus_activities.json
 yxy-agent/logs/
 yxy-agent/runs/
 
@@ -75,3 +74,7 @@ _yxy-before/
 .idea/
 .DS_Store
 Thumbs.db
+
+# RAG blind-review join data contains internal IDs and prior labels; regenerate locally.
+agentguard/annotations/**/review-queue-internal.json
+agentguard/annotations/**/review-merge-internal.json

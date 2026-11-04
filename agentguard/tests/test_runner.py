@@ -67,6 +67,34 @@ def test_run_case_marks_error_when_adapter_fails():
     assert "连不上" in cr.deviation_reason
 
 
+def test_run_suite_records_runtime_data_before_and_after():
+    class RuntimeDataAdapter(FakeAdapter):
+        def __init__(self):
+            super().__init__()
+            self.manifest_calls = 0
+
+        def runtime_data_manifest(self):
+            self.manifest_calls += 1
+            digest = "a" * 64 if self.manifest_calls == 1 else "b" * 64
+            return {"status": "ok", "rows": [{
+                "relative_path": "data/campus_activities.json",
+                "sha256": digest,
+                "present": True,
+                "mutable_by_tests": False,
+            }]}
+
+    adapter = RuntimeDataAdapter()
+    run = Runner(adapter, cfg={"assertions": {}}).run_suite(
+        [make_case()], suite="demo")
+
+    assert adapter.manifest_calls == 2
+    assert run.provenance["runtime_data_status"] == "ok"
+    assert run.provenance["runtime_data_changed_files"] == [
+        "data/campus_activities.json"]
+    assert run.provenance["runtime_data_unexpected_changes"] == [
+        "data/campus_activities.json"]
+
+
 def test_faults_passed_through_verbatim():
     """故障注入必须原样透传——平台不实现任何注入逻辑。"""
     a = FakeAdapter()

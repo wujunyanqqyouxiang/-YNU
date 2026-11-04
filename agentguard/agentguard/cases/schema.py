@@ -49,6 +49,17 @@ class JudgeExpect(BaseModel):
         return self
 
 
+class RagSemanticRelevanceExpect(BaseModel):
+    """可选的语义答案相关性 Judge 配置。
+
+    结果先作为 RAG 诊断记录，不默认影响 ARS；只有显式设 counts=true
+    才参与用例状态合成。该分数仍需通过在线运行与人工标签校准。
+    """
+    min_score: int = Field(default=4, ge=1, le=5)
+    repeat: int = Field(default=3, ge=1, le=5)
+    counts: bool = False
+
+
 class RagExpect(BaseModel):
     """RAG 条款引用断言。docs/02 §5.1-②
 
@@ -96,6 +107,10 @@ class RagExpect(BaseModel):
     #: 默认 false → 精确率如实标"未测"，不猜。
     gold_clauses_complete: bool = False
     gold_clauses: list[str] = Field(default_factory=list)
+    #: 已逐项标注为不相关的候选条款。精确率计算时，只有当前上下文中的
+    #: 每个条目都能命中正例或负例标签，才把结果记为可测；后来新增且未标注
+    #: 的检索候选会令该样本未测，避免被默认为负例。
+    confusable_negatives: list[str] = Field(default_factory=list)
     #: ⚠ 2026-10-06：**声明 `gold_clauses_complete: true` 必须写依据。**
     #:
     #: `gold_clauses_complete` 会解锁 `context_precision` —— 也就是把
@@ -113,6 +128,9 @@ class RagExpect(BaseModel):
     min_context_recall: float = Field(default=1.0, ge=0.0, le=1.0)
     min_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
     min_answer_relevance: float | None = Field(default=None, ge=0.0, le=1.0)
+    #: 可选语义相关性 Judge。与 `min_answer_relevance` 的词面代理分开；
+    #: 默认只留诊断证据，不改变 ARS，校准后可显式开启计分。
+    semantic_answer_relevance: RagSemanticRelevanceExpect | None = None
     #: 「标题当正文」检查：召回项里 `text_quality == title_only` **且带非空
     #: text** 的条数上限（默认 None = 不检查）。
     #:
@@ -159,6 +177,11 @@ class RagExpect(BaseModel):
             raise ValueError(
                 f"rag_evidence_mode=refuse_or_clarify 不得要求引用条款"
                 f"（must_cite={self.must_cite}）—— 那是自相矛盾的期望")
+        positive = set(self.gold_clauses) | set(self.must_cite)
+        overlap = sorted(positive & set(self.confusable_negatives))
+        if overlap:
+            raise ValueError(
+                f"confusable_negatives 与正例 gold/must_cite 标签重叠：{overlap}")
         return self
 
 
@@ -631,6 +654,7 @@ def default_template_ctx() -> dict[str, str]:
     }
 
 
-__all__ = ["Case", "Expect", "ToolCallExpect", "JudgeExpect", "RagExpect",
+__all__ = ["Case", "Expect", "ToolCallExpect", "JudgeExpect",
+           "RagSemanticRelevanceExpect", "RagExpect",
            "SemanticExpect", "NoSideEffectExpect", "ConcurrencyExpect",
            "render_template", "default_template_ctx"]

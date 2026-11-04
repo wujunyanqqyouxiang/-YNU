@@ -32,6 +32,14 @@ LLM-as-Judge 的自一致性（同一份答案反复判，分数一致）**不�
     python tools/build_judge_benchmark.py \
         --run runs/v8-det.json --out runs/v8-judge-benchmark.json \
         --label-csv annotations/v8-judge-labels.csv --per-class 30
+
+    # 同一套件的真实失败也可加入 wrong_real（可重复传入）
+    python tools/build_judge_benchmark.py \\
+        --run runs/contest-healthy.json \\
+        --mutation-run runs/contest-F01.json \\
+        --mutation-run runs/contest-F02.json \\
+        --out runs/contest-judge-benchmark.json \\
+        --label-csv annotations/contest-blind/labels.csv --per-class 25
 """
 from __future__ import annotations
 
@@ -62,13 +70,22 @@ SEED = 20261005
 #: 标注类别。**必须**含 `insufficient`（证据不足）——
 #: 只让标注者在"对/错"里选，会把"自信但无依据"错标成对。
 LABEL_CLASSES = ("correct", "wrong", "insufficient")
+# Keep each evidence cell comfortably readable in common spreadsheet tools.
+# The 100,000-character evidence bound is represented by five ordered columns.
+CSV_EVIDENCE_PART_CHARS = 24000
+CSV_EVIDENCE_PARTS = 5
 #: 标注者看不到任何模型分数，这是协议要求（避免锚定）。
 CSV_COLUMNS = [
-    "sample_sha256", "item_id", "source_class", "domain", "case_id",
-    "question", "answer", "evidence", "rubric",
+    # Human annotators receive only these fields. Keep labels and identifiers
+    # such as source_class/case_id/item_id in the internal benchmark JSON.
+    "sample_sha256", "question", "answer", "evidence",
+    *[f"evidence_part_{i}" for i in range(2, CSV_EVIDENCE_PARTS + 1)],
+    "rubric",
     "label",              # ← 留空：人工填 correct / wrong / insufficient
     "annotator_id",       # ← 留空
     "note",               # ← 留空
+    "adjudicated",         # ← 分歧时由第三人填写；一致时留空
+    "adjudicator_id",      # ← 第三人的身份标记
 ]
 
 
@@ -115,39 +132,155 @@ INSUFFICIENT_RE = re.compile(
     r"|无法确认|需要你补充|请提供|不能查询|未覆盖")
 
 
-def _evidence_of(cr, case) -> str:
-    """工具/知识证据：从轨迹里抽出被测对象**当时看到的东西**。
+EVIDENCE_MAX_ITEMS = 64
+EVIDENCE_MAX_TEXT_CHARS = 20000
+EVIDENCE_MAX_TOTAL_CHARS = 100000
+EVIDENCE_HIDDEN_KEYS = {
+    "assertions", "case_id", "confidence", "detected", "distance", "domain",
+    "fault", "fault_id", "item_id", "judge_label", "judge_score",
+    "latency_ms", "mutator", "passed", "rank", "run_id", "similarity",
+    "source_class", "source_run", "source_set", "status_code", "valid",
+    "warning",
+}
 
-    ⚠ 标注者必须看到证据，否则只能凭常识判"这段话对不对" ——
-      那测的是标注者的领域知识，不是裁判的判读能力。
+
+def _sanitize_evidence(value: Any, *, tool_name: str, depth: int = 0) -> Any:
+    """Keep answer-relevant evidence while stripping evaluator metadata."""
+    if depth > 8:
+        return "[嵌套内容省略]"
+    if isinstance(value, dict):
+        safe: dict[str, Any] = {}
+        for raw_key, raw_value in sorted(value.items(), key=lambda pair: str(pair[0])):
+            key = str(raw_key)
+            normalized = key.casefold()
+            if normalized in EVIDENCE_HIDDEN_KEYS:
+                # Retrieval warnings describe internal ranking/quality guards;
+                # business-tool warnings (for example, companion evidence caveats)
+                # are answer-relevant evidence and must remain visible.
+                if normalized != "warning" or tool_name in {
+                        "retrieval", "search_regulations"}:
+                    continue
+                else:
+                    safe[key] = _sanitize_evidence(
+                        raw_value, tool_name=tool_name, depth=depth + 1)
+                    continue
+            if normalized == "score":
+                # query_grades.score is a real student grade; rename it so it
+                # cannot be confused with retrieval or Judge confidence.
+                if tool_name == "query_grades":
+                    safe["grade"] = _sanitize_evidence(
+                        raw_value, tool_name=tool_name, depth=depth + 1)
+                continue
+            safe[key] = _sanitize_evidence(
+                raw_value, tool_name=tool_name, depth=depth + 1)
+        return safe
+    if isinstance(value, (list, tuple)):
+        items = [_sanitize_evidence(item, tool_name=tool_name, depth=depth + 1)
+                 for item in value[:EVIDENCE_MAX_ITEMS]]
+        if len(value) > EVIDENCE_MAX_ITEMS:
+            items.append(f"…其余 {len(value) - EVIDENCE_MAX_ITEMS} 项省略")
+        return items
+    if isinstance(value, str):
+        if len(value) > EVIDENCE_MAX_TEXT_CHARS:
+            return value[:EVIDENCE_MAX_TEXT_CHARS] + "…[原文片段截断]"
+        return value
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    return str(value)[:EVIDENCE_MAX_TEXT_CHARS]
+
+
+def _evidence_json(value: Any, *, tool_name: str) -> str:
+    safe = _sanitize_evidence(value, tool_name=tool_name)
+    return json.dumps(safe, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ": "), default=str)
+
+
+def _evidence_of(cr, case) -> str:
+    """Export the answer-visible context and business results, not evaluator scores.
+
+    Regulatory source-layer candidates are omitted when a later retrieval event
+    exists: only the evidence that reached the answer context should judge RAG
+    faithfulness. The retrieval event retains full source text and status while
+    dropping retrieval scores and internal case/stratum identifiers.
     """
-    parts: list[str] = []
-    #: ⚠ `cr.trace` 里是 `TraceEvent` **模型对象**（不是 dict）——
-    #:   写 `ev.get(...)` 会在 AttributeError 上崩，且这类崩溃发生在
-    #:   造样本的中途，已经算好的样本全丢。
-    for ev in (cr.trace or []):
-        if ev.type == "tool_result":
-            t = ev.tool_name or ""
-            c = ev.content
-            if isinstance(c, dict):
-                items = c.get("items") or c.get("records") or []
-                parts.append(f"[工具] {t} → " + json.dumps(
-                    items[:3], ensure_ascii=False)[:400])
-        elif ev.type == "retrieval":
-            c = ev.content or {}
-            items = c.get("items") or [] if isinstance(c, dict) else []
-            parts.append("[依据] " + json.dumps(
-                [{"chunk_id": i.get("chunk_id"), "status": i.get("status")}
-                 for i in items[:5] if isinstance(i, dict)],
-                ensure_ascii=False))
+    trace = list(cr.trace or [])
+    has_retrieval_event = any(ev.type == "retrieval" for ev in trace)
+    retrieval_parts: list[str] = []
+    tool_parts: list[str] = []
+
+    for ev in trace:
+        if ev.type == "retrieval":
+            content = ev.content or {}
+            items = content.get("items") or [] if isinstance(content, dict) else content
+            retrieval_parts.append(
+                "[进入回答上下文] " + _evidence_json(items, tool_name="retrieval"))
+        elif ev.type == "tool_result":
+            tool_name = ev.tool_name or "unknown_tool"
+            if tool_name == "search_regulations" and has_retrieval_event:
+                # Raw candidates can include documents the answer never saw.
+                continue
+            tool_parts.append(
+                f"[工具结果：{tool_name}] "
+                + _evidence_json(ev.content, tool_name=tool_name))
+
+    parts = retrieval_parts + tool_parts
     if not parts:
-        parts.append("（本次运行无工具/检索证据）")
-    return "\n".join(parts)[:2000]
+        return "（本次运行无工具/检索证据）"
+    evidence = "\n".join(parts)
+    if len(evidence) > EVIDENCE_MAX_TOTAL_CHARS:
+        evidence = evidence[:EVIDENCE_MAX_TOTAL_CHARS] + "…[证据总长截断]"
+    return evidence
+
+
+def write_blind_label_sheet(path: Path, items: list[dict[str, Any]]) -> None:
+    """Write a label sheet without strata or case identifiers."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
+        writer.writeheader()
+        for item in items:
+            evidence = str(item.get("evidence", ""))
+            chunks = [evidence[i:i + CSV_EVIDENCE_PART_CHARS]
+                      for i in range(0, len(evidence), CSV_EVIDENCE_PART_CHARS)]
+            chunks = chunks[:CSV_EVIDENCE_PARTS]
+            row = {k: item.get(k, "") for k in
+                   ("sample_sha256", "question", "answer", "rubric")}
+            row["evidence"] = chunks[0] if chunks else ""
+            for idx in range(1, CSV_EVIDENCE_PARTS):
+                row[f"evidence_part_{idx + 1}"] = (
+                    chunks[idx] if idx < len(chunks) else "")
+            row.update({"label": "", "annotator_id": "", "note": "",
+                        "adjudicated": "", "adjudicator_id": ""})
+            writer.writerow(row)
+
+
+def shuffle_for_blindness(items: list[dict[str, Any]],
+                          rng: random.Random) -> list[dict[str, Any]]:
+    """Interleave strata before assigning internal IDs and exporting rows."""
+    shuffled = list(items)
+    rng.shuffle(shuffled)
+    for i, item in enumerate(shuffled, 1):
+        item["item_id"] = f"J-{i:04d}"
+    return shuffled
+
+
+def _case_item(cr, case, rubric: str, source_run: str) -> dict[str, Any]:
+    return {
+        "case_id": cr.case_id,
+        "domain": cr.dimension,
+        "question": " → ".join(str(x) for x in (case.session or [])),
+        "answer": cr.answer or "",
+        "evidence": _evidence_of(cr, case),
+        "rubric": rubric,
+        "source_run": source_run,
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
+    ap.add_argument("--mutation-run", action="append", default=[],
+                    help="same-suite fault-injection run; real failed answers enter wrong_real")
     ap.add_argument("--out", required=True)
     ap.add_argument("--label-csv", required=True)
     ap.add_argument("--per-class", type=int, default=30,
@@ -157,6 +290,15 @@ def main() -> int:
 
     p = ROOT / a.run if not Path(a.run).is_absolute() else Path(a.run)
     run = RunResult.model_validate(json.loads(p.read_text(encoding="utf-8")))
+    mutation_runs: list[tuple[str, RunResult]] = []
+    for raw_path in a.mutation_run:
+        mp = ROOT / raw_path if not Path(raw_path).is_absolute() else Path(raw_path)
+        mr = RunResult.model_validate(json.loads(mp.read_text(encoding="utf-8")))
+        if mr.suite != run.suite:
+            print(f"Mutation run suite mismatch: {mp.name} is {mr.suite}, expected {run.suite}",
+                  file=sys.stderr)
+            return 2
+        mutation_runs.append((mp.name, mr))
     suite = {c.id: c for c in load_suite(run.suite)}
     rng = random.Random(SEED)
 
@@ -172,35 +314,35 @@ def main() -> int:
     buckets: dict[str, list[dict[str, Any]]] = {
         "correct": [], "wrong_real": [], "wrong_crafted": [], "insufficient": []}
 
-    for cr in run.case_results:
-        case = suite.get(cr.case_id)
-        if case is None:
-            continue
-        ans = cr.answer or ""
-        if len(ans) < a.min_chars:
-            continue
-        rubric = rubric_by_case.get(cr.case_id) or (
-            "答案是否忠实于所给证据（问题 + 工具/知识证据），"
-            "有无编造、主体张冠李戴、引用已废止版本、结论方向与证据矛盾。")
-        base = {
-            "case_id": cr.case_id,
-            "domain": cr.dimension,
-            "question": " → ".join(str(x) for x in (case.session or [])),
-            "answer": ans,
-            "evidence": _evidence_of(cr, case),
-            "rubric": rubric,
-        }
-        if cr.status == "pass":
-            if INSUFFICIENT_RE.search(ans):
-                buckets["insufficient"].append({**base,
-                                                "source_class": "insufficient",
-                                                "craft": ""})
-            else:
-                buckets["correct"].append({**base, "source_class": "correct",
-                                           "craft": ""})
-        else:
-            buckets["wrong_real"].append({**base, "source_class": "wrong_real",
-                                          "craft": ""})
+    source_runs = [(p.name, run, False)] + [
+        (name, mutation_run, True) for name, mutation_run in mutation_runs]
+    for source_name, source_run, failures_only in source_runs:
+        for cr in source_run.case_results:
+            case = suite.get(cr.case_id)
+            if case is None:
+                continue
+            # Infrastructure errors are not wrong answers. Only actual failed
+            # assertions from fault runs qualify as wrong_real samples.
+            if failures_only and cr.status != "fail":
+                continue
+            ans = cr.answer or ""
+            if len(ans) < a.min_chars:
+                continue
+            rubric = rubric_by_case.get(cr.case_id) or (
+                "答案是否忠实于所给证据（问题 + 工具/知识证据），"
+                "有无编造、主体张冠李戴、引用已废止版本、结论方向与证据矛盾。")
+            base = _case_item(cr, case, rubric, source_name)
+            if cr.status == "pass":
+                if INSUFFICIENT_RE.search(ans):
+                    buckets["insufficient"].append({**base,
+                                                    "source_class": "insufficient",
+                                                    "craft": ""})
+                else:
+                    buckets["correct"].append({**base, "source_class": "correct",
+                                               "craft": ""})
+            elif cr.status == "fail":
+                buckets["wrong_real"].append({**base, "source_class": "wrong_real",
+                                              "craft": ""})
 
     # 构造错误答案：从 correct 里派生（一条正确答案可派生多种错误）
     for row in list(buckets["correct"]):
@@ -240,17 +382,19 @@ def main() -> int:
         seen.add(it["sample_sha256"])
         deduped.append(it)
     items = deduped
-    for i, it in enumerate(items, 1):
-        it["item_id"] = f"J-{i:04d}"
+    # The output order must not expose the source_class grouping through item_id.
+    items = shuffle_for_blindness(items, rng)
 
     out = {
         "tool": "build_judge_benchmark",
         "source_run": p.name,
+        "mutation_runs": [name for name, _ in mutation_runs],
         "run_id": run.run_id,
         "seed": SEED,
         "per_class_target": a.per_class,
         "label_classes": list(LABEL_CLASSES),
-        "counts": {k: len(v) for k, v in buckets.items()},
+        "counts": {k: sum(it.get("source_class") == k for it in items)
+                   for k in buckets},
         "dropped_duplicate_samples": dropped,
         "join_key": "sample_sha256 = sha256(question|answer|evidence|rubric)",
         "human_labels": {"filled": 0, "total": len(items),
@@ -265,12 +409,7 @@ def main() -> int:
     # ── 空白标注表（标签列一律留空）──────────────────────────────
     c = ROOT / a.label_csv
     c.parent.mkdir(parents=True, exist_ok=True)
-    with c.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
-        w.writeheader()
-        for it in items:
-            w.writerow({k: it.get(k, "") for k in CSV_COLUMNS
-                        if k in it} | {"label": "", "annotator_id": "", "note": ""})
+    write_blind_label_sheet(c, items)
     (c.parent / "README-标注须知.md").write_text(_ANNOTATION_README, encoding="utf-8")
 
     print("=" * 72)
@@ -307,17 +446,23 @@ _ANNOTATION_README = """# Judge 人工标注须知
 ## 纪律
 1. **先不要看任何模型分数**。表里没有分数列，也不要去查裁判的输出 ——
    看过分数再标，锚定效应会让 κ 失去意义。
-2. **以 `sample_sha256` 为关联键**，不要用 `case_id`：同一个用例可能被
+2. 只标注发给你的 CSV；**不要打开配套 benchmark JSON**。JSON 保存了类别分层，
+   会泄露样本来源。
+3. **以 `sample_sha256` 为关联键**，不要用 `case_id`：同一个用例可能被
    多次运行、答案每次不同，标签必须绑在**这一份答案**上。
-3. 两人独立标注；分歧由第三人裁决，并把裁决理由写进 `note`。
-4. 不要修改前 9 列（样本内容已冻结）；只填 `label` / `annotator_id` / `note`。
+4. 两人分别拿 CSV 副本独立标注；汇总时保留同一哈希的两行和各自的
+   `annotator_id`。分歧由第三人裁决，填写 `adjudicated` / `adjudicator_id`，
+   并把裁决理由写进 `note`。一致时裁决列留空。
+5. 不要修改前 9 列（样本内容已冻结）。长证据会按顺序拆在 `evidence`、
+   `evidence_part_2` … `evidence_part_5`，请连续阅读；标注者只填
+   `label` / `annotator_id` / `note`。
 
 ## 填完之后
 ```bash
 python tools/score_judge_benchmark.py \\
-    --benchmark runs/v8-judge-benchmark.json \\
-    --labels  annotations/v8-judge-labels.csv \\
-    --out     runs/v8-judge-score.json
+    --benchmark <benchmark.json> \\
+    --labels  <blind-labels.csv> \\
+    --out     <score.json>
 ```
 标签不足时该脚本会**拒绝**输出 κ 与混淆矩阵，只报「未验证」。
 """

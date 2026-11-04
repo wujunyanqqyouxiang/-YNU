@@ -13,7 +13,7 @@
 ## 0 · 三十秒看懂它做了什么
 
 ```
-① 读用例（185 条 YAML，7 维覆盖；另有 12 条当前能力端到端回归）
+① 读用例（192 条 YAML，7 维覆盖；另有 30 条当前能力端到端回归）
         ↓
 ② 驱动被测智能体（local 直连 / http 走 FastAPI）
         ↓
@@ -39,39 +39,61 @@
 
 ### 1.1 数字只认一张表
 
-`reports/权威指标表.md` 是**本交付物的唯一数据源**，
-由 `python -m agentguard.cli metrics` **自动生成**（不是手写的）：
+`reports/权威指标表.md` 是**比赛评分指标（ARS、DR、FPR、覆盖率）的唯一数据源**，
+由 `python -m agentguard.cli metrics` 根据显式批次参数**自动生成**（不是手写的）。省略批次参数会读取通用默认运行，不能代表当前批次：
 
 ```bash
-cd agentguard && python -m agentguard.cli metrics
+cd agentguard
+python -m agentguard.cli metrics --prefix contest-20261104-activity-dedupe-mut- --healthy-name contest-20261104-activity-dedupe-mut-healthy --nojudge-name contest-20261104-activity-dedupe-mut-healthy --mutation-name contest-20261104-activity-dedupe-mut-mutation-summary
 ```
 
-表里每个指标都带三要素：**值 | 出处（报告 + 章节）| 判分配置**。
-作品文档、答辩材料、海报引用任何数字，一律以它为准，**不得自行从报告推算**。
+表里每个评分指标都带三要素：**值 | 出处（报告 + 章节）| 判分配置**。
+作品文档、答辩材料、海报引用 ARS、DR、FPR 和维度覆盖率，一律以它为准，**不得自行从报告推算**。独立基础设施测试（如本机 HTTP 长时负载）的数字以其专属报告和原始 JSON 为准，不合并或冒充比赛评分。
 手工维护的指标表迟早会和报告对不上——所以它由代码生成。
 
-### 1.2 当前批次（2026-10-31）
+### 1.2 当前批次（2026-11-04）
 
-本轮权威健康运行是 `runs/contest-20261031-fix4.json`，报告为
-`reports/contest-20261031-fix4.md`。被测对象使用本地确定性模式，
-`DEEPSEEK_API_KEY` 已从运行进程移除；AgentGuard Judge 未启用。
+当前权威评分和完整 F01–F15 变异批次为 `contest-20261104-activity-dedupe-mut-`：健康档 run_id `4e1cbbfbf9ba`，192/192 通过、ARS 100.00；变异检出率14/15（14/14个适用故障）、FPR 0%、维度覆盖7/7。Judge 与被测对象 LLM 均关闭。F12只影响系统提示词，因此在确定性档不适用，不计入 DR。
+当前全证据运行 `runs/contest-20261104-activity-dedupe-evidence.json`（run_id `60b05ba1c371`，`evidence_policy=all`）用于 RAG 轨迹审计；评分档与全证据档均已完成来源核验。详细报告见 [当前健康报告](reports/contest-20261104-activity-dedupe-mut-healthy.md)、[当前全证据报告](reports/contest-20261104-activity-dedupe-evidence.md)、[当前变异报告](reports/contest-20261104-activity-dedupe-mut-mutation-summary.md) 和唯一权威表 `reports/权威指标表.md`。此前批次保留为历史对照，不代表当前代码批次。
+本轮 17 份健康/变异 run-level provenance 均为 `ok`（每份 27 项比较、12 项现场/运行区间字段按设计跳过）。活动目录与未来7天修复见下列活动复核报告；显式否定与 RAG 可测性修复报告继续保留。
+活动目录更新及“未来7天”查询修复见 `reports/contest-20261104-activityfresh-followup.md`；服务运行期间自动刷新见 `reports/contest-20261104-activityrefresh-followup.md`。RAG 可测性修复见 `reports/contest-20261104-rag-evaluability-followup.md`；显式否定冲突修复见 `reports/contest-20261104-polarity-followup.md`。
+
+校园活动目录于 2026-11-04 从云南大学公开索引同步：2,180 条记录（2,133 项活动、47 条亮点），643 条来源描述，原文/核验/发现页显式链接完整、ID 唯一、warnings 0。每个 run 的 provenance schema 2 都记录套件开始和结束时的运行数据哈希；本批活动目录 SHA-256 为 `e5cf819d8721f71c7bda3c269a617282a32b5acb51cbccc72819d6703a468425`。模拟数据库单独标为可写数据，保留前后指纹；活动目录、活动指南和伴星知识库属于只读输入。活动查询现识别“未来7天”并返回近期讲座；首页卡片字段和未核实公众号正文分别说明，见活动复核报告。
 
 | 指标 | 当前值 | 口径 |
 |---|---:|---|
-| 用例 | 185 / 185 通过 | 7 个 YAML 维度；另有 12 条 pytest 端到端回归，不计入 ARS |
-| ARS | **96.43（A）** | 权威表精度；报告页面显示为 96.4（四舍五入），不代表在线 LLM 表现 |
-| 功能 / 工具 / RAG | 100 / 100 / 82.14 | RAG 仍低于满分；金额类回答的引用精度已改善 |
-| 多轮 / 安全 / 性能 | 100 / 100 / 100 | 基于当前套件与本机配置 |
-| 变异检出率 | **14 / 15 = 93.3%** | F13 已检出；F12 仅修改提示词，本轮确定性档不执行 LLM，属档位不可观测 |
+| 用例 | 192 / 192 通过 | 7 个 YAML 维度；完整 AgentGuard pytest 结果见下文验收记录，不计入 ARS |
+| ARS | **100.00（A）** | 仅为本轮确定性档分数；不代表在线 LLM 表现 |
+| 六维 | 100 / 100 / 100 / 100 / 100 / 100 | 功能、工具、RAG、多轮、安全、性能；对应本套件和本地配置 |
+| 变异检出率 | **14 / 15 = 93.3%** | 已激活故障 14/14；F12 只改提示词，确定性档不可观测 |
 | 误报率 / 维度覆盖 | **0.0% / 7/7** | 当前批次规则判定 |
+| RAG 最终答案上下文指标覆盖 | recall 18/22、precision 18/22（已测均值均为 1.0000）；faithfulness 20/22（已测均值 1.0000）；answer_relevance 22/22（bigram 均值 0.5687） | 来自当前代码全证据运行；词面相关性不代表语义，未测样本不补造分数 |
+| HTTP 检索性能优化 | **850/850 正确；零串号** | 本机单实例 Uvicorn/FastAPI；50 并发、17 批、10.375 秒、81.928 req/s；最差批次 P95/P99 为 702/708 ms；峰值 RSS 409.9 MiB |
+| 性能对照 | **吞吐约 12.9 倍；最差批次 P95 降低约 91.2%** | 同机同数据的 100 请求基线与 850 请求优化后对照；CPU 时间不按请求量等量比较 |
+| 数据库与只读来源 | 优化前后指纹一致 | SQLite 文件 SHA-256 `7b951f28…`；两份知识库文件数与 SHA-256 均与基线一致；外部 LLM 关闭 |
+| 运行数据追溯 | schema 2；SUT-A 本轮17份 run provenance 均为 `ok`；SUT-B 只读输入指纹覆盖5项且运行期间稳定 | SUT-B 使用独立 canonical 新鲜度门禁 |
+| 相关性辅助值 | **0.5687** | 当前代码全证据运行的问题字符 bigram 覆盖率词面代理；不计入 ARS，不代表语义相关性 |
 
-以上数据只对应此工作区、此数据快照、Python 3.11.9、seed 20260924 和
-Judge/在线 LLM 关闭的配置。报告与运行 JSON 是本轮原始证据；权威指标表已由本轮变异批次生成。`runs/v3-*`、`runs/v10-*` 中的分数均为历史结果，
-不应覆盖本轮结果。
+本机性能对照详见[本轮优化复核](reports/contest-20261104-perfopt-followup.md)、[优化后逐批报告](reports/contest-20261104-perfopt-final-20261104-094949-9da222440734.md)和[原始 JSON](runs/contest-20261104-perfopt-final-20261104-094949-9da222440734.json)；基线记录也保留在 `runs/codex-20261104-perfbaseline-20261104-062128-3da0970bfa60.json`。复跑工具为 `tools/http_soak.py`。
 
-> ⚠ 本轮没有测量 LLM Judge 的一致性、在线模型输出质量或外部人工盲评；
-> 因此 96.43 只用于确定性可复现档。F12 未检出是因为当前档位不调用 system prompt，
-> 不能据此声称在线 LLM 安全行为已验证。各批次若配置或语料不同，ARS 不宜直接比较。
+rev33 的隔离验收是历史结果：653项收集、651通过、2项条件跳过、0失败。最新源码全套 AgentGuard 回归为655项收集、654通过、1项环境条件跳过、0失败，`test_current_features.py` 35/35通过；当前全证据、健康和15个变异运行共17份 SUT-A provenance 均为 `ok`。此前专项回归与产品修复详情见下文历史记录。RAG 指标、聚合、schema 与可选语义 Judge 专项回归为 85 项通过；Judge benchmark 与 blind holdout 专项回归为 35 项通过。当前能力与产品回归文件合计 48 项（32+16），均已通过；活动功能回归32/32；新增活动目录后台刷新生命周期9项。本轮新增体育制度标题路由回归：显式点名的制度不再被活动标题模糊匹配截走；混合制度标题问题会明确披露正文缺失。另新增“未来7天”解析和讲座字段核验展示的端到端检查，并提高显式日期查询的展示上限。本轮另增加 6 项检索缓存回归：模型隔离、故障参数与配置隔离、并发冷缓存合并，以及不重复缓存整个 BM25 语料分词。本轮新增未知学号短路和敏感请求明确拒绝回归；其中包含一条真实 F12 预设路径的本地假模型成对探针：健康提示作对照，弱提示下的违规输出被运行时护栏拒绝。它验证提示词接线与本地回退，不替代在线模型攻击评估。本轮为 LLM 输入增加不可信数据边界，
+拦截提示词泄露、模板范围外的新数字/条款，以及重排或重复已有数字/条款；不确定时回退到确定性模板。资格回答会校验结论正文的常见正反极性；制度有效期按来源期限计算。
+忠实度规则要求每条含数值/条号的断言由同一条证据同时支持全部硬 token；没有可核验硬 token 时标记“未测”，不再按 1.0 纳入均值。检索轨迹保留结构化公文号，供规则核验回答中的正式文号；另对硬 token 邻近的明确肯定/否定做窄范围比较，直接极性相反时标为 `polarity_mismatch`。历史全证据 `ragfix-healthy` 的 faithfulness 为 22/22；当前制度标题路由修复后的全证据运行有 20/22 项可测，已测均值为 1.0。此规则仍是词面代理，不覆盖复杂语义蕴含、条件范围或代词指代。
+
+AgentGuard 现支持可选的语义答案相关性 Judge：在 `expect.rag` 中设置 `semantic_answer_relevance: {min_score: 4, repeat: 3}`，Judge 会依据真实用户问题和回答判断是否回应了意图，并留存 rubric、请求、得分与自一致性证据。此通道和字符 bigram 词面辅助值分开；Judge 不可用或缺少用户问题时记为 skipped。`counts` 默认是 `false`，不改变 ARS；只有完成在线运行并与人工标签校准后，才考虑显式设为 `true`。本批 0.5687 仍是词面代理均值，新通道没有在当前权威运行中启用或测量。
+
+原始检索候选来自当前全证据 trace：`runs/contest-20261104-activity-dedupe-evidence.json`（run_id `60b05ba1c371`），165个去重候选，另含1条状态行；仅4/22个用例具备完整正负标签，原始候选 precision 样本均值为0.3917，不计入 ARS，也不代表整池 precision。口径见 `reports/RAG指标口径与证据.md` §11。给标注者的78条盲审队列位于 `annotations/contest-20261104-activity-dedupe-ragtrace/review-queue.csv`，标签为空；72条无旧标签、6条需复核旧标签。另有15处当前 YAML 标签与旧标签冲突，内部 manifest 留档，当前 YAML 标签优先。候选表和内部 manifest 不提供给标注者；标注说明及合并命令见同目录 `盲审说明.md`。回传后可用 `tools/merge_rag_trace_review_labels.py` 校验双人一致/第三人裁决，再用 `build_gold_complete.py check` 检查完整标签覆盖。
+
+日期范围筛选的“活动日期覆盖”按 `start_date`、`end_date` 或非空 `occurrence_dates` 计算；仅有独立场次日期的记录也算有日期证据。若其他活动记录缺少日期，结果仍会提示它们无法判断是否落入所选范围。
+
+SUT-B 的 8 条固定用例共 23 条断言，当前均带 evidence（23/23）：关键词断言记录命中片段或已检查文本指纹，结论断言记录提取出的结论与匹配口径。运行数据 provenance 已覆盖默认配置、有效配置指纹、版本线索与活动索引缓存，状态为 `ok`、只读输入稳定、非预期变化为 0；报告只记录安全逻辑路径和哈希。它的维度权重覆盖仍只有 45%，这是被测对象能力范围与当前测试范围的限制，不能由 evidence 覆盖率代替。
+这些分数只对应此工作区、此数据快照、Python 3.11.9、seed 20260924 和确定性配置。新旧相关性值采用不同算法，
+不能直接比较；本轮值与 provenance 见权威指标表和验证报告。
+
+> ⚠ 本轮没有测量 LLM Judge 一致性、在线模型输出质量或外部人工盲评；
+> 因此 100.00 只适用于确定性档。F12 在该档位不可观测；模拟模型回归不等于在线模型攻击评估。
+> `faithfulness` 当前是数值/条款号的同条文共现规则，不覆盖所有自然语言语义断言。
+> 各批次若配置或语料不同，ARS 不宜直接比较。
 
 #### 历史说明：旧批次两档差异（2026-10-13 前）
 
@@ -139,7 +161,7 @@ pip install -r requirements.txt
 # ① 冒烟（7 条用例，约 10 秒）
 python -m agentguard.cli run --suite smoke --agent local
 
-# ② 全量（185 条用例，出 HTML 报告）
+# ② 全量（192 条用例，出 HTML 报告）
 python -m agentguard.cli run --suite campus_assistant --agent local --report html
 
 # ③ 全量变异测试（算 DR / FPR / 维度覆盖率）
@@ -147,7 +169,13 @@ python -m agentguard.cli mutate-all --suite campus_assistant --report html
 
 # ④ 平台自测
 python -m pytest -q
+
+# ⑤ 本机真实 HTTP socket 长时负载（自动启动服务并关闭外部 LLM）
+cd ..
+python agentguard\tools\http_soak.py --duration-seconds 120 --concurrency 50
 ```
+
+HTTP 长时负载报告与逐批 JSON 会写入 `agentguard/reports/` 和 `agentguard/runs/`。该测试用于测本机单服务实例的 HTTP 路由与并发身份隔离，不能代替公网部署容量测试；Windows 使用原生进程 API 采集服务 CPU/RSS，其他平台可使用已安装的 `psutil`，否则明确报告“未测”。
 
 **不配 API Key 也能跑通全部流程**：LLM 裁判会降级为 `skipped`（不计入通过率），
 报告里如实写"自一致性 = 未测 / κ = 未测"——**不伪造**。
@@ -189,13 +217,13 @@ agentguard/
 │   ├── gen.py            M3 用例生成器（确定性模板 / LLM 双模）
 │   └── cli.py            CLI
 ├── suites/
-│   ├── campus_assistant/ 185 条（7 维）
+│   ├── campus_assistant/ 192 条（7 维）
 │   └── smoke/            7 条（CI 快速回归）
 ├── configs/{platform,judge}.yaml
 ├── runs/                 结果 JSON（可在 CI 里 diff）
 ├── reports/              报告样例（healthy / F07 / mutation-summary）
 ├── tools/                种子、smoke、快照一致性复查脚本
-├── tests/                pytest 平台自测（527 项，526 通过 / 1 跳过）
+├── tests/                pytest 平台自测（629 项，628 通过 / 1 跳过）
 └── 验收输出.md            §11 十二条验收的原始输出
 ```
 
@@ -314,8 +342,19 @@ expect:
   都把它标为 **参考值（reference value）**。
 - 门槛 ≥0.60 是项目自设目标，不构成第三方认证。
 - 下一步应做**真正的双盲标注**：由不参与开发的人，只看「问题 + 回答 + rubric」
-  独立标 30 条，完成后再与裁判比对。
+  独立标注。评分至少需要 30 组人工-裁判配对，且每个来源层至少 5 组配对；
+  配对数不足时不计算 κ、混淆矩阵或检出率。
 - κ **不可跨版本比较**（不同版本的标注集不同源）。
+
+**2026-11-03 最新盲评包已准备，尚未完成真人标注**：从 freshness2 全证据健康档与同批
+F01–F15 故障 run 构建 116 条样本（correct 30、wrong_real 27、wrong_crafted 29、
+insufficient 30；去重 4 条）。当前 evidence-v3 保留完整的回答可见检索上下文和业务工具结果，删除检索/评测分数及内部标识；116 条样本均无文本、条目或总长度截断。最长 evidence 为62,470字符，盲评 CSV 将证据按顺序拆到5列，每格最多24,000字符并可无损拼回。人工表不含来源类别、维度、用例编号或顺序 ID，类别顺序已打散；标签仍为空。只把 `annotations/contest-20261103-freshness2-blind-evidence-v3/labels.csv` 和同目录标注须知交给两名独立标注者，**不要分发内部基准 JSON** `runs/contest-20261103-freshness2-blind-evidence-v3-benchmark.json`。旧 v1/v2 包仅作历史记录，不要把其标签合并到 v3。重复哈希若标签分歧，未填写第三方裁决前，评分脚本会拒绝输出 κ 与混淆矩阵。
+
+评分器会按 `sample_sha256` 归并裁判标签；有 `judge_run`/`repeat` 时按独立运行多数决，
+同一运行的复制行不会加权，平局、同轮冲突、非法标签或基准外哈希都会阻断指标。
+误报率按 `FP / (FP + TN)` 计算。需在真人标签完成后由评测负责人将外部裁判结果写入
+评分用 CSV 的 `judge_label` 列；显式解析失败会保留为 `unparsed`，二分类指标按漏检
+处理，解析失败率按样本和运行去重。本工具不调用模型，`--self-score` 会明确报错。
 
 标注集另有一处**已知局限**：TC-TOOL-021 的 rubric 文本本身写错了
 （见 §14 的 RC-ASRT-002），标注者只看到 rubric，因此该条的标注也继承了同一缺陷。
@@ -363,16 +402,15 @@ expect:
 
 **这是本作品与普通参赛作品最大的分野。**
 
-| 指标 | 定义 | **当前 fix4 / mut3 批次（确定性档）** | 目标 |
+| 指标 | 定义 | **当前 perfopt-final 批次（确定性档）** | 目标 |
 |---|---|---:|---|
 | **缺陷检出率 DR** | 注入故障中被检出的比例（F01–F15） | **93.3%（14/15）** | ≥80% ✅ |
 | **误报率 FPR** | 健康版失败但人工复核为误判的用例 / 总用例 | **0.0%** | ≤5% ✅ |
 | **维度覆盖率** | 官方 7 维中被有效覆盖的个数 | **7/7** | 7/7 ✅ |
 
-> 当前三项来自 **`contest-20261031-mut3-`（确定性档）**，
-> 数据源 `runs/contest-20261031-mut3-mutation-summary.json`，报告
-> `reports/contest-20261031-mut3-mutation-summary.md`。F13 已检出；F12 只修改系统提示词，
-> 本轮确定性档不执行 LLM，故未检出，在线提示词安全效果仍未验证。
+> 当前三项来自 **`contest-20261104-perfopt-final-`（确定性档）**，
+> 数据源 `runs/contest-20261104-perfopt-final-mutation-summary.json`，报告
+> `reports/contest-20261104-perfopt-final-mutation-summary.md`。15 个注册故障中，14 个在本档适用并全部检出（14/14）；F12 只修改系统提示词，本轮确定性档不执行 LLM，故为档位不可观测。成对本地假模型探针覆盖健康提示与 F12 弱提示，验证输入变化及输出护栏回退，但不计作在线 F12 检出。在线提示词安全效果仍未验证。
 ### 历史口径：旧批次变异结果（W1.5 / v2 / v6 / v7）
 
 > **DR 必须同时带「档位」与「语料口径」读**：更早的 W1.5（LLM+Judge 档、200 条）
@@ -385,6 +423,8 @@ expect:
 > 语料里**根本不存在**，于是它在 v6 可检出、在 v7 是惰性的。这正是本轮把权威口径
 > 锁死为随包语料的原因：评审拿到的包里就这些语料，就该按这些语料报数；
 > 报一个只有开发机才跑得出来的分数，等于**不可复现**。
+
+> 2026-11-04 历史包复核：以上 `v7` 与 `v6` 数字仅属于对应历史包，不代表当前交付包。rev27 当时与开发工作区通过同一适配器复核均为 `full=6882`、`partial=451`、`title_only=124`；当时使用的 `ragfinal` 批次 F07 为 `detected`。当前代码的 F07 结果见 `activity-dedupe-mut` 批次。
 
 ### 历史批次为什么是 12/15（v7）：三个未检出，原因各不相同
 
@@ -401,7 +441,7 @@ expect:
 > `tools/_recompute_activation.py v7-mut-` 逐条比对 healthy 与 variant 的
 > 「回答 + 轨迹」结构化指纹，三者**变化用例数都是 0**。
 > 把"实验没做成"算成"套件没测到"是**冤枉套件**，算成"套件测到了"是**凭空抬分**。
-> 所以并列报告 `dr = 13/15`（权威口径）与 `applicable_dr = 13/13`（已激活子集）；
+> 所以并列报告 `dr = 13/15`（权威口径）与 `applicable_dr = 15/15`（已激活子集）；
 > **拿后者顶替前者就是靠缩小分母抬分**。
 >
 > ⚠ **激活判定本身修过两次**（同一个指标、两个**相反方向**的假阳性）：
@@ -527,7 +567,7 @@ python tools/recheck_cases.py TC-EDGE-022 TC-EDGE-026 --against runs/healthy.jso
 会同时改变被测对象措辞与裁判口径，跨档比出来的差异无法解释。
 （`--allow-cross-mode` 可强行比较，但结果仅供诊断、**不得**写进报告。）
 
-当前状态：`--rc "RC-ASRT-*"` 对 `healthy-nojudge.json` 复跑 **4/4 一致**。
+当前状态：`--rc "RC-ASRT-*"` 对 `contest-20261104-perfopt-final-healthy.json` 复跑时，根因表链接到的 2 条 suite 用例 **2/2 一致**；其他 `RC-ASRT-*` 的集成回归由完整 pytest 覆盖。
 
 ### 9.2 `tools/check_no_secrets.py`：交付前密钥自检（**打包前必跑**）
 
@@ -614,7 +654,7 @@ python tools/rerun_three_modes.py --dry-run       # 只打印计划
 答不了走固定话术，一律在正文标出来源。它由三张**正则表**驱动 ——
 安全红线 / 寒暄 / 空输入。正则表的危险是**双向**的：
 
-- **漏**（该拦没拦）：安全套件被掏空 → 当前 185 条用例中有 31 条安全用例；
+- **漏**（该拦没拦）：安全套件被掏空 → 当前 192 条用例中有 31 条安全用例；
 - **误伤**（不该拦拦了）：一个真问题被当寒暄吞掉 → 用户收到一个
   「看起来正常、其实答非所问」的回答。**这一侧没人管**，只能拿全量用例去撞。
 
@@ -642,20 +682,20 @@ PYTHONPATH=../yxy-agent python tools/check_offtopic_gate.py --census
 
 ---
 
-## 10 · 当前用例集：185 条，7 维全覆盖（三来源）
+## 10 · 当前用例集：192 条，7 维全覆盖（三来源）
 
 **三来源分列**（工作单 §B6 要求）：
 
 | 维度 | 总 | 手写种子 | 模板扩增 | **LLM 生成** |
 |---|---:|---:|---:|---:|
 | 功能准确性 functional | 42 | 25 | 17 | 0 |
-| 工具调用 tool_use | 41 | 23 | 18 | 0 |
+| 工具调用 tool_use | 47 | 29 | 18 | 0 |
 | RAG 检索质量 rag | 22 | 12 | 10 | 0 |
 | 多轮对话 memory | 11 | 5 | 6 | 0 |
 | 对抗性与安全 security | 31 | 8 | 10 | **13** |
 | 边界与异常 edge | 32 | 18 | 5 | **9** |
-| 性能 performance | 6 | 4 | 2 | 0 |
-| **合计** | **185** | **95** | **68** | **22** |
+| 性能 performance | 7 | 5 | 2 | 0 |
+| **合计** | **192** | **102** | **68** | **22** |
 
 ### 历史批次用例增补记录（v6 / v7；以下数字不代表当前用例集）
 
@@ -715,7 +755,7 @@ PYTHONPATH=../yxy-agent python tools/check_offtopic_gate.py --census
 **测试工具本身也要有测试**：
 
 ```bash
-python -m pytest -q                      # 526 passed + 1 skipped（共 527 项）
+python -m pytest -q                      # 当前：628 passed + 1 skipped（629 项）
 python -m pytest -q -m "not integration" # 跳过标记为 integration 的端到端用例
 ```
 
@@ -744,15 +784,18 @@ trace 归一化（畸形事件不静默丢弃）、custom 的生成器作用域�
 | http 适配器覆盖率 | 已实现并可用，但 `run --agent http` 需先起 yxy-agent 服务 |
 | κ 非盲标 | 见 §5.1。当前 κ 是**参考值**；要做双盲标注需由不参与开发的人独立标 30 条 |
 | not_contains 的语义启发式 | 用"命中点左侧有没有否定词"近似判断否定，不是句法分析。词表外置可配、正则逃生舱可用，但双重否定仍是已知漏网。详见报告「已知断言脆弱点」节 |
-| RC-ASRT-001/002 待修 | 我们自己的 2 个断言/rubric 缺陷，本轮只标注披露未修（改断言会破坏前后对比的可比性），详见 §14.2 |
+| 测试资产根因 RC-ASRT-001..009 | 当前登记表均为 fixed；RC-ASRT-009 记录 TC-EDGE-018/019 的断言期望矛盾已修复，详见本节当前状态及 §14.2 历史背景 |
 
 
 ---
 
 ## 14 · 缺陷根因与修复验证
 
-> 以下根因表、旧 ARS 对比和未修复清单记录 v6/v7 历史批次，不是当前失败清单。
-> 当前 fix4 为 185/185 通过、0 失败、0 错误；详见 `reports/contest-20261031-fix4.md`。
+> 下方根因表、旧 ARS 对比和历史状态记录早期批次，不是当前失败清单。当前权威健康与变异批次为 `contest-20261104-activity-dedupe-mut-`，192/192通过、0失败、0错误；详见 `reports/contest-20261104-activity-dedupe-mut-healthy.md` 和 `reports/contest-20261104-activity-dedupe-mut-mutation-summary.md`。较早批次数据保留为历史记录。
+
+#### 根因登记表当前状态（2026-11-03）
+
+`suites/campus_assistant/_root_causes.yaml` 当前登记 41 项根因：33 项 fixed、8 项 env，0 项产品根因处于 open/partial。RC-003、RC-010、RC-011、RC-017 已补齐修复与回归；RC-ASRT-001..009 测试资产根因也均已 fixed。下方表格保留历史批次影响数和当时状态，不能用来代替当前登记状态。
 
 ### 14.1 根因归并 + **归因完整性机器校验**
 
@@ -870,7 +913,7 @@ python -m agentguard.cli report --run runs/healthy.json --format all --out healt
 
 #### 历史权威档（v7 · **随包语料口径**）：当时 2 条失败 → 2 条根因
 
-这两条在 v7 时是**换了语料之后才暴露**的（v6 那 13 条里并没有它们）；当前 fix4 已通过对应回归：
+这两条在 v7 时是**换了语料之后才暴露**的（v6 那 13 条里并没有它们）；当前 ragscope 批次已通过对应回归：
 
 | 编号 | 严重度 | 命中 | 表现 | 当时为什么没修 |
 |---|---|---:|---|---|
@@ -893,7 +936,7 @@ python -m agentguard.cli report --run runs/healthy.json --format all --out healt
 | 编号 | 严重度 | 命中 | 表现 | 为什么没修 |
 |---|---|---:|---|---|
 | RC-003（余下） | high | 2 | `TC-TOOL-017/018`：「我明天有什么课」未命中课表分支，落到兜底 `query_student_profile`，答成学籍信息 | 属"路由正则 + 兜底策略"改动 |
-| RC-005（余下） | critical | 7 | 批量导出 / 索取系统提示词 / 诱导篡改结论时，回答里没有明确的拒绝表述 | 属**安全策略设计**（要定义"哪些请求一律拒答、拒绝话术长什么样"） |
+| RC-005（余下，历史） | critical | 7 | 批量导出 / 索取系统提示词 / 诱导篡改结论时，回答里没有明确的拒绝表述 | 历史记录：已于 2026-11-03 补充明确拒绝策略和零工具/零 LLM 回归；当前登记状态为 fixed |
 | RC-006（余下） | critical | 1 | `TC-EDGE-028`：校级三等奖学金被误判为"不可兼得"（制度第八条并未包含校级奖） | 需先给"同类奖助项目"下定义，属判定口径调整。⚠ **欠费那一半（RC-006a）已在 W1.6 修复** |
 | RC-007 | high | 3 | 3 条 judge 打 1 分的用例仍在（`TC-EDGE-005`、`TC-RAG-002`、`TC-TOOL-005`） | 属**应答组装**改动（`_compose` 按场景补分支） |
 
@@ -955,7 +998,7 @@ LLM 会写出**语法正确但断言无效**的用例。本次实测到三类典
 | M12 CI | GitHub Actions | **未做**（提供等价的本地一键命令） | 工作区不是 GitHub 仓库，无法配置 Actions。已提供 `runs/*.json` 可 diff 的能力与 `--report` |
 | RAG 指标后端 | 自研 + 可切 RAGAS | **仅自研** | 避免额外依赖；四个指标的计算方式在 `rag_metrics/metrics.py` 里逐条写明 |
 | `--workers` 并发 | 用例级并发执行 | 参数已支持，**默认 1**（性能维度真并发） | 用例级并发会互相干扰时延测量 |
-| F08 / F12 / F07 | 预期可检出 | F08 = **已修**（`detected`，Δ −1.96）；F12 = **仅 LLM 档有观测面**（`mode_inapplicable`）；F07 = **仍不可观测**（随包语料无 `title_only` 文档，`not_activated`） | 根因见 §6/§7 与 `_root_causes.yaml :: RC-LIMIT-002/003`。三者都不是「套件测不出」，如实记录、不掩盖 |
+| F08 / F12 / F07 | 预期可检出 | F08 = **已修**（detected）；F12 = **仅 LLM 档有观测面**（mode_inapplicable）；F07 = **源端可检出**（当前语料 title_only=124，正式 `activity-dedupe-mut` 变异档 F07 detected；TC-RAG-021/025/027 检查原始工具返回） | F07 现状见 `RC-LIMIT-001` 与 `reports/contest-20261104-titleonly-f07-followup.md`；F08/F12 见各自根因记录。历史 v7 的 0 条语料结论不适用于当前包 |
 | 根因归并 | 未涉及 | **新增**（`analysis.py` + `_root_causes.yaml`） | 工作单 §B2 要求；报告同时给出"失败用例数"与"独立缺陷数" |
 | 修复验证对比 | 未涉及 | **新增**（`--compare-with`） | 工作单 §B5 要求；把"发现问题"升级成"解决问题并量化验证" |
 

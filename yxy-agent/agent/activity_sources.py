@@ -77,7 +77,10 @@ MAX_UPCOMING_JOBFAIRS = 24
 
 _SYNC_LOCK = threading.Lock()
 _LAST_ATTEMPT: dict[str, float] = {}
-_MEMORY_CATALOG: dict[str, tuple[float, dict[str, Any]]] = {}
+_CatalogSignature = tuple[int, int, int, int] | None
+_MEMORY_CATALOG: dict[
+    str, tuple[float, _CatalogSignature, dict[str, Any], str | None]
+] = {}
 
 
 class SourceSyncError(RuntimeError):
@@ -2105,6 +2108,12 @@ def _parse_activity_listings(
                         "title": "云南大学官网文体活动/讲座论坛索引",
                         "published_at": link["text"],
                         "format": format_basis,
+                        "activity_index_observation": {
+                            "url": page_url,
+                            "observed_at": today.isoformat(),
+                            "published_at_text": link["text"],
+                            "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。",
+                        },
                         "event_details": "索引页只提供标题和发布日期；活动日期、地点与报名状态未从正文核验。",
                     },
                 }
@@ -2166,7 +2175,12 @@ def _parse_home_activities(today: date, published: dict[str, tuple[date, str]],
         event_format, format_basis = _activity_format(
             card["title"], card["time_text"], card["location"])
         publication = published.get(source_url)
-        verification_url = publication[1] if publication else HOME_URL
+        parsed_source = urlparse(source_url)
+        is_direct_ynu_article = (
+            parsed_source.hostname == "www.ynu.edu.cn"
+            and re.fullmatch(r"/info/\d+/\d+\.htm", parsed_source.path)
+        )
+        verification_url = source_url if is_direct_ynu_article else HOME_URL
         published_at = publication[0].isoformat() if publication else None
         item: dict[str, Any] = {
             "activity_id": f"ynu-event-{_normalise_title(card['title'])[:36]}",
@@ -2187,7 +2201,7 @@ def _parse_home_activities(today: date, published: dict[str, tuple[date, str]],
             "format": event_format,
             "level": None,
             "registration_status": "unknown",
-            "registration_status_note": "官网索引未标明当前报名状态；请以公众号原文为准。",
+            "registration_status_note": "官网索引未标明当前报名状态；请以对应活动原文为准。",
             "signup_deadline": None,
             "source_name": ("云南大学官方微信公众号"
                             if urlparse(source_url).hostname == "mp.weixin.qq.com"
@@ -2201,6 +2215,19 @@ def _parse_home_activities(today: date, published: dict[str, tuple[date, str]],
                 "title": "云南大学官网首页活动卡",
                 "time": card["time_text"],
                 "location": card["location"],
+                "home_activity_card_observation": {
+                    "url": HOME_URL,
+                    "observed_at": today.isoformat(),
+                    "title": card["title"],
+                    "time_text": card["time_text"],
+                    "location": card["location"],
+                },
+                **({"activity_index_observation": {
+                    "url": publication[1],
+                    "observed_at": today.isoformat(),
+                    "published_at": published_at,
+                    "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
+                }} if publication else {}),
                 "format": format_basis,
                 "classification": "由标题关键词生成的检索标签，不代表主办方分类",
             },
@@ -2226,37 +2253,228 @@ def _ensure_unique_activity_ids(items: list[dict[str, Any]]) -> list[dict[str, A
             item["activity_id"] = f"{activity_id}-{suffix}"
     return items
 
+def _activity_record_date_key(item: dict[str, Any]) -> tuple[str, str] | None:
+    start = str(item.get("start_date") or "")
+    end = str(item.get("end_date") or "")
+    return (start, end) if start or end else None
+
+
+def _activity_records_conflict(left: dict[str, Any],
+                               right: dict[str, Any]) -> bool:
+    """Return true when explicit event fields show these rows are distinct."""
+    for field in ("start_date", "end_date", "campus"):
+        left_value = str(left.get(field) or "").strip().casefold()
+        right_value = str(right.get(field) or "").strip().casefold()
+        if left_value and right_value and left_value != right_value:
+            return True
+
+    left_location = re.sub(r"\s+", "", str(left.get("location") or "")).casefold()
+    right_location = re.sub(r"\s+", "", str(right.get("location") or "")).casefold()
+    if left_location and right_location and left_location != right_location:
+        return True
+
+    left_slots = left.get("time_slots")
+    right_slots = right.get("time_slots")
+    if left_slots and right_slots:
+        if json.dumps(left_slots, ensure_ascii=False, sort_keys=True) != json.dumps(
+                right_slots, ensure_ascii=False, sort_keys=True):
+            return True
+    else:
+        left_time = re.sub(r"\s+", "", str(left.get("time_text") or "")).casefold()
+        right_time = re.sub(r"\s+", "", str(right.get("time_text") or "")).casefold()
+        if left_time and right_time and left_time != right_time:
+            return True
+    return False
+
+
+def _activity_record_richness(item: dict[str, Any]) -> tuple[int, int, str]:
+    fields = (
+        "start_date", "end_date", "time_text", "time_slots", "location", "campus",
+        "summary", "speaker", "audience", "registration_method", "signup_deadline",
+        "activity_details", "organization_details",
+    )
+    score = sum(2 if item.get(field) not in (None, "", [], {}) else 0
+                for field in fields)
+    source_id = str(item.get("source_id") or "")
+    if source_id.startswith("ynu:event:"):
+        score += 8
+    basis = item.get("data_basis") or {}
+    if basis.get("official_article_observation") or basis.get("original_body"):
+        score += 20
+    if basis.get("home_activity_card_observation"):
+        score += 8
+    return score, len(basis), source_id
+
+
+def _merge_activity_record_pair(
+        left: dict[str, Any], right: dict[str, Any]
+) -> dict[str, Any]:
+    """Merge duplicate-source evidence while retaining the richer event row."""
+    primary, secondary = sorted(
+        (left, right), key=_activity_record_richness, reverse=True)
+    merged = _merge_verified_enrichment(primary, secondary)
+
+    # Keep the best-known stable identity, while recording the alternate source
+    # IDs in provenance so a later sync can still be audited.
+    for field in ("activity_id", "source_id", "source_url", "title",
+                  "source_name", "verification_url", "discovery_url"):
+        if primary.get(field):
+            merged[field] = primary[field]
+        elif secondary.get(field):
+            merged[field] = secondary[field]
+
+    primary_basis = primary.get("data_basis") or {}
+    secondary_basis = secondary.get("data_basis") or {}
+    basis = {**secondary_basis, **(merged.get("data_basis") or {}), **primary_basis}
+    for observation_key in (
+            "activity_index_observation", "home_activity_card_observation"):
+        observations: dict[str, Any] = {}
+        for source_basis in (secondary_basis, primary_basis):
+            value = source_basis.get(observation_key)
+            if isinstance(value, dict):
+                observations.update(value)
+        if observations:
+            basis[observation_key] = observations
+
+    listing_details = next((value for source_basis in
+                            (secondary_basis, primary_basis)
+                            if isinstance((value := source_basis.get("event_details")), str)
+                            and "索引页只提供标题和发布日期" in value), None)
+    home_observation = basis.get("home_activity_card_observation")
+    if isinstance(home_observation, dict) and listing_details:
+        index_observation = dict(basis.get("activity_index_observation") or {})
+        index_observation.setdefault("url", secondary.get("discovery_url") or "")
+        index_observation["event_details"] = listing_details
+        basis["activity_index_observation"] = index_observation
+        card_fields = []
+        if (merged.get("start_date") or merged.get("end_date")
+                or merged.get("time_text")):
+            card_fields.append("日期/时间")
+        if merged.get("location"):
+            card_fields.append("地点")
+        if card_fields:
+            basis["event_details"] = (
+                f"{'、'.join(card_fields)}依据云南大学官网首页活动卡可见字段记录；"
+                "关联原文正文尚未核验，报名状态仍为未知。"
+            )
+        else:
+            basis["event_details"] = (
+                "官网首页活动卡未提供可核验的日期、时间或地点；"
+                "关联原文正文和报名状态尚未核验。"
+            )
+
+    source_ids = list(dict.fromkeys([
+        *(primary.get("merged_source_ids") or []),
+        primary.get("source_id"),
+        *(secondary.get("merged_source_ids") or []),
+        secondary.get("source_id"),
+    ]))
+    source_ids = [value for value in source_ids if value]
+    if len(source_ids) > 1:
+        basis["merged_source_ids"] = source_ids
+    merged["data_basis"] = basis
+
+    discoveries = list(dict.fromkeys([
+        *(primary.get("discovery_urls") or [primary.get("discovery_url")]),
+        *(secondary.get("discovery_urls") or [secondary.get("discovery_url")]),
+    ]))
+    merged["discovery_urls"] = [url for url in discoveries if url]
+    related_sources: list[Any] = []
+    seen_related: set[str] = set()
+    for record in (primary, secondary):
+        values = record.get("related_sources") or []
+        if not isinstance(values, list):
+            values = [values]
+        for value in values:
+            marker = json.dumps(value, ensure_ascii=False, sort_keys=True)
+            if marker not in seen_related:
+                seen_related.add(marker)
+                related_sources.append(value)
+    if related_sources:
+        merged["related_sources"] = related_sources
+    return merged
+
+
+def _deduplicate_activity_records(
+        items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Merge only same-source, same-title event rows with compatible evidence."""
+    groups: dict[tuple[str, str, str], list[tuple[int, dict[str, Any]]]] = {}
+    passthrough: list[tuple[int, dict[str, Any]]] = []
+    for index, item in enumerate(items):
+        url = str(item.get("source_url") or "")
+        title = _normalise_title(str(item.get("title") or ""))
+        if item.get("kind") != "activity" or not url or not title:
+            passthrough.append((index, item))
+            continue
+        key = (str(item.get("kind") or ""), url, title)
+        groups.setdefault(key, []).append((index, item))
+
+    output = passthrough[:]
+    for records in groups.values():
+        if len(records) == 1:
+            output.extend(records)
+            continue
+
+        clusters: list[dict[str, Any]] = []
+        undated: list[tuple[int, dict[str, Any]]] = []
+        for index, item in records:
+            date_key = _activity_record_date_key(item)
+            if date_key is None:
+                undated.append((index, item))
+                continue
+            matches = [cluster for cluster in clusters
+                       if cluster["date_key"] == date_key
+                       and not _activity_records_conflict(cluster["item"], item)]
+            if len(matches) == 1:
+                cluster = matches[0]
+                cluster["item"] = _merge_activity_record_pair(cluster["item"], item)
+                cluster["first_index"] = min(cluster["first_index"], index)
+            else:
+                clusters.append({"date_key": date_key, "item": item,
+                                 "first_index": index})
+
+        for index, item in undated:
+            matches = [cluster for cluster in clusters
+                       if not _activity_records_conflict(cluster["item"], item)]
+            if len(matches) == 1:
+                cluster = matches[0]
+                cluster["item"] = _merge_activity_record_pair(cluster["item"], item)
+                cluster["first_index"] = min(cluster["first_index"], index)
+            else:
+                # Without dates, do not guess which of several same-title
+                # sessions this index row describes; keep the observation.
+                output.append((index, item))
+        output.extend((cluster["first_index"], cluster["item"])
+                      for cluster in clusters)
+    output.sort(key=lambda row: row[0])
+    return [item for _, item in output]
+
+
 def _merge_activity_records(
         home_items: list[dict[str, Any]], listing_items: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
-    """合并首页活动卡与官方活动列表；首页有更完整时间/地点时优先。"""
-    merged: dict[tuple[str, str], dict[str, Any]] = {}
+    """Merge matching homepage/listing records without collapsing distinct sessions."""
+    merged: dict[tuple[str, str, str, str, str, str], dict[str, Any]] = {}
     for item in [*listing_items, *home_items]:
-        key = (str(item.get("source_url") or ""), _normalise_title(str(item.get("title") or "")))
+        time_identity = (json.dumps(item.get("time_slots"), ensure_ascii=False,
+                                    sort_keys=True)
+                         if item.get("time_slots") else
+                         re.sub(r"\s+", "", str(item.get("time_text") or "")))
+        location_identity = re.sub(r"\s+", "", str(item.get("location") or ""))
+        key = (
+            str(item.get("source_url") or ""),
+            _normalise_title(str(item.get("title") or "")),
+            str(item.get("start_date") or ""),
+            str(item.get("end_date") or ""),
+            time_identity,
+            location_identity,
+        )
         previous = merged.get(key)
         if not previous:
             merged[key] = item
             continue
-        combined = {**previous, **item}
-        if not item.get("published_at") and previous.get("published_at"):
-            combined["published_at"] = previous["published_at"]
-        detail_fields = (
-            "summary", "start_date", "end_date", "time_text", "time_slots",
-            "location", "campus", "format", "level", "speaker", "audience",
-            "registration_method", "signup_deadline", "organization_details",
-        )
-        for field in detail_fields:
-            if not combined.get(field) and previous.get(field):
-                combined[field] = previous[field]
-        basis = {**(previous.get("data_basis") or {}), **(item.get("data_basis") or {})}
-        combined["data_basis"] = basis
-        discovery_urls = list(dict.fromkeys([
-            *(previous.get("discovery_urls") or [previous.get("discovery_url")]),
-            *(item.get("discovery_urls") or [item.get("discovery_url")]),
-        ]))
-        combined["discovery_urls"] = [url for url in discovery_urls if url]
-        merged[key] = combined
-    return list(merged.values())
+        merged[key] = _merge_activity_record_pair(previous, item)
+    return _deduplicate_activity_records(list(merged.values()))
 
 
 def _parse_wechat_highlights(today: date, warnings: list[str]) -> list[dict[str, Any]]:
@@ -2611,6 +2829,25 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
         if employer_deadline_text else
         "官方详情未确认学生报名状态，因此保持未知；请以专场详情为准。"
     )
+    student_entry_detail = (
+        "参会毕业生需通过“平安云大”微信公众号线上预约入校；审核通过后从校区北门入校。"
+        if entry_rule_verified else
+        "官方详情未说明学生是否需另行报名或如何预约入校；学生报名状态保持未知。"
+    )
+    activity_details = [
+        {"label": "活动时间", "value": time_text},
+        {"label": "活动地点", "value": location},
+        {"label": "参会对象", "value": audience},
+    ]
+    if employer_deadline_text:
+        activity_details.append({
+            "label": "用人单位预约截止",
+            "value": employer_deadline_text,
+        })
+    activity_details.append({
+        "label": "学生报名与入校",
+        "value": student_entry_detail,
+    })
     return {
         "activity_id": _jobfair_activity_id(title, event_date, fair_id),
         "source_id": f"ynu:jobfair:{fair_id}",
@@ -2632,6 +2869,7 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
         "audience": audience,
         "registration_method": registration_method,
         "activity_status": activity_status,
+        "activity_details": activity_details,
         "registration_status": "unknown",
         "registration_status_note": employer_note,
         "signup_deadline": None,
@@ -2843,6 +3081,16 @@ def _save_catalog(path: Path, payload: dict[str, Any]) -> None:
     temp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                          encoding="utf-8")
     temp_path.replace(path)
+
+
+def _catalog_file_signature(path: Path) -> _CatalogSignature:
+    """Cheaply detect an external sync replacing or editing the JSON catalog."""
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    return (stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns,
+            getattr(stat, "st_ino", 0))
 
 
 def _merge_verified_enrichment(previous: dict[str, Any],
@@ -3082,7 +3330,9 @@ def sync_catalog(path: Path, *, today: date | None = None) -> dict[str, Any]:
                 _merge_verified_enrichment(previous, item)
                 if previous else item
             )
-    fresh["items"] = _ensure_unique_activity_ids(manual + list(by_source.values()))
+    fresh["items"] = _ensure_unique_activity_ids(
+        _deduplicate_activity_records(manual + list(by_source.values()))
+    )
     missing_discovery_urls = _missing_catalog_discovery_urls(fresh)
     if missing_discovery_urls:
         fresh["sources"] = _merge_source_descriptors(
@@ -3115,11 +3365,20 @@ def load_catalog_with_refresh(path: Path, *, refresh_hours: float = 6.0
     path = path.resolve()
     key = str(path)
     now = time.time()
+    file_signature = _catalog_file_signature(path)
     cached_memory = _MEMORY_CATALOG.get(key)
     if cached_memory and cached_memory[0] > now:
-        return cached_memory[1], "cached", None
+        cached_signature = cached_memory[1]
+        if file_signature is None or file_signature == cached_signature:
+            cached_error = cached_memory[3]
+            return (cached_memory[2], "failed" if cached_error else "cached",
+                    cached_error)
+        # A sync script or another process replaced the JSON file. Do not keep
+        # serving the old process snapshot until the normal memory TTL expires.
+        _MEMORY_CATALOG.pop(key, None)
 
     existing = _read_existing(path)
+    existing_signature = _catalog_file_signature(path)
     synced_at = existing.get("synced_at")
     if synced_at:
         try:
@@ -3130,7 +3389,8 @@ def load_catalog_with_refresh(path: Path, *, refresh_hours: float = 6.0
             refresh_window_seconds = max(0.0, refresh_hours) * 3600
             if age < refresh_window_seconds:
                 remaining_ttl = min(CATALOG_TTL_SECONDS, refresh_window_seconds - age)
-                _MEMORY_CATALOG[key] = (now + remaining_ttl, existing)
+                _MEMORY_CATALOG[key] = (
+                    now + remaining_ttl, existing_signature, existing, None)
                 return existing, "cached", None
         except ValueError:
             pass
@@ -3146,7 +3406,10 @@ def load_catalog_with_refresh(path: Path, *, refresh_hours: float = 6.0
         try:
             refreshed = sync_catalog(path)
         except (SourceSyncError, OSError) as exc:
-            _MEMORY_CATALOG[key] = (now + FAILURE_COOLDOWN_SECONDS, existing)
-            return existing, "failed", str(exc)
-        _MEMORY_CATALOG[key] = (now + CATALOG_TTL_SECONDS, refreshed)
+            error = str(exc)
+            _MEMORY_CATALOG[key] = (
+                now + FAILURE_COOLDOWN_SECONDS, existing_signature, existing, error)
+            return existing, "failed", error
+        _MEMORY_CATALOG[key] = (
+            now + CATALOG_TTL_SECONDS, _catalog_file_signature(path), refreshed, None)
         return refreshed, "refreshed", None

@@ -17,8 +17,9 @@
 所以本工具**不**接受"人工声明完整"。它做的是把「相关集合」从语料里
 **推导**出来，并给出**每一条的原文证据**，让审阅者能自己判断：
 
-1. 取该用例在**健康档**实际召回的全部条款（`retrieved`）；
-2. 逐条打印其**原文首句**（来自语料，不来自检索打分）；
+1. 优先从 `evidence_policy=all` 的 run JSON 中提取该次运行实际
+   `search_regulations` 工具结果；
+2. 逐条保留工具结果中的**实际返回正文**，另列语料首句用于独立定位；
 3. 人工在 CSV 里对每条打 `relevant` / `irrelevant` 标注；
 4. 只有当**全部**召回项都被标注、且 `relevant` 数 ≥ 1 时，
    才把该用例的 gold 重写为「被标 relevant 的那些」，
@@ -32,16 +33,21 @@
 # 三条纪律
 
 1. **不代填标签**。本工具只产出待标注 CSV；`relevant` 列一律留空。
-2. **原文来自语料**，不来自检索器的分数或摘要。
+2. **推荐 trace 模式**标注实际工具返回；语料索引只作为独立交叉参考。
+   独立 `index-baseline` 模式必须显式指定，不能冒充运行时召回。
 3. **不改任何断言/评分代码**，只改用例 YAML 的 gold 字段；
    改动前后都落盘 sha256，便于回溯。
 
 用法
 ----
-    python tools/build_gold_complete.py --run runs/v10-det.json \
+    # 推荐：标注本次运行实际 search_regulations 返回的候选
+    python tools/build_gold_complete.py annotate --run runs/trace-all.json \
+        --source trace --out runs/trace-gold-annotate.csv
+    python tools/build_gold_complete.py annotate --run runs/v10-det.json \
+        --source index-baseline \
         --out runs/v10-gold-annotate.csv
     # 人工填完 relevant 列后：
-    python tools/build_gold_complete.py --apply runs/v10-gold-annotate.csv \
+    python tools/build_gold_complete.py apply --labels runs/v10-gold-annotate.csv \
         --out runs/v10-gold-applied.json
 """
 from __future__ import annotations
@@ -70,64 +76,52 @@ CORPUS_DEFAULT = str(ROOT.parent / "方案" / "知识库")
 
 
 # ══════════════════════════════════════════════ 语料索引
-def build_index() -> dict[str, str]:
-    """{chunk_id: 原文首句}。
+def build_runtime_index() -> tuple[dict[str, str], dict[str, Any]]:
+    """按被测对象自己的切分、元数据与泄漏护栏建立参考索引。
 
-    ⚠ chunk_id 的真实构成是 **`{发文字号}#{条号}`**
-      （如 `校学工〔2025〕18号#第二条`），**不是文件名**。
-      早期版本拿文件 stem 当 doc_id，索引出来 0 条 ——
-      而 0 条索引不会报错，只会让 `corpus_first_sentence` 全变成
-      「（语料索引里没找到这一条）」，标注员对着空列做判断。
-      那种"看起来产出了、其实不可用"的表比直接失败糟得多。
+    返回 `{chunk_id: 原文首句}` 与摘要。不能用文件名和正则自行猜 chunk_id：
+    检索器可能把附录、无文号文档、重复条款和标题条目切成单独 chunk。
     """
-    import re
     import yaml
-    dirs: list[Path] = []
-    kb_dirs = os.environ.get("KB_DIRS")
-    if kb_dirs:
-        dirs = [Path(p) for p in kb_dirs.split(os.pathsep) if p]
+
+    sut_root = ROOT.parent / "yxy-agent"
+    if str(sut_root) not in sys.path:
+        sys.path.insert(0, str(sut_root))
+    from agent.leakguard import LeakGuard  # noqa: PLC0415
+    from agent.rag import RegulationIndex  # noqa: PLC0415
+
+    cfg_path = sut_root / "configs" / "agent.yaml"
+    cfg = yaml.safe_load(cfg_path.read_bytes().decode("utf-8")) or {}
+    kb = dict(cfg.get("kb") or {})
+    env_dirs = os.environ.get("KB_DIRS", "").strip()
+    if env_dirs:
+        kb["dirs"] = [d for d in env_dirs.split(os.pathsep) if d.strip()]
+
+    guard_cfg = kb.get("leak_guard") or {}
+    pattern_file = guard_cfg.get("patterns_file")
+    if pattern_file and not Path(pattern_file).is_absolute():
+        guard_file = sut_root / pattern_file
+        if not guard_file.exists():
+            alt = ROOT.parent / "yxy-agent" / str(pattern_file)
+            guard_file = alt if alt.exists() else guard_file
     else:
-        try:
-            cfg = yaml.safe_load(
-                (ROOT.parent / "yxy-agent" / "configs" / "agent.yaml")
-                .read_bytes().decode("utf-8")) or {}
-            for d in ((cfg.get("kb") or {}).get("dirs") or []):
-                dirs.append((ROOT.parent / "yxy-agent" / d).resolve())
-        except Exception:                                      # noqa: BLE001
-            pass
-    skip = ("00-", "97-", "98-", "README", "_")
-    doc_no_re = re.compile(r"发文字号[：:]\s*(\S+)")
-    art_re = re.compile(r"^\**\s*(第[一二三四五六七八九十百零〇\d]{1,6}条)\**")
-    out: dict[str, str] = {}
-    for d in dirs:
-        if not d.is_dir():
-            continue
-        for f in sorted(d.rglob("*.md")):
-            if f.name.startswith(skip):
-                continue
-            try:
-                text = f.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            m = doc_no_re.search(text)
-            doc_id = (m.group(1).strip().rstrip("。") if m
-                      else f.stem.lstrip("0123456789-"))
-            out.setdefault(doc_id, _first([f.stem]))
-            cur: str | None = None
-            buf: list[str] = []
-            for line in text.splitlines():
-                s = line.strip()
-                am = art_re.match(s)
-                if am:
-                    if cur:
-                        out[f"{doc_id}#{cur}"] = _first(buf)
-                    cur = am.group(1)
-                    buf = [s[am.end():].strip(" *#：:")]
-                elif cur is not None:
-                    buf.append(s)
-            if cur:
-                out[f"{doc_id}#{cur}"] = _first(buf)
-    return out
+        guard_file = Path(pattern_file) if pattern_file else None
+    index = RegulationIndex(kb, LeakGuard(guard_file)).build()
+    rows = index.retrieval_manifest()
+    manifest_text = "\n".join(
+        f"{r.get('relative_path')}\0{r.get('sha256')}\0{r.get('indexed_chunks')}"
+        for r in sorted(rows, key=lambda x: str(x.get("relative_path"))))
+    manifest_sha = hashlib.sha256(manifest_text.encode("utf-8")).hexdigest()
+    out = {str(c.chunk_id): (_first([str(c.text)]) if str(c.text or "").strip()
+                             else "")
+           for c in index.chunks}
+    return out, {"chunks": len(index.chunks), "files": len(rows),
+                 "corpus_sha256": manifest_sha}
+
+
+def build_index() -> dict[str, str]:
+    """兼容入口：使用被测对象实际索引构建 `{chunk_id: 原文首句}`。"""
+    return build_runtime_index()[0]
 
 
 def _split_clauses(text: str) -> list[dict[str, str]]:
@@ -178,17 +172,180 @@ def _rag_assertions(run: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return out
 
 
+class TraceEvidenceError(ValueError):
+    """运行快照没有足以重建实际原始候选池的完整轨迹。"""
+
+
+def extract_trace_candidates(run: dict[str, Any], *,
+                             target_tool: str = "search_regulations"
+                             ) -> dict[str, dict[str, Any]]:
+    """从完整 run trace 提取真实工具返回，按 chunk_id 首次出现去重。
+
+    不用 answer-grade 后的 retrieval 事件替代原始候选，也不重跑另一个索引。
+    只接受 `evidence_policy=all`；裁剪或结构不完整时失败关闭。
+    """
+    if run.get("evidence_policy") != "all":
+        raise TraceEvidenceError(
+            "运行快照不是 evidence_policy=all；trace 可能已被裁剪。"
+            "请用 --evidence all 重新运行后再导出。")
+    cases = run.get("case_results")
+    if not isinstance(cases, list):
+        raise TraceEvidenceError("运行快照缺少 case_results 列表。")
+
+    out: dict[str, dict[str, Any]] = {}
+    for case in cases:
+        if not isinstance(case, dict) or case.get("dimension") != "rag":
+            continue
+        cid = str(case.get("case_id") or "").strip()
+        if not cid:
+            raise TraceEvidenceError("发现缺少 case_id 的 RAG 用例。")
+        trace = case.get("trace")
+        if not isinstance(trace, list) or not trace:
+            raise TraceEvidenceError(
+                f"{cid}: evidence_policy=all 但 trace 缺失或为空；拒绝生成不完整标注表。")
+
+        calls: list[dict[str, Any]] = []
+        pending: list[dict[str, Any]] = []
+        by_chunk: dict[str, dict[str, Any]] = {}
+        observed_result = False
+        errors: list[str] = []
+        for pos, event in enumerate(trace):
+            if not isinstance(event, dict):
+                raise TraceEvidenceError(f"{cid}: trace[{pos}] 不是对象。")
+            event_type = str(event.get("type") or "")
+            tool = event.get("tool")
+            tool_name = (str(tool.get("name") or "") if isinstance(tool, dict)
+                         else str(tool or ""))
+            if event_type == "tool_call" and tool_name == target_tool:
+                args = tool.get("args") if isinstance(tool, dict) else {}
+                if not isinstance(args, dict):
+                    args = {}
+                query = str(args.get("query") or "")
+                seq = event.get("seq", pos)
+                #: CampusAgent currently emits one planning-level event and one
+                #: wrapper-level event for a single search. Coalesce adjacent
+                #: same-query calls; the later event has the fully resolved args.
+                if pending and pending[-1]["query"] == query:
+                    pending[-1]["call_seqs"].append(seq)
+                    pending[-1]["seq"] = seq
+                    pending[-1]["args"] = args
+                else:
+                    call = {"seq": seq, "call_seqs": [seq],
+                            "query": query, "args": args}
+                    calls.append(call)
+                    pending.append(call)
+                continue
+            if event_type != "tool_result" or tool_name != target_tool:
+                continue
+            content = event.get("content")
+            if not pending:
+                raise TraceEvidenceError(
+                    f"{cid}: seq={event.get('seq', pos)} 有 search_regulations 结果，"
+                    "但找不到对应的工具调用。")
+            result_query = (str(content.get("query") or "")
+                            if isinstance(content, dict) else "")
+            match_at = next((i for i in range(len(pending) - 1, -1, -1)
+                             if result_query and pending[i]["query"] == result_query),
+                            len(pending) - 1)
+            call = pending.pop(match_at)
+            call["result_seq"] = event.get("seq", pos)
+            result_error = event.get("error")
+            if result_error is None and isinstance(content, dict):
+                result_error = content.get("error")
+            if result_error:
+                call["status"] = "error"
+                call["error"] = str(result_error)
+                errors.append(str(result_error))
+                observed_result = True
+                continue
+            if isinstance(content, dict) and "items" in content:
+                items = content.get("items")
+            elif isinstance(content, list):
+                items = content
+            else:
+                raise TraceEvidenceError(
+                    f"{cid}: seq={event.get('seq', pos)} 的 search_regulations "
+                    "结果没有可核验的 items 列表。")
+            if not isinstance(items, list):
+                raise TraceEvidenceError(
+                    f"{cid}: seq={event.get('seq', pos)} 的 items 不是列表。")
+            call["status"] = "ok"
+            call["item_count"] = len(items)
+            observed_result = True
+            for item_rank, item in enumerate(items, 1):
+                if not isinstance(item, dict):
+                    raise TraceEvidenceError(
+                        f"{cid}: seq={event.get('seq', pos)} 的第 {item_rank} 个候选不是对象。")
+                chunk_id = str(item.get("chunk_id") or "").strip()
+                if not chunk_id:
+                    raise TraceEvidenceError(
+                        f"{cid}: seq={event.get('seq', pos)} 的第 {item_rank} 个候选缺少 chunk_id。")
+                occurrence = {
+                    "call_seq": call["seq"],
+                    "call_seqs": call["call_seqs"],
+                    "result_seq": call["result_seq"],
+                    "query": call["query"],
+                    "tool_rank": item_rank,
+                }
+                if chunk_id not in by_chunk:
+                    by_chunk[chunk_id] = {
+                        "chunk_id": chunk_id,
+                        "doc_id": str(item.get("doc_id") or ""),
+                        "doc_number": str(item.get("doc_number") or ""),
+                        "article_no": str(item.get("article_no") or ""),
+                        "title": str(item.get("title") or ""),
+                        "status": str(item.get("status") or ""),
+                        "text_quality": str(item.get("text_quality") or ""),
+                        "score": item.get("score", ""),
+                        "text": str(item.get("text") or ""),
+                        "occurrences": [occurrence],
+                    }
+                else:
+                    by_chunk[chunk_id]["occurrences"].append(occurrence)
+
+        if pending:
+            seqs = [c.get("seq") for c in pending]
+            raise TraceEvidenceError(
+                f"{cid}: search_regulations 工具调用 {seqs} 没有对应结果；"
+                "轨迹可能被截断。")
+        status = "observed" if observed_result else "not_called"
+        out[cid] = {"status": status, "candidates": list(by_chunk.values()),
+                    "tool_calls": calls, "errors": errors,
+                    "turns": [str(t) for t in (case.get("turns") or [])]}
+
+    if not out:
+        raise TraceEvidenceError("完整快照中没有 RAG 用例，无法生成原始候选标注表。")
+    return out
+
+
 def cmd_annotate(args: argparse.Namespace) -> int:
     run = json.loads((ROOT / args.run).read_text(encoding="utf-8"))
-    index = build_index()
-    if not index:
+    source = getattr(args, "source", "trace")
+    try:
+        index, index_meta = build_runtime_index()
+    except Exception as e:                                      # noqa: BLE001
+        index, index_meta = {}, {"chunks": 0, "files": 0,
+                                 "corpus_sha256": "unavailable",
+                                 "error": f"{type(e).__name__}: {e}"}
+    run_corpus_sha = str((run.get("provenance") or {}).get("corpus_sha256") or "")
+    same_run_corpus = bool(index and run_corpus_sha and
+                           run_corpus_sha == index_meta.get("corpus_sha256"))
+    if not index and source != "trace":
         print("⛔ 语料索引为空 —— 停下来先修语料路径。")
         print("   0 条索引不会让本工具报错，只会让 `corpus_first_sentence`")
         print("   全变成「（语料索引里没找到这一条）」，标注员对着空列做判断。")
         print(f"   请用 KB_DIRS 指定语料目录，例如：")
         print(f'     KB_DIRS="{CORPUS_DEFAULT}"')
         return 2
-    print(f"语料索引：{len(index)} 个 chunk（原文取自语料文件）")
+    if index:
+        print(f"被测对象索引：{index_meta['chunks']} 个 chunk / "
+              f"{index_meta['files']} 个有效语料文件；"
+              f"与 run 语料指纹{'一致' if same_run_corpus else '不一致或未提供'}。")
+    elif source == "trace":
+        print("⚠ 语料索引不可用；保留 trace 中被测对象实际返回的原文，"
+              "不回退重跑检索。")
+        if index_meta.get("error"):
+            print(f"  索引参考原因：{index_meta['error']}")
 
     # 当前 gold 集合（从用例 YAML 读，用于填 is_current_gold 列）
     import yaml
@@ -201,58 +358,143 @@ def cmd_annotate(args: argparse.Namespace) -> int:
         exp = doc.get("expect") or {}
         for key in ("rag", "rag_metrics"):
             blk = exp.get(key)
-            if isinstance(blk, dict) and blk.get("gold_clauses"):
-                current_gold[p.stem] = [str(x) for x in blk["gold_clauses"]]
+            if isinstance(blk, dict) and (blk.get("gold_clauses") or blk.get("must_cite")):
+                current_gold[p.stem] = list(dict.fromkeys(
+                    [str(x) for x in (blk.get("gold_clauses") or [])]
+                    + [str(x) for x in (blk.get("must_cite") or [])]))
 
+    if source == "trace":
+        try:
+            trace_data = extract_trace_candidates(run)
+        except TraceEvidenceError as e:
+            print(f"⛔ 无法从运行轨迹构建标注表：{e}")
+            return 2
+        retrieval = {cid: data["candidates"] for cid, data in trace_data.items()}
+        observed = sum(data["status"] == "observed" for data in trace_data.values())
+        print(f"实际运行轨迹：{observed}/{len(trace_data)} 个 rag 用例观察到 "
+              "search_regulations 结果；候选来自该次运行的 tool_result。")
+    else:
+        trace_data = {}
+        retrieval = rerun_retrieval(run, args.corpus)
+        print(f"基线索引重跑：{len(retrieval)} 个 rag 用例取到候选；"
+              "这不等同该次运行的实际召回。")
+
+    run_cases = {str(c.get("case_id")): c for c in run.get("case_results") or []
+                 if isinstance(c, dict)}
     rows: list[dict[str, Any]] = []
-    retrieval = rerun_retrieval(run, args.corpus)
-    print(f"重跑检索：{len(retrieval)} 个 rag 用例取到完整召回集")
     for cid in sorted(retrieval):
         gold = set(current_gold.get(cid, []))
         #: ⚠ **必须带上用户问句**。没有问句，标注员无法判断
         #:   "这条是否相关" —— 相关性是「条款 × 问题」的二元判断，
         #:   缺了问题那一半，标注就退化成"看着眼熟就标 yes"，
         #:   那等于按检索排序标，与自证无异。
-        session = _session_of(cid)
-        question = session[0] if session else "（用例未定义 session）"
-        for rank, it in enumerate(retrieval[cid], 1):
+        session = [str(t) for t in (run_cases.get(cid, {}).get("turns") or [])]
+        if not session:
+            session = _session_of(cid)
+        question = "\n".join(session) if session else "（用例未定义 session）"
+        status = trace_data.get(cid, {}).get("status", "baseline_rerun")
+        candidates = retrieval[cid]
+        if not candidates:
+            info = trace_data.get(cid, {})
+            marker = ("（未调用 search_regulations）" if status == "not_called"
+                      else "（search_regulations 未返回候选）")
             rows.append({
+                "source_mode": source, "source_run_id": run.get("run_id", ""),
+                "case_id": cid, "question": question, "rank": 0,
+                "chunk_id": marker, "search_query": "", "trace_event_seq": "",
+                "tool_call_seq": "", "seen_in_calls": "", "doc_id": "",
+                "doc_number": "", "article_no": "", "title": "",
+                "tool_result_status": status, "candidate_status": "",
+                "text_quality": "", "score": "",
+                "candidate_text": "", "candidate_text_status": "",
+                "corpus_first_sentence": "",
+                "is_current_gold": "", "relevant": "",
+                "note": "；".join(info.get("errors") or []) or marker,
+            })
+            continue
+        for rank, it in enumerate(candidates, 1):
+            occurrences = it.get("occurrences") or []
+            first_occurrence = occurrences[0] if occurrences else {}
+            rows.append({
+                "source_mode": source,
+                "source_run_id": run.get("run_id", ""),
                 "case_id": cid,
                 "question": question,
                 "rank": rank,
                 "chunk_id": it["chunk_id"],
-                "corpus_first_sentence": (it.get("text")
-                                          or index.get(it["chunk_id"], "")
-                                          or "（原文为空）"),
+                "search_query": first_occurrence.get("query", ""),
+                "trace_event_seq": first_occurrence.get("result_seq", ""),
+                "tool_call_seq": first_occurrence.get("call_seq", ""),
+                "seen_in_calls": json.dumps(occurrences, ensure_ascii=False),
+                "doc_id": it.get("doc_id", ""),
+                "doc_number": it.get("doc_number", ""),
+                "article_no": it.get("article_no", ""),
+                "title": it.get("title", ""),
+                "tool_result_status": status,
+                "candidate_status": it.get("status", ""),
+                "text_quality": it.get("text_quality", ""),
+                "score": it.get("score", ""),
+                "candidate_text": it.get("text", ""),
+                "candidate_text_status": (
+                    "title_only_empty" if not str(it.get("text") or "").strip()
+                    and it.get("text_quality") == "title_only" else
+                    "empty_returned" if not str(it.get("text") or "").strip()
+                    else "present"),
+                "corpus_first_sentence": (
+                    (index[it["chunk_id"]] or "（当前索引条款正文为空；标题见 title）")
+                    if it["chunk_id"] in index else "（当前语料索引未匹配）"),
+                "corpus_reference_status": (
+                    "index_unavailable" if not index else
+                    "chunk_id_not_in_index" if it["chunk_id"] not in index else
+                    "same_run_manifest" if same_run_corpus else
+                    "current_manifest_differs" if run_corpus_sha else
+                    "manifest_unavailable"),
                 "is_current_gold": "yes" if it["chunk_id"] in gold else "no",
                 "relevant": "",          # ← 留空，必须人工填
-                "note": "",
+                "note": ("候选正文来自实际 tool_result；语料首句仅供对照。"
+                         if source == "trace" else
+                         "候选来自独立基线索引重跑，不等同本次运行轨迹。"),
             })
     for cid in sorted(_rag_assertions(run)):
         if cid not in retrieval:
             session = _session_of(cid)
-            rows.append({"case_id": cid,
+            rows.append({"source_mode": source,
+                         "source_run_id": run.get("run_id", ""),
+                         "case_id": cid,
                          "question": session[0] if session else "",
                          "rank": 0,
                          "chunk_id": "（重跑检索没取到召回项）",
-                         "corpus_first_sentence": "", "is_current_gold": "",
+                         "search_query": "", "trace_event_seq": "",
+                         "tool_call_seq": "", "seen_in_calls": "",
+                         "doc_id": "", "doc_number": "", "article_no": "",
+                         "title": "", "tool_result_status": "unknown",
+                         "candidate_status": "", "text_quality": "",
+                         "score": "", "candidate_text": "",
+                         "candidate_text_status": "",
+                "corpus_first_sentence": "", "corpus_reference_status": "",
+                "is_current_gold": "",
                          "relevant": "", "note": "检索失败或无召回"})
 
     # ── 假表守卫 ────────────────────────────────────────────
     n_real = sum(1 for r in rows if r["rank"] > 0)
-    n_noidx = sum(1 for r in rows
-                  if r["corpus_first_sentence"].startswith("（语料索引"))
+    n_noidx = sum(1 for r in rows if int(r["rank"]) > 0
+                  and "语料索引未匹配" in r["corpus_first_sentence"])
     if n_real == 0:
         print("⛔ 一个召回项都没抽到 —— evidence 结构与预期不符，先修再标。")
         return 2
-    if n_noidx > n_real * 0.3:
+    if source != "trace" and n_noidx > n_real * 0.3:
         print(f"⛔ {n_noidx}/{n_real} 条在语料索引里找不到原文（>30%）。")
         print("   标注员会对着「没找到」做判断，产出的 gold 不可信。")
         return 2
 
     p = ROOT / args.out
     p.parent.mkdir(parents=True, exist_ok=True)
-    cols = ["case_id", "question", "rank", "chunk_id", "corpus_first_sentence",
+    cols = ["source_mode", "source_run_id", "case_id", "question", "rank",
+            "chunk_id", "search_query", "trace_event_seq", "tool_call_seq",
+            "seen_in_calls", "doc_id", "doc_number", "article_no", "title",
+            "tool_result_status", "candidate_status", "text_quality",
+            "score", "candidate_text", "candidate_text_status",
+            "corpus_first_sentence", "corpus_reference_status",
             "is_current_gold", "relevant", "note"]
     with p.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
@@ -262,6 +504,13 @@ def cmd_annotate(args: argparse.Namespace) -> int:
     n_cases = len({r["case_id"] for r in rows})
     print(f"→ {args.out}：{n_cases} 个用例 / {len(rows)} 行"
           f"（{n_real} 个召回项，{n_noidx} 个未匹配到原文）")
+    n_title_only = sum(1 for r in rows
+                       if r.get("candidate_text_status") == "title_only_empty")
+    if n_title_only:
+        print(f"  其中 {n_title_only} 条 title_only 候选按设计没有正文，标题和质量标签仍保留。")
+    if source == "trace" and n_noidx:
+        print("  ⚠ 这些候选仍保留了运行轨迹中的完整返回正文；语料索引映射仅供参考，"
+              "未匹配项不得据此推断为语料外来源。")
     print("\n标注须知：")
     print("  · `relevant` 列填 `yes` 或 `no`，**不要**留空")
     print("  · 判断依据是「这条条款是否真的能回答用户问的那个问题」")
@@ -271,12 +520,15 @@ def cmd_annotate(args: argparse.Namespace) -> int:
     print("  · 请**尽量**标出 `no` 的项：它们是 confusable negatives，")
     print("    是精确率的难度来源。全标 yes 会让精确率恒为 1.0（自证），")
     print("    工具会拒绝应用。")
-    print(f"  · 语料口径：{CORPUS_DEFAULT}（须与 canonical 批次一致）")
+    if source == "trace":
+        print("  · relevant 留空；候选正文是本次运行实际工具返回，语料首句列仅供独立对照。")
+    else:
+        print(f"  · 这是独立基线检索，不等于运行快照候选；语料口径：{args.corpus}")
     return 0
 
 
 def _retrieved_ids(ev: dict[str, Any]) -> list[str]:
-    """从 evidence 取召回项 —— ⚠ **只能拿到子集**，故本工具不用它。
+    """从记录型 evidence 中尽可能提取召回项（当前仅供旧快照诊断）。
 
     `rag_metrics.context_precision` 的 detail 里：
       · `relevant` 是**计数**（int），不是列表；
@@ -285,21 +537,20 @@ def _retrieved_ids(ev: dict[str, Any]) -> list[str]:
     实测 TC-RAG-001：`total=15`，但能列出的只有 10 条，
     剩下 5 条**在产物里根本不存在**。
     拿这 10 条去建 gold，等于替检索器"藏"了 5 条召回 ——
-    那些恰恰最可能是 confusable negative，藏掉它们会让
-    精确率虚高。所以真实召回集必须**重跑检索**拿（见 `rerun_retrieval`）。
+    那些恰恰最可能是 confusable negative，藏掉它们会让精确率虚高。
+    因此推荐从 `evidence_policy=all` 的完整工具轨迹提取，而不是从指标摘要取。
     """
     return []
 
 
 def rerun_retrieval(run: dict[str, Any], corpus: str) -> dict[str, list[dict[str, str]]]:
-    """用被测对象自己的检索器重跑，取**完整**召回集（含原文）。
+    """可选基线模式：用被测对象检索器重跑，取基线候选（含原文）。
 
     返回 {case_id: [{chunk_id, text}]}。
 
-    ⚠ 为什么不用 run JSON 里的 evidence：那里面精确率的 detail 被截断到
-      10 条（见 `_retrieved_ids` 的说明）。用被截断的集合建 gold 会
-      系统性高估精确率。
-    ⚠ 语料口径必须与 canonical 批次一致，否则召回集本身就变了。
+    该结果是一次新的检索，候选可能与运行快照不同；标注本次运行请使用
+    `extract_trace_candidates()`，此函数只为没有完整 trace 的历史分析保留。
+    语料口径必须与 canonical 批次一致，否则候选集本身就变了。
     """
     import yaml
     os.environ["KB_DIRS"] = corpus
@@ -613,6 +864,9 @@ def main() -> int:
     g.add_argument("--run", default="runs/v10-det.json")
     g.add_argument("--corpus", default=CORPUS_DEFAULT)
     g.add_argument("--out", default="runs/v10-gold-annotate.csv")
+    g.add_argument("--source", choices=("trace", "index-baseline"), default="trace",
+                   help="trace=本次完整 tool_result（默认，要求 evidence_policy=all）；"
+                        "index-baseline=独立索引重跑（不代表本次运行召回）")
     g.set_defaults(fn=cmd_annotate)
     a = sub.add_parser("apply", help="按人工标注重写 gold 并置 complete=true")
     a.add_argument("--labels", default="runs/v10-gold-annotate.csv")

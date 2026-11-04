@@ -149,11 +149,11 @@ def test_event_kinds_are_a_small_shared_vocabulary():
 
 # ── ⑤ 度量：缺覆盖维度不得让读者误读分数 ────────────────────────────
 def test_dimension_coverage_is_reported():
-    """SUT-B 的套件只覆盖 functional/rag/edge（权重 0.45）。
-    分数 36.38 的**上限是 45**，报告必须说出来 ——
-    否则读者会把"我们没出题"读成"被测对象很差"。"""
+    """SUT-B 当前批次仅覆盖 functional/rag（权重 0.45）。
+    当前样例分数为 36.99，覆盖权重只有 0.45；报告必须展示覆盖度——
+    不能让读者把未覆盖的维度误读成被测对象不合格。"""
     from agentguard.models import RunResult
-    for name in ("runs/s2b-sutb.json", "runs/v8-det.json"):
+    for name in ("runs/sutb-run.json", "runs/contest-20261104-ragfix-healthy.json"):
         p = ROOT / name
         if not p.is_file():
             pytest.skip(f"{name} 还没跑")

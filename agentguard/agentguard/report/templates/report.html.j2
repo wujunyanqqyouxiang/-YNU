@@ -206,6 +206,23 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
     {% for k,v in run.ars.rag_detail.case_samples.items() %}{{ k }} {{ v }}{% if not loop.last %}、{% endif %}{% endfor %}{% endif %}
   </div>
   {% endif %}
+  {% if run.ars.rag_detail and run.ars.rag_detail.source_candidate_diagnostic %}
+  {% set source_diag = run.ars.rag_detail.source_candidate_diagnostic %}
+  <div class="alert">
+    原始检索候选池诊断（<code>search_regulations</code>，answer-grade 筛选前，
+    {{ source_diag.observed_cases }}/{{ source_diag.dimension_cases }} 个用例观察到工具结果）：
+    召回率
+    {% if source_diag.means.context_recall is not none %}
+      {{ '%.4f'|format(source_diag.means.context_recall) }}
+      （{{ source_diag.case_samples.context_recall }}/{{ source_diag.dimension_cases }}）
+    {% else %}未测{% endif %}；精确率
+    {% if source_diag.means.context_precision is not none %}
+      {{ '%.4f'|format(source_diag.means.context_precision) }}
+      （{{ source_diag.case_samples.context_precision }}/{{ source_diag.dimension_cases }}）
+    {% else %}未测{% endif %}。
+    未标注候选不会默认算作负例；本诊断不计入 ARS。
+  </div>
+  {% endif %}
   <div>
     <div class="card">
       <h3 style="margin-top:0">用例执行</h3>
@@ -299,10 +316,8 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 {% else %}
   <div class="alert" style="background:#fffbeb;border-color:#fde68a;color:#92400e">
-    本轮<b>未提供对照快照</b>，因此没有 ARS 前后数字（不编造）。
-    生成方式：<span class="mono">agentguard run --report all --compare-with runs/healthy-before.json</span>，
-    或在 <span class="mono">configs/platform.yaml</span> 的
-    <span class="mono">output.baseline_run</span> 指定基线。
+    本轮<b>未提供通过可比性检查的修复前快照</b>，因此只报告当前结果，不计算 ARS 前后差值。
+    做前后对照时，必须使用相同用例、配置、语料、只读运行数据和判分档，且被测对象源码确有变化的运行记录。
   </div>
 {% endif %}
 

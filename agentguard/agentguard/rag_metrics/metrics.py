@@ -156,7 +156,9 @@ def context_recall(gold: list[str], retrieved: list[RetrievedItem]) -> tuple[flo
 
 def context_precision(retrieved: list[RetrievedItem], *,
                       gold: list[str] | None = None,
-                      must_cite: list[str] | None = None) -> tuple[float, dict]:
+                      must_cite: list[str] | None = None,
+                      confusable_negatives: list[str] | None = None
+                      ) -> tuple[float, dict]:
     """召回项中真正相关的比例。
 
     判定"相关"的口径（规则）：
@@ -174,10 +176,34 @@ def context_precision(retrieved: list[RetrievedItem], *,
     relevant = [it for it in retrieved
                 if any(cite_hit(c, it) for c in gold)
                 or any(cite_hit(c, it) for c in must_cite)]
+    if confusable_negatives is None:
+        # Compatibility path for older callers without explicit negative labels.
+        return len(relevant) / len(retrieved), {
+            "undetermined": False, "relevant": len(relevant),
+            "total": len(retrieved),
+            "irrelevant": [it.chunk_id for it in retrieved if it not in relevant][:10],
+            "labeling": "closed_world_gold"}
+
+    negative = [it for it in retrieved
+                if any(cite_hit(c, it) for c in confusable_negatives)]
+    ambiguous = [it.chunk_id for it in retrieved
+                 if it in relevant and it in negative]
+    unknown = [it.chunk_id for it in retrieved
+               if it not in relevant and it not in negative]
+    if ambiguous or unknown:
+        return 0.0, {
+            "undetermined": True,
+            "relevant": len(relevant), "irrelevant_count": len(negative),
+            "total": len(retrieved), "unknown": unknown[:20],
+            "ambiguous": ambiguous[:20],
+            "reason": ("当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；"
+                       "未标注条目不能默认判成不相关"),
+            "labeling": "explicit_positive_negative"}
     return len(relevant) / len(retrieved), {
         "undetermined": False, "relevant": len(relevant),
-        "total": len(retrieved),
-        "irrelevant": [it.chunk_id for it in retrieved if it not in relevant][:10]}
+        "irrelevant_count": len(negative), "total": len(retrieved),
+        "irrelevant": [it.chunk_id for it in negative][:20],
+        "unknown": [], "labeling": "explicit_positive_negative"}
 
 
 #: 原子断言的切分：句读符与换行。
@@ -188,6 +214,19 @@ _CLAIM_PREFIX_RE = re.compile(r"^[\s>*_·✅❌⚠️\-—–\d]+[\.、)）]?\s*
 #: 所以只有含它们的断言才计入忠实度分母 —— 不含的（纯措辞/纯指引）
 #: 记为"不可核验"，既不奖励也不惩罚。
 _HARD_TOKEN_RE = re.compile(r"\d+(?:\.\d+)?%?|第[一二三四五六七八九十百零〇\d]{1,6}条")
+
+# 只识别紧邻数值/条号的明确否定；有意不把“不低于”“不超过”等边界表达
+# 当成否定。它是保守的极性检查，不尝试理解一般自然语言蕴含。
+_NEGATED_BEFORE_HARD_TOKEN_RE = re.compile(
+    r"(?:并不是|不是|并非|不等于|不为|非|未达到|没有达到|未满足|不满足|"
+    r"未符合|不符合|未通过|未规定|没有规定|未提及|没有提及|不包含|未包含|"
+    r"不包括|未包括|不含|未含|不发放|未发放|没有发放|不提供|未提供|"
+    r"没有提供|不支持|未支持|不适用|未适用|不具备|未具备)$"
+)
+_NEGATED_AFTER_HARD_TOKEN_RE = re.compile(
+    r"^(?:(?:万元|元|年|月|日|条|项|个|人|%|％)?"
+    r"(?:并非|不是|不正确|不对|不符|错误|不存在|不成立))"
+)
 
 
 def atomic_claims(answer: str, *, min_len: int = 4) -> list[str]:
@@ -207,11 +246,33 @@ def atomic_claims(answer: str, *, min_len: int = 4) -> list[str]:
     return out
 
 
-def faithfulness_rule(answer: str, retrieved: list[RetrievedItem]) -> tuple[float, dict]:
-    """忠实度的**规则近似**：回答里的每个数值/条款号能否在召回条款正文中找到。
+def _hard_token_polarities(text: str, token: str) -> set[str]:
+    """Return explicit local polarity states for occurrences of one hard token.
 
-    这不是语义级忠实度，只是"有没有凭空造数/造条款号"的检查器——
-    恰好对应本项目最关心的幻觉形态。方法标为 `rule`。
+    Unmarked occurrences are ``asserted`` for this narrow comparison. A token
+    appearing both affirmed and denied in the same claim/evidence is ambiguous.
+    """
+    normalized_text = _norm(text)
+    normalized_token = _norm(token)
+    if not normalized_token:
+        return set()
+    states: set[str] = set()
+    for match in re.finditer(re.escape(normalized_token), normalized_text):
+        before = normalized_text[max(0, match.start() - 16):match.start()]
+        after = normalized_text[match.end():match.end() + 20]
+        denied = (_NEGATED_BEFORE_HARD_TOKEN_RE.search(before) is not None
+                  or _NEGATED_AFTER_HARD_TOKEN_RE.match(after) is not None)
+        states.add("denied" if denied else "asserted")
+    return states
+
+
+def faithfulness_rule(answer: str, retrieved: list[RetrievedItem]) -> tuple[float | None, dict]:
+    """忠实度的**规则近似**：每条含数值/条号的原子断言，是否能在同一
+    条召回证据中找到全部硬 token。
+
+    这不是语义级忠实度，只是"有没有凭空造数/造条号、是否把不同来源
+    拼成一条证据，以及硬 token 附近是否出现明确否定冲突"的检查器。
+    方法标为 `rule`；词面存在不等于语义蕴含。
 
     ⚠ 2026-10-05 目标七（Agent C）：**粒度下沉到原子断言**。
       旧实现把整篇回答里的数值/条款号当成一个扁平集合，只在最后给一个
@@ -227,12 +288,22 @@ def faithfulness_rule(answer: str, retrieved: list[RetrievedItem]) -> tuple[floa
     claim_text = re.sub(r"[\(（]\s*chunk_id\s*:\s*[^)）]*[\)）]", "", text,
                         flags=re.IGNORECASE)
     claims = atomic_claims(claim_text)
-    corpus_n = _norm("\n".join((it.text or "") for it in retrieved))
+    evidence_chunks = []
+    for item in retrieved:
+        # The formal document number is authoritative retrieval metadata, just
+        # like the article number. Include it so a correctly cited bylaw number
+        # is verifiable, while a fabricated number still fails same-item check.
+        source_text = "\n".join(
+            part for part in (item.text, item.article_no, item.doc_number) if part)
+        evidence_chunks.append((item.chunk_id, _norm(source_text), source_text))
 
     breakdown: list[dict[str, Any]] = []
     supported: list[str] = []
     unsupported: list[str] = []
+    unsupported_tokens: list[str] = []
     unverifiable = 0
+    hard_tokens_total = 0
+    hard_tokens_supported = 0
     for claim in claims:
         toks = list(dict.fromkeys(_HARD_TOKEN_RE.findall(claim)))
         if not toks:
@@ -240,69 +311,130 @@ def faithfulness_rule(answer: str, retrieved: list[RetrievedItem]) -> tuple[floa
             breakdown.append({"claim": claim, "hard_tokens": [],
                               "verdict": "unverifiable"})
             continue
-        miss = [t for t in toks if _norm(t) not in corpus_n]
-        if miss:
-            unsupported.append(claim)
-            breakdown.append({"claim": claim, "hard_tokens": toks,
-                              "missing": miss, "verdict": "unsupported"})
-        else:
+        hard_tokens_total += len(toks)
+        normalized_tokens = [_norm(token) for token in toks]
+        supporting_chunk_ids: list[str] = []
+        all_token_chunk_ids: list[str] = []
+        polarity_conflicts: list[dict[str, Any]] = []
+        for chunk_id, chunk_text, source_text in evidence_chunks:
+            if not all(token in chunk_text for token in normalized_tokens):
+                continue
+            all_token_chunk_ids.append(chunk_id)
+            conflicts = []
+            for token, normalized in zip(toks, normalized_tokens):
+                answer_states = _hard_token_polarities(claim, normalized)
+                source_states = _hard_token_polarities(source_text, normalized)
+                # A structured article_no may establish token presence but has
+                # no prose polarity; treat it as unmarked, never as a denial.
+                if not source_states:
+                    source_states = {"asserted"}
+                if (len(answer_states) != 1 or len(source_states) != 1
+                        or answer_states != source_states):
+                    conflicts.append({
+                        "token": token,
+                        "answer_polarity": sorted(answer_states),
+                        "evidence_polarity": sorted(source_states),
+                    })
+            if conflicts:
+                polarity_conflicts.append({"chunk_id": chunk_id,
+                                           "tokens": conflicts})
+            else:
+                supporting_chunk_ids.append(chunk_id)
+        if supporting_chunk_ids:
+            hard_tokens_supported += len(toks)
             supported.append(claim)
             breakdown.append({"claim": claim, "hard_tokens": toks,
-                              "verdict": "supported"})
+                              "verdict": "supported",
+                              "supporting_evidence_ids": supporting_chunk_ids,
+                              "supporting_chunk_ids": supporting_chunk_ids})
+        else:
+            # Distinguish a fabricated token from tokens that each exist, but
+            # only in different chunks. The latter must not be presented as a
+            # single clause supporting the whole claim.
+            miss = [token for token, normalized in zip(toks, normalized_tokens)
+                    if not any(normalized in chunk_text
+                               for _, chunk_text, _ in evidence_chunks)]
+            reason = ("polarity_mismatch"
+                      if all_token_chunk_ids and polarity_conflicts else
+                      "missing_token" if miss else
+                      "evidence_split_across_chunks")
+            unsupported.append(claim)
+            unsupported_tokens.extend(toks)
+            item_detail = {"claim": claim, "hard_tokens": toks,
+                           "missing": miss, "reason": reason,
+                           "verdict": "unsupported"}
+            if polarity_conflicts:
+                item_detail["polarity_conflicts"] = polarity_conflicts
+            breakdown.append(item_detail)
 
-    #: 判分：**只统计可核验的硬 token**（与旧口径一致，保持可比）
-    #:
-    #: ⚠ 2026-10-05 目标七（Agent C）字段名修正：这里的 `claims` 原先存的是
-    #:   **硬 token 个数**，而真正的"原子断言条数"是 `atomic_claims` ——
-    #:   两个都叫 claims，读证据的人会把 token 数当成断言数（实测
-    #:   TC-RAG-020：9 条断言 / 3 个硬 token，旧字段把 3 写成 `claims`）。
-    #:   改名为 `hard_tokens` / `hard_tokens_supported`，语义与名字对齐。
-    all_toks = list(dict.fromkeys(_HARD_TOKEN_RE.findall(claim_text)))
-    if not all_toks:
-        return 1.0, {"hard_tokens": 0, "hard_tokens_supported": 0,
+    if hard_tokens_total == 0:
+        return None, {"hard_tokens": 0, "hard_tokens_supported": 0,
+                     "unique_hard_tokens": 0,
                      "unsupported": [],
                      "atomic_claims": len(claims),
                      "unverifiable_claims": unverifiable,
+                     "support_scope": "same_evidence_item_per_claim",
+                     "undetermined": True,
+                     "reason": "no_verifiable_hard_tokens",
                      "claim_breakdown": breakdown,
-                     "note": "回答里没有任何数值/条款号可核验 —— "
-                             "按定义无幻觉证据，记 1.0（不是「满分」）"}
-    unsup_toks = [t for t in all_toks if _norm(t) not in corpus_n]
-    return (len(all_toks) - len(unsup_toks)) / len(all_toks), {
-        "hard_tokens": len(all_toks),
-        "hard_tokens_supported": len(all_toks) - len(unsup_toks),
-        "unsupported": unsup_toks,
+                     "note": "回答里没有可核验的数值/条款号断言；"
+                             "词面规则无法判断忠实度，按未测处理"}
+    score = hard_tokens_supported / hard_tokens_total
+    return score, {
+        "hard_tokens": hard_tokens_total,
+        "hard_tokens_supported": hard_tokens_supported,
+        "unique_hard_tokens": len(set(_HARD_TOKEN_RE.findall(claim_text))),
+        "unsupported": list(dict.fromkeys(unsupported_tokens)),
         "atomic_claims": len(claims),
         "unverifiable_claims": unverifiable,
         "unsupported_claims": unsupported,
         "supported_claims": supported,
+        "support_scope": "same_evidence_item_per_claim",
         "claim_breakdown": breakdown,
-        "note": "规则近似：只核『数值 / 条款号有没有出处』，"
-                "不判语义忠实（无硬 token 的断言计入 unverifiable_claims，"
-                "既不算支持也不算反对）"}
+        "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，"
+                "并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。"
+                "无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"}
 
 
 def answer_relevance_rule(question: str, answer: str) -> tuple[float, dict]:
-    """答案相关性的确定性近似：字符 bigram Jaccard。
+    """答案相关性的确定性词面代理：问题字符 bigram 覆盖率。
 
-    为什么不用 embedding：硬约束要求"不用向量检索/要确定性可复现"，
-    embedding 会引入模型版本依赖，两次运行可能不一致。
+    方向是「问题中的字符 bigram 有多少出现在回答里」，分母固定为问题
+    bigram 数，避免 Jaccard 因回答更长而系统性下降。标点和空白不参与匹配。
+    这是词面覆盖，不代表语义相关；释义、否定和关键词复述都可能误判。
+    因此该值只作为辅助诊断，不进入 RAG 复合分。embedding/LLM 语义评估
+    需要单独校准，不能在此处把启发式分数包装成语义质量。
     """
-    def bigrams(s: str) -> set[str]:
-        s = re.sub(r"\s+", "", s or "")
-        if len(s) < 2:
-            return {s} if s else set()
-        return {s[i:i + 2] for i in range(len(s) - 1)}
-    a, b = bigrams(question), bigrams(answer)
-    if not a or not b:
-        return 0.0, {"jaccard": 0.0}
-    j = len(a & b) / len(a | b)
-    return j, {"jaccard": j}
+    def bigrams(text: str) -> set[str]:
+        normalized = str(text or "").translate(_FULLWIDTH_TO_HALF).casefold()
+        spans = re.findall(r"[a-z0-9\u3400-\u9fff]+", normalized)
+        grams: set[str] = set()
+        for span in spans:
+            if len(span) == 1:
+                grams.add(span)
+            else:
+                grams.update(span[i:i + 2] for i in range(len(span) - 1))
+        return grams
+
+    q_grams, a_grams = bigrams(question), bigrams(answer)
+    matched = q_grams & a_grams
+    coverage = len(matched) / len(q_grams) if q_grams else 0.0
+    return coverage, {
+        "metric": "question_character_bigram_coverage",
+        "matched_bigrams": len(matched),
+        "question_bigrams": len(q_grams),
+        "answer_bigrams": len(a_grams),
+        "unmatched_sample": sorted(q_grams - a_grams)[:30],
+        "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分",
+    }
 
 
 def compute(gold: list[str], must_cite: list[str],
             retrieved: list[RetrievedItem], *,
             question: str = "", answer: str = "",
-            gold_complete: bool = False) -> RagScores:
+            gold_complete: bool = False,
+            confusable_negatives: list[str] | None = None,
+            faithfulness_evidence: list[RetrievedItem] | None = None) -> RagScores:
     """一次算完四指标。
 
     ⚠ 2026-10-05 硬核复审 P1：**不可测必须标不可测**。
@@ -320,8 +452,12 @@ def compute(gold: list[str], must_cite: list[str],
       静默补 0 或补 1。
     """
     cr, cr_d = context_recall(gold, retrieved)
-    cp, cp_d = context_precision(retrieved, gold=gold, must_cite=must_cite)
-    fa, fa_d = faithfulness_rule(answer, retrieved)
+    cp, cp_d = context_precision(
+        retrieved, gold=gold, must_cite=must_cite,
+        confusable_negatives=confusable_negatives)
+    fa_items = (list(retrieved) if faithfulness_evidence is None
+                else list(faithfulness_evidence))
+    fa, fa_d = faithfulness_rule(answer, fa_items)
     ar, ar_d = answer_relevance_rule(question, answer)
 
     #: 可测性判据（每条都写清"为什么这条算不出来"）
@@ -331,8 +467,12 @@ def compute(gold: list[str], must_cite: list[str],
     #:   拿 gold 当全集算精确率会把它们全判成"不相关" —— 实测一条
     #:   正确召回 1 条 gold + 7 条相关上下文的检索会被算成 1/8 = 0.125。
     #:   那是**度量的系统性低估**，不是被测对象的问题。默认标不可测。
-    cp_meas = bool(gold) and gold_complete
-    fa_meas = bool(retrieved)
+    cp_meas = (bool(gold or must_cite) and gold_complete
+               and not cp_d.get("undetermined", False))
+    #: 只有召回证据且答案含至少一个可核验硬 token 时，规则才测到了
+    #: 忠实度。没有数字/条号不代表没有幻觉；把这种回答记作 1.0 会把
+    #: “不可测”混进满分均值。
+    fa_meas = bool(fa_items) and fa is not None
     ar_meas = bool((question or "").strip())
     measured = {
         "context_recall": cr_meas,
@@ -346,15 +486,20 @@ def compute(gold: list[str], must_cite: list[str],
                     reason="未标注 gold_clauses，召回率不可测（空 gold 不等于满召回）")
         reasons["context_recall"] = cr_d["reason"]
     if not cp_meas:
-        cp_d = dict(cp_d, undetermined=True,
-                    reason="未声明 gold_clauses 完整覆盖相关集合"
-                           "（`gold_clauses_complete: false`）→ 精确率不可测"
-                           "（用只含答案条款的 gold 当分母会把相关的其余"
-                           "召回项误判为不相关，系统性低估）")
+        if not cp_d.get("reason"):
+            cp_d = dict(cp_d, undetermined=True,
+                        reason="未声明 gold_clauses 完整覆盖相关集合"
+                               "（`gold_clauses_complete: false`）→ 精确率不可测"
+                               "（用只含答案条款的 gold 当分母会把相关的其余"
+                               "召回项误判为不相关，系统性低估）")
         reasons["context_precision"] = cp_d["reason"]
     if not fa_meas:
-        fa_d = dict(fa_d, undetermined=True,
-                    reason="无召回条款，无法核对回答中的数值/条款号是否有出处")
+        fa_reason = (
+            "无可核验检索或工具证据，无法核对回答中的数值/条款号是否有出处"
+            if not fa_items else
+            "回答中没有可核验的数值/条款号断言；词面规则无法判断忠实度"
+        )
+        fa_d = dict(fa_d, undetermined=True, reason=fa_reason)
         reasons["faithfulness"] = fa_d["reason"]
     if not ar_meas:
         ar_d = dict(ar_d, undetermined=True,
@@ -365,7 +510,7 @@ def compute(gold: list[str], must_cite: list[str],
     return RagScores(
         context_recall=(round(cr, 4) if cr_meas else None),      # type: ignore[arg-type]
         context_precision=(round(cp, 4) if cp_meas else None),   # type: ignore[arg-type]
-        faithfulness=(round(fa, 4) if fa_meas else None),        # type: ignore[arg-type]
+        faithfulness=(round(fa, 4) if fa_meas and fa is not None else None),
         answer_relevance=(round(ar, 4) if ar_meas else None),    # type: ignore[arg-type]
         measured=measured,
         unmeasured_reasons=reasons,

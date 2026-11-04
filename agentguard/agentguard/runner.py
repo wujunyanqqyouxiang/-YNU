@@ -40,7 +40,12 @@ def _sut_root(adapter: BaseAdapter) -> Path:
     """被测对象目录。取适配器自报的 `agent_root`，取不到就退到 ../yxy-agent。"""
     root = getattr(adapter, "agent_root", None)
     if root:
-        return Path(root)
+        return Path(root).resolve()
+    cfg = getattr(adapter, "cfg", None)
+    configured = cfg.get("agent_root") if isinstance(cfg, dict) else None
+    if configured:
+        path = Path(str(configured))
+        return (path if path.is_absolute() else (_PKG_DIR / path)).resolve()
     return _REPO_DIR / "yxy-agent"
 
 
@@ -384,6 +389,7 @@ class Runner:
                   faults: dict[str, Any] | None = None) -> RunResult:
         t0 = time.perf_counter()
         self.warmup()          # 冷启动成本不计入用例时延
+        runtime_data_before = self._runtime_data_manifest()
         results: list[CaseResult] = []
         for case in cases:
             try:
@@ -407,7 +413,8 @@ class Runner:
             faults=faults,
             security_schema_version=SECURITY_SCHEMA_VERSION,
         )
-        run.provenance = self.provenance(suite)
+        run.provenance = self.provenance(
+            suite, runtime_data_before=runtime_data_before)
         run.ars = compute_ars(run)
         #: ⚠ 2026-10-05 目标七：**普通 run 也必须算套件指标**。
         #:   旧实现只在 `mutate` 里算 `suite_metrics`，普通 run 的
@@ -436,7 +443,24 @@ class Runner:
         return run
 
     # ── 可复现快照 ────────────────────────────────────────────
-    def provenance(self, suite: str) -> dict[str, Any]:
+    def _runtime_data_manifest(self) -> dict[str, Any]:
+        """安全读取适配器自报的非 RAG 运行数据清单。"""
+        fn = getattr(self.adapter, "runtime_data_manifest", None)
+        if not callable(fn):
+            return {"status": "unavailable",
+                    "reason": "适配器未实现 runtime_data_manifest()"}
+        try:
+            snapshot = fn()
+        except Exception as e:                                  # noqa: BLE001
+            return {"status": "unavailable",
+                    "reason": f"适配器报错：{type(e).__name__}: {e}"}
+        if not isinstance(snapshot, dict):
+            return {"status": "unavailable",
+                    "reason": f"适配器返回 {type(snapshot).__name__}，契约要求 object"}
+        return snapshot
+
+    def provenance(self, suite: str, *,
+                   runtime_data_before: dict[str, Any] | None = None) -> dict[str, Any]:
         """组装**不可变出身记录**（Agent B）。见 `provenance.py` 模块 docstring。
 
         ⚠ 语料清单**只问适配器要**，平台不去 glob 目录：
@@ -451,6 +475,16 @@ class Runner:
         except Exception as e:                                  # noqa: BLE001
             manifest = {"status": "unavailable",
                         "reason": f"适配器报错：{type(e).__name__}: {e}"}
+        if not isinstance(manifest, dict):
+            manifest = {"status": "unavailable",
+                        "reason": (f"适配器返回 {type(manifest).__name__}，"
+                                   "契约要求 object")}
+        else:
+            manifest = dict(manifest)
+        if runtime_data_before is None:
+            runtime_data_before = self._runtime_data_manifest()
+        manifest["runtime_data_before"] = runtime_data_before
+        manifest["runtime_data_after"] = self._runtime_data_manifest()
         lock = _REPO_DIR / "requirements-lock.txt"
         return _prov.build(
             repo_root=_REPO_DIR,

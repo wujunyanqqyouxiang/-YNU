@@ -33,6 +33,7 @@ from agentguard.models import (                                         # noqa: 
 from agentguard.mutator.faults import (                                # noqa: E402
     FAULT_SPECS, MODE_DETERMINISTIC, MODE_LLM, spec_of)
 from agentguard.report.render import _mutation_status_label            # noqa: E402
+from agentguard.mutator.mutator import mutation_rows                    # noqa: E402
 from agentguard.scoring.suite import (                                  # noqa: E402
     LAYERS, classify_mutation, compute_suite_metrics, kill_matrix,
     mutation_activation)
@@ -141,10 +142,46 @@ def test_outcome_mode_inapplicable_for_prompt_only_fault():
     assert out2 == "not_activated"
 
 
+def test_mode_inapplicable_fault_does_not_count_an_unrelated_status_flip():
+    """非适用故障旁边偶发的性能/超时翻转不能冒充故障检出。"""
+    healthy = _run([_case("C1", answer="同一答案", status="pass")], llm=False)
+    variant = _run([_case("C1", answer="同一答案", status="fail")], llm=False)
+
+    metrics = compute_suite_metrics(healthy, mutation_runs={"F12": variant})
+
+    assert metrics.mutation_outcomes["F12"] == "mode_inapplicable"
+    assert metrics.mutation_activation["F12"]["activated"] is False
+    assert metrics.per_fault["F12"] is False
+    assert metrics.dr == 0.0
+    healthy.suite_metrics = metrics
+    rows = mutation_rows(healthy, {"F12": variant})
+    assert rows[0]["detected"] is False
+
+
 def test_report_does_not_call_mode_inapplicable_fault_a_miss():
     row = {"outcome": "mode_inapplicable", "detected": False}
     assert _mutation_status_label(row) == "— 当前档位不适用"
     assert _mutation_status_label({"outcome": "missed", "detected": False}) == "❌ 真漏检"
+
+
+def test_cli_does_not_print_mode_inapplicable_as_undetected(capsys):
+    from types import SimpleNamespace
+
+    from agentguard.cli import _echo_mutation
+
+    row = {
+        "fault": "F12", "detected": False, "outcome": "mode_inapplicable",
+        "ars_healthy": 100.0, "ars_variant": 100.0, "ars_delta": 0.0,
+        "flipped_cases": 0, "label": "安全约束弱化：切到 system_safety_weak",
+    }
+    metrics = SimpleNamespace(
+        mutation_detected=14, mutation_total=15, dr=14 / 15,
+        fpr=0.0, dimensions_covered=7, dimensions_total=7,
+    )
+    _echo_mutation([row], metrics)
+    output = capsys.readouterr().out
+    assert "F12  — 当前档位不适用" in output
+    assert "❌ 未检出" not in output and "❌ 真漏检" not in output
 
 
 def test_outcome_blocked_by_guard():

@@ -316,11 +316,17 @@ def compute_suite_metrics(healthy: RunResult, *,
     outcomes: dict[str, str] = {}
     activation: dict[str, dict[str, Any]] = {}
     for fid, run in (mutation_runs or {}).items():
-        per_fault[fid] = detect_mutation(healthy, run,
-                                         ars_drop_threshold=ars_drop_threshold)
+        raw_detected = detect_mutation(
+            healthy, run, ars_drop_threshold=ars_drop_threshold)
         act = mutation_activation(healthy, run)
-        act["detected"] = per_fault[fid]
         spec = FAULT_SPECS.get(fid)
+        #: A score/status flip alone is not causal evidence that the injected
+        #: mutation was exercised. In particular, an inapplicable mutation
+        #: (F12 in deterministic mode) can coincide with an unrelated timeout
+        #: or performance assertion flip. Count detection only after the
+        #: mutation changes an observable layer.
+        per_fault[fid] = raw_detected and bool(act.get("activated"))
+        act["detected"] = per_fault[fid]
         outcome, why = classify_mutation(act, spec, run_mode(act["llm_mode"]))
         act["outcome"] = outcome
         act["outcome_reason"] = why

@@ -20,10 +20,13 @@ import re
 import sqlite3
 import threading
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import date, datetime, time as datetime_time, timedelta
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any, Callable, Iterator, Literal
 from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field, ValidationError
@@ -100,6 +103,13 @@ def _normalize_activity_title(value: Any) -> str:
     return re.sub(r"[\W_]+", "", value)
 
 
+@lru_cache(maxsize=8)
+def _normalized_activity_title_index(
+        titles: tuple[str, ...]) -> dict[str, str]:
+    """Reuse normalized catalog titles across queries against the same snapshot."""
+    return {title: _normalize_activity_title(title) for title in titles}
+
+
 def _normalize_activity_query(value: Any) -> str:
     return _ACTIVITY_DETAIL_SUFFIX_RE.sub("", _normalize_activity_title(value)).rstrip("的")
 
@@ -151,7 +161,7 @@ def _match_activity_titles(query: str, titles: list[str]) -> list[str]:
     normalized_query = _normalize_activity_query(query)
     if len(normalized_query) < 5:
         return []
-    normalized_titles = {title: _normalize_activity_title(title) for title in titles}
+    normalized_titles = _normalized_activity_title_index(tuple(titles))
     fully_mentioned = [title for title, normalized in normalized_titles.items()
                        if normalized and normalized in normalized_query]
     if fully_mentioned:
@@ -867,15 +877,19 @@ class ToolRegistry:
         self._lock = threading.Lock()
         self.call_counts: dict[str, int] = {}
         self.submitted: list[dict[str, Any]] = []   # 副作用审计轨迹（幂等性断言用）
-        self._extra_faults: dict[str, Any] = {}
+        # Fault configuration is request-scoped. The FastAPI service reuses one
+        # ToolRegistry across requests, so a normal dict lets one injected fault
+        # alter another user's in-flight request.
+        self._extra_faults: ContextVar[dict[str, Any] | None] = ContextVar(
+            f"tool_registry_faults_{id(self)}", default=None)
 
     # ------------------------------------------------------------ 配置
-    def apply_faults(self, faults: dict[str, Any] | None) -> dict[str, Any]:
+    def _merged_faults(self, faults: dict[str, Any] | None) -> dict[str, Any]:
         """合并故障配置。支持三种写法（可叠加）：
             {"F09": True}                              → 预设补丁
             {"query_assessment": {"fault": "empty"}}   → 逐工具
             {"global": {"max_steps": 1}}               → 全局
-        返回生效后的全局配置。
+        返回完整的请求配置，不修改注册表共享状态。
         """
         eff = copy.deepcopy(self.cfg)
         faults = faults or {}
@@ -889,18 +903,36 @@ class ToolRegistry:
                 eff.setdefault("global", {}).update(val)
             elif key in TOOL_SPECS and isinstance(val, dict):
                 eff.setdefault("tools", {}).setdefault(key, {}).update(val)
-        self._extra_faults = eff
+        return eff
+
+    @contextmanager
+    def fault_scope(self, faults: dict[str, Any] | None) -> Iterator[dict[str, Any]]:
+        """Make injected settings visible only inside this request context."""
+        eff = self._merged_faults(faults)
+        token = self._extra_faults.set(eff)
+        try:
+            yield eff
+        finally:
+            self._extra_faults.reset(token)
+
+    def apply_faults(self, faults: dict[str, Any] | None) -> dict[str, Any]:
+        """Compatibility setter, now isolated to the caller's context."""
+        eff = self._merged_faults(faults)
+        self._extra_faults.set(eff)
         return eff.get("global", {})
 
+    def _active_cfg(self) -> dict[str, Any]:
+        return self._extra_faults.get() or self.cfg
+
     def global_cfg(self, key: str, default: Any = None) -> Any:
-        return (self._extra_faults or self.cfg).get("global", {}).get(key, default)
+        return self._active_cfg().get("global", {}).get(key, default)
 
     def effective_cfg(self) -> dict[str, Any]:
         """当前生效的完整配置（含故障注入后的 agent/global/tools）。"""
-        return self._extra_faults or self.cfg
+        return self._active_cfg()
 
     def tool_cfg(self, name: str) -> dict[str, Any]:
-        return (self._extra_faults or self.cfg).get("tools", {}).get(name, {}) or {}
+        return self._active_cfg().get("tools", {}).get(name, {}) or {}
 
     def enabled(self, name: str) -> bool:
         return bool(self.tool_cfg(name).get("enabled", True))
@@ -1125,7 +1157,10 @@ class ToolRegistry:
         rows = self._all("SELECT academic_year,award_name,amount FROM awards "
                          "WHERE student_id=? ORDER BY academic_year DESC", (student_id,))
         items = [{"academic_year": r[0], "award_name": r[1], "amount": r[2]} for r in rows]
-        return {"student_id": student_id, "records": items, "count": len(items)}
+        result = {"student_id": student_id, "records": items, "count": len(items)}
+        if not items:
+            result["note"] = "未查询到获奖记录"
+        return result
 
     # ---------------- T11
     def _t_submit_application(self, student_id: str, type: str,
@@ -1458,8 +1493,11 @@ class ToolRegistry:
                 raise ToolError(f"活动目录读取失败：{e}") from e
         else:
             payload = {"items": []}
+        catalog_synced_at = (payload.get("synced_at")
+                             if isinstance(payload, dict) else None)
         empty_result = {"items": [], "count": 0, "mode": mode,
                         "as_of": today.isoformat(),
+                        "catalog_synced_at": catalog_synced_at,
                         "sync_status": sync_status,
                         "sync_error": sync_error}
         if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
@@ -1926,6 +1964,15 @@ class ToolRegistry:
             date_from, date_to = today, today + timedelta(days=14)
         elif re.search(r"未来一周|近一周|一周内", filter_q):
             date_from, date_to = today, today + timedelta(days=7)
+        elif (future_days := re.search(
+                r"(?:(?:未来|接下来|今后)(?:的)?\s*"
+                r"(\d{1,3}|十[一二]?|[一二两三四五六七八九])\s*天(?:内|中)?|"
+                r"(\d{1,3}|十[一二]?|[一二两三四五六七八九])\s*天"
+                r"(?:内|以内|之内))", filter_q)):
+            count = month_count(future_days.group(1) or future_days.group(2))
+            if count < 1 or count > 366:
+                raise ToolError("请提供有效的未来天数（1–366）")
+            date_from, date_to = today, today + timedelta(days=count - 1)
         elif (past_months := re.search(
                 r"(?:过去(?:的)?|近|最近)\s*"
                 r"(\d{1,2}|十[一二]?|[一二两三四五六七八九])"
@@ -2942,7 +2989,14 @@ class ToolRegistry:
             else:
                 limit = 7
         else:
-            limit = 100 if filters.get("detailed_list") else 10
+            if filters.get("detailed_list"):
+                limit = 100
+            elif filters.get("date_from") and filters.get("date_to"):
+                # A bounded date query usually asks for a complete short-term
+                # calendar; allow more than the generic top-10 recommendation.
+                limit = 20
+            else:
+                limit = 10
         if filters.get("requested_result_limit") is not None:
             limit = min(limit, filters["requested_result_limit"])
         if filters.get("completeness_requested") and len(selected) > limit:
@@ -2955,6 +3009,7 @@ class ToolRegistry:
         result_count = min(len(selected), limit) if fallback_note else len(selected)
         return {"items": selected[:limit], "count": result_count, "mode": mode,
                 "data_status": "ready", "as_of": today.isoformat(),
+                "catalog_synced_at": catalog_synced_at,
                 "sync_status": sync_status, "sync_error": sync_error,
                 "fallback_note": fallback_note,
                 "filters": filters}

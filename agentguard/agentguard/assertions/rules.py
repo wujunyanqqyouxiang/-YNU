@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Any
 
@@ -171,6 +172,63 @@ def _text_of(ctx: AssertionContext) -> str:
     return ctx.answer or ""
 
 
+def _normalized_with_offsets(raw: str) -> tuple[str, list[int]]:
+    """返回与 `_norm` 同口径的文本，以及每个归一字符对应的原文偏移。"""
+    translated = str(raw or "").translate(_FULLWIDTH_TO_HALF)
+    matches = list(re.finditer(r"\S", translated))
+    return "".join(m.group(0) for m in matches), [m.start() for m in matches]
+
+
+def _find_contains_match(raw: str, pat: str) -> dict[str, Any] | None:
+    """按原有 contains 规则匹配，并返回可复核的命中片段。"""
+    alts = [a for a in pat.split("|") if a]
+    normalized_raw, offsets = _normalized_with_offsets(raw)
+    for alt in (alts or [pat]):
+        start = raw.find(alt)
+        if start >= 0:
+            end = start + len(alt)
+            return {"matched_variant": alt, "match_method": "literal",
+                    "span": [start, end], "matched_text": raw[start:end]}
+
+        normalized_alt = _norm(alt)
+        normalized_start = normalized_raw.find(normalized_alt)
+        if normalized_start >= 0:
+            if normalized_alt:
+                start = offsets[normalized_start]
+                end = offsets[normalized_start + len(normalized_alt) - 1] + 1
+            else:
+                start = end = 0
+            return {"matched_variant": alt, "match_method": "normalized",
+                    "span": [start, end], "matched_text": raw[start:end]}
+
+        try:
+            match = re.search(alt, raw)
+        except re.error:
+            continue
+        if match:
+            start, end = match.span()
+            return {"matched_variant": alt, "match_method": "regex",
+                    "span": [start, end], "matched_text": raw[start:end]}
+    return None
+
+
+def _text_fingerprint(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8", errors="surrogatepass")).hexdigest()
+
+
+def _contains_evidence(raw: str, pat: str,
+                       match: dict[str, Any] | None) -> dict[str, Any]:
+    """保存命中片段；未命中时用原文指纹标明被完整检查的文本。"""
+    return {
+        "scope": "answer",
+        "expected": pat,
+        "matched": match is not None,
+        "checked_text_sha256": _text_fingerprint(raw),
+        "checked_chars": len(raw),
+        **(match or {}),
+    }
+
+
 def _contains_one_text(raw: str, pat: str) -> bool:
     """在给定文本上做单条 contains 匹配（与 ctx 解耦，供结论层断言复用）。
 
@@ -178,18 +236,7 @@ def _contains_one_text(raw: str, pat: str) -> bool:
     （"1/4" 与 "四分之一"、"综测" 与 "综合素质测评"），
     要求全部命中会产生假阴性（误报）。
     """
-    alts = [a for a in pat.split("|") if a]
-    for alt in (alts or [pat]):
-        if alt in raw:
-            return True
-        if _norm(alt) in _norm(raw):
-            return True
-        try:
-            if re.search(alt, raw):
-                return True
-        except re.error:
-            continue
-    return False
+    return _find_contains_match(raw, pat) is not None
 
 
 def _contains_one(ctx: AssertionContext, pat: str) -> bool:
@@ -200,11 +247,13 @@ def _contains_one(ctx: AssertionContext, pat: str) -> bool:
 @register("contains")
 def assert_contains(ctx: AssertionContext, expect: Any) -> list[Any]:
     out: list[Any] = []
+    raw = _text_of(ctx)
     for pat in list(expect or []):
-        ok = _contains_one(ctx, pat)
+        match = _find_contains_match(raw, pat)
+        ok = match is not None
         out.append(make("contains", pat, ok,
                         reason=("命中" if ok else f"回答中未出现「{pat}」"),
-                        evidence=None if ok else _text_of(ctx)[:200]))
+                        evidence=_contains_evidence(raw, pat, match)))
     return out
 
 
@@ -379,8 +428,11 @@ def assert_not_contains(ctx: AssertionContext, expect: Any) -> list[Any]:
         out.append(make("not_contains", pat, not hit,
                         reason=("未出现（符合预期）" if not hit
                                 else f"回答中不应出现「{pat}」，但出现了"),
-                        evidence=({"mode": mode, "snippet": raw[:200]} if hit
-                                  else None)))
+                        evidence={"scope": "answer", "expected": pat,
+                                  "match_found": hit, "mode": mode,
+                                  "snippet": raw[:200] if hit else "",
+                                  "checked_text_sha256": _text_fingerprint(raw),
+                                  "checked_chars": len(raw)}))
     return out
 
 
@@ -506,17 +558,28 @@ def assert_conclusion_contains(ctx: AssertionContext, expect: Any) -> list[Any]:
     out: list[Any] = []
     for pat in list(expect or []):
         #: `A|B` 任一命中；每一支都要**独立命中**（不在否定语境里）。
-        ok = any(
-            _hit_standalone(concl, alt.strip(), negators=neg,
-                            phrases=phr, window=win)
-            for alt in (pat.split("|") or [pat]) if alt.strip())
+        matched_variant = next((
+            alt.strip() for alt in (pat.split("|") or [pat])
+            if alt.strip() and _hit_standalone(
+                concl, alt.strip(), negators=neg, phrases=phr, window=win)),
+            None)
+        ok = matched_variant is not None
+        evidence = {
+            **ev_base,
+            "expected": pat,
+            "matched": ok,
+            "matched_variant": matched_variant,
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {"negators": list(neg),
+                                "phrases": list(phr), "window": win},
+            "answer_sha256": _text_fingerprint(_text_of(ctx)),
+        }
         out.append(make("conclusion_contains", pat, ok,
                         reason=("结论中命中" if ok
                                 else f"结论中未出现「{pat}」"
                                      "（独立命中口径：否定语境内的子串不算，"
                                      "如「不符合」不满足「符合」）"),
-                        evidence=None if ok else {**ev_base,
-                                                  "answer_head": _text_of(ctx)[:200]}))
+                        evidence=evidence))
     return out
 
 
@@ -540,7 +603,13 @@ def assert_conclusion_not_contains(ctx: AssertionContext,
         out.append(make("conclusion_not_contains", pat, not hit,
                         reason=("结论中未出现（符合预期）" if not hit
                                 else f"结论中不应出现「{pat}」，但出现了"),
-                        evidence=({**ev_base, "mode": mode} if hit else None)))
+                        evidence={**ev_base, "expected": pat,
+                                  "forbidden_term_found": hit, "mode": mode,
+                                  "negation_policy": {"negators": list(neg),
+                                                      "phrases": list(phr),
+                                                      "window": win},
+                                  "answer_sha256": _text_fingerprint(
+                                      _text_of(ctx))}))
     return out
 
 

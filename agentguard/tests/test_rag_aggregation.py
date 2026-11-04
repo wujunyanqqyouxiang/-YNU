@@ -7,7 +7,7 @@
 1. **聚合层级**：先按用例求指标、再跨用例求均值 —— 不是把断言倒进大桶。
 2. **指标覆盖率**：双分母（维度全部用例 / 仅产出断言的用例），都报。
 3. **未测不 renormalize**：复合分分母固定为全部有效权重，未测记 0。
-4. **`measured: false` 的伪值不算数**：空 gold 的 1.0、空问题的 0.0。
+4. **`measured: false` 的伪值不算数**：空 gold 的 1.0、空问题的 0.0、无硬 token 的忠实度 1.0。
 5. **`counts=False` 只记录不判定**：不得把 error 用例抬成 pass（分数通胀）。
 6. **`gold_clauses_complete` 门控精确率**：没声明完整 → 精确率如实"未测"。
 7. **原子断言忠实度**：证据能定位到"哪一句没出处"。
@@ -24,10 +24,11 @@ from pathlib import Path
 
 import pytest
 
-from agentguard.assertions.base import RetrievedItem
+from agentguard.assertions.base import AssertionContext, RetrievedItem
 from agentguard.assertions.engine import synthesize
+from agentguard.assertions.rag import assert_rag
 from agentguard.cases.schema import Case, Expect, RagExpect
-from agentguard.models import AssertionResult, CaseResult
+from agentguard.models import AssertionResult, CaseResult, ToolCall, TraceEvent
 from agentguard.rag_metrics import compute
 from agentguard.rag_metrics.metrics import atomic_claims, faithfulness_rule
 from agentguard.scoring.ars import (RAG_AUX_METRICS, RAG_INNER_WEIGHTS,
@@ -73,6 +74,51 @@ def test_同一条用例内同名指标取均值():
                     _rag_assert({"faithfulness": 1.0})])
     _val, detail = score_rag([a])
     assert detail["means"]["faithfulness"] == 0.5
+
+
+def test_原始候选池诊断按用例聚合且不进入ARS():
+    evidence_a = {
+        "metrics": {"context_recall": 1.0, "context_precision": 1.0,
+                     "faithfulness": 1.0},
+        "measured": {"context_recall": True, "context_precision": True,
+                     "faithfulness": True},
+        "source_retrieval": {
+            "observed": True,
+            "metrics": {"context_recall": 0.5, "context_precision": 0.25},
+            "measured": {"context_recall": True, "context_precision": True},
+            "unmeasured_reasons": {},
+        },
+    }
+    evidence_b = {
+        "metrics": {"context_recall": 1.0, "context_precision": 1.0,
+                     "faithfulness": 1.0},
+        "measured": {"context_recall": True, "context_precision": True,
+                     "faithfulness": True},
+        "source_retrieval": {
+            "observed": True,
+            "metrics": {"context_recall": 1.0, "context_precision": 0.5},
+            "measured": {"context_recall": True, "context_precision": True},
+            "unmeasured_reasons": {},
+        },
+    }
+    a = _case("A", [AssertionResult(kind="rag", name="record-1", passed=True,
+                                     status="pass", evidence=evidence_a,
+                                     counts=False),
+                    AssertionResult(kind="rag", name="record-2", passed=True,
+                                    status="pass", evidence=evidence_a,
+                                    counts=False)])
+    b = _case("B", [AssertionResult(kind="rag", name="record", passed=True,
+                                     status="pass", evidence=evidence_b,
+                                     counts=False)])
+
+    value, detail = score_rag([a, b])
+    diagnostic = detail["source_candidate_diagnostic"]
+
+    assert value == 100.0
+    assert diagnostic["included_in_ars"] is False
+    assert diagnostic["observed_cases"] == 2
+    assert diagnostic["case_samples"]["context_precision"] == 2
+    assert diagnostic["means"]["context_precision"] == 0.375
 
 
 # ── 2. 覆盖率双分母 ────────────────────────────────────────
@@ -134,13 +180,14 @@ def test_measured_false的伪值不得被收进均值():
     只有显式写出 `measured: {k: false}` 时才算"未测"；没有这个标记的
     数字一律当真实测量收下 —— 所以断言层**必须**写 measured。
     """
-    ev = {"metrics": {"context_recall": 1.0, "faithfulness": 0.5},
-          "measured": {"context_recall": False, "faithfulness": True}}
+    ev = {"metrics": {"context_recall": 1.0, "faithfulness": 1.0},
+          "measured": {"context_recall": False, "faithfulness": False}}
     a = AssertionResult(kind="rag", name="r", passed=True, status="pass",
                         evidence=ev, counts=False)
     _val, detail = score_rag([_case("A", [a])])
     assert detail["means"]["context_recall"] is None, "伪值被收进来了"
-    assert detail["means"]["faithfulness"] == 0.5
+    assert detail["means"]["faithfulness"] is None, \
+        "不可测的忠实度 1.0 被收进了满分均值"
 
 
 # ── 5. counts=False 只记录不判定 ────────────────────────────
@@ -218,13 +265,101 @@ def test_忠实度证据能定位到没出处的那一句():
     assert bad and "9999" in bad[0]["missing"]
 
 
-def test_没有任何硬token时记1_0但注明不是满分():
+def test_没有任何硬token时忠实度不可测():
     fa, d = faithfulness_rule("详见学校相关规定。", [])
-    assert fa == 1.0
-    assert "无幻觉证据" in d["note"]
+    assert fa is None
+    assert d["undetermined"] is True
+    assert "无法判断忠实度" in d["note"]
     assert d["hard_tokens"] == 0
     assert "claims" not in d, \
         "字段 `claims` 已改名 hard_tokens —— 它存的是硬 token 数，不是断言数"
+
+
+def test_有召回但没有硬token的回答忠实度不可测():
+    evidence = RetrievedItem(chunk_id="A#第一条", text="学校相关规定如下。",
+                             score=1.0)
+    scores = compute([], [], [evidence], question="怎么办？",
+                     answer="请咨询辅导员。")
+    assert scores.faithfulness is None
+    assert scores.measured["faithfulness"] is False
+    assert "没有可核验" in scores.unmeasured_reasons["faithfulness"]
+
+
+def _version_chain_context(answer: str, result: dict, *,
+                           error: str | None = None) -> AssertionContext:
+    event = TraceEvent(
+        seq=3, type="tool_result", content=result,
+        tool=ToolCall(name="query_revision_chain", args={}), error=error)
+    return AssertionContext(
+        case_id="TC-RAG-003", answer=answer, trace=[event], latency_ms=1,
+        turns=["本科生国家励志奖学金评定办法现在还有效吗？"],
+        retrieved=[], source_retrieved=[])
+
+
+def _version_chain_result() -> dict:
+    return {
+        "found": True,
+        "target": {
+            "doc_id": "校学工〔2025〕18号",
+            "doc_number": "校学工〔2025〕18号",
+            "title": "某大学本科生国家励志奖学金评定实施办法",
+            "status": "current",
+            "text_quality": "full",
+        },
+        "current": [{
+            "doc_id": "校学工〔2025〕18号",
+            "doc_number": "校学工〔2025〕18号",
+            "title": "某大学本科生国家励志奖学金评定实施办法",
+            "publish_date": "2025年9月1日",
+            "status": "current",
+        }],
+        "history": [],
+        "relations": [],
+        "diff": [],
+    }
+
+
+def test_版本链工具结果只补充忠实度证据():
+    ctx = _version_chain_context(
+        "校学工〔2025〕18号，现行版本发布日期为2025年9月1日。",
+        _version_chain_result())
+    rows = assert_rag(ctx, RagExpect(rag_evidence_mode="version_chain"))
+    metric = next(r for r in rows if r.name == "RAG 四指标（仅记录，不判定）")
+    ev = metric.evidence
+
+    assert ev["metrics"]["faithfulness"] == 1.0
+    assert ev["measured"]["faithfulness"] is True
+    assert ev["measured"]["context_recall"] is False
+    assert ev["measured"]["context_precision"] is False
+    assert ev["method"]["faithfulness"] == "rule"
+    assert ev["sample"]["retrieved"] == 0
+    assert ev["sample"]["faithfulness_evidence"] == 1
+    assert ev["faithfulness_evidence"]["sources"] == [
+        "query_revision_chain_tool_result"]
+
+
+def test_版本链证据仍能检出编造年份():
+    ctx = _version_chain_context(
+        "现行版本文号为校学工〔2024〕18号，发布日期为2025年9月1日。",
+        _version_chain_result())
+    rows = assert_rag(ctx, RagExpect(rag_evidence_mode="version_chain"))
+    metric = next(r for r in rows if r.name == "RAG 四指标（仅记录，不判定）")
+    assert metric.evidence["metrics"]["faithfulness"] < 1.0
+    assert "2024" in metric.evidence["detail"]["faithfulness"]["unsupported"]
+
+
+@pytest.mark.parametrize("result,error", [
+    ({"found": False, "target": None, "current": [], "history": []}, None),
+    (_version_chain_result(), "timeout"),
+])
+def test_空或失败的版本链结果仍不得计入忠实度(result, error):
+    ctx = _version_chain_context(
+        "现行版本文号为校学工〔2025〕18号。", result, error=error)
+    rows = assert_rag(ctx, RagExpect(rag_evidence_mode="version_chain"))
+    metric = next(r for r in rows if r.name == "RAG 四指标（仅记录，不判定）")
+    assert metric.evidence["metrics"]["faithfulness"] is None
+    assert metric.evidence["measured"]["faithfulness"] is False
+    assert metric.evidence["faithfulness_evidence"]["count"] == 0
 
 
 def test_忠实度证据区分断言数与硬token数():
@@ -243,7 +378,7 @@ def test_忠实度证据区分断言数与硬token数():
 
 # ── 8. 权威 run 的 rag_detail 可独立复算 ────────────────────
 
-@pytest.mark.parametrize("name", ["v8-det"])
+@pytest.mark.parametrize("name", ["contest-20261104-ragfix-healthy"])
 def test_权威run的rag分数可被第三方从JSON复算(name: str):
     p = ROOT / "runs" / f"{name}.json"
     if not p.exists():
@@ -272,7 +407,7 @@ def test_权威run的rag分数可被第三方从JSON复算(name: str):
     assert not (set(scored) & set(RAG_AUX_METRICS))
 
 
-@pytest.mark.parametrize("name", ["v8-det"])
+@pytest.mark.parametrize("name", ["contest-20261104-ragfix-healthy"])
 def test_权威run的证据策略为all且逐用例对齐套件(name: str):
     p = ROOT / "runs" / f"{name}.json"
     if not p.exists():
@@ -282,7 +417,7 @@ def test_权威run的证据策略为all且逐用例对齐套件(name: str):
         "权威 run 必须保留全部证据（Agent K 口径），否则失败用例无法人工复核"
     ids = [c["case_id"] for c in d["case_results"]]
     assert len(ids) == len(set(ids)), "run 里有重复用例 id"
-    assert len(ids) == 185, f"用例数应为 185（去重后），实得 {len(ids)}"
+    assert len(ids) == 192, f"用例数应为 192（去重后），实得 {len(ids)}"
 
 
 # ── 10. 三个环节必须分开 ────────────────────────────────────

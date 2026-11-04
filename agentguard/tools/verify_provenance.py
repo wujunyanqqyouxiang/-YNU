@@ -72,8 +72,8 @@ def check_one(path: Path, *, verbose: bool = True) -> str:
     #:   语料一项必然不一致 —— 那不是"篡改"，是"换了口径"。所以脚本把
     #:   `corpus_*` 单独标注，明确告诉读者差异来自哪里，而不是笼统报 FAIL。
     res = prov.verify(rec, repo_root=REPO, agentguard_dir=ROOT,
-                      sut_dir=REPO / "yxy-agent",
-                      manifest=_current_manifest(),
+                      sut_dir=_sut_root_for_run(doc),
+                      manifest=_current_manifest(doc),
                       lock_paths=_find_lock())
     if verbose:
         mark = {"ok": "✅", "mismatch": "❌", "unavailable": "⚠️"}[res["status"]]
@@ -92,27 +92,83 @@ def check_one(path: Path, *, verbose: bool = True) -> str:
                   f"sha256 {str(rec.get('corpus_sha256'))[:16]}…")
         else:
             print(f"        语料：unavailable —— {rec.get('corpus_reason')}")
+        if rec.get("runtime_data_status") == "ok":
+            print("        运行数据只读指纹：sha256 "
+                  f"{str(rec.get('runtime_data_readonly_after_sha256'))[:16]}… · "
+                  f"{len(rec.get('runtime_data_readonly_after_files') or {})} 项")
+            changed = rec.get("runtime_data_changed_files") or []
+            if changed:
+                print("        运行期间文件变化（含模拟数据库写入）："
+                      + ", ".join(map(str, changed[:10])))
+            unexpected = rec.get("runtime_data_unexpected_changes") or []
+            if unexpected:
+                print("        ⚠ 只读输入异常变动：" + ", ".join(map(str, unexpected[:10])))
+        else:
+            print("        运行数据：unavailable —— "
+                  f"{rec.get('runtime_data_reason')}")
     return res["status"]
 
 
-_manifest_cache: dict | None = None
+_manifest_cache: dict[str, dict] = {}
 
 
-def _current_manifest() -> dict | None:
-    """当前环境下的语料清单（走被测对象索引自己的口径）。"""
-    global _manifest_cache
-    if _manifest_cache is not None:
-        return _manifest_cache
+def _adapter_context(doc: dict) -> tuple[str, dict, Path]:
+    """Recover the adapter and SUT root recorded by this run."""
+    snapshot = doc.get("config_snapshot") or {}
+    adapter_info = snapshot.get("adapter") or {}
+    if not isinstance(adapter_info, dict):
+        adapter_info = {}
+    kind = str(adapter_info.get("adapter") or "local")
+    raw_cfg = adapter_info.get("cfg") or {}
+    cfg = dict(raw_cfg) if isinstance(raw_cfg, dict) else {}
+    configured_root = cfg.get("agent_root")
+    if configured_root:
+        root = Path(str(configured_root))
+        if not root.is_absolute():
+            root = ROOT / root
+        sut_root = root.resolve()
+    elif kind == "unipolicy":
+        sut_root = (REPO / "unipolicy").resolve()
+    else:
+        sut_root = (REPO / "yxy-agent").resolve()
+    if kind in {"local", "unipolicy"}:
+        cfg["agent_root"] = str(sut_root)
+    return kind, cfg, sut_root
+
+
+def _sut_root_for_run(doc: dict) -> Path:
+    """Use the source root described by this run's adapter configuration."""
+    return _adapter_context(doc)[2]
+
+
+def _current_manifest(doc: dict | None = None) -> dict | None:
+    """Build the current retrieval/runtime manifest using the run's own adapter."""
+    doc = doc or {}
+    kind, cfg, sut_root = _adapter_context(doc)
+    cache_key = json.dumps(
+        [kind, str(sut_root), cfg], ensure_ascii=False, sort_keys=True, default=str)
+    if cache_key in _manifest_cache:
+        return _manifest_cache[cache_key]
     try:
-        sys.path.insert(0, str(REPO / "yxy-agent"))
-        from agent.loop import CampusAgent                    # noqa: PLC0415
-        idx = CampusAgent().index
-        rows = idx.retrieval_manifest()
-        _manifest_cache = {"status": "ok", "rows": rows}
+        from agentguard.adapters import build_adapter  # noqa: PLC0415
+        adapter = build_adapter(kind, cfg)
+        manifest = adapter.retrieval_manifest()
+        if not isinstance(manifest, dict):
+            manifest = {"status": "unavailable",
+                        "reason": "适配器 retrieval_manifest 返回非 object"}
+        else:
+            manifest = dict(manifest)
+        runtime_fn = getattr(adapter, "runtime_data_manifest", None)
+        runtime = (runtime_fn() if callable(runtime_fn) else
+                   {"status": "unavailable",
+                    "reason": f"{kind} 适配器未实现 runtime_data_manifest()"})
+        manifest["runtime_data_before"] = runtime
+        manifest["runtime_data_after"] = runtime
     except Exception as e:                                    # noqa: BLE001
-        _manifest_cache = {"status": "unavailable",
-                           "reason": f"无法取得当前语料清单：{type(e).__name__}: {e}"}
-    return _manifest_cache
+        manifest = {"status": "unavailable",
+                    "reason": f"无法取得当前语料清单：{type(e).__name__}: {e}"}
+    _manifest_cache[cache_key] = manifest
+    return manifest
 
 
 def main() -> int:

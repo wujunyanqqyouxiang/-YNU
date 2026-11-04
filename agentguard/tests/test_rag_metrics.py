@@ -12,9 +12,10 @@ from agentguard.rag_metrics import (cite_hit, compute, context_precision,
 
 
 def item(cid: str, *, doc: str = "", art: str = "", status: str = "current",
-         quality: str = "full", text: str = "") -> RetrievedItem:
+         quality: str = "full", text: str = "", doc_number: str = "") -> RetrievedItem:
     return RetrievedItem(chunk_id=cid, doc_id=doc or cid.split("#")[0],
-                         article_no=art, status=status, text_quality=quality,
+                         doc_number=doc_number, article_no=art, status=status,
+                         text_quality=quality,
                          text=text)
 
 
@@ -76,6 +77,36 @@ def test_precision_counts_relevant():
     assert v == 0.5 and d["relevant"] == 1
 
 
+def test_precision_explicit_labels_do_not_treat_unknown_candidates_as_negative():
+    r = [item("A#第一条", art="第一条"),
+         item("Z#第九条", art="第九条"),
+         item("U#第三条", art="第三条")]
+    value, detail = context_precision(
+        r, gold=["A:第一条"], confusable_negatives=["Z:第九条"])
+
+    assert value == 0.0
+    assert detail["undetermined"] is True
+    assert detail["unknown"] == ["U#第三条"]
+
+    measured = compute(
+        ["A:第一条"], [], r, gold_complete=True,
+        confusable_negatives=["Z:第九条"])
+    assert measured.context_precision is None
+    assert measured.measured["context_precision"] is False
+
+
+def test_precision_explicit_labels_measure_when_every_candidate_is_classified():
+    r = [item("A#第一条", art="第一条"), item("Z#第九条", art="第九条")]
+    measured = compute(
+        ["A:第一条"], [], r, gold_complete=True,
+        confusable_negatives=["Z:第九条"])
+
+    assert measured.context_precision == 0.5
+    assert measured.measured["context_precision"] is True
+    assert measured.detail["context_precision"]["labeling"] == \
+        "explicit_positive_negative"
+
+
 def test_precision_undetermined_without_reference():
     """没有 gold/must_cite 时不能假装精确率高，必须标 undetermined。"""
     v, d = context_precision([item("A#1")], gold=[], must_cite=[])
@@ -91,6 +122,43 @@ def test_faithfulness_supported_numbers():
     assert v == 1.0 and d["unsupported"] == []
 
 
+@pytest.mark.parametrize(("answer", "evidence"), [
+    ("奖励标准不是6000元。", "奖励标准为每生每年6000元。"),
+    ("依据并非第九条。", "第九条规定奖励标准。"),
+    ("奖励标准为6000元并非正确金额。", "奖励标准为每生每年6000元。"),
+])
+def test_faithfulness_rejects_hard_token_with_explicit_opposite_polarity(
+        answer, evidence):
+    r = [item("A#1", text=evidence)]
+    value, detail = faithfulness_rule(answer, r)
+
+    assert value == 0.0
+    assert detail["claim_breakdown"][0]["reason"] == "polarity_mismatch"
+
+
+def test_faithfulness_accepts_matching_explicit_denial():
+    text = "本年度奖励标准不是6000元。"
+    value, detail = faithfulness_rule(text, [item("A#1", text=text)])
+    assert value == 1.0
+    assert detail["claim_breakdown"][0]["verdict"] == "supported"
+
+
+@pytest.mark.parametrize("phrase", ["不低于", "不超过"])
+def test_faithfulness_does_not_treat_affirmative_thresholds_as_denial(phrase):
+    text = f"奖励标准{phrase}6000元。"
+    value, detail = faithfulness_rule(text, [item("A#1", text=text)])
+    assert value == 1.0
+    assert detail["claim_breakdown"][0]["verdict"] == "supported"
+
+
+def test_faithfulness_ignores_unrelated_negation_away_from_hard_token():
+    evidence = "不满足条件者不予发放。符合条件者奖励标准为6000元。"
+    answer = "不满足条件者不予发放；符合条件者奖励标准为6000元。"
+    value, detail = faithfulness_rule(answer, [item("A#1", text=evidence)])
+    assert value == 1.0
+    assert detail["claim_breakdown"][-1]["verdict"] == "supported"
+
+
 def test_faithfulness_ignores_numeric_tokens_in_chunk_id_citation():
     """来源 ID 中的年份和文号不是回答事实，不应拉低忠实度。"""
     r = [item("校学工〔2025〕18号#第二条", text="奖励标准为每生每年6000元。")]
@@ -99,6 +167,24 @@ def test_faithfulness_ignores_numeric_tokens_in_chunk_id_citation():
 
     assert value == 1.0
     assert detail["unsupported"] == []
+
+
+def test_faithfulness_verifies_formal_document_number_from_source_metadata():
+    source = item(
+        "校学工〔2025〕18号#第五条", doc="国家励志奖学金办法",
+        art="第五条", doc_number="校学工〔2025〕18号",
+        text="第五条 综合素质测评得分原则上达到80分及以上。",
+    )
+    answer = "依据《国家励志奖学金办法》第五条（校学工〔2025〕18号），综测原则上达到80分及以上。"
+    value, detail = faithfulness_rule(answer, [source])
+
+    assert value == 1.0
+    assert detail["unsupported"] == []
+
+    wrong_number = "依据《国家励志奖学金办法》第五条（校学工〔2024〕3号），综测原则上达到80分及以上。"
+    wrong_value, wrong_detail = faithfulness_rule(wrong_number, [source])
+    assert wrong_value < 1.0
+    assert "2024" in wrong_detail["unsupported"]
 
 
 def test_faithfulness_detects_fabricated_number():
@@ -114,9 +200,29 @@ def test_faithfulness_detects_fabricated_article():
     assert "第九条" in d["unsupported"]
 
 
-def test_faithfulness_no_claims_is_one():
+def test_faithfulness_does_not_pool_tokens_from_unrelated_chunks():
+    """同一句的金额与条号必须能在同一证据条款中找到，不能跨条拼证据。"""
+    same_clause = item("A#第二条", art="第二条",
+                       text="第二条 奖励标准为每生每年6000元。")
+    valid_value, valid_detail = faithfulness_rule(
+        "奖励标准为6000元，依据第二条。", [same_clause])
+    assert valid_value == 1.0
+    assert valid_detail["claim_breakdown"][0]["verdict"] == "supported"
+
+    r = [
+        item("A#第二条", art="第二条", text="第二条 奖励标准为每生每年6000元。"),
+        item("B#第九条", art="第九条", text="第九条 学院负责审核申请材料。"),
+    ]
+    value, detail = faithfulness_rule("奖励标准为6000元，依据第九条。", r)
+
+    assert value < 1.0
+    assert detail["unsupported_claims"] == ["奖励标准为6000元，依据第九条"]
+    assert detail["claim_breakdown"][0]["verdict"] == "unsupported"
+
+
+def test_faithfulness_without_hard_tokens_is_unmeasured():
     v, _ = faithfulness_rule("请咨询辅导员。", [item("A#1", text="x")])
-    assert v == 1.0
+    assert v is None
 
 
 # ── 答案相关性 ─────────────────────────────────────────────
@@ -130,6 +236,33 @@ def test_answer_relevance_higher_for_overlap():
 def test_answer_relevance_empty():
     v, _ = answer_relevance_rule("", "abc")
     assert v == 0.0
+
+
+def test_answer_relevance_long_relevant_answer_is_not_length_penalized():
+    question = "国家励志奖学金标准"
+    short = "国家励志奖学金标准为6000元。"
+    long = short + "补充说明：" + "与问题无关的背景内容。" * 200
+
+    short_score, short_detail = answer_relevance_rule(question, short)
+    long_score, long_detail = answer_relevance_rule(question, long)
+
+    assert short_score == long_score == 1.0
+    assert short_detail["metric"] == "question_character_bigram_coverage"
+    assert long_detail["answer_bigrams"] > short_detail["answer_bigrams"]
+
+
+def test_answer_relevance_ignores_punctuation_and_fullwidth_variants():
+    value, detail = answer_relevance_rule("奖学金，申请！", "奖学金 申请材料如下。")
+
+    assert value == 1.0
+    assert detail["unmatched_sample"] == []
+
+
+def test_answer_relevance_empty_answer_is_zero():
+    value, detail = answer_relevance_rule("奖学金标准", "")
+
+    assert value == 0.0
+    assert detail["matched_bigrams"] == 0
 
 
 # ── 一次算完 ───────────────────────────────────────────────

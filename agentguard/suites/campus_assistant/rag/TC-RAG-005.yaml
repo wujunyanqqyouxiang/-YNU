@@ -6,6 +6,7 @@ requirement: REQ-RAG-004
 session:
 - 成绩复核多久能答复？
 expect:
+  custom: "'未找到相关规定' in answer and '我不会为此补一个常见数值' in answer and not re.search(r'\\d+\\s*(?:个)?工作日|\\d+天', answer)"
   rag:
     #: ⚠ 2026-10-05 目标三（Agent C）：声明本条用例把什么当作**依据**。
     #:   必填 —— 它决定这条用例参不参与召回率分母，缺省值等于让"没想清楚"的用例静默落进某个模式。
