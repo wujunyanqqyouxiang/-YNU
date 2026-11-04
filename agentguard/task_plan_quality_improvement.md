@@ -140,3 +140,15 @@ These maintainer tests are not included in the contestant ZIP. The repository ig
 - [x] Recheck the rev35 package and stage after the change: 2,192 payload hashes match; archive SHA-256 remains `7bf4235b41585589869cf3f2770a74cd754c6faaff34f3e3a2ef4f356c503d1f`; forbidden entries 0, duplicate paths 0.
 
 The contest ZIP itself was not rebuilt because this patch only hardens maintainer-side verification tooling.
+
+## Official activity window refresh — 2026-11-05
+
+- [x] Refresh the merged catalog from a verified copy of the existing 2,176-row snapshot; keep all IDs and records, preserve historical/manual entries, and finish with 0 sync warnings.
+- [x] Audit the diff: 151 existing records have source/verification metadata updates; exactly 2 continuous competition windows drop the past 2026-11-04 occurrence date and retain dates from 2026-11-05 onward. Official references are the YNU undergraduate-office AI agent testing notice (experience 11/1–11/5; preliminaries 11/6–11/13) and market survey contest notice (knowledge contest 11/1–11/20).
+- [x] Add a date-frozen regression proving the 2026-11-05 “future 7 days” query retrieves both official contest records; `test_current_features.py`: 36 passed.
+- [x] Update the active catalog snapshot metadata in `yxy-agent/README.md` and record that rev35 is still the 2026-11-04 package snapshot.
+- [ ] Refresh SUT-A health/mutation provenance against the new catalog fingerprint. The previous run provenance is for the earlier hash and must not be presented as current.
+- [ ] Update the hard-coded release builder inputs and acceptance record, then rebuild and independently verify a new immutable package; do not label rev35 as containing the 2026-11-05 catalog.
+- [ ] Obtain independent human RAG labels and a valid online semantic Judge evaluation; complete review of target-private knowledge/WeChat coverage and visual inspection of the DOCX.
+
+Sync process note: an initial empty-output candidate had only 146 current-feed activities and 5 highlights, omitting retained historical/manual rows. It was discarded. The accepted candidate was built from a verified backup of the full existing catalog, reviewed for IDs/field changes, and promoted only after its pre-sync backup hash matched the original file.

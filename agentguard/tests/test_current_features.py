@@ -365,6 +365,40 @@ def test_future_seven_day_query_includes_upcoming_verified_lecture(
     assert "报名状态仍为未知" in result.answer
 
 
+def test_future_seven_day_query_includes_current_official_competition_windows(
+        adapter, monkeypatch):
+    """Today's future-seven-day results include both active official contests."""
+    assert adapter._ensure(), adapter._import_error
+    import agent.tools as agent_tools
+
+    tool_registry = adapter._agent.tools
+    original_tool_cfg = tool_registry.tool_cfg
+
+    def offline_tool_cfg(name: str) -> dict[str, Any]:
+        config = dict(original_tool_cfg(name))
+        if name == "query_campus_activities":
+            config["auto_refresh"] = False
+        return config
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = datetime(2026, 11, 5, 10, 0)
+            return fixed.replace(tzinfo=tz) if tz else fixed
+
+    monkeypatch.setattr(tool_registry, "tool_cfg", offline_tool_cfg)
+    monkeypatch.setattr(agent_tools, "datetime", FrozenDateTime)
+    result = tool_registry.call(
+        "query_campus_activities", query="未来7天有哪些校园活动？",
+        mode="recommend")
+
+    assert result["filters"]["date_from"] == "2026-11-05"
+    assert result["filters"]["date_to"] == "2026-11-11"
+    source_urls = {item.get("source_url") for item in result["items"]}
+    assert "https://jwc.ynu.edu.cn/info/1009/4389.htm" in source_urls
+    assert "https://jwc.ynu.edu.cn/info/1009/4391.htm" in source_urls
+
+
 def test_occurrence_only_activity_counts_as_date_covered_in_range_notice(
         adapter, tmp_path, monkeypatch):
     """An explicit occurrence date counts even when start/end are absent."""
