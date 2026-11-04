@@ -187,3 +187,8 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Independent full validation of the first package candidate found two failures: both were the SUT-B canonical freshness gates, because `runs/sutb-run.json` still carried an older AgentGuard source digest. The candidate is rejected and will not be published as the release package.
 - [x] Re-run the canonical SUT-B suite against the current source: 8/8 cases passed, 23/23 assertions have evidence, 0 hard-coded SUT-specific branches; regenerated `sutb-run.json`, `sutb-report.md`, and `sutb-provenance.json`; dedicated canonical tests passed and provenance verified `ok`.
 - [ ] Rebuild as rev37 and run independent full verification from an ASCII path on C: to avoid intermittent F: device disconnects observed during a separate source-tree pytest run. Publish only the verified candidate.
+## Package verifier flat-prefix provenance selection — 2026-11-05
+
+- [x] The rev37 full suite passed, and manual verification showed all 17 packaged current-batch provenance records are valid. The package verifier had selected only the `evidence` run because it recognized legacy `mut-*` suffixes but not the current flat `healthy`/`F01–F15` names.
+- [x] Add a shared run selector for both flat and legacy naming layouts and regression coverage proving each layout selects exactly 17 runs while excluding summaries. `tools/test_verify_contest_package.py`: 14 passed; verifier compile-check passed.
+- [ ] Re-run final rev37 package acceptance with the fixed selector so the saved acceptance result itself records 17/17 provenance.

@@ -125,3 +125,34 @@ def test_extract_helper_rejects_manifest_mismatch_before_creating_destination(tm
     with pytest.raises(verifier.VerificationError, match="SHA-256 mismatch"):
         verifier.extract_archive(archive, destination)
     assert not destination.exists()
+
+
+def test_provenance_selection_covers_flat_release_batch(tmp_path: Path) -> None:
+    prefix = "contest-20261105-releaseprep-"
+    for suffix in ("evidence", "healthy", "mutation-summary", "provenance"):
+        (tmp_path / f"{prefix}{suffix}.json").touch()
+    for i in range(1, 16):
+        (tmp_path / f"{prefix}F{i:02}.json").touch()
+
+    names = verifier.select_provenance_run_names(tmp_path, prefix)
+    assert len(names) == 17
+    assert f"{prefix}evidence" in names
+    assert f"{prefix}healthy" in names
+    assert all(f"{prefix}F{i:02}" in names for i in range(1, 16))
+    assert not any("mutation-summary" in name or "provenance" in name for name in names)
+
+
+def test_provenance_selection_keeps_legacy_mutation_batch_names(tmp_path: Path) -> None:
+    prefix = "contest-20261104-activity-dedupe-"
+    (tmp_path / f"{prefix}evidence.json").touch()
+    (tmp_path / f"{prefix}mut-healthy.json").touch()
+    (tmp_path / f"{prefix}mutation-summary.json").touch()
+    for i in range(1, 16):
+        (tmp_path / f"{prefix}mut-F{i:02}.json").touch()
+
+    names = verifier.select_provenance_run_names(tmp_path, prefix)
+    assert len(names) == 17
+    assert f"{prefix}evidence" in names
+    assert f"{prefix}mut-healthy" in names
+    assert all(f"{prefix}mut-F{i:02}" in names for i in range(1, 16))
+    assert not any("mutation-summary" in name for name in names)

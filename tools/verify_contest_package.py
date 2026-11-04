@@ -296,6 +296,15 @@ def _run(command: list[str], *, cwd: Path, env: dict[str, str], timeout: int) ->
     return output
 
 
+def select_provenance_run_names(runs_dir: Path, prefix: str) -> list[str]:
+    """Select evidence, health, and F01–F15 runs in flat or legacy naming layouts."""
+    suffix = re.compile(
+        re.escape(prefix) + r"(?:evidence|healthy|F\d{2}|mut-healthy|mut-F\d{2})\.json$"
+    )
+    return sorted(path.stem for path in runs_dir.glob(f"{prefix}*.json")
+                  if suffix.fullmatch(path.name))
+
+
 def run_isolated_checks(extraction: Path, junit_path: Path,
                         provenance_prefix: str) -> dict[str, object]:
     project, agentguard, yxy_agent = locate_project(extraction)
@@ -344,9 +353,7 @@ def run_isolated_checks(extraction: Path, junit_path: Path,
                                 "\n".join(test_output.splitlines()[-30:]))
 
     runs_dir = agentguard / "runs"
-    pattern = re.compile(re.escape(provenance_prefix) + r"(?:evidence|mut-healthy|mut-F\d{2})\.json$")
-    run_names = sorted(path.stem for path in runs_dir.glob(f"{provenance_prefix}*.json")
-                       if pattern.fullmatch(path.name))
+    run_names = select_provenance_run_names(runs_dir, provenance_prefix)
     if not run_names:
         raise VerificationError(f"no provenance runs match prefix: {provenance_prefix}")
     verifier = agentguard / "tools" / "verify_provenance.py"
