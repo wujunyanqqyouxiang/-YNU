@@ -152,3 +152,11 @@ The contest ZIP itself was not rebuilt because this patch only hardens maintaine
 - [ ] Obtain independent human RAG labels and a valid online semantic Judge evaluation; complete review of target-private knowledge/WeChat coverage and visual inspection of the DOCX.
 
 Sync process note: an initial empty-output candidate had only 146 current-feed activities and 5 highlights, omitting retained historical/manual rows. It was discarded. The accepted candidate was built from a verified backup of the full existing catalog, reviewed for IDs/field changes, and promoted only after its pre-sync backup hash matched the original file.
+
+## Current catalog deterministic suite rerun — 2026-11-05
+
+- [x] Run the full `campus_assistant` suite with `DEEPSEEK_API_KEY` blank and `--no-judge`: 192/192 cases passed, 0 failures/errors; deterministic ARS 100.0 (A) across the six reported dimensions.
+- [x] Save the reproducible run at `runs/catalog-20261105-nojudge.json` and its Markdown/HTML reports. Run ID `e09ff89a5a61`, commit `80cb5cb85bd17e7c35e0538b1793e295ee5873f4`.
+- [x] Confirm provenance records the new activity catalog hash `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46` before, after, and in the read-only snapshot; runtime data status `ok`, inputs stable, no unexpected changes. The mocked campus database is an expected mutable file.
+- [ ] This is a no-Judge, no-mutation baseline; it does not refresh mutation detection or online semantic Judge evidence. The run records `answer_relevance=0.5687` as a lexical proxy and a raw candidate-pool precision diagnostic of `0.3917`; RAG label coverage/ranking still needs work. `git_dirty=true` also records the workspace's pre-existing untracked material.
+- [ ] Refresh the independent semantic and mutation evidence, improve measurable retrieval precision with reviewed labels, and only then regenerate the release package. rev35 remains the 2026-11-04 snapshot.
