@@ -33,9 +33,9 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 - A duplicate retry during the rev23 build created a rev24 archive without the DOCX. The removal attempt was blocked by tool policy; rev25 supersedes both earlier builds, while rev24 remains an unverified local draft.
 - The first full-case run exposed missing source excerpts and document numbers in answer/trace; these were added and the case passed.
 
-## Status
+## Current status — 2026-11-05
 
-**In progress.** Rev32 is built and independently verified: 651 tests collected, 649 passed, 2 conditional skips, 0 failures; SUT-A provenance is 17/17 and UniPolicy provenance is ok. Human RAG labels, valid online Judge evaluation, UniPolicy runtime-data manifest, and DOCX visual inspection remain open.
+**In progress.** Current published artifact is rev38. Its independent package acceptance ran 656 tests: 655 passed, 1 conditional skip, 0 failures/errors; current-batch SUT-A provenance is 17/17. See `docs/参赛包验收-20261105-rev38.md` for the archive hash and scope. Earlier sections are chronological release snapshots: unchecked review items there describe the state at that snapshot and are consolidated under the latest sections below. Remaining quality evidence includes independent human RAG labels, a valid online semantic Judge run, private knowledge/WeChat coverage review, and visual DOCX inspection.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -148,7 +148,7 @@ The contest ZIP itself was not rebuilt because this patch only hardens maintaine
 - [x] Add a date-frozen regression proving the 2026-11-05 “future 7 days” query retrieves both official contest records; `test_current_features.py`: 36 passed.
 - [x] Update the active catalog snapshot metadata in `yxy-agent/README.md` and record that rev35 is still the 2026-11-04 package snapshot.
 - [x] Refresh SUT-A health provenance against the new catalog fingerprint with the November 5 deterministic evidence run below. Mutation provenance is still unmeasured for this batch.
-- [ ] Update the hard-coded release builder inputs and acceptance record, then rebuild and independently verify a new immutable package; do not label rev35 as containing the 2026-11-05 catalog.
+- [x] Update the release builder inputs and acceptance record, then rebuild and independently verify an immutable package containing the 2026-11-05 catalog. Current release is rev38; rev35 remains only a 2026-11-04 historical snapshot.
 - [ ] Obtain independent human RAG labels and a valid online semantic Judge evaluation; complete review of target-private knowledge/WeChat coverage and visual inspection of the DOCX.
 
 Sync process note: an initial empty-output candidate had only 146 current-feed activities and 5 highlights, omitting retained historical/manual rows. It was discarded. The accepted candidate was built from a verified backup of the full existing catalog, reviewed for IDs/field changes, and promoted only after its pre-sync backup hash matched the original file.
@@ -159,7 +159,7 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Save the reproducible run at `runs/catalog-20261105-nojudge.json` and its Markdown/HTML reports. Run ID `e09ff89a5a61`, commit `80cb5cb85bd17e7c35e0538b1793e295ee5873f4`.
 - [x] Confirm provenance records the new activity catalog hash `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46` before, after, and in the read-only snapshot; runtime data status `ok`, inputs stable, no unexpected changes. The mocked campus database is an expected mutable file.
 - [ ] This is a no-Judge, no-mutation baseline; it does not refresh mutation detection or online semantic Judge evidence. The run records `answer_relevance=0.5687` as a lexical proxy and a raw candidate-pool precision diagnostic of `0.3917`; RAG label coverage/ranking still needs work. `git_dirty=true` also records the workspace's pre-existing untracked material.
-- [ ] Refresh independent semantic evidence, improve measurable retrieval precision with reviewed labels, and only then regenerate the release package. rev35 remains the 2026-11-04 snapshot.
+- [ ] Refresh independent semantic evidence and improve measurable retrieval precision using reviewed labels. The later rev37/rev38 packages contain the current deterministic evidence but do not close this semantic-quality gap.
 
 ## Unmeasured mutation metric source fix — 2026-11-05
 
