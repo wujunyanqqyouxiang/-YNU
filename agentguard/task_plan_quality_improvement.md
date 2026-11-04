@@ -118,3 +118,11 @@ Status: rev33 is locally validated and packaged. The workspace contains pre-exis
 - [x] Refresh SUT-A health/mutation run provenance for the updated source tree and data snapshot; rebuild and independently validate rev35 before calling it the current packaged result.
 
 The rev33 ZIP remains a validated historical snapshot, but it does not contain this latest activity sync or merge fix. rev35 is the current locally packaged result; its independent test, hash, provenance, and boundary evidence is in `../dist/AgentGuard-参赛包-20261104-rev35-验收.md`. Human RAG labels, a calibrated online semantic Judge, full target-private knowledge coverage, and DOCX visual inspection remain open competition-quality limitations.
+
+## Release verifier — 2026-11-05
+
+- [x] Add `tools/verify_contest_package.py` to verify ZIP path safety, payload hashes, manifest coverage, forbidden entries, build-stage parity, fresh extraction, isolated pytest counts, and selected run provenance.
+- [x] Validate the verifier against the published rev35 package and staging directory: 2,192 payload hashes matched; 655 tests, 653 passed, 2 conditional skips, 0 failures; provenance 17/17 `ok`.
+- [x] Exercise path traversal and forbidden-file checks with small synthetic ZIP fixtures.
+
+The verifier refuses to overwrite an extraction, test database, JUnit file, or JSON result. It clears model keys and creates the synthetic database only in a fresh extracted copy.
