@@ -147,7 +147,7 @@ The contest ZIP itself was not rebuilt because this patch only hardens maintaine
 - [x] Audit the diff: 151 existing records have source/verification metadata updates; exactly 2 continuous competition windows drop the past 2026-11-04 occurrence date and retain dates from 2026-11-05 onward. Official references are the YNU undergraduate-office AI agent testing notice (experience 11/1–11/5; preliminaries 11/6–11/13) and market survey contest notice (knowledge contest 11/1–11/20).
 - [x] Add a date-frozen regression proving the 2026-11-05 “future 7 days” query retrieves both official contest records; `test_current_features.py`: 36 passed.
 - [x] Update the active catalog snapshot metadata in `yxy-agent/README.md` and record that rev35 is still the 2026-11-04 package snapshot.
-- [ ] Refresh SUT-A health/mutation provenance against the new catalog fingerprint. The previous run provenance is for the earlier hash and must not be presented as current.
+- [x] Refresh SUT-A health provenance against the new catalog fingerprint with the November 5 deterministic evidence run below. Mutation provenance is still unmeasured for this batch.
 - [ ] Update the hard-coded release builder inputs and acceptance record, then rebuild and independently verify a new immutable package; do not label rev35 as containing the 2026-11-05 catalog.
 - [ ] Obtain independent human RAG labels and a valid online semantic Judge evaluation; complete review of target-private knowledge/WeChat coverage and visual inspection of the DOCX.
 
@@ -165,4 +165,11 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 
 - [x] Fix the authority table so unmeasured DR/FPR/coverage rows state that no mutation report was generated instead of linking to a nonexistent current-batch report.
 - [x] Add regression assertions for those three exact rows; `tests/test_metrics_table.py`: 13 passed.
-- [ ] Regenerate the current evidence run after this source change before packaging; the previously published run remains a snapshot of commit `76fea1e` and does not fingerprint this reporting fix.
+- [x] Regenerate the current evidence run after this source change; the published run below fingerprints commit `d61c14a`.
+
+## Current-source release preparation evidence — 2026-11-05
+
+- [x] Run the complete `campus_assistant` suite with `--no-judge --evidence all`: 192/192 passed, 0 failures/errors; deterministic ARS 100.0 (A) across six dimensions. Run ID `2215be7f5476`, output `runs/contest-20261105-releaseprep-evidence.json`.
+- [x] Verify provenance against current source: 27 items matched, 12 environment/interval fields skipped by policy, corpus 1,440 files / 7,457 chunks, no unexpected runtime data changes; only the expected mock `data/campus.db` changed. Run fingerprint commit is `d61c14acc604d52c6c01bb9d62eaa76baf769054`.
+- [x] Regenerate `reports/权威指标表.md` from this batch. DR/FPR/mutation coverage and online Judge remain explicitly unmeasured; RAG raw candidate precision remains a low-coverage diagnostic and is excluded from ARS.
+- [ ] This deterministic run does not establish semantic answer quality, and the 100.0 score must always be reported with its no-Judge/LLM-off mode. Independent semantic Judge evaluation, mutation evidence, human-reviewed RAG labels, and knowledge-source coverage review are still required before final claims/package sign-off.
