@@ -51,6 +51,7 @@ New-Item -ItemType Directory -Force -Path $runsTarget | Out-Null
 foreach ($file in Get-ChildItem -LiteralPath $runsSource -File) {
   $include = ($file.Name -match '^contest-20261104-perfopt-final-(healthy|evidence|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -match '^contest-20261104-ragfinal-(healthy|mutation-summary|F\d{2})\.json$') -or ($file.Name -eq 'contest-20261104-ragfix-healthy.json') -or ($file.Name -eq 'contest-20261104-titleonly-final-healthy.json') -or ($file.Name -eq 'contest-20261104-ragfix-healthy-ragtrace-candidates.csv') -or ($file.Name -match '^contest-20261104-activityrefresh-(healthy|evidence|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -in @('sutb-run.json','sutb-report.md','sutb-provenance.json','codex-20261104-perfbaseline-20261104-062128-3da0970bfa60.json','contest-20261104-perfopt-final-20261104-094949-9da222440734.json'))
   $include = $include -or ($file.Name -match '^contest-20261105-releaseprep-(evidence|healthy|mutation-summary|F\d{2})\.json$')
+  $include = $include -or ($file.Name -eq 'contest-20261105-releaseprep-evidence-ragtrace-candidates.csv')
   $include = $include -or ($file.Name -in @('v10-det.json','v10-mut-healthy.json','healthy-before.json','healthy.json','healthy-nojudge.json','mutation-summary.json','v5-mut-healthy.json','v5-mut-F12.json','v5-llm-healthy.json','v5-llm-F12.json','v8-judge-benchmark.json','v8-judge-score.json','contest-20261103-ragtrace-label-conflicts.csv','contest-20261103-freshness2-http-soak-20261103-223121-f1c3243b0f07.json','contest-20261103-ragtrace-candidates.csv','contest-20261103-freshness2-blind-evidence-v3-benchmark.json','contest-20261104-ragchainfaith-safe.json','contest-20261104-ragchainfaith-safe-ragtrace-candidates.csv'))
   $include = $include -or ($file.Name -match '^contest-20261104-policy-title-route-final3-(?:mut-)?(healthy|mutation-summary|F\d{2})\.json$') -or ($file.Name -eq 'contest-20261104-policy-title-route-final3-healthy-ragtrace-candidates.csv')
   $include = $include -or ($file.Name -match '^contest-20261104-activity-dedupe-(?:evidence|provenance)\.json$') -or ($file.Name -match '^contest-20261104-activity-dedupe-mut-(?:healthy|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -eq 'contest-20261104-activity-dedupe-evidence-ragtrace-candidates.csv')
@@ -67,12 +68,12 @@ foreach ($name in $reportNames) {
   if (!(Test-Path -LiteralPath $src -PathType Leaf)) { throw "缺少参赛报告：$name" }
   [System.IO.File]::Copy($src,(Join-Path $reportsTarget $name),$true)
 }
-$queueSource = Join-Path $root 'agentguard/annotations/contest-20261104-activity-dedupe-ragtrace/review-queue.csv'
-$queueTarget = Join-Path $project 'agentguard/annotations/contest-20261104-activity-dedupe-ragtrace/review-queue.csv'
+$queueSource = Join-Path $root 'agentguard/annotations/contest-20261105-releaseprep-ragtrace/review-queue.csv'
+$queueTarget = Join-Path $project 'agentguard/annotations/contest-20261105-releaseprep-ragtrace/review-queue.csv'
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $queueTarget) | Out-Null
 [System.IO.File]::Copy($queueSource,$queueTarget,$true)
-$queueGuideSource = Join-Path $root 'agentguard/annotations/contest-20261104-activity-dedupe-ragtrace/盲审说明.md'
-$queueGuideTarget = Join-Path $project 'agentguard/annotations/contest-20261104-activity-dedupe-ragtrace/盲审说明.md'
+$queueGuideSource = Join-Path $root 'agentguard/annotations/contest-20261105-releaseprep-ragtrace/盲审说明.md'
+$queueGuideTarget = Join-Path $project 'agentguard/annotations/contest-20261105-releaseprep-ragtrace/盲审说明.md'
 if (!(Test-Path -LiteralPath $queueGuideSource -PathType Leaf)) { throw '缺少最新 RAG 盲审说明' }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $queueGuideTarget) | Out-Null
 [System.IO.File]::Copy($queueGuideSource,$queueGuideTarget,$true)
