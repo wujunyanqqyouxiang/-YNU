@@ -703,6 +703,12 @@ def _activity_popularity(row: dict[str, Any]) -> float | None:
         return None
 
 
+def _has_activity_date(row: dict[str, Any]) -> bool:
+    """Whether the catalog contains any explicit event date for this activity."""
+    return bool(row.get("start_date") or row.get("end_date")
+                or row.get("occurrence_dates"))
+
+
 #: 场所类别的**口语同义词 → 库内类别名**。
 #: 放在工具层、而不是路由层：这不是"路由关键词表"（那种表会随语料漂移、
 #: 且判错了会走错通路），只是把用户的说法翻成**库里的字段值**。
@@ -2101,7 +2107,7 @@ class ToolRegistry:
             if (date_from or date_to) and mode != "highlights":
                 coverage_checks.append((
                     "活动日期",
-                    lambda row: bool(row.get("start_date") or row.get("end_date"))))
+                    _has_activity_date))
             if filters.get("signup_from"):
                 if filters.get("signup_range_kind") == "deadline":
                     coverage_checks.append((

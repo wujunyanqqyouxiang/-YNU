@@ -3,7 +3,9 @@
 """当前校园助手新增能力的端到端路由回归（本地被测对象，无在线模型）。"""
 from __future__ import annotations
 
+import json
 import os
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -238,3 +240,60 @@ def test_qualification_retrieval_keeps_rules_needed_for_self_assessment(adapter)
     assert "不符合" in result.answer
     assert "校学工〔2025〕18号#第五条" in ids
     assert "校学工〔2025〕18号#第七条" in ids
+
+
+def test_occurrence_only_activity_counts_as_date_covered_in_range_notice(
+        adapter, tmp_path, monkeypatch):
+    """An explicit occurrence date counts even when start/end are absent."""
+    assert adapter._ensure(), adapter._import_error
+    import agent.tools as agent_tools
+
+    tool_registry = adapter._agent.tools
+    original_tool_cfg = tool_registry.tool_cfg
+
+    def offline_tool_cfg(name: str) -> dict[str, Any]:
+        config = dict(original_tool_cfg(name))
+        if name == "query_campus_activities":
+            config["auto_refresh"] = False
+        return config
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = datetime(2026, 11, 4, 10, 0)
+            return fixed.replace(tzinfo=tz) if tz else fixed
+
+    source_payload = json.loads((YXY / "data" / "campus_activities.json").read_text(
+        encoding="utf-8"))
+    base = next(row for row in source_payload["items"]
+                if row.get("kind") == "activity")
+    occurrence_only = {
+        **base,
+        "activity_id": "test-occurrence-only",
+        "start_date": None,
+        "end_date": None,
+        "occurrence_dates": ["2026-11-05"],
+        "published_at": "2026-11-04",
+        "verified_at": "2026-11-04",
+        "registration_status": "open",
+        "activity_status": "planned",
+    }
+    (tmp_path / "campus_activities.json").write_text(
+        json.dumps({"schema_version": 2, "synced_at": "2026-11-04T02:00:00Z",
+                    "items": [occurrence_only]}, ensure_ascii=False),
+        encoding="utf-8")
+    monkeypatch.setattr(tool_registry, "db_path", tmp_path / "campus.db")
+    monkeypatch.setattr(tool_registry, "tool_cfg", offline_tool_cfg)
+    monkeypatch.setattr(agent_tools, "datetime", FrozenDateTime)
+
+    result = tool_registry.call(
+        "query_campus_activities",
+        query="2026年11月4日至11月10日有哪些校园活动？",
+        mode="lookup",
+    )
+
+    assert result["filters"]["date_from"] == "2026-11-04"
+    assert result["filters"]["date_to"] == "2026-11-10"
+    notices = result["filters"].get("notices", [])
+    assert not any("筛选字段覆盖不完整（活动日期" in notice
+                   for notice in notices), notices
