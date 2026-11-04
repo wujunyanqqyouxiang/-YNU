@@ -126,3 +126,8 @@ The rev33 ZIP remains a validated historical snapshot, but it does not contain t
 - [x] Exercise path traversal and forbidden-file checks with small synthetic ZIP fixtures.
 
 The verifier refuses to overwrite an extraction, test database, JUnit file, or JSON result. It clears model keys and creates the synthetic database only in a fresh extracted copy.
+
+- [x] Persist the verifier's safety fixtures as `tools/test_verify_contest_package.py`; focused regression run: 10 passed, 0 failed.
+- [x] Compile-check the verifier and its tests with Python's bytecode compiler.
+
+These maintainer tests are not included in the contestant ZIP. The repository ignores the root `tools/` directory, so this test file must be explicitly force-added when committing it.
