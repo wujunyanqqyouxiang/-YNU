@@ -35,7 +35,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 
 ## Current status — 2026-11-05
 
-**In progress.** rev42 package bytes are published on the remote feature branch in seven parts under commit 345dc99372c49b3186258d8173e3910d9f7ddf8d. All 7 Git blob IDs and byte lengths match the local ZIP slices. rev42 contains 2,218 payload files, 658 tests (657 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. The reconstructed archive SHA-256 is d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558; see docs/参赛包验收-20261105-rev42.md. Release pointers and acceptance report were published in commit 409d353662ccd680c9f68f26e8db799fe01d5d0a; remote branch and file readback confirmed both. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review.
+**In progress.** rev42 package bytes are published on the remote feature branch in seven parts under commit 345dc99372c49b3186258d8173e3910d9f7ddf8d. All 7 Git blob IDs and byte lengths match the local ZIP slices. rev42 contains 2,218 payload files, 658 tests (657 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. The reconstructed archive SHA-256 is d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558; see docs/参赛包验收-20261105-rev42.md. Release pointers and acceptance report were published in commit 409d353662ccd680c9f68f26e8db799fe01d5d0a; current remote readback confirms the release record. A local-only offline RAG review page is being packaged to make the existing human-label workflow usable. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -222,6 +222,14 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Publish archive bytes as seven 8,388,608-byte GitHub parts (last part 6,299,034 bytes), with a PowerShell reassembly and SHA-256 checker; package commit 345dc99372c49b3186258d8173e3910d9f7ddf8d.
 - [x] Run both helper modes against local parts: streaming verification and archive reconstruction each report 56,630,682 bytes with SHA-256 d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558.
 - [x] Publish release pointers and the acceptance report in commit 409d353662ccd680c9f68f26e8db799fe01d5d0a; remote branch and file readback confirmed both.
+
+### Offline RAG blind-review page — 2026-11-05
+
+- [x] Add a dependency-free, offline browser page for loading the public queue, recording `yes`/`no`/unknown-with-reason judgments, searching candidates, tracking progress, and exporting resumable CSV without exposing `review_key` in the interface.
+- [x] Preserve the exact eight-column merge contract and safely render untrusted candidate text as text; include keyboard navigation, reviewer ID consistency, and incomplete-progress warnings.
+- [x] Browser-check the synthetic multiline/quoted CSV round trip, inert HTML payload, yes/unknown labels, export/resume lock, and the real 78-row queue; no browser exceptions.
+- [x] Check desktop and 390px mobile layouts, no horizontal overflow, keyboard navigation, and that the page makes no requests beyond its local document.
+- [ ] Include the page in the next contest package and publish its package acceptance record.
 
 - The first focused run found that blank counts were compared to the literal word `blank`; changed this to count empty labels and reran the module successfully.
 - Direct Git pushes to github.com:443 reset repeatedly. The verified archive was published instead through the GitHub Git Database API in seven parts; the remote tree readback confirmed all seven part SHAs and sizes match the local ZIP slices.
