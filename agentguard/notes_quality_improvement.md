@@ -1,0 +1,90 @@
+# Notes: Contest Agent Quality Improvement
+
+## Multi-hop retrieval repair
+
+Question: “我申请国家励志奖学金的话，综测要求是多少？如果够条件，困难认定要达到什么等级？”
+
+### Local source clauses
+
+- `方案/知识库/01-某大学本科生国家励志奖学金评定实施办法.md` 第五条: no course retakes during the assessment year, composite score generally at least 80, and recognition as an economically disadvantaged student.
+- `方案/知识库/03-某大学家庭经济困难学生认定工作实施办法.md` 第二十一条: hardship recognition is a prerequisite; each program's grade requirements follow its own implementation rules.
+- The same recognition policy, 第九条 and 附录: three grades, 特殊困难 / 困难 / 一般困难.
+- Safe answer: the retrieved award rule does not list a minimum hardship grade; do not promise approval for a particular grade, and refer the student to the current annual notice.
+
+### Root causes fixed
+
+- The old subqueries never explicitly requested the grade definitions. The definition clause uses “困难程度” rather than the earlier filter's phrases, so it was discarded.
+- Citation assembly narrowed to the target award document and dropped useful cross-document evidence.
+- The deterministic answer cited only chunk identifiers, so semantic fact assertions could not bind the condition to source excerpts.
+- The retrieval trace omitted structured document numbers; rule-based faithfulness therefore could not verify citations containing formal document numbers.
+
+The fix adds targeted grade queries, widens focused evidence to include the grade clause and appendix, chooses cross-document citations, renders source excerpts and document numbers, preserves `doc_number` in the trace, and uses it in the same-item faithfulness evidence check.
+
+## Candidate audit
+
+The reproduced query returned 10 unique candidates. Four are relevant: 2024 recognition policy 第二十一条, 第九条, 附录; 2025 award policy 第五条. Six are not direct evidence for the question: conscription FAQ preface, superseded scholarship comparison appendix, physical fitness rule 第十三条, recognition policy 第十条, award materials 第十条, and award validity 第十一条.
+
+## Verification
+
+- `python -m pytest tests/test_rag_metrics.py -q`: 31 passed, including a correct-document-number case and a fabricated-document-number counterexample.
+- AgentGuard Runner for TC-RAG-002: 1/1 pass, 0 fail, 0 error.
+- Context recall 1.0000; context precision 1.0000 on this labeled candidate set; rule-based faithfulness 1.0000; semantic facts pass.
+- Online Judge skipped because no API key was configured. No human blind review was performed.
+- Local `test_composite_scholarship_question_retrieves_and_answers_hardship_grade` checks the answer, all four retrieved clauses, and document-number trace propagation.
+
+## Limits and next work
+
+This validates one question against the local de-identified policy corpus; it does not establish complete coverage of real university rules or all RAG cases. Rule-based faithfulness is a hard-token source check, not semantic entailment. Eighty-two candidate rows still await human blind review. Next: broader regression, rerun authoritative evidence, and continue fixing high-severity reproducible gaps.
+
+## 2026-11-04 后续健康档复核
+
+- 完整 AgentGuard 健康档 `contest-20261104-ragfix-healthy`，run_id `bdaad08b485f`：192/192 pass、ARS 100.0、六维全 100；本地确定性模式，Judge 关闭。它不测 mutation DR/FPR，也不替代原权威评分批次。
+- 22 个 RAG 用例：最终上下文 recall 18/22 可测、已测均值 1.0000；precision 18/22 可测、已测均值 1.0000；规则 faithfulness 22/22、均值 1.0000；answer relevance bigram 22/22、均值 0.5444（仅词面代理）。TC-RAG-002 为 1.0000 / 1.0000 / 1.0000 / 0.7419。
+- provenance 状态 `ok`；27 项比较，12 项动态字段按设计跳过。
+- 单元与多跳定向回归通过；F 盘恢复后，受中断影响的六个 pytest 模块通过。全量 pytest 重跑再次被 F 盘断连中断，因此全量 pytest 仍未确认通过。
+- 82 条候选盲审、在线 Judge/语义相关性验证、变异重测仍未完成。规则型 faithfulness 不是语义蕴含证明。
+
+## 最终回归与新评分批次（2026-11-04）
+
+- 完整 ASCII 路径副本全量 pytest：641 passed、2 skipped、0 failed（643 项）；未复制 `.env`，`DEEPSEEK_API_KEY` 置空。核心产品、RAG 指标和回归用例 SHA-256 与原工作区一致。
+- 新正式批次 `contest-20261104-ragfinal-`：健康档 192/192、ARS 100.0（确定性档，Judge 关闭）；F01–F15 检出 14/15，FPR 0%，覆盖 7/7。权威表和 Markdown/HTML 报告已同步回原工作区。
+- 新批次 16 份健康/变异评分 run 的 provenance 在原工作区均为 `ok`（各 27 项比较、12 项动态字段跳过）；mutation-summary 是聚合文件，无单独 provenance。
+- TC-RAG-002 与金额/条件相关回归通过。RAG recall/precision 各 18/22 可测、已测均值 1.0；规则 faithfulness 22/22 均值 1.0；answer relevance bigram 均值 0.5444，非语义指标。
+- 仍待：82 条候选人工盲审、在线 Judge 与在线 LLM、语义相关性人工/模型校准。不可把当前规则分数当作语义完美保证。
+
+
+## 2026-11-04 标题直达与最终答案断言补强
+
+- 根因：直接询问已知制度标题时，目标文档若仅有标题没有正文，旧逻辑仍可能用语义相近的其他政策作答；其中一个样例还因没有可评分候选被错误路由为无关问题。
+- 修复：检索按明确命名的文档收窄；目标只有标题时通过制度问答路由并确定性说明“已定位标题、正文未获取”，不调用相似文档补空。TC-RAG-021/027 增加最终答案级排除断言；TC-RAG-005 增加缺证拒答答案断言。
+- 验证：定向产品回归与 6 条窄制度检索回归通过；AgentGuard 完整健康档 192/192 通过、ARS 100.0、Judge关闭。TC-RAG-021/027 的 F07 故障注入均被检出。补充运行 run_id `da9b789cc609` 仅是健康复核，不声称重跑完整 mutation DR/FPR。
+- 完整 pytest 在恢复后的工作区执行进程退出 0、未见失败；rev29 参赛包独立全量回归为 644 项收集、642 通过、2 条件跳过、0 失败，验收记录见 dist/AgentGuard-参赛包-20261104-rev29-验收.md。
+- 未解决：78 条盲审标签仍为空；在线 Judge/语义评估仍无有效结果；语料与微信公众号/目标私有知识库覆盖仍不完整。规则代理分数不等于语义完美。当前工作区与 rev29 包均测得 title_only=124；历史 v7 的 0 条结果不适用于当前包。
+
+## 2026-11-04 UniPolicy runtime-data provenance follow-up
+- F: workspace restored. The four relevant AgentGuard files are byte-identical to the rev32 extracted baseline; root and AgentGuard worktrees contain many pre-existing uncommitted changes. Do not reset, clean, or stage them.
+- UniPolicy Settings loads `unipolicy/config/default.yaml`, may layer an optional `config_path`, has an effective `st.cfg`, reads `st.version_clues`, and loads/builds `st.index_dir/index.pkl`; first build also writes `version_graph.json`. Logs are outputs and are excluded.
+- Active default corpus is synthetic. `var/index-synthetic/index.pkl` (90,516 bytes) and `version_graph.json` (356 bytes) exist. A separate `index-real` cache exists; the manifest must inventory only the cache actually used by `st.index_dir`, never enumerate or disclose contents/absolute paths.
+- Runtime manifest rows should use logical relative aliases only, contain `sha256`, `present`, and `mutable_by_tests=false`, and include a canonical effective-config fingerprint without exposing the values. External paths must map to safe aliases; errors must not echo exception paths.
+- Changing `agentguard/adapters/unipolicy_agent.py` changes the source tree fingerprint included in SUT-A provenance. Existing final2/ rev32 runs remain historical; new evidence needs new run IDs and a new package.
+- Git commands initially hit the removable-drive ownership warning; use a command-scoped `safe.directory` option if needed. Do not change global Git configuration.
+
+## Rev33 delivery closure — 2026-11-04
+
+- Added `UniPolicyAdapter.runtime_data_manifest()` using logical aliases and fingerprints only. The manifest does not expose absolute paths, configuration contents, or logs. Canonical SUT-B tests and report generation now include this runtime provenance.
+- Refreshed SUT-B evidence and the affected final3 SUT-A batch. Full deterministic health run `contest-20261104-policy-title-route-final3-healthy` (`96c00e466ff7`) scored 192/192, ARS 100.00 with Judge disabled. Mutation batch detected 14/15 registered faults, 14/14 applicable faults, with 0% FPR and 7/7 dimension coverage; F12 remains inapplicable to deterministic mode.
+- SUT-B runtime fingerprint covers five read-only inputs and stayed stable with zero unexpected changes. `verify_provenance.py` validated all 18 records (17 SUT-A plus SUT-B) as `ok`, 27 comparisons and 12 intentional dynamic skips per record.
+- Built rev33 ZIP `AI智能体测试挑战赛-云小助与AgentGuard-20261104-rev33.zip`, 42,246,335 bytes, SHA-256 `5b39b4700921338dadf460fea54b1a9d4fc470ecde0cd3bf8b6dc575ada07726`. It contains 2,162 files and 6 directory entries; all 2,161 payload files covered by `SHA256SUMS.txt` match the stage, archive, and independent extraction. No duplicate paths, missing/extra/mismatched payloads, blocked database/cache files, credential files, private labels, or internal review manifest.
+- Independent extracted-package pytest: 653 collected, 651 passed, 2 conditional skips, 0 failed, 0 errors. The skips require an internal leak-pattern list not shipped in the package and a local `.env`-shaped fixture; the JUnit file is `C:\CodexAgentGuardVerify_20261104\rev33-pytest.xml`.
+- ZIP secret scan passed. SUT-A RAG coverage remains recall 18/22, precision 18/22, rule-based faithfulness 20/22, and character-bigram relevance 0.5687; these are partial coverage and lexical/rule proxies, not semantic accuracy. The public blind queue has 78 blank labels (72 without prior labels, 6 with historical labels awaiting fresh review).
+- Visual DOCX review is still open. The canonical renderer stopped because `soffice.exe` is unavailable; a Word COM fallback returned `RPC_E_CALL_REJECTED` and produced no PDF. No visual layout pass is claimed.
+- Remaining external work: two independent human label sets, a valid online model/Judge evaluation (the prior smoke request returned HTTP 402), review of target-agent private KB and WeChat-source coverage, and DOCX page rendering. Do not interpret ARS 100.00 as open-domain semantic perfection or as a guaranteed competition placement.
+
+
+## 2026-11-05: GitHub CI baseline audit
+
+- Remote feature branch: `codex/activity-date-coverage-20261104`, current head before this CI change: `c2c1ffc631f7e8edba0000b0a15ab2f55596e48e`.
+- The repository has no `.github/workflows` directory; default branch is `main`.
+- AgentGuard is tested from `agentguard/` using `python -m pytest`; `pytest.ini` selects `tests/`. Python 3.11 is the documented runtime. CI must install both `agentguard/requirements.txt` and `yxy-agent/requirements.txt` because the integration tests exercise the SUT.
+- Workflow policy: no API secrets, `contents: read`, checkout credentials disabled, deterministic thread limits set, and skip reasons printed. The expected private leak-pattern test remains an explicit conditional skip in a clean repository checkout.
+- Local worktree has unrelated staged changes and temporary files. Only the CI workflow and the task/notes entries for this increment should be published.

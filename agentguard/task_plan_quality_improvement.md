@@ -235,3 +235,12 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - The first focused run found that blank counts were compared to the literal word `blank`; changed this to count empty labels and reran the module successfully.
 - Direct Git pushes to github.com:443 reset repeatedly. The verified archive was published instead through the GitHub Git Database API in seven parts; the remote tree readback confirmed all seven part SHAs and sizes match the local ZIP slices.
 - Windows PowerShell 5.1 initially rejected the package stage path; running the same package builder under PowerShell 7 produced rev43 successfully.
+
+## Automated GitHub regression workflow — 2026-11-05
+
+- [x] Confirm the remote feature branch has no existing `.github/workflows` and identify the current default branch (`main`).
+- [x] Confirm the offline test entry point (`agentguard/pytest.ini`), supported Python version (3.11), and AgentGuard/SUT dependency files.
+- [ ] Add a least-privilege GitHub Actions workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch. Run the full pytest suite without model keys.
+- [ ] Validate workflow syntax and dependency installation, upload only the workflow and this task record, then inspect the actual GitHub Actions result and fix any portability failures.
+
+Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
