@@ -168,3 +168,9 @@ This validates one question against the local de-identified policy corpus; it do
 - Full Windows package suite: 658 collected, 657 passed, 1 expected skip, 0 failed/errors. The skip is the check requiring the internal leak-pattern list intentionally omitted from the public package.
 - The intermittent raw pickle mismatch is addressed by distributing the exact synthetic cache already recorded by `sutb-run`, so CI no longer generates that NumPy-derived index. The package includes only the synthetic cache; it still excludes real-corpus indexes, `.env`, credentials, and the generated campus SQLite database.
 - Current README and acceptance report now describe rev45 as rev44 base plus an integrity-checked cache patch. Cross-platform behavior outside Windows has not been validated.
+
+## 2026-11-05: Cross-platform package CI
+
+- Expanded the packaged-release workflow into a Windows and Ubuntu matrix. Both jobs validate the same rev44 base archive, apply the same rev45 synthetic-cache patch, install the locked dependencies, build only the clean mock database, compare runtime provenance, and run the full package suite.
+- The earlier Ubuntu attempt was not a valid package acceptance run because the first workflow tested the source checkout; later package-based Linux diagnostic runs only identified the raw generated-index hash difference. The rev45 patch is intended to make that cache identical across hosts.
+- Pending: wait for both matrix jobs. Do not infer Linux success from the Windows result.

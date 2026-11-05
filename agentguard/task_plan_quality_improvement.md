@@ -261,4 +261,4 @@ The workflow excludes task-plan/notes-only commits from reruns. Remaining semant
 - [x] Apply the patch to a fresh rev44 extraction and independently verify 2,221 manifest payloads: 0 mismatches, extras, or missing files.
 - [x] Publish the patch parts, integrity-checking PowerShell helper, and a workflow step that applies and verifies the patch before testing.
 - [x] Run patched Windows package CI, run `41952810520`: 658 collected, 657 passed, 1 conditional private-wordlist skip, 0 failures/errors; the SUT-B aggregate and all five runtime input hashes match the packaged run record.
-- [ ] Validate Linux/other-host portability. The current acceptance claim is limited to the Windows package workflow.
+- [ ] Run the patched rev45 package suite on both `windows-latest` and `ubuntu-latest`; fix cross-platform setup or package issues, then report each result separately.

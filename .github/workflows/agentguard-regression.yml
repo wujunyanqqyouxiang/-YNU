@@ -25,8 +25,12 @@ concurrency:
 
 jobs:
   pytest:
-    name: Verified Windows release package (Python 3.11)
-    runs-on: windows-latest
+    name: Verified release package on ${{ matrix.os }} (Python 3.11)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
       DEEPSEEK_API_KEY: ""
