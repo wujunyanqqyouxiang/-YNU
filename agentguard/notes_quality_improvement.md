@@ -111,3 +111,9 @@ This validates one question against the local de-identified policy corpus; it do
 - The local rev44 extraction was given a fresh synthetic database with the packaged builder. Six focused cases then passed, covering unknown-student short-circuiting, graduate exclusion, award/date behavior, and SUT-B provenance.
 - The previous Ubuntu run's sole remaining test mismatch was the raw hash of UniPolicy's generated index cache. Its LSA cache uses NumPy eigendecomposition, and a binary pickle hash is not a cross-platform semantic fingerprint. To validate the intended Windows delivery environment, the blocking workflow now uses windows-latest; Linux portability of this cache fingerprint remains an open item and is not claimed as solved.
 - The corrected workflow YAML and embedded package verifier were syntax-checked before upload. Wait for the Windows Actions result before reporting the CI baseline as passing.
+
+## 2026-11-05: Windows Actions console encoding
+
+- Windows run 41947316427 completed checkout, Python setup, package SHA/CRC validation, and archive extraction. It failed in the verifier's success message because the runner's default cp1252 console could not print the Chinese archive name; pytest and database generation had not started.
+- Added Python UTF-8 mode and UTF-8 stdio settings in the job environment. The failure is a runner output-encoding issue, not an archive or product-test failure.
+- Re-run with the UTF-8 environment; do not claim CI success until the full package suite completes.

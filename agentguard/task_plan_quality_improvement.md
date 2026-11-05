@@ -238,13 +238,11 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 
 ## Automated GitHub regression workflow — 2026-11-05
 
-- [x] Add a least-privilege GitHub Actions workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch; model keys are empty and permissions are limited to `contents: read`.
-- [x] Inspect run `41943923402`: checkout-root testing did not match the full release-package layout.
-- [x] Re-target CI to validate and extract the newest split archive, install the packaged lock, and execute the suite from its packaged AgentGuard root.
-- [x] Add the required synthetic database build. Inspect run `41946484726`: the first attempt failed because the workflow wrote a literal `\\n` into `GITHUB_ENV`; correct the newline escape.
-- [x] Reproduce the precondition locally on a fresh Windows extraction, build the synthetic database, and run the six affected regression cases: 6 passed, including the UniPolicy provenance check.
-- [x] Use `windows-latest` to match the accepted Windows package environment. Ubuntu exposed a separate raw NumPy-derived UniPolicy index-cache hash difference; Linux portability remains explicitly open.
-- [x] Upload the workflow and updated task/notes record in one focused commit.
-- [ ] Confirm the corrected Windows GitHub Actions run completes and repair any remaining failures.
+- [x] Add a least-privilege package-validation workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch. Model keys are empty; permissions are `contents: read`.
+- [x] Target the complete split release package: validate part sizes, archive SHA-256, ZIP CRCs and paths; install its exact package lock; generate the synthetic campus database; run the full suite from the packaged AgentGuard root.
+- [x] Use `windows-latest` to match the accepted Windows package environment. Linux exposed a separate NumPy-derived UniPolicy index-cache hash difference; Linux portability remains open.
+- [x] Inspect Windows run `41947316427`: package assembly, hash, CRC and extraction completed; the verifier then failed only while printing the Chinese archive name under cp1252.
+- [x] Set Python UTF-8 mode and stdout encoding; upload this fix with the updated task and diagnostic notes.
+- [ ] Confirm the full Windows GitHub Actions run completes and fix any remaining failures.
 
 The workflow excludes task-plan/notes-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
