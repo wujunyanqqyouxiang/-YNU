@@ -16,6 +16,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 - [x] Align stale current-batch regression references with ragfinal/ragfix and SUT-B current snapshots; add a curated fixture allowlist for portable tests (7 targeted checks passed).
 - [x] Build and verify rev25, including the extracted package test gate (641 passed, 2 intentional skips).
 - [x] Refresh the blind RAG queue from the final version full-evidence trace; preserve blank labels and internal-source separation.
+- [x] Separate full release-package validation from checkout-reproducible source regressions; repair the blind-score fixture and pass Windows/Ubuntu Actions run 41960312860.
 - [ ] Obtain two independent human label sets and a valid online model/Judge semantic evaluation.
 
 ## Decisions
@@ -25,6 +26,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 - Rule-based faithfulness verifies hard tokens using one retrieved clause plus its structured document/article numbers. It does not establish semantic entailment.
 - The authoritative run keeps Judge disabled. A separate one-case online attempt returned HTTP 402 insufficient balance and is not a valid semantic result; human review remains unmeasured.
 - Existing unrelated worktree changes are preserved; this task will not stage, commit, or remove them.
+- Full release checks run from the verified extracted package; source-checkout CI excludes only five artifact-bound modules, which remain exercised by the packaged gate.
 
 ## Errors Encountered
 

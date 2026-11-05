@@ -181,3 +181,12 @@ This validates one question against the local de-identified policy corpus; it do
 
 - The commit that records the acceptance and adds documentation-only path filters (`ccd79feb7e6d557a576044ee63efa55226b300d1`) triggered Actions run [41955933841](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41955933841). Both Windows and Ubuntu jobs and their full package test steps completed successfully.
 - The run reapplied and verified the 2,221-payload patch, matched all five SUT-B runtime fingerprints on both platforms, and reported the expected private-wordlist skip. Detailed test counts remain in the acceptance run above.
+
+## 2026-11-05: Checkout-reproducible source regression gate
+
+- The first current-source CI run showed that several AgentGuard tests require release-only run snapshots, the optional UniPolicy SUT, mutation artifacts, or the outer delivery layout. The extracted verified package suite already exercises those delivery checks in full.
+- Updated `.github/workflows/agentguard-regression.yml` to retain the full package suite and run the remaining current-source regression set from a clean checkout. The source step excludes only `test_analysis.py`, `test_regen_reports.py`, `test_second_sut.py`, `test_sutb_canonical.py`, and `test_verify_release_guards.py`; those modules remain covered by the extracted-package gate where their required artifacts exist.
+- Made `test_scoring_refuses_to_output_metrics_without_labels` self-contained by generating a temporary synthetic benchmark and an all-blank label sheet. It no longer depends on the omitted frozen v8 benchmark file.
+- GitHub Actions run [41960312860](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41960312860) passed on Windows and Ubuntu. Each platform collected 658 package tests: 657 passed and 1 expected private-wordlist skip, with 0 failures/errors. All five logical runtime input hashes matched the recorded SUT-B run.
+- The checkout-reproducible source suite also completed successfully on both platforms. Its expected skips remain tied to absent historical snapshots, blind-review packets, and the internal leak-pattern wordlist. The new synthetic empty-label test ran in this suite.
+- macOS and other hardware/BLAS environments remain unverified. Human-reviewed labels, online semantic Judge evidence, and private knowledge/WeChat coverage gaps remain open.
