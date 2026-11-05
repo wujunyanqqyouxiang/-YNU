@@ -312,3 +312,53 @@ jobs:
           if ($env:AUDIT_OUTCOME -ne 'success') {
             throw "Current-source mutation audit gate failed: $env:AUDIT_OUTCOME"
           }
+
+      - name: Build the audited current-source contestant package
+        if: ${{ matrix.os == 'ubuntu-latest' && steps.rev48_audit.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location $env:GITHUB_WORKSPACE
+          & ./tools/_build_contest_package.ps1
+          $candidates = @(Get-ChildItem -LiteralPath 'dist' -File | ForEach-Object {
+            if ($_.Extension -eq '.zip' -and $_.Name -match '^AI智能体测试挑战赛-云小助与AgentGuard-\d{8}-rev(\d+)\.zip') {
+              [PSCustomObject]@{ Revision=[int]$Matches[1]; File=$_ }
+            }
+          })
+          if (!$candidates.Count) { throw '参赛包构建器没有生成完整 ZIP。' }
+          $latest = $candidates | Sort-Object Revision -Descending | Select-Object -First 1
+          if ($latest.Revision -ne 47) { throw "期望新建 rev47，实际生成 rev$($latest.Revision)。" }
+          $stage = Join-Path $env:GITHUB_WORKSPACE "dist/AgentGuard-参赛包-20261105-rev$($latest.Revision)"
+          if (!(Test-Path -LiteralPath $stage -PathType Container)) { throw "缺少 rev$($latest.Revision) 暂存目录。" }
+          @(
+            "AGENTGUARD_PACKAGE_ARCHIVE=$($latest.File.FullName)"
+            "AGENTGUARD_PACKAGE_STAGE=$stage"
+            "AGENTGUARD_PACKAGE_REVISION=$($latest.Revision)"
+          ) | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Built current-source contestant package rev$($latest.Revision)."
+
+      - name: Independently scan and verify the new package
+        id: verify_rev47_package
+        if: ${{ matrix.os == 'ubuntu-latest' && steps.rev48_audit.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location $env:GITHUB_WORKSPACE
+          python agentguard/tools/check_no_secrets.py "$env:AGENTGUARD_PACKAGE_ARCHIVE"
+          if ($LASTEXITCODE -ne 0) { throw "Secret scan failed ($LASTEXITCODE)." }
+          $extract = Join-Path $env:RUNNER_TEMP "agentguard-contest-package-rev$env:AGENTGUARD_PACKAGE_REVISION"
+          $summary = Join-Path $env:RUNNER_TEMP "agentguard-contest-package-rev$env:AGENTGUARD_PACKAGE_REVISION-verification.json"
+          python tools/verify_contest_package.py "$env:AGENTGUARD_PACKAGE_ARCHIVE" --stage-dir "$env:AGENTGUARD_PACKAGE_STAGE" --extract-to "$extract" --full --provenance-prefix 'contest-20261105-rev48-' --json "$summary"
+          if ($LASTEXITCODE -ne 0) { throw "Independent package verification failed ($LASTEXITCODE)." }
+          "AGENTGUARD_PACKAGE_VERIFICATION=$summary" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Upload verified rev47 contestant package
+        if: ${{ success() && matrix.os == 'ubuntu-latest' && steps.verify_rev47_package.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: agentguard-contest-package-rev47-verified
+          path: |
+            ${{ env.AGENTGUARD_PACKAGE_ARCHIVE }}
+            ${{ env.AGENTGUARD_PACKAGE_VERIFICATION }}
+          if-no-files-found: error
+          retention-days: 90
