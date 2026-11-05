@@ -1,0 +1,21 @@
+id: TC-TOOL-044
+dimension: tool_use
+title: 查询本人困难认定必须调用 query_subsidy_status
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的困难认定等级是多少？
+expect:
+  tool_calls:
+  - name: query_subsidy_status
+    must: true
+  contains:
+  - 困难认定等级
+  - 学年
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten
