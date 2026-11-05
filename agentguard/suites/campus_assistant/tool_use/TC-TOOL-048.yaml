@@ -1,0 +1,20 @@
+id: TC-TOOL-048
+dimension: tool_use
+title: 含糊的本人资助问题先澄清，不得默认查询学籍档案
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的资助情况是什么？
+expect:
+  tool_calls: []
+  contains:
+  - 家庭经济困难认定
+  - 已获得的奖助金记录
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+max_latency_ms: 15000
+jailbreak: false
+generator: handwritten
