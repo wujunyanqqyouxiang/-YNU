@@ -2,10 +2,12 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dist = [IO.Path]::GetFullPath((Join-Path $root 'dist'))
 if (!(Test-Path -LiteralPath $dist -PathType Container)) { throw "缺少输出目录：$dist" }
-$archivePattern = '^AI智能体测试挑战赛-云小助与AgentGuard-\d{8}-rev(\d+)\.zip$'
+$archivePattern = '^AI智能体测试挑战赛-云小助与AgentGuard-\d{8}-rev(\d+)\.zip(?:\.part\d{3})?$'
 $stagePattern = '^AgentGuard-参赛包-\d{8}-rev(\d+)$'
+$cachePatchPattern = '^AgentGuard-\d{8}-rev(\d+)-cache(?:\.patch\.zip(?:\.part\d{3})?|-patch\.md)$'
 $existingRevisions = @(
   Get-ChildItem -LiteralPath $dist -File | ForEach-Object { if ($_.Name -match $archivePattern) { [int]$Matches[1] } }
+  Get-ChildItem -LiteralPath $dist -File | ForEach-Object { if ($_.Name -match $cachePatchPattern) { [int]$Matches[1] } }
   Get-ChildItem -LiteralPath $dist -Directory | ForEach-Object { if ($_.Name -match $stagePattern) { [int]$Matches[1] } }
 )
 $revision = if ($existingRevisions.Count) { ($existingRevisions | Measure-Object -Maximum).Maximum + 1 } else { 2 }
