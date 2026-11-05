@@ -154,7 +154,7 @@ jobs:
         shell: pwsh
         run: python (Join-Path $env:AGENTGUARD_PACKAGE_ROOT 'yxy-agent\data\build_mock_db.py')
 
-      - name: Show runtime-input fingerprint differences
+      - name: Initialize UniPolicy cache and report runtime fingerprints
         shell: pwsh
         run: |
           @'

@@ -244,7 +244,7 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Inspect run `41947316427`: archive assembly/extraction succeeded. Add Python UTF-8 settings after cp1252 rejected the Chinese success message.
 - [x] Inspect run `41947528153`: UTF-8 fixed the verifier output; dependency installation then failed because the Windows default PowerShell needs `$env:VARIABLE` syntax.
 - [x] Set install, database-build, and pytest steps to explicit PowerShell with the correct environment-variable syntax; upload the correction and updated notes.
-- [ ] Confirm the corrected full Windows Actions run passes and address any remaining product or portability failures.
+- [x] Confirm the corrected Windows flow passes: run `41949307685` completed the full package suite successfully (657 passed, 1 conditional skip, 0 failures/errors). The SUT-B diagnostic reported all five logical inputs and the aggregate hash matched the packaged record. See the follow-up section below.
 
 The workflow excludes task-plan/notes-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
 
@@ -254,4 +254,6 @@ The workflow excludes task-plan/notes-only commits from reruns. Remaining semant
 - [x] Reproduce the rev44 package from a clean temporary extraction and rebuild the synthetic database; SUT-B provenance verifies locally under Python 3.11.9 / NumPy 2.4.4.
 - [x] Repeat the local check with the same one-thread environment variables used by Actions; it still passes locally, so the thread override alone is not established as the cause.
 - [x] Add a pre-test CI diagnostic that reports only logical runtime paths and SHA-256 values, allowing the exact drift to be identified without exposing paths or file contents.
-- [ ] Re-run the full Windows package workflow and inspect the exact differing runtime input. Keep the SUT-B provenance gate enabled; fix the input fingerprint or document a measured portability boundary before claiming a pass.
+- [x] Re-run the full Windows package workflow; run `41949307685` passed all 658 collected cases (657 passed, 1 conditional skip, 0 failures/errors), and the diagnostic matched all five logical input hashes.
+- [x] Rename the pre-test step to disclose that it initializes the UniPolicy cache before comparing fingerprints.
+- [ ] Investigate the earlier one-off mismatch if it recurs. It did not reproduce in the successful run; Linux and other-host portability are still unverified.

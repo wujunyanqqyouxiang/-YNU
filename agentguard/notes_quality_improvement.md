@@ -132,3 +132,12 @@ This validates one question against the local de-identified policy corpus; it do
 - A clean local extraction of the same rev44 archive passes the SUT-B verifier after the same synthetic DB build under Python 3.11.9 / NumPy 2.4.4. Repeating with the workflow's one-thread environment variables also passes locally. This rules out the local thread setting as a sufficient explanation; it does not prove the cause on the hosted runner.
 - Added a workflow diagnostic that prints only the five logical runtime-input aliases and their recorded/current hashes before the full test suite. No absolute paths, configuration values, or cache contents are emitted.
 - Next: use the uploaded workflow run to identify the exact differing path, then correct the provenance design without disabling the SUT-B gate.
+
+
+## 2026-11-05: Windows Actions regression completed
+
+- Workflow run [41949307685](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41949307685), commit `23f80f3650b33b96220b58a76d3181349c3aba7e`, completed on `windows-latest`.
+- The pre-test step initialized the active UniPolicy cache and compared its logical input hashes with `runs/sutb-run.json`: all 5 file aliases matched and the aggregate SHA-256 matched `dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1`.
+- Full package pytest reached 100%: 658 collected, 657 passed, 1 conditional skip, 0 failures/errors. The skip is the leak-pattern check that requires the internal wordlist excluded from the public package.
+- The earlier run `41947834233` had one SUT-B runtime-fingerprint mismatch; the successful diagnostic run did not reproduce it. The precise cause remains unconfirmed. This is evidence for the Windows packaged workflow only; Linux and other-host portability remain open.
+- Renamed the workflow step to state that it initializes the UniPolicy cache before reporting fingerprints. No product behavior or test gate was changed.
