@@ -140,11 +140,17 @@ jobs:
               env.write(f"AGENTGUARD_REQUIREMENTS={lock_files[0]}\n")
               env.write(f"AGENTGUARD_PACKAGE_ROOT={lock_files[0].parent}\n")
               env.write(f"AGENTGUARD_TEST_DIR={test_dirs[0]}\n")
+              env.write(f"AGENTGUARD_ARCHIVE_ROOT={extract_dir}\n")
           print(f"Verified release: {archive_name}")
           print(f"Bytes: {total}; SHA-256: {actual_digest}")
           print(f"Package root: {lock_files[0].parent}")
           print(f"AgentGuard tests: {test_dirs[0]}")
           PY
+
+      - name: Apply and verify the rev45 synthetic UniPolicy cache patch
+        shell: pwsh
+        run: |
+          & (Join-Path $env:GITHUB_WORKSPACE 'dist\apply-rev45-synthetic-cache.ps1') -PackageDirectory $env:AGENTGUARD_ARCHIVE_ROOT
 
       - name: Install the package's locked dependencies
         shell: pwsh

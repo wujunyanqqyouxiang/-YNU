@@ -257,4 +257,7 @@ The workflow excludes task-plan/notes-only commits from reruns. Remaining semant
 - [x] Re-run the full Windows package workflow; run `41949307685` passed all 658 collected cases (657 passed, 1 conditional skip, 0 failures/errors), and the diagnostic matched all five logical input hashes.
 - [x] Rename the pre-test step to disclose that it initializes the UniPolicy cache before comparing fingerprints.
 - [x] Reproduce the SUT-B mismatch across clean Windows Actions runs and isolate it to `var/index-synthetic/index.pkl`; all other logical runtime inputs matched.
-- [ ] Rebuild the package with the recorded synthetic `index.pkl` and `version_graph.json` included and SHA-covered, while keeping real-corpus caches and generated student databases excluded; rerun full package CI and verify reproducibility.
+- [x] Build the rev45 synthetic-cache patch containing the exact recorded `index.pkl` and `version_graph.json`; update the package README and full SHA-256 manifest while keeping real-corpus caches and the generated student database excluded.
+- [x] Apply the patch to a fresh rev44 extraction and independently verify 2,221 manifest payloads: 0 mismatches, extras, or missing files.
+- [x] Publish the patch parts, integrity-checking PowerShell helper, and a workflow step that applies and verifies the patch before testing.
+- [ ] Run the patched full package workflow and verify the SUT-B provenance check is stable.

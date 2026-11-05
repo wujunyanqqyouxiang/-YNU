@@ -150,3 +150,13 @@ This validates one question against the local de-identified policy corpus; it do
 - The active cache is generated from the synthetic corpus by the packaged UniPolicy code, which uses NumPy `linalg.eigh`. Evidence establishes a host-generated raw-pickle fingerprint drift; it does not yet establish which internal array bytes differ or prove that query answers changed.
 - Corrective path: package the exact synthetic cache associated with the recorded run and include both cache files in the SHA-256 manifest. This makes the provenance check consume the same recorded bytes instead of rebuilding them on the Actions runner. Real-corpus caches and the generated student SQLite database remain excluded.
 - The prior run 41949307685 passed 657/658 with one conditional private-wordlist skip; that result is intermittent and is not treated as a stable fix.
+
+
+## 2026-11-05: rev45 synthetic cache patch prepared
+
+- Built an additive patch over the accepted rev44 package. It contains the updated package README, the updated SHA-256 manifest, and the two synthetic UniPolicy index files associated with the recorded SUT-B run.
+- Patch archive: 161,938 bytes, SHA-256 `1acb228dbb928cc88078960c5a24ec99ac65aa5aaf9f4b666015bb37dc8f193a`; 9 numbered parts.
+- The index cache SHA-256 matches the SUT-B run record (`2a2b6aac...`); version graph SHA-256 is `aed3781f...`. The package includes only this synthetic index; real-corpus indexes, `.env`, API keys, and the generated campus SQLite database remain excluded.
+- Applied the patch to a clean rev44 extraction and checked every manifest payload: 2,221 expected files, zero mismatches, zero extras, zero missing.
+- Added `apply-rev45-synthetic-cache.ps1` to reconstruct the patch from its split files, validate size/SHA/ZIP paths, apply only four declared paths, and verify the complete payload manifest. GitHub Actions applies this patch before building the database and running tests.
+- Pending: complete patched Actions run and repeatability check. Previous runs were intermittent before bundling the recorded cache.
