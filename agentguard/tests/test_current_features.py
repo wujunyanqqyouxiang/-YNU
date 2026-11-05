@@ -438,6 +438,58 @@ def test_week_queries_use_directional_seven_and_fourteen_day_windows(
         assert result["filters"]["date_to"] == expected_to, query
 
 
+def test_numeric_past_day_queries_use_exact_inclusive_window(
+        adapter, monkeypatch):
+    """Numeric past-day phrases are bounded, inclusive, and cross year edges."""
+    assert adapter._ensure(), adapter._import_error
+    import agent.tools as agent_tools
+
+    tool_registry = adapter._agent.tools
+    original_tool_cfg = tool_registry.tool_cfg
+
+    def offline_tool_cfg(name: str) -> dict[str, Any]:
+        config = dict(original_tool_cfg(name))
+        if name == "query_campus_activities":
+            config["auto_refresh"] = False
+        return config
+
+    class FrozenDateTime(datetime):
+        fixed = datetime(2026, 11, 5, 10, 0)
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fixed.replace(tzinfo=tz) if tz else cls.fixed
+
+    monkeypatch.setattr(tool_registry, "tool_cfg", offline_tool_cfg)
+    monkeypatch.setattr(agent_tools, "datetime", FrozenDateTime)
+
+    cases = [
+        ("过去7天有哪些校园活动？", "2026-10-30", "2026-11-05"),
+        ("最近3天有哪些校园活动？", "2026-11-03", "2026-11-05"),
+        ("近十四天有哪些校园活动？", "2026-10-23", "2026-11-05"),
+        ("过去的 11 天内有哪些校园活动？", "2026-10-26", "2026-11-05"),
+        ("近1天有哪些校园活动？", "2026-11-05", "2026-11-05"),
+        ("过去366天有哪些校园活动？", "2025-11-05", "2026-11-05"),
+    ]
+    for query, expected_from, expected_to in cases:
+        result = tool_registry.call(
+            "query_campus_activities", query=query, mode="lookup")
+        assert result["filters"]["date_from"] == expected_from, query
+        assert result["filters"]["date_to"] == expected_to, query
+
+    FrozenDateTime.fixed = datetime(2027, 1, 3, 10, 0)
+    year_boundary = tool_registry.call(
+        "query_campus_activities", query="过去7天有哪些校园活动？",
+        mode="lookup")
+    assert year_boundary["filters"]["date_from"] == "2026-12-28"
+    assert year_boundary["filters"]["date_to"] == "2027-01-03"
+
+    for query in ("最近0天有哪些校园活动？", "近367天有哪些校园活动？"):
+        with pytest.raises(agent_tools.ToolError, match="过去天数"):
+            tool_registry.call(
+                "query_campus_activities", query=query, mode="lookup")
+
+
 def test_occurrence_only_activity_counts_as_date_covered_in_range_notice(
         adapter, tmp_path, monkeypatch):
     """An explicit occurrence date counts even when start/end are absent."""

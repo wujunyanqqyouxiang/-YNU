@@ -274,3 +274,15 @@ The workflow excludes plan, notes, README, and documentation-only commits from r
 - [x] Verify GitHub Actions [run 41970399470](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41970399470): Windows and Ubuntu package gates and current-checkout source gates all succeeded. Per platform: package suite 658 cases, 657 passed and 1 expected private-wordlist skip; source suite 643 cases, 619 passed and 24 expected artifact/second-SUT/private-wordlist skips. All five UniPolicy runtime-input fingerprints matched.
 - [x] Rebuild the complete rev46 contestant archive from the updated source, recalculate its manifest, verify all ZIP members and split reassembly, and run the Windows + Ubuntu package/source regression gates; see docs/参赛包验收-20261105-rev46.md and Actions run 41978713624.
 - [ ] Keep the independent human RAG labels, valid online semantic Judge evaluation, and target-private/WeChat coverage review open; date-filter regression does not close these quality gaps.
+
+## Numeric past-day activity filters — 2026-11-05
+
+Goal: Parse explicit past-day requests as inclusive calendar-date ranges so phrases such as “过去7天” and “最近3天” cannot silently fall back to the broader default activity window.
+
+- [x] Inspect the current parser and confirm numeric past-day phrases have no matching branch; verify current activity catalog freshness separately.
+- [x] Add a bounded 1–366 day parser for “过去/最近/近 N 天” with today included.
+- [x] Add frozen-clock regressions for Arabic/Chinese numerals, whitespace, inclusive endpoints, and a year boundary.
+- [ ] Run focused product regressions and the applicable release/package gates; record any skipped or unavailable coverage.
+- [ ] Commit and push the verified increment without including unrelated files from the legacy worktree.
+
+Status: implementation prepared remotely; awaiting CI and release packaging.
