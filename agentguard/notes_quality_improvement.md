@@ -198,3 +198,12 @@ This validates one question against the local de-identified policy corpus; it do
 - GitHub Actions run [41962357082](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41962357082) passed on Windows and Ubuntu. The full package suite passed on both; each platform matched all five logical runtime input hashes. The expanded checkout-level source suite also completed successfully on both platforms, with 23 expected artifact-related skips per platform.
 - The source run now executes the generic analysis, report-regeneration, shared-suite schema, and release-guard tests wherever their required inputs are present. The synthetic empty-label test remains checkout-independent.
 - Human-reviewed labels, online semantic Judge evidence, private knowledge/WeChat coverage, macOS, and other hardware/BLAS environments remain unverified.
+
+
+## 2026-11-05: Directional activity week ranges
+
+- Reproduced a user-facing parser defect: “近一周/近两周” entered the future-window branch, and inclusive endpoints made one/two-week windows 8/15 dates.
+- Updated the parser so past lookbacks end today and contain exactly 7/14 calendar dates; future “一周/两周” and “周内” ranges start today and contain exactly 7/14 dates. The existing “未来7天” behavior remains a seven-date window.
+- Added a frozen-date regression covering six past/future phrases in `agentguard/tests/test_current_features.py`. Source commits: `94d776c3312ca0e4a990dbb838acb23fb64da445` (fix) and `2cba41a229677619587c56f7df179b48e097b335` (regression).
+- GitHub Actions [run 41970399470](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41970399470) completed successfully on Windows and Ubuntu. On each platform, the current rev45 packaged suite ran 658 cases (657 passed, 1 expected skip for the private leak-pattern wordlist); the current checkout suite ran 643 cases (619 passed, 24 expected skips: 23 release-artifact/second-SUT omissions and the same private wordlist). All five logical UniPolicy runtime-input fingerprints matched on the package gate.
+- Scope boundary: the rev45 archive predates these source commits and was not rebuilt by this run. The new date behavior is covered by current-checkout source regression; a refreshed contestant archive is still required to deliver this fix in the ZIP. This deterministic date-filter check does not establish semantic answer accuracy or improve the separately reported RAG-label coverage.
