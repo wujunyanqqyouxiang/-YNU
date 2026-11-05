@@ -114,7 +114,10 @@ $annotationCopies = @(
 foreach ($copy in $annotationCopies) {
   $source = Join-Path $root $copy.Source
   $target = Join-Path $project ('agentguard/annotations/' + $copy.Target)
-  if (!(Test-Path -LiteralPath $source -PathType Leaf)) { throw "缺少盲审说明或标签表：$($copy.Source)" }
+  if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+    Write-Host "当前源码未归档该历史盲审材料，跳过：$($copy.Source)"
+    continue
+  }
   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
   [System.IO.File]::Copy($source,$target,$true)
 }
