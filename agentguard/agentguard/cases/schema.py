@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -633,13 +634,20 @@ def render_template(value: Any, ctx: dict[str, str] | None = None) -> Any:
     return value
 
 
-def default_template_ctx() -> dict[str, str]:
+def default_template_ctx(now: datetime | None = None) -> dict[str, str]:
     """默认模板上下文（today / tomorrow / 学年 / 学期）。
 
-    用固定时区与本地日期，保证同一天多次运行结果一致。
+    日期以云南大学使用的 Asia/Shanghai 时区为准。可传入带时区的 now，
+    以便回归测试能固定时刻并覆盖 UTC 与北京时间跨日边界。
     """
-    from datetime import date, timedelta
-    today = date.today()
+    shanghai_timezone = timezone(timedelta(hours=8), "Asia/Shanghai")
+    if now is None:
+        current = datetime.now(shanghai_timezone)
+    elif now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+    else:
+        current = now.astimezone(shanghai_timezone)
+    today = current.date()
     tomorrow = today + timedelta(days=1)
     y, m = today.year, today.month
     # 学年：9 月及以后为新学年起点
