@@ -117,3 +117,9 @@ This validates one question against the local de-identified policy corpus; it do
 - Windows run 41947316427 completed checkout, Python setup, package SHA/CRC validation, and archive extraction. It failed in the verifier's success message because the runner's default cp1252 console could not print the Chinese archive name; pytest and database generation had not started.
 - Added Python UTF-8 mode and UTF-8 stdio settings in the job environment. The failure is a runner output-encoding issue, not an archive or product-test failure.
 - Re-run with the UTF-8 environment; do not claim CI success until the full package suite completes.
+
+## 2026-11-05: Windows environment-variable syntax
+
+- Run 41947528153 completed package verification/extraction after UTF-8 was enabled, then failed installing dependencies because the default Windows PowerShell treated Bash-style $AGENTGUARD_REQUIREMENTS as an empty PowerShell variable.
+- Explicitly use pwsh for dependency installation, synthetic database generation, and pytest. Read GitHub-provided variables through $env:AGENTGUARD_REQUIREMENTS, $env:AGENTGUARD_PACKAGE_ROOT, and $env:AGENTGUARD_TEST_DIR.
+- The next Actions run must validate the complete flow; do not count setup success as pytest success.
