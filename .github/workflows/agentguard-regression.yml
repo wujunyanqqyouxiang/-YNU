@@ -237,8 +237,9 @@ jobs:
           Copy-Item -LiteralPath $packageCorpus -Destination $sourceCorpus -Recurse
           python (Join-Path $env:GITHUB_WORKSPACE 'yxy-agent\data\build_mock_db.py')
 
-      - name: Run the current source regression suite
+      - name: Run checkout-reproducible source regressions
         shell: pwsh
         run: |
           Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
-          python -m pytest -q -rs
+          # Release-only evidence and UniPolicy checks run from the full package above.
+          python -m pytest -q -rs --ignore=tests/test_analysis.py --ignore=tests/test_regen_reports.py --ignore=tests/test_second_sut.py --ignore=tests/test_sutb_canonical.py --ignore=tests/test_verify_release_guards.py
