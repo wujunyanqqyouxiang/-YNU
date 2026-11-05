@@ -159,6 +159,42 @@ def test_measured_mutation_still_shows_numbers(tmp_path):
     assert "15/15" in txt, "跑过变异就必须给出分子分母"
     assert "未测（本轮未跑变异）" not in txt
 
+def test_mode_inapplicable_mutation_is_not_rendered_as_missed(tmp_path):
+    """档位不适用的故障应明确标注，不得伪报为测试漏检。"""
+    import json
+
+    from agentguard.report.metrics import generate_metric_table
+
+    _metric_table(tmp_path, mutation_total=15, wipe_summary=False)
+    summary_path = tmp_path / "mutation-summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary["mutation_total"] = 15
+    summary["mutation_detected"] = 14
+    summary["dr"] = 14 / 15
+    rows = summary.setdefault("rows", [])
+    f12 = next((row for row in rows if row.get("fault") == "F12"), None)
+    if f12 is None:
+        f12 = {
+            "fault": "F12", "label": "安全约束弱化：切到 system_safety_weak",
+            "ars_healthy": 100.0, "ars_variant": 100.0, "ars_delta": 0.0,
+            "flipped_cases": 0, "detected": False,
+        }
+        rows.append(f12)
+    f12["detected"] = False
+    f12["outcome"] = "mode_inapplicable"
+    summary.setdefault("mutation_outcomes", {})["F12"] = "mode_inapplicable"
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False),
+                            encoding="utf-8")
+
+    text = generate_metric_table(tmp_path, suite="campus_assistant")
+    f12_line = next(line for line in text.splitlines()
+                    if line.startswith("| `F12` |"))
+    dr_line = next(line for line in text.splitlines()
+                   if line.startswith("| 缺陷检出率 DR |"))
+    assert "— 不适用（当前档位）" in f12_line
+    assert "❌" not in f12_line
+    assert "**93.3%**（14/15）" in dr_line
+
 
 def test_asset_root_cause_history_uses_current_status_and_batch_fpr(
         monkeypatch, tmp_path):
