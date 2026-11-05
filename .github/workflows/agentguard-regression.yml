@@ -154,6 +154,51 @@ jobs:
         shell: pwsh
         run: python (Join-Path $env:AGENTGUARD_PACKAGE_ROOT 'yxy-agent\data\build_mock_db.py')
 
+      - name: Show runtime-input fingerprint differences
+        shell: pwsh
+        run: |
+          @'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          package_root = Path(os.environ["AGENTGUARD_PACKAGE_ROOT"])
+          agentguard_root = package_root / "agentguard"
+          sys.path.insert(0, str(agentguard_root))
+          from agentguard.adapters import build_adapter
+          from agentguard.provenance import runtime_data_summary
+
+          run_path = agentguard_root / "runs" / "sutb-run.json"
+          record = json.loads(run_path.read_text(encoding="utf-8"))
+          cfg = dict(record["config_snapshot"]["adapter"]["cfg"])
+          cfg["agent_root"] = str((package_root / "unipolicy").resolve())
+          manifest = build_adapter("unipolicy", cfg).runtime_data_manifest()
+          expected = record["provenance"].get("runtime_data_readonly_after_files") or {}
+          actual = {
+              row["relative_path"]: row["sha256"]
+              for row in manifest.get("rows", [])
+              if row.get("mutable_by_tests") is not True
+          }
+          summary = runtime_data_summary({
+              "runtime_data_before": manifest,
+              "runtime_data_after": manifest,
+          })
+          recorded_hash = record["provenance"].get("runtime_data_readonly_after_sha256")
+          actual_hash = summary.get("runtime_data_readonly_after_sha256")
+          print(f"Recorded aggregate: {recorded_hash}")
+          print(f"Current aggregate:  {actual_hash}")
+          differences = sorted(
+              path for path in set(expected) | set(actual)
+              if expected.get(path) != actual.get(path)
+          )
+          if differences:
+              print("Different logical runtime inputs:")
+              for path in differences:
+                  print(f"  {path}: recorded={expected.get(path, '<missing>')} current={actual.get(path, '<missing>')}")
+          else:
+              print(f"All {len(actual)} logical runtime input hashes match.")
+          '@ | python -
       - name: Run the full offline regression suite from the extracted package
         shell: pwsh
         run: |

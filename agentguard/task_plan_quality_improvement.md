@@ -247,3 +247,11 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [ ] Confirm the corrected full Windows Actions run passes and address any remaining product or portability failures.
 
 The workflow excludes task-plan/notes-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
+
+
+## SUT-B runtime fingerprint portability follow-up — 2026-11-05
+
+- [x] Reproduce the rev44 package from a clean temporary extraction and rebuild the synthetic database; SUT-B provenance verifies locally under Python 3.11.9 / NumPy 2.4.4.
+- [x] Repeat the local check with the same one-thread environment variables used by Actions; it still passes locally, so the thread override alone is not established as the cause.
+- [x] Add a pre-test CI diagnostic that reports only logical runtime paths and SHA-256 values, allowing the exact drift to be identified without exposing paths or file contents.
+- [ ] Re-run the full Windows package workflow and inspect the exact differing runtime input. Keep the SUT-B provenance gate enabled; fix the input fingerprint or document a measured portability boundary before claiming a pass.

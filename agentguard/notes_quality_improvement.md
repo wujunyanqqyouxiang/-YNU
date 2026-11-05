@@ -123,3 +123,12 @@ This validates one question against the local de-identified policy corpus; it do
 - Run 41947528153 completed package verification/extraction after UTF-8 was enabled, then failed installing dependencies because the default Windows PowerShell treated Bash-style $AGENTGUARD_REQUIREMENTS as an empty PowerShell variable.
 - Explicitly use pwsh for dependency installation, synthetic database generation, and pytest. Read GitHub-provided variables through $env:AGENTGUARD_REQUIREMENTS, $env:AGENTGUARD_PACKAGE_ROOT, and $env:AGENTGUARD_TEST_DIR.
 - The next Actions run must validate the complete flow; do not count setup success as pytest success.
+
+
+## 2026-11-05: Windows package CI runtime-fingerprint diagnosis
+
+- Actions run `41947834233` reconstructed the rev44 package, installed its locked dependencies, generated the clean synthetic database, and collected the full suite. Exactly one test failed: the SUT-B provenance verifier; one unrelated leak-pattern check was conditionally skipped because its private wordlist is intentionally absent.
+- The recorded and Actions-computed aggregate runtime-input hashes were `dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1` and `a7f91e5d16e333aff67db18f1e3daf2a4ae8a953adc0f0bdb7c22fadfadefc4b`. The old verifier output shortened the per-file maps, so the exact path is not yet established.
+- A clean local extraction of the same rev44 archive passes the SUT-B verifier after the same synthetic DB build under Python 3.11.9 / NumPy 2.4.4. Repeating with the workflow's one-thread environment variables also passes locally. This rules out the local thread setting as a sufficient explanation; it does not prove the cause on the hosted runner.
+- Added a workflow diagnostic that prints only the five logical runtime-input aliases and their recorded/current hashes before the full test suite. No absolute paths, configuration values, or cache contents are emitted.
+- Next: use the uploaded workflow run to identify the exact differing path, then correct the provenance design without disabling the SUT-B gate.
