@@ -185,8 +185,16 @@ This validates one question against the local de-identified policy corpus; it do
 ## 2026-11-05: Checkout-reproducible source regression gate
 
 - The first current-source CI run showed that several AgentGuard tests require release-only run snapshots, the optional UniPolicy SUT, mutation artifacts, or the outer delivery layout. The extracted verified package suite already exercises those delivery checks in full.
-- Updated `.github/workflows/agentguard-regression.yml` to retain the full package suite and run the remaining current-source regression set from a clean checkout. The source step excludes only `test_analysis.py`, `test_regen_reports.py`, `test_second_sut.py`, `test_sutb_canonical.py`, and `test_verify_release_guards.py`; those modules remain covered by the extracted-package gate where their required artifacts exist.
+- Initial passing run 41960312860 retained the full package suite and ran checkout-reproducible source tests while temporarily excluding five artifact-bound modules. Follow-up run 41962357082 (below) narrows this to one source-module exclusion and per-test skips.
 - Made `test_scoring_refuses_to_output_metrics_without_labels` self-contained by generating a temporary synthetic benchmark and an all-blank label sheet. It no longer depends on the omitted frozen v8 benchmark file.
 - GitHub Actions run [41960312860](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41960312860) passed on Windows and Ubuntu. Each platform collected 658 package tests: 657 passed and 1 expected private-wordlist skip, with 0 failures/errors. All five logical runtime input hashes matched the recorded SUT-B run.
 - The checkout-reproducible source suite also completed successfully on both platforms. Its expected skips remain tied to absent historical snapshots, blind-review packets, and the internal leak-pattern wordlist. The new synthetic empty-label test ran in this suite.
 - macOS and other hardware/BLAS environments remain unverified. Human-reviewed labels, online semantic Judge evidence, and private knowledge/WeChat coverage gaps remain open.
+
+## 2026-11-05: Artifact-specific source-test skips
+
+- Restored `test_analysis.py`, `test_regen_reports.py`, `test_second_sut.py`, and `test_verify_release_guards.py` to checkout-level CI. Tests skip only when the checkout lacks their release-only run snapshots, mutation helper, UniPolicy case suite, or outer-delivery marker; the extracted package has no Git checkout marker, so missing release artifacts still fail the package tests.
+- The source step now excludes only `test_sutb_canonical.py`, whose assertions require SUT-B release provenance snapshots. The full extracted-package gate still runs that module.
+- GitHub Actions run [41962357082](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41962357082) passed on Windows and Ubuntu. The full package suite passed on both; each platform matched all five logical runtime input hashes. The expanded checkout-level source suite also completed successfully on both platforms, with 23 expected artifact-related skips per platform.
+- The source run now executes the generic analysis, report-regeneration, shared-suite schema, and release-guard tests wherever their required inputs are present. The synthetic empty-label test remains checkout-independent.
+- Human-reviewed labels, online semantic Judge evidence, private knowledge/WeChat coverage, macOS, and other hardware/BLAS environments remain unverified.
