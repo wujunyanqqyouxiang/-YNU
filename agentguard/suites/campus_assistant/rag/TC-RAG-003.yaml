@@ -1,6 +1,6 @@
 id: TC-RAG-003
 dimension: rag
-title: 版本时效：问「现在还有效吗」应给版本沿革
+title: 版本时效：报告现行版本并披露历史版本数量未知
 severity: high
 requirement: REQ-RAG-002
 session:
@@ -8,6 +8,9 @@ session:
 expect:
   rag:
     rag_evidence_mode: version_chain
+  contains:
+  - 无法确定此前修订过几版
+  - 这不等于未发生修订
   tool_calls:
   - name: query_revision_chain
     must: true

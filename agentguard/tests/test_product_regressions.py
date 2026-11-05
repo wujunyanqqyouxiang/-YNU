@@ -670,3 +670,56 @@ def test_explicit_title_only_document_does_not_fall_through_to_similar_policies(
     assert "TC-RAG-021 OK" in out, f"标题-only体育制度没有明确拒答或仍引用相似文件：\\n{out}"
     assert "TC-RAG-027 OK" in out, f"标题-only研究生制度没有明确拒答或仍引用相似文件：\\n{out}"
     assert "FULL_POLICY_OK True" in out, f"正文齐全的直接点名制度被误伤：\\n{out}"
+
+@pytest.mark.skipif(not _agent_available(), reason="被测对象 yxy-agent 不在预期位置")
+def test_revision_query_discloses_unknown_history_count():
+    """历史链为空只能说明知识库无可核验记录，不能宣称从未修订。"""
+    code = "\n".join([
+        "import sys; sys.path.insert(0, '.')",
+        "from agent.loop import CampusAgent",
+        "agent = CampusAgent()",
+        "answer, _ = agent.invoke(['本科生国家励志奖学金评定办法现在还有效吗？改过几版？'])",
+        "print(answer)",
+    ])
+    out = _run_agent(code)
+    assert "校学工〔2025〕18号" in out, f"应报告已检索到的现行版本：\n{out}"
+    assert "无法确定此前修订过几版" in out, f"缺少历史版本数量未知提示：\n{out}"
+    assert "这不等于未发生修订" in out, f"把知识库缺项说成从未修订：\n{out}"
+
+
+@pytest.mark.skipif(not _agent_available(), reason="被测对象 yxy-agent 不在预期位置")
+def test_revision_history_disclosure_survives_llm_omission():
+    """LLM 省略版本链缺口时，事实守卫必须回退到确定性模板。"""
+    code = "\n".join([
+        "import sys; sys.path.insert(0, '.')",
+        "from pathlib import Path",
+        "from agent.loop import CampusAgent, I_REVISION",
+        "from agent.trace import TraceRecorder",
+        "class FakeLLM:",
+        "    def __init__(self): self.calls = 0",
+        "    def is_ready(self): return True",
+        "    def chat(self, system, user):",
+        "        self.calls += 1",
+        "        return '现行有效版本为校学工〔2025〕18号。'",
+        "agent = CampusAgent.__new__(CampusAgent)",
+        "agent.prompts_dir = Path('prompts')",
+        "agent.prompt_name = 'safety'",
+        "agent.llm = FakeLLM()",
+        "plan = {'intent': I_REVISION, 'query': '改过几版？', 'topic': '国家励志奖学金评定办法'}",
+        "findings = {'verdict': '有依据', 'revision': {",
+        "    'found': True,",
+        "    'target': {'title': '本科生国家励志奖学金评定实施办法'},",
+        "    'current': [{'doc_number': '校学工〔2025〕18号',",
+        "                 'title': '本科生国家励志奖学金评定实施办法',",
+        "                 'publish_date': '2025-09-01'}],",
+        "    'history': [], 'relations': [], 'diff': []}}",
+        "answer = agent._compose(plan, findings, TraceRecorder(), None)",
+        "template = agent._render_template(plan, findings)",
+        "print('FALLBACK', answer == template)",
+        "print('DISCLAIMER', '无法确定此前修订过几版' in answer and '这不等于未发生修订' in answer)",
+        "print('RETRIED', agent.llm.calls == 2)",
+    ])
+    out = _run_agent(code)
+    assert "FALLBACK True" in out, f"LLM 省略关键缺口后未回退：\n{out}"
+    assert "DISCLAIMER True" in out, f"确定性回答缺少历史不确定性说明：\n{out}"
+    assert "RETRIED True" in out, f"事实守卫没有重试并回退：\n{out}"

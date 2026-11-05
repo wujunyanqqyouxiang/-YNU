@@ -1953,6 +1953,11 @@ class CampusAgent:
             # 弱断言档（gap_hedged）必须说"未查到"，不能说"制度未规定" ——
             # 让大模型措辞时也被这条守门拦住，不许升级成强断言。
             must.append("未查到" if findings.get("gap_hedged") else "未规定")
+        revision = findings.get("revision")
+        if (isinstance(revision, dict) and revision.get("found")
+                and not revision.get("history") and not revision.get("relations")):
+            # 缺少历史链证据时，不得把「库中没记录」说成「从未修订」。
+            must.extend(("无法确定此前修订过几版", "这不等于未发生修订"))
         # 只保留前 8 个，避免模板本就不同的措辞导致过度回退
         return must[:8]
 
@@ -2614,6 +2619,12 @@ class CampusAgent:
             for d in his:
                 lines.append(f"- {d['doc_number']}｜{d['title']}｜状态={d['status']}"
                              f"｜正文质量={d.get('text_quality')}")
+        elif not r.get("relations"):
+            lines.append("")
+            lines.append(
+                "历史版本数量尚无法核实：知识库未收录可核验的历史版本或替代关系，"
+                "无法确定此前修订过几版；这不等于未发生修订。"
+            )
         if r.get("relations"):
             lines.append("")
             lines.append("替代关系：")
