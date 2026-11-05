@@ -39,7 +39,7 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       DEEPSEEK_API_KEY: ""
       OPENAI_API_KEY: ""
@@ -254,3 +254,61 @@ jobs:
           Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
           # SUT-B run-provenance checks require release snapshots and run in the package gate above.
           python -m pytest -q -rs --ignore=tests/test_sutb_canonical.py
+      - name: Run current-source rev48 evidence and mutation audit
+        id: rev48_audit
+        if: ${{ matrix.os == 'ubuntu-latest' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-rev48-audit]')) }}
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $dataDir = Join-Path $env:GITHUB_WORKSPACE 'yxy-agent\data'
+          function Reset-SyntheticDatabase {
+            Get-ChildItem -LiteralPath $dataDir -Filter 'campus.db*' -File -ErrorAction SilentlyContinue |
+              Remove-Item -Force
+            & python (Join-Path $dataDir 'build_mock_db.py')
+            if ($LASTEXITCODE -ne 0) { throw "Synthetic database build failed ($LASTEXITCODE)." }
+          }
+          Set-Location $env:GITHUB_WORKSPACE
+          Reset-SyntheticDatabase
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
+          python -m agentguard.cli run --suite campus_assistant --agent local --report all --out contest-20261105-rev48-evidence --workers 1 --no-judge --evidence all
+          if ($LASTEXITCODE -ne 0) { throw "Current-source evidence run failed ($LASTEXITCODE)." }
+          Set-Location $env:GITHUB_WORKSPACE
+          Reset-SyntheticDatabase
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
+          python -m agentguard.cli mutate-all --suite campus_assistant --agent local --report all --no-judge --out-prefix contest-20261105-rev48-mut-
+          $mutationExit = $LASTEXITCODE
+          if ($mutationExit -gt 1) { throw "Current-source mutate-all command failed ($mutationExit)." }
+          $names = @('contest-20261105-rev48-evidence', 'contest-20261105-rev48-mut-healthy') +
+            (1..15 | ForEach-Object { 'contest-20261105-rev48-mut-F{0:D2}' -f $_ })
+          python tools/verify_provenance.py --run $names --json reports/contest-20261105-rev48-provenance.json
+          if ($LASTEXITCODE -ne 0) { throw "Provenance verification command failed ($LASTEXITCODE)." }
+          $verified = Get-Content -LiteralPath 'reports/contest-20261105-rev48-provenance.json' -Raw | ConvertFrom-Json -AsHashtable
+          $bad = @($verified.GetEnumerator() | Where-Object { $_.Value -ne 'ok' })
+          if ($verified.Count -ne 17 -or $bad.Count -ne 0) {
+            throw "Expected 17 provenance snapshots with status ok; found $($verified.Count), bad=$($bad.Count)."
+          }
+          if ($mutationExit -ne 0) { throw "Mutation DR gate failed with exit code $mutationExit." }
+
+      - name: Upload current-source rev48 evidence
+        if: ${{ always() && matrix.os == 'ubuntu-latest' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-rev48-audit]')) }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: agentguard-rev48-current-source-evidence
+          path: |
+            agentguard/runs/contest-20261105-rev48-*.json
+            agentguard/reports/contest-20261105-rev48-*
+            agentguard/reports/权威指标表.md
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Enforce rev48 current-source audit gates
+        if: ${{ always() && matrix.os == 'ubuntu-latest' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-rev48-audit]')) }}
+        shell: pwsh
+        env:
+          AUDIT_OUTCOME: ${{ steps.rev48_audit.outcome }}
+        run: |
+          if ($env:AUDIT_OUTCOME -ne 'success') {
+            throw "Current-source mutation audit gate failed: $env:AUDIT_OUTCOME"
+          }
