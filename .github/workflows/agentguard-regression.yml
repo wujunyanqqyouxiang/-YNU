@@ -1,13 +1,19 @@
-name: AgentGuard offline regression
+name: AgentGuard packaged offline regression
 
 on:
   push:
     branches:
       - main
       - "codex/**"
+    paths-ignore:
+      - "agentguard/task_plan_quality_improvement.md"
+      - "agentguard/notes_quality_improvement.md"
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - "agentguard/task_plan_quality_improvement.md"
+      - "agentguard/notes_quality_improvement.md"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +25,7 @@ concurrency:
 
 jobs:
   pytest:
-    name: Full deterministic regression (Python 3.11)
+    name: Verified release package (Python 3.11)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -40,15 +46,108 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: |
-            agentguard/requirements.txt
-            yxy-agent/requirements.txt
 
-      - name: Install AgentGuard and SUT dependencies
-        working-directory: agentguard
-        run: python -m pip install -r requirements.txt -r ../yxy-agent/requirements.txt
+      - name: Verify and extract the latest split release package
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          import re
+          import tempfile
+          import zipfile
+          from pathlib import Path, PurePosixPath
 
-      - name: Run full offline regression suite
-        working-directory: agentguard
-        run: python -m pytest -q -rs
+          dist = Path("dist")
+          assemblers = list(dist.glob("assemble-rev*.ps1"))
+          if not assemblers:
+              raise SystemExit("No assemble-rev*.ps1 release verifier found in dist/")
+
+          def revision(path):
+              match = re.fullmatch(r"assemble-rev(\d+)\.ps1", path.name)
+              return int(match.group(1)) if match else -1
+
+          assembler = max(assemblers, key=revision)
+          if revision(assembler) < 0:
+              raise SystemExit(f"Cannot parse release revision from {assembler.name}")
+          text = assembler.read_text(encoding="utf-8-sig")
+          archive_match = re.search(r"\$archiveName\s*=\s*'([^']+)'", text)
+          digest_match = re.search(r"\$expectedSha256\s*=\s*'([0-9a-fA-F]{64})'", text)
+          sizes_match = re.search(r"\$expectedSizes\s*=\s*@\(([^)]*)\)", text)
+          if not (archive_match and digest_match and sizes_match):
+              raise SystemExit(f"Release metadata is incomplete in {assembler}")
+          archive_name = archive_match.group(1)
+          expected_digest = digest_match.group(1).lower()
+          expected_sizes = [int(value) for value in re.findall(r"\d+", sizes_match.group(1))]
+          if not expected_sizes:
+              raise SystemExit(f"No split sizes found in {assembler}")
+
+          run_id = os.environ["GITHUB_RUN_ID"]
+          temp_root = Path(tempfile.gettempdir())
+          archive_path = temp_root / f"agentguard-release-{run_id}.zip"
+          digest = hashlib.sha256()
+          total = 0
+          with archive_path.open("wb") as output:
+              for index, expected_size in enumerate(expected_sizes, start=1):
+                  part = dist / f"{archive_name}.part{index:03d}"
+                  if not part.is_file():
+                      raise SystemExit(f"Missing release part: {part}")
+                  actual_size = part.stat().st_size
+                  if actual_size != expected_size:
+                      raise SystemExit(
+                          f"Wrong size for {part.name}: expected {expected_size}, got {actual_size}"
+                      )
+                  with part.open("rb") as source:
+                      while block := source.read(1024 * 1024):
+                          output.write(block)
+                          digest.update(block)
+                          total += len(block)
+
+          actual_digest = digest.hexdigest()
+          if actual_digest != expected_digest:
+              raise SystemExit(
+                  f"Release SHA-256 mismatch: expected {expected_digest}, got {actual_digest}"
+              )
+
+          extract_dir = temp_root / f"agentguard-release-{run_id}"
+          extract_dir.mkdir(parents=True, exist_ok=False)
+          with zipfile.ZipFile(archive_path) as package:
+              bad_member = package.testzip()
+              if bad_member is not None:
+                  raise SystemExit(f"ZIP CRC check failed for {bad_member}")
+              for member in package.infolist():
+                  member_path = PurePosixPath(member.filename.replace("\\", "/"))
+                  if member_path.is_absolute() or ".." in member_path.parts:
+                      raise SystemExit(f"Unsafe ZIP member path: {member.filename}")
+              package.extractall(extract_dir)
+
+          lock_files = list(extract_dir.rglob("requirements-lock.txt"))
+          test_dirs = [
+              ini.parent
+              for ini in extract_dir.rglob("pytest.ini")
+              if (ini.parent / "tests").is_dir()
+              and (ini.parent / "tools" / "verify_release.py").is_file()
+          ]
+          if len(lock_files) != 1:
+              raise SystemExit(f"Expected one packaged requirements-lock.txt, found {len(lock_files)}")
+          if len(test_dirs) != 1:
+              raise SystemExit(f"Expected one packaged AgentGuard test root, found {len(test_dirs)}")
+
+          env_file = Path(os.environ["GITHUB_ENV"])
+          with env_file.open("a", encoding="utf-8") as env:
+              env.write(f"AGENTGUARD_REQUIREMENTS={lock_files[0]}\n")
+              env.write(f"AGENTGUARD_TEST_DIR={test_dirs[0]}\n")
+          print(f"Verified release: {archive_name}")
+          print(f"Bytes: {total}; SHA-256: {actual_digest}")
+          print(f"Package root: {lock_files[0].parent}")
+          print(f"AgentGuard tests: {test_dirs[0]}")
+          PY
+
+      - name: Install the package's locked dependencies
+        run: python -m pip install --requirement "$AGENTGUARD_REQUIREMENTS"
+
+      - name: Run the full offline regression suite from the extracted package
+        shell: bash
+        run: |
+          cd "$AGENTGUARD_TEST_DIR"
+          python -m pytest -q -rs

@@ -238,9 +238,11 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 
 ## Automated GitHub regression workflow — 2026-11-05
 
-- [x] Confirm the remote feature branch has no existing `.github/workflows` and identify the current default branch (`main`).
-- [x] Confirm the offline test entry point (`agentguard/pytest.ini`), supported Python version (3.11), and AgentGuard/SUT dependency files.
-- [ ] Add a least-privilege GitHub Actions workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch. Run the full pytest suite without model keys.
-- [ ] Validate workflow syntax and dependency installation, upload only the workflow and this task record, then inspect the actual GitHub Actions result and fix any portability failures.
+- [x] Add a least-privilege GitHub Actions workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch; model keys are empty and permissions are limited to `contents: read`.
+- [x] Inspect the first Actions run (`41943923402`, commit `d290b0cef1b86cb826b1b0bb767ba1b443a1ff14`). The workflow itself ran, but direct checkout testing failed because the repository source tree does not have the same complete layout as the independently accepted release archive.
+- [x] Re-target CI to the packaged deliverable: select the newest `dist/assemble-rev*.ps1`, validate every part size and the declared archive SHA-256, verify ZIP CRCs and safe paths, extract to a clean temporary directory, install its `requirements-lock.txt`, then run the full AgentGuard suite from the packaged test root.
+- [x] Parse the updated YAML and compile the embedded Python verifier. Execute that verifier locally against rev44: 56,642,512 bytes, SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`; it located the package lock and test root.
+- [x] Upload the corrected workflow and updated task/diagnostic records to GitHub in one focused commit.
+- [ ] Confirm the corrected GitHub Actions run completes on the release package; record its actual result and fix any failures.
 
-Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
+Later docs-only edits to these operational notes are excluded from workflow triggers to avoid rerunning the full suite for status bookkeeping. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.

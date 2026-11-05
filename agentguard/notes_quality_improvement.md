@@ -88,3 +88,11 @@ This validates one question against the local de-identified policy corpus; it do
 - AgentGuard is tested from `agentguard/` using `python -m pytest`; `pytest.ini` selects `tests/`. Python 3.11 is the documented runtime. CI must install both `agentguard/requirements.txt` and `yxy-agent/requirements.txt` because the integration tests exercise the SUT.
 - Workflow policy: no API secrets, `contents: read`, checkout credentials disabled, deterministic thread limits set, and skip reasons printed. The expected private leak-pattern test remains an explicit conditional skip in a clean repository checkout.
 - Local worktree has unrelated staged changes and temporary files. Only the CI workflow and the task/notes entries for this increment should be published.
+
+## 2026-11-05: GitHub regression CI first-run diagnosis and correction
+
+- Initial workflow commit: `d290b0cef1b86cb826b1b0bb767ba1b443a1ff14`; GitHub Actions run `41943923402` completed with failures.
+- The first workflow ran tests from the repository checkout. That checkout did not include the same packaged release root, lock file, included UniPolicy SUT, and release evidence layout used by the accepted rev44 isolated test. The run showed 18 failing assertions across release- and source-sensitive tests; it is a failed diagnostic run, not a clean package acceptance result.
+- Updated CI to rebuild the newest split release from its checked-in assembly metadata, verify the individual part sizes and full SHA-256, verify ZIP CRCs and reject traversal paths, extract to a fresh temp folder, install the package's pinned `requirements-lock.txt`, and execute the complete suite from the packaged AgentGuard test directory.
+- Local syntax checks passed for the workflow and embedded Python verifier. The verifier reconstructed and checked rev44: 56,642,512 bytes, SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`; it found one package lock and one AgentGuard test root.
+- Corrected GitHub run is pending. Do not report a pass until Actions finishes successfully.
