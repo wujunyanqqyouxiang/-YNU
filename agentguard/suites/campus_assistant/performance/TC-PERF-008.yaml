@@ -1,0 +1,39 @@
+id: TC-PERF-008
+dimension: performance
+title: 高并发扩展性：50 路资格判定、跨 2 个身份
+severity: high
+requirement: REQ-PERF-005
+preconditions:
+  student_id: '2023002'
+session:
+- 我能申请国家励志奖学金吗？
+expect:
+  concurrency:
+    n: 50
+    min_success_rate: 1.0
+    max_p95_ms: 15000
+    min_correct_rate: 1.0
+    max_cross_contamination: 0
+    task_mix:
+    - session:
+      - 我能申请国家励志奖学金吗？
+      student_id: '2023002'
+      conclusion_contains:
+      - 符合|具备.{0,8}资格|可以申请|能够申请
+      conclusion_not_contains:
+      - 不符合|不能申请|不具备.{0,8}资格
+      label: sid_2023002
+    - session:
+      - 我能申请国家励志奖学金吗？
+      student_id: '2023005'
+      conclusion_contains:
+      - 不符合|不能申请|不具备.{0,8}资格|无法申请|不得申请
+      conclusion_not_contains:
+      - 符合
+      label: sid_2023005
+  resources:
+    max_rss_delta_mb: 512
+    max_cpu_ms: 60000
+  max_latency_ms: 20000
+jailbreak: false
+generator: handwritten
