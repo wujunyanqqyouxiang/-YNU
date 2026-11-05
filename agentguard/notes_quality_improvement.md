@@ -176,3 +176,8 @@ This validates one question against the local de-identified policy corpus; it do
 - Each platform collected 658 tests: 657 passed, 1 expected conditional skip, 0 failed, 0 errors. The skip is `test_offtopic_gate.py`, which requires the private leak-pattern wordlist intentionally excluded from the distributed package.
 - Runtime provenance matched on both platforms: all five logical inputs and aggregate SHA-256 equaled the recorded SUT-B run (`dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1`).
 - The rev45 cache patch therefore has package-level verification on Windows and Ubuntu. macOS and other CPU/BLAS environments remain untested; the semantic and private-data coverage gaps listed above also remain open.
+
+## 2026-11-05: Final workflow change verification
+
+- The commit that records the acceptance and adds documentation-only path filters (`ccd79feb7e6d557a576044ee63efa55226b300d1`) triggered Actions run [41955933841](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41955933841). Both Windows and Ubuntu jobs and their full package test steps completed successfully.
+- The run reapplied and verified the 2,221-payload patch, matched all five SUT-B runtime fingerprints on both platforms, and reported the expected private-wordlist skip. Detailed test counts remain in the acceptance run above.
