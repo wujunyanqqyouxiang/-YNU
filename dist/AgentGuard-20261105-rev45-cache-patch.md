@@ -24,3 +24,10 @@ Patch archive SHA-256: `1acb228dbb928cc88078960c5a24ec99ac65aa5aaf9f4b666015bb37
    ```
 
 The helper verifies patch part sizes, the patch archive SHA-256, allowed ZIP paths, every payload hash, and the package file set. It overlays only the four listed paths. The resulting folder is the rev45 package tree; compress the folder if you need a ZIP for local transfer.
+
+## Verification
+
+- Clean rev44 extraction plus patch: 2,221 manifest payloads, 0 mismatches, 0 extra, 0 missing.
+- Windows Actions run [41952810520](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41952810520): 658 tests, 657 passed, 1 expected private-wordlist skip, 0 failures/errors.
+- SUT-B runtime provenance: all five logical inputs and aggregate SHA-256 matched the recorded run.
+- This acceptance covers the Windows packaged workflow only; Linux/other-host portability remains unverified.

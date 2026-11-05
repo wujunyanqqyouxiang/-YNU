@@ -160,3 +160,11 @@ This validates one question against the local de-identified policy corpus; it do
 - Applied the patch to a clean rev44 extraction and checked every manifest payload: 2,221 expected files, zero mismatches, zero extras, zero missing.
 - Added `apply-rev45-synthetic-cache.ps1` to reconstruct the patch from its split files, validate size/SHA/ZIP paths, apply only four declared paths, and verify the complete payload manifest. GitHub Actions applies this patch before building the database and running tests.
 - Pending: complete patched Actions run and repeatability check. Previous runs were intermittent before bundling the recorded cache.
+
+## 2026-11-05: rev45 patched package CI passed
+
+- Workflow run [41952810520](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41952810520), commit `91fd5340a50c44294c77cd7d1e43f241e1d643c5`, applied the rev45 patch to rev44 before building the synthetic campus database and running pytest.
+- The patch helper validated all 2,221 payload hashes with zero mismatches, extras, or missing files. The pre-test runtime diagnostic reported all five logical inputs matching; the aggregate hash equals the SUT-B run record (`dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1`).
+- Full Windows package suite: 658 collected, 657 passed, 1 expected skip, 0 failed/errors. The skip is the check requiring the internal leak-pattern list intentionally omitted from the public package.
+- The intermittent raw pickle mismatch is addressed by distributing the exact synthetic cache already recorded by `sutb-run`, so CI no longer generates that NumPy-derived index. The package includes only the synthetic cache; it still excludes real-corpus indexes, `.env`, credentials, and the generated campus SQLite database.
+- Current README and acceptance report now describe rev45 as rev44 base plus an integrity-checked cache patch. Cross-platform behavior outside Windows has not been validated.

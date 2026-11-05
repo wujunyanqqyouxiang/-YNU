@@ -13,7 +13,7 @@
 - 当前变异测试：14/15 登记故障检出；14/14 适用故障检出；误报率 0%；七维覆盖 7/7。F12 仅适用于 LLM 档，在本批确定性运行中不适用。
 - [权威指标表](agentguard/reports/权威指标表.md)、[健康报告](agentguard/reports/contest-20261105-releaseprep-healthy.md)、[全证据 RAG 报告](agentguard/reports/contest-20261105-releaseprep-evidence.md)、[变异报告](agentguard/reports/contest-20261105-releaseprep-mutation-summary.md)与[17 份 provenance 核验](agentguard/reports/contest-20261105-releaseprep-provenance.json)随源码保存在仓库。
 - 当前活动目录 `as_of=2026-11-05`，2,176 条记录，SHA-256 `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46`。
-- 当前参赛包为 rev44。GitHub 中的 ZIP 按 .part001–.part007 分卷保存；运行 `pwsh -ExecutionPolicy Bypass -File dist/assemble-rev44.ps1` 可合并并校验，完整 SHA-256、隔离解压测试和来源核验结果见仓库验收记录 `docs/参赛包验收-20261105-rev44.md`。
+- 当前参赛包按 rev45 交付：rev44 基础 ZIP（7 个分卷）加 rev45 合成索引补丁（9 个分卷）。先运行 `pwsh -ExecutionPolicy Bypass -File dist/assemble-rev44.ps1` 重建基础 ZIP 并解压，再运行 `pwsh -ExecutionPolicy Bypass -File dist/apply-rev45-synthetic-cache.ps1 -PackageDirectory '<解压后的包根目录>'`；补丁脚本会校验完整 SHA 清单。验收结果见 [`docs/参赛包验收-20261105-rev45.md`](docs/参赛包验收-20261105-rev45.md)，补丁说明见 [`dist/AgentGuard-20261105-rev45-cache-patch.md`](dist/AgentGuard-20261105-rev45-cache-patch.md)。
 
 ## 结果边界
 
