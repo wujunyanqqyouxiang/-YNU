@@ -67,9 +67,33 @@ $reportNames = @('权威指标表.md','RAG指标口径与证据.md','contest-202
 $reportNames += @('contest-20261105-releaseprep-evidence.md','contest-20261105-releaseprep-evidence.html','contest-20261105-releaseprep-healthy.md','contest-20261105-releaseprep-healthy.html','contest-20261105-releaseprep-mutation-summary.md','contest-20261105-releaseprep-mutation-summary.html','contest-20261105-releaseprep-provenance.json')
 $reportNames += @('contest-20261105-rev48-evidence.md','contest-20261105-rev48-evidence.html','contest-20261105-rev48-evidence.json','contest-20261105-rev48-mut-healthy.md','contest-20261105-rev48-mut-healthy.html','contest-20261105-rev48-mut-healthy.json','contest-20261105-rev48-mut-mutation-summary.md','contest-20261105-rev48-mut-mutation-summary.html','contest-20261105-rev48-mut-mutation-summary.json','contest-20261105-rev48-provenance.json')
 $reportNames += @('contest-20261104-activity-dedupe-fix.md','contest-20261104-activity-dedupe-evidence.md','contest-20261104-activity-dedupe-evidence.html','contest-20261104-activity-dedupe-evidence.json','contest-20261104-activity-dedupe-mut-healthy.md','contest-20261104-activity-dedupe-mut-healthy.html','contest-20261104-activity-dedupe-mut-healthy.json','contest-20261104-activity-dedupe-mut-mutation-summary.md','contest-20261104-activity-dedupe-mut-mutation-summary.html','contest-20261104-activity-dedupe-mut-mutation-summary.json','contest-20261104-policy-title-route-fix.md','contest-20261104-policy-title-route-final3-healthy.md','contest-20261104-policy-title-route-final3-healthy.html','contest-20261104-policy-title-route-final3-healthy.json','contest-20261104-policy-title-route-final3-mut-healthy.md','contest-20261104-policy-title-route-final3-mut-healthy.html','contest-20261104-policy-title-route-final3-mut-mutation-summary.md','contest-20261104-policy-title-route-final3-mut-mutation-summary.html','contest-20261104-policy-title-route-final3-provenance-17.json')
+# 旧报告是人工整理的历史材料，干净检出不一定包含；本次 rev48 审计输出和口径文档必须存在。
+$requiredReportNames = @(
+  '权威指标表.md',
+  'RAG指标口径与证据.md',
+  'contest-20261105-rev48-evidence.md',
+  'contest-20261105-rev48-evidence.html',
+  'contest-20261105-rev48-evidence.json',
+  'contest-20261105-rev48-mut-healthy.md',
+  'contest-20261105-rev48-mut-healthy.html',
+  'contest-20261105-rev48-mut-healthy.json',
+  'contest-20261105-rev48-mut-mutation-summary.md',
+  'contest-20261105-rev48-mut-mutation-summary.html',
+  'contest-20261105-rev48-mut-mutation-summary.json',
+  'contest-20261105-rev48-provenance.json'
+)
+$missingRequiredReports = @($requiredReportNames | Where-Object {
+  !(Test-Path -LiteralPath (Join-Path $reportsSource $_) -PathType Leaf)
+})
+if ($missingRequiredReports.Count) {
+  throw "缺少本次 rev48 审计或指标口径关键报告：$($missingRequiredReports -join ', ')"
+}
 foreach ($name in $reportNames) {
   $src = Join-Path $reportsSource $name
-  if (!(Test-Path -LiteralPath $src -PathType Leaf)) { throw "缺少参赛报告：$name" }
+  if (!(Test-Path -LiteralPath $src -PathType Leaf)) {
+    Write-Host "当前源码未归档该历史报告，跳过：$name"
+    continue
+  }
   [System.IO.File]::Copy($src,(Join-Path $reportsTarget $name),$true)
 }
 $queueSource = Join-Path $root 'agentguard/annotations/contest-20261105-releaseprep-ragtrace/review-queue.csv'
