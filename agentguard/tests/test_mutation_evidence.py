@@ -137,7 +137,13 @@ def test_outcome_mode_inapplicable_for_prompt_only_fault():
     out, why = classify_mutation(act, spec_of("F12"), MODE_DETERMINISTIC)
     assert out == "mode_inapplicable"
     assert "llm" in why
-    # 同一份激活证据，换到 LLM 档就不该再判"不适用"
+    # 即使有输出差异，不适用档位也不能把它归因给提示词故障。
+    observed = {"activated": True, "detected": False, "ars_delta": 0.0}
+    out_observed, why_observed = classify_mutation(
+        observed, spec_of("F12"), MODE_DETERMINISTIC)
+    assert out_observed == "mode_inapplicable"
+    assert "不归因" in why_observed
+    # 同一份未激活证据，换到 LLM 档就应检查前置条件。
     out2, _ = classify_mutation(act, spec_of("F12"), MODE_LLM)
     assert out2 == "not_activated"
 
@@ -156,6 +162,23 @@ def test_mode_inapplicable_fault_does_not_count_an_unrelated_status_flip():
     healthy.suite_metrics = metrics
     rows = mutation_rows(healthy, {"F12": variant})
     assert rows[0]["detected"] is False
+
+
+def test_inapplicable_answer_change_is_preserved_but_not_counted_as_activation():
+    healthy = _run([_case("C1", answer="健康答案")], llm=False)
+    variant = _run([_case("C1", answer="偶发的不同答案")], llm=False)
+
+    metrics = compute_suite_metrics(healthy, mutation_runs={"F12": variant})
+    act = metrics.mutation_activation["F12"]
+
+    assert act["observable_change"] is True
+    assert act["mode_applicable"] is False
+    assert act["activated"] is False
+    assert act["detected"] is False
+    assert metrics.mutation_outcomes["F12"] == "mode_inapplicable"
+    assert metrics.dr == 0.0
+    assert metrics.activation_rate == 0.0
+    assert metrics.applicable_dr == 0.0
 
 
 def test_report_does_not_call_mode_inapplicable_fault_a_miss():
