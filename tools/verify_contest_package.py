@@ -47,6 +47,17 @@ FORBIDDEN_SUFFIXES = {
 }
 FORBIDDEN_NAMES = {"review-queue-internal.json", "review-merge-internal.json"}
 
+# The release archive intentionally includes these deterministic synthetic cache
+# inputs for reproducible SUT-B checks. Keep this exception path-exact.
+ALLOWED_SYNTHETIC_CACHE_FILES = frozenset({
+    "项目/unipolicy/var/index-synthetic/index.pkl",
+    "项目/unipolicy/var/index-synthetic/version_graph.json",
+})
+ALLOWED_SYNTHETIC_CACHE_DIRECTORIES = frozenset({
+    "项目/unipolicy/var",
+    "项目/unipolicy/var/index-synthetic",
+})
+
 
 class VerificationError(RuntimeError):
     """A package did not satisfy a release gate."""
@@ -80,6 +91,8 @@ def normalized_member_name(name: str) -> str:
 
 def is_forbidden_member(name: str) -> bool:
     path = PurePosixPath(name)
+    if path.as_posix() in ALLOWED_SYNTHETIC_CACHE_FILES:
+        return False
     parts = path.parts
     if any(part.casefold() in FORBIDDEN_DIRS for part in parts[:-1]):
         return True
@@ -89,6 +102,13 @@ def is_forbidden_member(name: str) -> bool:
     if leaf in FORBIDDEN_NAMES or path.suffix.casefold() in FORBIDDEN_SUFFIXES:
         return True
     return False
+
+
+def is_forbidden_directory(name: str) -> bool:
+    path = PurePosixPath(name.rstrip("/"))
+    if path.as_posix() in ALLOWED_SYNTHETIC_CACHE_DIRECTORIES:
+        return False
+    return any(part.casefold() in FORBIDDEN_DIRS for part in path.parts)
 
 
 def parse_manifest(raw: bytes) -> dict[str, str]:
@@ -166,8 +186,7 @@ def inspect_archive(archive_path: Path) -> dict[str, object]:
                 info_by_name[name] = info
                 if is_forbidden_member(name):
                     forbidden.append(name)
-            elif any(part.casefold() in FORBIDDEN_DIRS
-                     for part in PurePosixPath(name).parts):
+            elif is_forbidden_directory(name):
                 forbidden.append(name + "/")
         _check_path_collisions(names)
         if forbidden:

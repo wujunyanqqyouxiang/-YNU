@@ -43,6 +43,32 @@ def test_forbidden_paths_include_secrets_databases_and_caches() -> None:
     assert verifier.is_forbidden_member("project/annotations/review-queue-internal.json")
     assert not verifier.is_forbidden_member("project/.env.example")
     assert not verifier.is_forbidden_member("project/README.md")
+    assert verifier.is_forbidden_member("项目/unipolicy/var/index-synthetic/extra.pkl")
+    assert verifier.is_forbidden_directory("项目/unipolicy/var/other-cache/")
+
+
+def test_archive_accepts_only_the_packaged_synthetic_unipolicy_cache(tmp_path: Path) -> None:
+    payloads = {
+        "项目/unipolicy/var/index-synthetic/index.pkl": b"synthetic index",
+        "项目/unipolicy/var/index-synthetic/version_graph.json": b"{}",
+    }
+    rows = ["SHA-256 manifest; fixture."]
+    for name, data in payloads.items():
+        rows.append(f"{hashlib.sha256(data).hexdigest()}  {name}")
+    manifest = ("\n".join(rows) + "\n").encode()
+    archive = tmp_path / "synthetic-cache.zip"
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as output:
+        output.writestr("项目/", b"")
+        output.writestr("项目/unipolicy/", b"")
+        output.writestr("项目/unipolicy/var/", b"")
+        output.writestr("项目/unipolicy/var/index-synthetic/", b"")
+        for name, data in payloads.items():
+            output.writestr(name, data)
+        output.writestr(verifier.MANIFEST_NAME, manifest)
+
+    report = verifier.inspect_archive(archive)
+    assert report["manifest_ok"] is True
+    assert report["payload_files"] == 2
 
 
 def test_manifest_parser_rejects_bad_hashes_and_duplicate_paths() -> None:

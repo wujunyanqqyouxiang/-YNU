@@ -288,3 +288,13 @@ Goal: Parse explicit past-day requests as inclusive calendar-date ranges so phra
 - [ ] Publish the rebuilt package only after independently checking the archive and manifest; keep the human RAG labels, valid online semantic Judge evaluation, and target-private/WeChat coverage review open.
 
 Status: the source fix is published and cross-platform CI passed; the complete contestant-package rebuild remains pending. The remaining semantic and source-coverage gaps are not closed by this date-parser regression.
+
+## Contest package verifier — 2026-11-05
+
+- [x] Reproduce the standalone verifier rejecting the rev46 archive because its general cache rules also rejected the two deterministic UniPolicy synthetic-cache files used by the release workflow.
+- [x] Allow only `项目/unipolicy/var/index-synthetic/index.pkl`, `version_graph.json`, and their two exact parent directory entries; other `var` paths, pickle files, databases, and caches remain forbidden.
+- [x] Add positive archive coverage for the exact synthetic-cache pair and negative checks for neighboring cache paths. `py -m pytest -q tools/test_verify_contest_package.py`: 15 passed.
+- [x] Re-run the standalone verifier against the actual rev46 ZIP: 2,222 ZIP entries, 2,221 payloads, 409,958,720 expanded bytes, manifest/CRC valid, zero duplicate or forbidden entries.
+- [ ] Build and independently verify rev47 with the numeric past-day parser and regression included; rev46 itself still predates that source fix.
+
+Status: verifier false rejection is fixed locally and the existing rev46 package now passes. The rev47 rebuild and the open human-label, semantic-Judge, and target-private/WeChat coverage gaps remain.
