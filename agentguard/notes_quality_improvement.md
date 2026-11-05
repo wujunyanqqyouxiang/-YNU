@@ -207,3 +207,10 @@ This validates one question against the local de-identified policy corpus; it do
 - Added a frozen-date regression covering six past/future phrases in `agentguard/tests/test_current_features.py`. Source commits: `94d776c3312ca0e4a990dbb838acb23fb64da445` (fix) and `2cba41a229677619587c56f7df179b48e097b335` (regression).
 - GitHub Actions [run 41970399470](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41970399470) completed successfully on Windows and Ubuntu. On each platform, the current rev45 packaged suite ran 658 cases (657 passed, 1 expected skip for the private leak-pattern wordlist); the current checkout suite ran 643 cases (619 passed, 24 expected skips: 23 release-artifact/second-SUT omissions and the same private wordlist). All five logical UniPolicy runtime-input fingerprints matched on the package gate.
 - Scope boundary: the rev45 archive predates these source commits and was not rebuilt by this run. The new date behavior is covered by current-checkout source regression; a refreshed contestant archive is still required to deliver this fix in the ZIP. This deterministic date-filter check does not establish semantic answer accuracy or improve the separately reported RAG-label coverage.
+
+## 2026-11-05: rev46 full package and date-window fix verified
+
+- Published rev46 full archive in commit 92ac2708798fdb9c6c628c8b0af5be9416019123; its SHA-256 is 3348b87b1fc5b262ad5e431b61a3fbde7134906bccef72d94e73c96c06ec7e9a (55,056,472 bytes, seven parts).
+- Local manifest, ZIP CRC, every archive member, split reassembly, and assemble-rev46.ps1 -VerifyOnly all passed.
+- GitHub Actions run 41978713624 passed on Windows and Ubuntu. Per platform: full package 658/659 passed, 1 expected private-wordlist skip; source checkout 619/643 passed, 24 expected skips for absent release snapshots, second SUT, and private wordlist; 0 failures. All five UniPolicy logical input hashes matched aggregate dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1.
+- rev46 contains the “近一周/近两周” direction and 7/14-calendar-day correction plus frozen-date regression. See docs/参赛包验收-20261105-rev46.md for full evidence and coverage limits.
