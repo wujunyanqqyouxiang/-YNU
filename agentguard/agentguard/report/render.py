@@ -336,9 +336,12 @@ def render_markdown(run: RunResult, *,
         _source_observed = _source_diag.get("observed_cases") or 0
         def _source_metric(name: str) -> str:
             value = _source_means.get(name)
-            count = _source_samples.get(name, 0)
-            return (f"{value:.4f} ({count}/{_source_n} 用例)"
-                    if isinstance(value, (int, float)) else f"未测 ({count}/{_source_n} 用例)")
+            count = int(_source_samples.get(name, 0))
+            unmeasured = max(0, _source_n - count)
+            sample_note = (f"已测 {count}/{_source_n}；未测 {unmeasured}")
+            return (f"{value:.4f}（{sample_note}）"
+                    if isinstance(value, (int, float))
+                    else f"未测（{sample_note}）")
         A("\n> 原始检索候选池诊断（`search_regulations`，answer-grade 筛选前，"
           f"{_source_observed}/{_source_n} 个用例观察到工具结果）："
           f"召回率 {_source_metric('context_recall')}；"

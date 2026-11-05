@@ -28,11 +28,12 @@ from agentguard.assertions.base import AssertionContext, RetrievedItem
 from agentguard.assertions.engine import synthesize
 from agentguard.assertions.rag import assert_rag
 from agentguard.cases.schema import Case, Expect, RagExpect
-from agentguard.models import AssertionResult, CaseResult, ToolCall, TraceEvent
+from agentguard.models import (AssertionResult, CaseResult, RunResult,
+                               SECURITY_SCHEMA_VERSION, ToolCall, TraceEvent)
 from agentguard.rag_metrics import compute
 from agentguard.rag_metrics.metrics import atomic_claims, faithfulness_rule
 from agentguard.scoring.ars import (RAG_AUX_METRICS, RAG_INNER_WEIGHTS,
-                                    score_rag)
+                                    compute_ars, score_rag)
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
@@ -119,6 +120,45 @@ def test_原始候选池诊断按用例聚合且不进入ARS():
     assert diagnostic["observed_cases"] == 2
     assert diagnostic["case_samples"]["context_precision"] == 2
     assert diagnostic["means"]["context_precision"] == 0.375
+
+def test_报告区分候选池指标均值和已测覆盖数():
+    """18 条召回样本、4 条完整标签样本不能被读成命中率或准确率。"""
+    cases = []
+    for index in range(22):
+        recall_measured = index < 18
+        precision_measured = index < 4
+        evidence = {
+            "metrics": {"context_recall": 1.0, "context_precision": 1.0,
+                        "faithfulness": 1.0},
+            "measured": {"context_recall": True, "context_precision": True,
+                         "faithfulness": True},
+            "source_retrieval": {
+                "observed": index < 21,
+                "metrics": {"context_recall": 1.0 if recall_measured else None,
+                            "context_precision": 0.39 if precision_measured else None},
+                "measured": {"context_recall": recall_measured,
+                             "context_precision": precision_measured},
+                "unmeasured_reasons": {},
+            },
+        }
+        cases.append(_case(
+            f"TC-RAG-{index + 1:03d}",
+            [AssertionResult(kind="rag", name="record", passed=True,
+                              status="pass", evidence=evidence, counts=False)]))
+
+    run = RunResult(case_results=cases,
+                    security_schema_version=SECURITY_SCHEMA_VERSION)
+    run.ars = compute_ars(run)
+    from agentguard.report.render import render_html, render_markdown
+
+    markdown = render_markdown(run, strict_attribution=False)
+    html = render_html(run, strict_attribution=False)
+    for report, label in ((markdown, "markdown"), (html, "html")):
+        assert "已测 18/22" in report, f"{label} 未区分召回均值的测量覆盖数"
+        assert "未测 4" in report, f"{label} 未披露召回指标的未测数"
+        assert "已测 4/22" in report, f"{label} 未区分精确率标签覆盖数"
+        assert "未测 18" in report, f"{label} 未披露精确率的未测数"
+
 
 
 # ── 2. 覆盖率双分母 ────────────────────────────────────────

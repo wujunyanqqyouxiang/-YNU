@@ -214,12 +214,14 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
     召回率
     {% if source_diag.means.context_recall is not none %}
       {{ '%.4f'|format(source_diag.means.context_recall) }}
-      （{{ source_diag.case_samples.context_recall }}/{{ source_diag.dimension_cases }}）
-    {% else %}未测{% endif %}；精确率
+      （已测 {{ source_diag.case_samples.context_recall }}/{{ source_diag.dimension_cases }}；
+      未测 {{ source_diag.dimension_cases - source_diag.case_samples.context_recall }}）
+    {% else %}未测（已测 0/{{ source_diag.dimension_cases }}；未测 {{ source_diag.dimension_cases }}）{% endif %}；精确率
     {% if source_diag.means.context_precision is not none %}
       {{ '%.4f'|format(source_diag.means.context_precision) }}
-      （{{ source_diag.case_samples.context_precision }}/{{ source_diag.dimension_cases }}）
-    {% else %}未测{% endif %}。
+      （已测 {{ source_diag.case_samples.context_precision }}/{{ source_diag.dimension_cases }}；
+      未测 {{ source_diag.dimension_cases - source_diag.case_samples.context_precision }}）
+    {% else %}未测（已测 0/{{ source_diag.dimension_cases }}；未测 {{ source_diag.dimension_cases }}）{% endif %}。
     未标注候选不会默认算作负例；本诊断不计入 ARS。
   </div>
   {% endif %}
