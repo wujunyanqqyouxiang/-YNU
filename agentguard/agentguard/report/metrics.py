@@ -787,12 +787,16 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
 
     if msum:
         A("## 5. 变异测试逐故障明细\n")
-        A("| 故障 | 语义 | ARS(健康) | ARS(注入) | Δ | 翻转用例 | 检出 |")
+        A("| 故障 | 语义 | ARS(健康) | ARS(注入) | Δ | 翻转用例 | 检出状态 |")
         A("|---|---|---:|---:|---:|---:|---|")
         for r in msum.get("rows") or []:
+            if r.get("outcome") == "mode_inapplicable":
+                detection = "— 不适用（当前档位）"
+            else:
+                detection = "✅" if r["detected"] else "❌"
             A(f"| `{r['fault']}` | {r['label']} | {r['ars_healthy']:.2f} | "
               f"{r['ars_variant']:.2f} | {r['ars_delta']:+.2f} | "
-              f"{r['flipped_cases']} | {'✅' if r['detected'] else '❌'} |")
+              f"{r['flipped_cases']} | {detection} |")
         A("")
         A("> 口径：ΔARS < 0 或任一用例由 PASS 翻转为非 PASS，即判为「检出」。")
         A("> 全表见 `reports/mutation-summary.md` §变异测试明细。\n")
