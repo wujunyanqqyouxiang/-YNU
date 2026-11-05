@@ -1972,6 +1972,14 @@ class ToolRegistry:
                 r"(?:(?:未来|接下来|今后)(?:的)?\s*一\s*周|"
                 r"一\s*周(?:内|以内|之内))", filter_q):
             date_from, date_to = today, today + timedelta(days=6)
+        elif (past_days := re.search(
+                r"(?:过去(?:的)?|最近|近)\s*"
+                r"(\d{1,3}|十[一二三四五六七八九]?|[一二两三四五六七八九])"
+                r"\s*天(?:以内|之内|内)?", filter_q)):
+            count = month_count(past_days.group(1))
+            if count < 1 or count > 366:
+                raise ToolError("请提供有效的过去天数（1–366）")
+            date_from, date_to = today - timedelta(days=count - 1), today
         elif (future_days := re.search(
                 r"(?:(?:未来|接下来|今后)(?:的)?\s*"
                 r"(\d{1,3}|十[一二三四五六七八九]?|[一二两三四五六七八九])\s*天(?:内|中)?|"
@@ -1981,14 +1989,6 @@ class ToolRegistry:
             if count < 1 or count > 366:
                 raise ToolError("请提供有效的未来天数（1–366）")
             date_from, date_to = today, today + timedelta(days=count - 1)
-        elif (past_days := re.search(
-                r"(?:过去(?:的)?|最近|近)\s*"
-                r"(\d{1,3}|十[一二三四五六七八九]?|[一二两三四五六七八九])"
-                r"\s*天(?:以内|之内|内)?", filter_q)):
-            count = month_count(past_days.group(1))
-            if count < 1 or count > 366:
-                raise ToolError("请提供有效的过去天数（1–366）")
-            date_from, date_to = today - timedelta(days=count - 1), today
         elif (past_months := re.search(
                 r"(?:过去(?:的)?|近|最近)\s*"
                 r"(\d{1,2}|十[一二]?|[一二两三四五六七八九])"

@@ -280,9 +280,11 @@ The workflow excludes plan, notes, README, and documentation-only commits from r
 Goal: Parse explicit past-day requests as inclusive calendar-date ranges so phrases such as “过去7天” and “最近3天” cannot silently fall back to the broader default activity window.
 
 - [x] Inspect the current parser and confirm numeric past-day phrases have no matching branch; verify current activity catalog freshness separately.
-- [x] Add a bounded 1–366 day parser for “过去/最近/近 N 天” with today included.
-- [x] Add frozen-clock regressions for Arabic/Chinese numerals, whitespace, inclusive endpoints, and a year boundary.
-- [ ] Run focused product regressions and the applicable release/package gates; record any skipped or unavailable coverage.
-- [ ] Commit and push the verified increment without including unrelated files from the legacy worktree.
+- [x] Add the numeric past-day parser and frozen-clock regression candidate in commit `bbc25cc`.
+- [x] Run the first cross-platform source regression; it caught that the unanchored future “N 天内” alternative preempted “过去 N 天内”. The package baseline passed; the new source gate failed on this directional overlap.
+- [ ] Move past-day recognition before the future-day substring rule and add explicit coverage for “过去7天内” plus Chinese “未来十四天”.
+- [ ] Re-run the source and package gates on Windows and Ubuntu; record exact results and any expected skips.
+- [ ] Build the next complete contestant package from the verified source, update the acceptance record, and independently check the archive and manifest.
+- [ ] Publish the verified final increment and keep external semantic/human-label coverage gaps explicit.
 
-Status: implementation prepared remotely; awaiting CI and release packaging.
+Status: fixing the precedence defect found by the first CI run.
