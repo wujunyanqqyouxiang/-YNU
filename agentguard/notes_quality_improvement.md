@@ -96,3 +96,11 @@ This validates one question against the local de-identified policy corpus; it do
 - Updated CI to rebuild the newest split release from its checked-in assembly metadata, verify the individual part sizes and full SHA-256, verify ZIP CRCs and reject traversal paths, extract to a fresh temp folder, install the package's pinned `requirements-lock.txt`, and execute the complete suite from the packaged AgentGuard test directory.
 - Local syntax checks passed for the workflow and embedded Python verifier. The verifier reconstructed and checked rev44: 56,642,512 bytes, SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`; it found one package lock and one AgentGuard test root.
 - Corrected GitHub run is pending. Do not report a pass until Actions finishes successfully.
+
+## 2026-11-05: CI package precondition failure
+
+- Corrected workflow run `41945203191` verified and extracted the rev44 archive and installed its exact locked dependencies, then failed in five tests.
+- Four SUT-A failures shared one root cause: the release deliberately omits the generated SQLite `campus.db`. The accepted isolated validation builds it with `yxy-agent/data/build_mock_db.py` before pytest; the workflow had omitted that step. A local clean extraction reproduced the same missing `students` table in the adapter trace.
+- Added the deterministic synthetic database build after dependency installation and before pytest. It uses only the packaged generator and synthetic records.
+- One separate failure remains in `test_sutb_provenance_verifier_uses_the_declared_adapter`: the recorded UniPolicy runtime-data read-only hash differs from the current hash. Do not skip it; inspect which runtime input changed and make the provenance check portable/reproducible.
+- Re-run the corrected GitHub suite after uploading this fix; report only the actual Action result.

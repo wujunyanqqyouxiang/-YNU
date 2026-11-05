@@ -239,10 +239,10 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 ## Automated GitHub regression workflow — 2026-11-05
 
 - [x] Add a least-privilege GitHub Actions workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch; model keys are empty and permissions are limited to `contents: read`.
-- [x] Inspect the first Actions run (`41943923402`, commit `d290b0cef1b86cb826b1b0bb767ba1b443a1ff14`). The workflow itself ran, but direct checkout testing failed because the repository source tree does not have the same complete layout as the independently accepted release archive.
-- [x] Re-target CI to the packaged deliverable: select the newest `dist/assemble-rev*.ps1`, validate every part size and the declared archive SHA-256, verify ZIP CRCs and safe paths, extract to a clean temporary directory, install its `requirements-lock.txt`, then run the full AgentGuard suite from the packaged test root.
-- [x] Parse the updated YAML and compile the embedded Python verifier. Execute that verifier locally against rev44: 56,642,512 bytes, SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`; it located the package lock and test root.
-- [x] Upload the corrected workflow and updated task/diagnostic records to GitHub in one focused commit.
-- [ ] Confirm the corrected GitHub Actions run completes on the release package; record its actual result and fix any failures.
+- [x] Inspect the first Actions run (`41943923402`, commit `d290b0cef1b86cb826b1b0bb767ba1b443a1ff14`). Direct checkout testing did not match the full release-package layout.
+- [x] Re-target CI to the packaged deliverable: select the newest assembly helper, validate every part size and declared archive SHA-256, verify ZIP CRCs and safe paths, extract to a clean temp directory, install the package lock, and run the suite from the packaged AgentGuard test root.
+- [x] Inspect the second Actions run (`41945203191`). The four SUT-A answer failures traced to the omitted pre-test mock database build: the fresh ZIP intentionally excludes generated `campus.db`, and queries failed with `OperationalError: no such table: students`.
+- [x] Add the package's `yxy-agent/data/build_mock_db.py` pre-test setup. The separate UniPolicy runtime-data provenance mismatch remains under investigation; no test is skipped or waived.
+- [ ] Upload the database setup correction and run the full GitHub package regression again; fix all remaining failures before reporting a pass.
 
-Later docs-only edits to these operational notes are excluded from workflow triggers to avoid rerunning the full suite for status bookkeeping. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
+The workflow excludes task-plan/notes-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
