@@ -8,12 +8,20 @@ on:
     paths-ignore:
       - "agentguard/task_plan_quality_improvement.md"
       - "agentguard/notes_quality_improvement.md"
+      - "README.md"
+      - "agentguard/README.md"
+      - "docs/**"
+      - "dist/AgentGuard-20261105-rev45-cache-patch.md"
   pull_request:
     branches:
       - main
     paths-ignore:
       - "agentguard/task_plan_quality_improvement.md"
       - "agentguard/notes_quality_improvement.md"
+      - "README.md"
+      - "agentguard/README.md"
+      - "docs/**"
+      - "dist/AgentGuard-20261105-rev45-cache-patch.md"
   workflow_dispatch:
 
 permissions:

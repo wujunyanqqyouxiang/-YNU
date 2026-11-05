@@ -167,10 +167,12 @@ This validates one question against the local de-identified policy corpus; it do
 - The patch helper validated all 2,221 payload hashes with zero mismatches, extras, or missing files. The pre-test runtime diagnostic reported all five logical inputs matching; the aggregate hash equals the SUT-B run record (`dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1`).
 - Full Windows package suite: 658 collected, 657 passed, 1 expected skip, 0 failed/errors. The skip is the check requiring the internal leak-pattern list intentionally omitted from the public package.
 - The intermittent raw pickle mismatch is addressed by distributing the exact synthetic cache already recorded by `sutb-run`, so CI no longer generates that NumPy-derived index. The package includes only the synthetic cache; it still excludes real-corpus indexes, `.env`, credentials, and the generated campus SQLite database.
-- Current README and acceptance report now describe rev45 as rev44 base plus an integrity-checked cache patch. Cross-platform behavior outside Windows has not been validated.
+- At this stage, the README and acceptance report described rev45 as rev44 base plus an integrity-checked cache patch. The later Windows + Ubuntu matrix acceptance is recorded below.
 
-## 2026-11-05: Cross-platform package CI
+## 2026-11-05: rev45 Windows and Ubuntu package CI passed
 
-- Expanded the packaged-release workflow into a Windows and Ubuntu matrix. Both jobs validate the same rev44 base archive, apply the same rev45 synthetic-cache patch, install the locked dependencies, build only the clean mock database, compare runtime provenance, and run the full package suite.
-- The earlier Ubuntu attempt was not a valid package acceptance run because the first workflow tested the source checkout; later package-based Linux diagnostic runs only identified the raw generated-index hash difference. The rev45 patch is intended to make that cache identical across hosts.
-- Pending: wait for both matrix jobs. Do not infer Linux success from the Windows result.
+- Workflow run [41954713011](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41954713011), commit `c4ecc94814ae2c46e768ccd8fc360215f026396e`, completed successfully on both `windows-latest` and `ubuntu-latest`.
+- Both jobs verified the same seven-part rev44 archive, applied the nine-part rev45 synthetic-cache patch, installed the locked dependencies, built only the clean mock campus database, and ran the full packaged offline suite.
+- Each platform collected 658 tests: 657 passed, 1 expected conditional skip, 0 failed, 0 errors. The skip is `test_offtopic_gate.py`, which requires the private leak-pattern wordlist intentionally excluded from the distributed package.
+- Runtime provenance matched on both platforms: all five logical inputs and aggregate SHA-256 equaled the recorded SUT-B run (`dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1`).
+- The rev45 cache patch therefore has package-level verification on Windows and Ubuntu. macOS and other CPU/BLAS environments remain untested; the semantic and private-data coverage gaps listed above also remain open.

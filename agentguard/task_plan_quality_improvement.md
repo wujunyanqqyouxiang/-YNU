@@ -35,7 +35,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 
 ## Current status — 2026-11-05
 
-**In progress.** rev44 remains the base archive (seven parts; SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`). The current rev45 delivery overlays the exact synthetic UniPolicy index used by `sutb-run`; its nine-part patch and integrity helper are on the remote feature branch (commit `91fd5340a50c44294c77cd7d1e43f241e1d643c5`). Patched package manifest: 2,221 payloads, zero missing/extra/mismatched files. Windows Actions run `41952810520` passed 658 tests (657 passed, 1 conditional skip, 0 failures/errors), provenance all five runtime input hashes match the run record. The three-page A4 DOCX was visually reviewed. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, private knowledge/WeChat coverage review, and Linux/other-host portability.
+**In progress.** rev44 remains the base archive (seven parts; SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`). The current rev45 delivery overlays the exact synthetic UniPolicy index used by `sutb-run`; its nine-part patch and integrity helper are on the remote feature branch (commit `91fd5340a50c44294c77cd7d1e43f241e1d643c5`). Patched package manifest: 2,221 payloads, zero missing/extra/mismatched files. Windows + Ubuntu Actions matrix run [41954713011](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41954713011) passed on both operating systems: each collected 658 tests (657 passed, 1 expected conditional skip, 0 failures/errors), and all five runtime input fingerprints match the recorded run. The three-page A4 DOCX was visually reviewed. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, private knowledge/WeChat coverage review, and macOS/other hardware portability.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -240,13 +240,13 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 
 - [x] Add a least-privilege package-validation workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch. Model keys are empty; permissions are `contents: read`.
 - [x] Validate/extract the newest split archive, install its exact lock, generate the synthetic campus database, and run the full suite from the package's AgentGuard root.
-- [x] Use `windows-latest` to match the accepted Windows package environment. The separate Ubuntu run showed a raw NumPy-derived UniPolicy cache hash difference; Linux portability remains open.
+- [x] Historical diagnosis: the unpatched rev44 cache varied across Windows and Ubuntu because NumPy-derived index bytes differed. rev45 packages the recorded synthetic cache; the patched package now passes on both `windows-latest` and `ubuntu-latest`.
 - [x] Inspect run `41947316427`: archive assembly/extraction succeeded. Add Python UTF-8 settings after cp1252 rejected the Chinese success message.
 - [x] Inspect run `41947528153`: UTF-8 fixed the verifier output; dependency installation then failed because the Windows default PowerShell needs `$env:VARIABLE` syntax.
 - [x] Set install, database-build, and pytest steps to explicit PowerShell with the correct environment-variable syntax; upload the correction and updated notes.
 - [x] Confirm the corrected Windows flow passes: run `41949307685` completed the full package suite successfully (657 passed, 1 conditional skip, 0 failures/errors). The SUT-B diagnostic reported all five logical inputs and the aggregate hash matched the packaged record. See the follow-up section below.
 
-The workflow excludes task-plan/notes-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
+The workflow excludes plan, notes, README, and documentation-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
 
 
 ## SUT-B runtime fingerprint portability follow-up — 2026-11-05
@@ -261,4 +261,4 @@ The workflow excludes task-plan/notes-only commits from reruns. Remaining semant
 - [x] Apply the patch to a fresh rev44 extraction and independently verify 2,221 manifest payloads: 0 mismatches, extras, or missing files.
 - [x] Publish the patch parts, integrity-checking PowerShell helper, and a workflow step that applies and verifies the patch before testing.
 - [x] Run patched Windows package CI, run `41952810520`: 658 collected, 657 passed, 1 conditional private-wordlist skip, 0 failures/errors; the SUT-B aggregate and all five runtime input hashes match the packaged run record.
-- [ ] Run the patched rev45 package suite on both `windows-latest` and `ubuntu-latest`; fix cross-platform setup or package issues, then report each result separately.
+- [x] Run the patched rev45 package suite on `windows-latest` and `ubuntu-latest`; both passed 658 collected tests (657 passed, 1 expected skip, 0 failures/errors), and all five runtime input fingerprints matched. macOS and other hardware/BLAS environments remain unverified.

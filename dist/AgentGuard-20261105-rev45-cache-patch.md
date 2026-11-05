@@ -28,6 +28,6 @@ The helper verifies patch part sizes, the patch archive SHA-256, allowed ZIP pat
 ## Verification
 
 - Clean rev44 extraction plus patch: 2,221 manifest payloads, 0 mismatches, 0 extra, 0 missing.
-- Windows Actions run [41952810520](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41952810520): 658 tests, 657 passed, 1 expected private-wordlist skip, 0 failures/errors.
-- SUT-B runtime provenance: all five logical inputs and aggregate SHA-256 matched the recorded run.
-- This acceptance covers the Windows packaged workflow only; Linux/other-host portability remains unverified.
+- Windows and Ubuntu Actions matrix run [41954713011](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41954713011): both platforms collected 658 tests, with 657 passed, 1 expected private-wordlist skip, 0 failures/errors.
+- SUT-B runtime provenance matched on both platforms: all five logical inputs and aggregate SHA-256 equaled the recorded run.
+- macOS and other CPU/BLAS environments remain unverified; semantic answer accuracy and private WeChat/knowledge-base coverage are not established by this offline package suite.
