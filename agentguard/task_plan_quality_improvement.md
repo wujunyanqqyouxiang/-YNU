@@ -35,7 +35,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 
 ## Current status — 2026-11-05
 
-**In progress.** rev42 package bytes are published on the remote feature branch in seven parts under commit 345dc99372c49b3186258d8173e3910d9f7ddf8d. All 7 Git blob IDs and byte lengths match the local ZIP slices. rev42 contains 2,218 payload files, 658 tests (657 passed, 1 conditional skip, 0 failures/errors), and 17/17 current-batch SUT-A provenance records. The reconstructed archive SHA-256 is d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558; see docs/参赛包验收-20261105-rev42.md. Release pointers and acceptance report were published in commit 409d353662ccd680c9f68f26e8db799fe01d5d0a; current remote readback confirms the release record. A local-only offline RAG review page is being packaged to make the existing human-label workflow usable. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review.
+**In progress.** rev44 is the current accepted package and its seven archive parts plus assembly helper are on the remote feature branch (commit `46993dc466b3f6cb0c5bc2a84f6a85a1450fd1df`). The offline RAG review page and guide are in the source branch (commit `909736c41815c04ae8eecc83a6985b41eb47562d`). rev44 contains 2,219 payload files and passed isolated verification: 658 tests (657 passed, 1 conditional skip, 0 failures/errors), provenance 17/17, archive SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`. The three-page A4 DOCX was visually reviewed; the acceptance report and current README pointers are being uploaded in the next incremental commit. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -229,8 +229,9 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 - [x] Preserve the exact eight-column merge contract and safely render untrusted candidate text as text; include keyboard navigation, reviewer ID consistency, and incomplete-progress warnings.
 - [x] Browser-check the synthetic multiline/quoted CSV round trip, inert HTML payload, yes/unknown labels, export/resume lock, and the real 78-row queue; no browser exceptions.
 - [x] Check desktop and 390px mobile layouts, no horizontal overflow, keyboard navigation, and that the page makes no requests beyond its local document.
-- [ ] Include the page in the next contest package and publish its package acceptance record.
+- [x] Include the page and offline instructions in rev43; independently verify 2,219 payload files, full pytest 658 (657 passed, 1 conditional skip), and provenance 17/17. Archive SHA-256 `ea120350b69d62b3fb88c63e60aaca914d02b2f0d75a66ac8124cbe39c3e2ca4`.
+- [x] Build rev44 with current release pointers, independently verify the full package, visually inspect the included DOCX, and publish all seven split archive parts plus the assembly helper. Acceptance report is being published in the next incremental commit.
 
 - The first focused run found that blank counts were compared to the literal word `blank`; changed this to count empty labels and reran the module successfully.
 - Direct Git pushes to github.com:443 reset repeatedly. The verified archive was published instead through the GitHub Git Database API in seven parts; the remote tree readback confirmed all seven part SHAs and sizes match the local ZIP slices.
-
+- Windows PowerShell 5.1 initially rejected the package stage path; running the same package builder under PowerShell 7 produced rev43 successfully.

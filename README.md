@@ -13,7 +13,7 @@
 - 当前变异测试：14/15 登记故障检出；14/14 适用故障检出；误报率 0%；七维覆盖 7/7。F12 仅适用于 LLM 档，在本批确定性运行中不适用。
 - [权威指标表](agentguard/reports/权威指标表.md)、[健康报告](agentguard/reports/contest-20261105-releaseprep-healthy.md)、[全证据 RAG 报告](agentguard/reports/contest-20261105-releaseprep-evidence.md)、[变异报告](agentguard/reports/contest-20261105-releaseprep-mutation-summary.md)与[17 份 provenance 核验](agentguard/reports/contest-20261105-releaseprep-provenance.json)随源码保存在仓库。
 - 当前活动目录 `as_of=2026-11-05`，2,176 条记录，SHA-256 `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46`。
-- 当前已验收参赛包为 rev42，SHA-256 d44c2f7292cd59e5f13c608fa03d5abb549494e5559e93a8800c720a612e3558。GitHub 中的 ZIP 按 .part001–.part007 分卷保存；运行 powershell -ExecutionPolicy Bypass -File dist/assemble-rev42.ps1 可合并并校验，[分卷说明与验收记录](docs/参赛包验收-20261105-rev42.md)列有复原方式。
+- 当前参赛包为 rev44。GitHub 中的 ZIP 按 .part001–.part007 分卷保存；运行 `pwsh -ExecutionPolicy Bypass -File dist/assemble-rev44.ps1` 可合并并校验，完整 SHA-256、隔离解压测试和来源核验结果见仓库验收记录 `docs/参赛包验收-20261105-rev44.md`。
 
 ## 结果边界
 
