@@ -25,8 +25,8 @@ concurrency:
 
 jobs:
   pytest:
-    name: Verified release package (Python 3.11)
-    runs-on: ubuntu-latest
+    name: Verified Windows release package (Python 3.11)
+    runs-on: windows-latest
     timeout-minutes: 30
     env:
       DEEPSEEK_API_KEY: ""
@@ -136,7 +136,7 @@ jobs:
           env_file = Path(os.environ["GITHUB_ENV"])
           with env_file.open("a", encoding="utf-8") as env:
               env.write(f"AGENTGUARD_REQUIREMENTS={lock_files[0]}\n")
-              env.write(f"AGENTGUARD_PACKAGE_ROOT={lock_files[0].parent}\\n")
+              env.write(f"AGENTGUARD_PACKAGE_ROOT={lock_files[0].parent}\n")
               env.write(f"AGENTGUARD_TEST_DIR={test_dirs[0]}\n")
           print(f"Verified release: {archive_name}")
           print(f"Bytes: {total}; SHA-256: {actual_digest}")

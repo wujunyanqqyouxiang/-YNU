@@ -239,10 +239,12 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 ## Automated GitHub regression workflow — 2026-11-05
 
 - [x] Add a least-privilege GitHub Actions workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch; model keys are empty and permissions are limited to `contents: read`.
-- [x] Inspect the first Actions run (`41943923402`, commit `d290b0cef1b86cb826b1b0bb767ba1b443a1ff14`). Direct checkout testing did not match the full release-package layout.
-- [x] Re-target CI to the packaged deliverable: select the newest assembly helper, validate every part size and declared archive SHA-256, verify ZIP CRCs and safe paths, extract to a clean temp directory, install the package lock, and run the suite from the packaged AgentGuard test root.
-- [x] Inspect the second Actions run (`41945203191`). The four SUT-A answer failures traced to the omitted pre-test mock database build: the fresh ZIP intentionally excludes generated `campus.db`, and queries failed with `OperationalError: no such table: students`.
-- [x] Add the package's `yxy-agent/data/build_mock_db.py` pre-test setup. The separate UniPolicy runtime-data provenance mismatch remains under investigation; no test is skipped or waived.
-- [ ] Upload the database setup correction and run the full GitHub package regression again; fix all remaining failures before reporting a pass.
+- [x] Inspect run `41943923402`: checkout-root testing did not match the full release-package layout.
+- [x] Re-target CI to validate and extract the newest split archive, install the packaged lock, and execute the suite from its packaged AgentGuard root.
+- [x] Add the required synthetic database build. Inspect run `41946484726`: the first attempt failed because the workflow wrote a literal `\\n` into `GITHUB_ENV`; correct the newline escape.
+- [x] Reproduce the precondition locally on a fresh Windows extraction, build the synthetic database, and run the six affected regression cases: 6 passed, including the UniPolicy provenance check.
+- [x] Use `windows-latest` to match the accepted Windows package environment. Ubuntu exposed a separate raw NumPy-derived UniPolicy index-cache hash difference; Linux portability remains explicitly open.
+- [x] Upload the workflow and updated task/notes record in one focused commit.
+- [ ] Confirm the corrected Windows GitHub Actions run completes and repair any remaining failures.
 
 The workflow excludes task-plan/notes-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.

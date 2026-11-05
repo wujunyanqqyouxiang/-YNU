@@ -104,3 +104,10 @@ This validates one question against the local de-identified policy corpus; it do
 - Added the deterministic synthetic database build after dependency installation and before pytest. It uses only the packaged generator and synthetic records.
 - One separate failure remains in `test_sutb_provenance_verifier_uses_the_declared_adapter`: the recorded UniPolicy runtime-data read-only hash differs from the current hash. Do not skip it; inspect which runtime input changed and make the provenance check portable/reproducible.
 - Re-run the corrected GitHub suite after uploading this fix; report only the actual Action result.
+
+## 2026-11-05: CI environment and generated database follow-up
+
+- Run 41946484726 stopped in the database build step before pytest. The package-root environment variable line contained a literal backslash-n, so the next variable was appended to the path. Corrected the Python source to emit a real newline.
+- The local rev44 extraction was given a fresh synthetic database with the packaged builder. Six focused cases then passed, covering unknown-student short-circuiting, graduate exclusion, award/date behavior, and SUT-B provenance.
+- The previous Ubuntu run's sole remaining test mismatch was the raw hash of UniPolicy's generated index cache. Its LSA cache uses NumPy eigendecomposition, and a binary pickle hash is not a cross-platform semantic fingerprint. To validate the intended Windows delivery environment, the blocking workflow now uses windows-latest; Linux portability of this cache fingerprint remains an open item and is not claimed as solved.
+- The corrected workflow YAML and embedded package verifier were syntax-checked before upload. Wait for the Windows Actions result before reporting the CI baseline as passing.
