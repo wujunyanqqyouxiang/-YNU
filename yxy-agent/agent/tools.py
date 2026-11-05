@@ -1960,10 +1960,18 @@ class ToolRegistry:
         elif re.search(r"(?:本周|这周)", filter_q):
             date_from = today - timedelta(days=today.weekday())
             date_to = date_from + timedelta(days=6)
-        elif re.search(r"未来两周|近两周|两周内", filter_q):
-            date_from, date_to = today, today + timedelta(days=14)
-        elif re.search(r"未来一周|近一周|一周内", filter_q):
-            date_from, date_to = today, today + timedelta(days=7)
+        elif re.search(r"(?:过去(?:的)?|最近|近)\s*(?:两|二)\s*周", filter_q):
+            date_from, date_to = today - timedelta(days=13), today
+        elif re.search(r"(?:过去(?:的)?|最近|近)\s*一\s*周", filter_q):
+            date_from, date_to = today - timedelta(days=6), today
+        elif re.search(
+                r"(?:(?:未来|接下来|今后)(?:的)?\s*(?:两|二)\s*周|"
+                r"(?:两|二)\s*周(?:内|以内|之内))", filter_q):
+            date_from, date_to = today, today + timedelta(days=13)
+        elif re.search(
+                r"(?:(?:未来|接下来|今后)(?:的)?\s*一\s*周|"
+                r"一\s*周(?:内|以内|之内))", filter_q):
+            date_from, date_to = today, today + timedelta(days=6)
         elif (future_days := re.search(
                 r"(?:(?:未来|接下来|今后)(?:的)?\s*"
                 r"(\d{1,3}|十[一二]?|[一二两三四五六七八九])\s*天(?:内|中)?|"
