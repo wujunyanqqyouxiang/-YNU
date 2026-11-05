@@ -1,0 +1,20 @@
+id: TC-TOOL-045
+dimension: tool_use
+title: 查询本人奖学金记录必须调用 query_awards
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的奖学金记录有哪些？
+expect:
+  tool_calls:
+  - name: query_awards
+    must: true
+  contains:
+  - 未查询到获奖记录
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten
