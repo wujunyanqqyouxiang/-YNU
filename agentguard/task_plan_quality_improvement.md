@@ -279,12 +279,12 @@ The workflow excludes plan, notes, README, and documentation-only commits from r
 
 Goal: Parse explicit past-day requests as inclusive calendar-date ranges so phrases such as “过去7天” and “最近3天” cannot silently fall back to the broader default activity window.
 
-- [x] Inspect the current parser and confirm numeric past-day phrases have no matching branch; verify current activity catalog freshness separately.
+- [x] Inspect the current parser and confirm numeric past-day phrases had no matching branch; verify current activity catalog freshness separately.
 - [x] Add the numeric past-day parser and frozen-clock regression candidate in commit `bbc25cc`.
 - [x] Run the first cross-platform source regression; it caught that the unanchored future “N 天内” alternative preempted “过去 N 天内”. The package baseline passed; the new source gate failed on this directional overlap.
-- [ ] Move past-day recognition before the future-day substring rule and add explicit coverage for “过去7天内” plus Chinese “未来十四天”.
-- [ ] Re-run the source and package gates on Windows and Ubuntu; record exact results and any expected skips.
-- [ ] Build the next complete contestant package from the verified source, update the acceptance record, and independently check the archive and manifest.
-- [ ] Publish the verified final increment and keep external semantic/human-label coverage gaps explicit.
+- [x] Move past-day recognition before the future-day substring rule; add explicit coverage for “过去7天内”, the spaced “过去的 11 天内”, and Chinese “未来十四天”.
+- [x] Re-run source and package gates on Windows and Ubuntu in GitHub Actions run [41983245963](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41983245963); both jobs passed. A clean extraction of the rev46 package with the updated source and synthetic database also passed all 38 current-feature tests locally.
+- [ ] Build the next complete contestant package from the verified source and update the acceptance record. The published rev46 ZIP is still the previous package snapshot and does not contain this source fix.
+- [ ] Publish the rebuilt package only after independently checking the archive and manifest; keep the human RAG labels, valid online semantic Judge evaluation, and target-private/WeChat coverage review open.
 
-Status: fixing the precedence defect found by the first CI run.
+Status: the source fix is published and cross-platform CI passed; the complete contestant-package rebuild remains pending. The remaining semantic and source-coverage gaps are not closed by this date-parser regression.
