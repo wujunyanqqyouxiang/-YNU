@@ -264,3 +264,13 @@ The workflow excludes plan, notes, README, and documentation-only commits from r
 - [x] Publish the patch parts, integrity-checking PowerShell helper, and a workflow step that applies and verifies the patch before testing.
 - [x] Run patched Windows package CI, run `41952810520`: 658 collected, 657 passed, 1 conditional private-wordlist skip, 0 failures/errors; the SUT-B aggregate and all five runtime input hashes match the packaged run record.
 - [x] Run the patched rev45 package suite on `windows-latest` and `ubuntu-latest`; both passed 658 collected tests (657 passed, 1 expected skip, 0 failures/errors), and all five runtime input fingerprints matched. macOS and other hardware/BLAS environments remain unverified.
+
+
+## Activity date windows — 2026-11-05
+
+- [x] Correct the direction and inclusive window length for “近一周/近两周”, future one/two-week phrases, and “一周内/两周内”: past windows end today and span 7/14 calendar dates; future windows start today and span 7/14 dates.
+- [x] Add frozen-date regression coverage for six representative phrases in `agentguard/tests/test_current_features.py`.
+- [x] Publish the product fix and regression in commits `94d776c3312ca0e4a990dbb838acb23fb64da445` and `2cba41a229677619587c56f7df179b48e097b335`.
+- [x] Verify GitHub Actions [run 41970399470](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41970399470): Windows and Ubuntu package gates and current-checkout source gates all succeeded. Per platform: package suite 658 cases, 657 passed and 1 expected private-wordlist skip; source suite 643 cases, 619 passed and 24 expected artifact/second-SUT/private-wordlist skips. All five UniPolicy runtime-input fingerprints matched.
+- [ ] Rebuild the contestant archive from the updated source and independently verify the archive, embedded date fix/regression, and full package suite. Rev45 is still the previous package snapshot and does not yet contain this fix.
+- [ ] Keep the independent human RAG labels, valid online semantic Judge evaluation, and target-private/WeChat coverage review open; date-filter regression does not close these quality gaps.
