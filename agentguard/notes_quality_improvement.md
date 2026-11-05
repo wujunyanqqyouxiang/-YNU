@@ -141,3 +141,12 @@ This validates one question against the local de-identified policy corpus; it do
 - Full package pytest reached 100%: 658 collected, 657 passed, 1 conditional skip, 0 failures/errors. The skip is the leak-pattern check that requires the internal wordlist excluded from the public package.
 - The earlier run `41947834233` had one SUT-B runtime-fingerprint mismatch; the successful diagnostic run did not reproduce it. The precise cause remains unconfirmed. This is evidence for the Windows packaged workflow only; Linux and other-host portability remain open.
 - Renamed the workflow step to state that it initializes the UniPolicy cache before reporting fingerprints. No product behavior or test gate was changed.
+
+
+## 2026-11-05: Intermittent UniPolicy cache hash confirmed
+
+- Follow-up Windows run [41950498334](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41950498334) failed the same single SUT-B provenance test, while the earlier [41949307685](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41949307685) passed.
+- The path-level diagnostic confirmed the only differing logical input is `var/index-synthetic/index.pkl`: the run record has SHA-256 `2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5`; one clean hosted rebuild produced `729071e0ce1f0491131b746d8d8f70786bb5770116741dc53251cde433f6c69e`. Other runtime input hashes match.
+- The active cache is generated from the synthetic corpus by the packaged UniPolicy code, which uses NumPy `linalg.eigh`. Evidence establishes a host-generated raw-pickle fingerprint drift; it does not yet establish which internal array bytes differ or prove that query answers changed.
+- Corrective path: package the exact synthetic cache associated with the recorded run and include both cache files in the SHA-256 manifest. This makes the provenance check consume the same recorded bytes instead of rebuilding them on the Actions runner. Real-corpus caches and the generated student SQLite database remain excluded.
+- The prior run 41949307685 passed 657/658 with one conditional private-wordlist skip; that result is intermittent and is not treated as a stable fix.
