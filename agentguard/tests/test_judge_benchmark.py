@@ -509,10 +509,22 @@ def test_self_score_is_explicitly_rejected_without_model_calls():
 
 
 # ── ③ 评分工具：无标签必须拒绝出指标 ────────────────────────────────
-def test_scoring_refuses_to_output_metrics_without_labels():
+def test_scoring_refuses_to_output_metrics_without_labels(tmp_path):
+    benchmark, labels = _write_synthetic_score_inputs(tmp_path)
+    with labels.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        for field in ("label", "annotator_id", "judge_label", "judge_run"):
+            row[field] = ""
+    with labels.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=[
+            "sample_sha256", "label", "annotator_id", "judge_label", "judge_run"])
+        writer.writeheader()
+        writer.writerows(rows)
+
     r = subprocess.run(
         [sys.executable, str(ROOT / "tools" / "score_judge_benchmark.py"),
-         "--benchmark", str(BENCH), "--labels", str(LABELS)],
+         "--benchmark", str(benchmark), "--labels", str(labels)],
         cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
         errors="replace", timeout=300)
     assert r.returncode == 0, r.stderr[-500:]
