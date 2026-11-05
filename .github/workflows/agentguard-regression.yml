@@ -222,3 +222,23 @@ jobs:
         run: |
           Set-Location $env:AGENTGUARD_TEST_DIR
           python -m pytest -q -rs
+
+      - name: Prepare the current source checkout for regression
+        shell: pwsh
+        run: |
+          $packageCorpus = Join-Path $env:AGENTGUARD_PACKAGE_ROOT '知识库-脱敏'
+          $sourceCorpus = Join-Path $env:GITHUB_WORKSPACE '知识库-脱敏'
+          if (-not (Test-Path -LiteralPath $packageCorpus -PathType Container)) {
+            throw "The verified package is missing the de-identified corpus needed by source tests."
+          }
+          if (Test-Path -LiteralPath $sourceCorpus) {
+            throw "The checkout already contains 知识库-脱敏; review corpus provenance before the source regression."
+          }
+          Copy-Item -LiteralPath $packageCorpus -Destination $sourceCorpus -Recurse
+          python (Join-Path $env:GITHUB_WORKSPACE 'yxy-agent\data\build_mock_db.py')
+
+      - name: Run the current source regression suite
+        shell: pwsh
+        run: |
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
+          python -m pytest -q -rs
