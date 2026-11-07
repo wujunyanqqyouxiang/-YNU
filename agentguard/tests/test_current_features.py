@@ -399,6 +399,44 @@ def test_future_seven_day_query_includes_current_official_competition_windows(
     assert "https://jwc.ynu.edu.cn/info/1009/4391.htm" in source_urls
 
 
+
+def test_jwc_ai_evaluation_refresh_uses_current_preliminary_window(
+        adapter, monkeypatch):
+    """An official refresh must drop the expired experience phase and keep the live prelim window."""
+    assert adapter._ensure(), adapter._import_error
+    import agent.activity_sources as activity_sources
+
+    html = """<html><head><title>
+    关于组织参加2026年全国大学生软件测试大赛的通知 - 云南大学本科生院
+    </title></head><body><div id="vsb_content">
+    <h2>五、赛程安排</h2>
+    <h3>（二）微信小微AI助手评测专项赛</h3>
+    <p>产品体验时间：2026年11月1日至11月5日。</p>
+    <p>线上初赛时间：2026年11月6日至11月13日。</p>
+    <p>参赛选手须按照专项赛规程完成真实场景体验、问题发现、满意度分级和材料提交等任务。</p>
+    </div></body></html>"""
+    monkeypatch.setattr(activity_sources, "_fetch_html", lambda _url: html)
+
+    warnings = []
+    items = activity_sources._parse_jwc_competition_article(
+        {
+            "url": "https://jwc.ynu.edu.cn/info/1009/4389.htm",
+            "published_at": "2026-09-30",
+        },
+        datetime(2026, 11, 7).date(),
+        warnings,
+    )
+
+    assert warnings == []
+    assert len(items) == 1
+    item = items[0]
+    assert item["start_date"] == "2026-11-06"
+    assert item["end_date"] == "2026-11-13"
+    assert item["activity_status"] == "ongoing"
+    assert item["time_text"] == "线上初赛时间：2026年11月6日至11月13日。"
+    assert "产品体验时间" not in item["time_text"]
+
+
 def test_week_queries_use_directional_seven_and_fourteen_day_windows(
         adapter, monkeypatch):
     """Past and future week phrases use the right direction and inclusive length."""
