@@ -318,11 +318,12 @@ Status: verifier false rejection is fixed locally and the existing rev46 package
 Status: the canonical package is built once on Ubuntu and independently verified on both Ubuntu and Windows with matching SHA-256. Human RAG labels, valid online semantic evaluation, complete target-source coverage and official activity-feed refresh remain open.
 
 
-## Rev48 安全提示词契约静态回归与跨平台验收 — 2026-11-07
+## Rev48 安全契约与官方赛程刷新回归 — 2026-11-07
 
 - [x] 增加静态配置回归，验证生产默认使用 safety 提示词、S1–S4 约束锚点存在，以及 F12 使用仅供故障测试的弱提示词且不含生产锚点；不把它误报为在线 LLM 安全评测。
+- [x] 为官方本科生院赛程刷新增加回归：过期的 11 月 1–5 日产品体验期不再混入当前赛程，11 月 6–13 日 AI 助手评测初赛被解析为进行中。该用例用脱敏小型 HTML fixture 固定解析行为，不声称静态目录已刷新。
 - [x] 修正 F12 检查断言并推送到 `codex/revision-history-disclosure-20261106`，提交 `57c91f974a05e387563738242aeb167905348529`。
-- [x] GitHub Actions 运行 [42365074623](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623) 三个作业全部成功；包内 669 项测试（654 通过、15 条条件跳过、0 失败/错误）。
-- [x] 规范参赛包：30,591,736 字节，SHA-256 `a78fbbb983f4168ae9dee2ce890a2b7bf873e0e52f9f514240c215a821744212`，2,050 个清单文件；Ubuntu 构建，Windows 下载同一 ZIP 并通过独立验收。
+- [x] GitHub Actions 运行 [42374012051](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051) 三个作业全部成功；包内 670 项测试（655 通过、15 条条件跳过、0 失败/错误）。
+- [x] 规范参赛包：31,429,688 字节，SHA-256 `f640e64b78e0a7149cc85dab6d15249dd1155a81c92aa6f2c9d62d8f18ce35a1`，2,050 个清单文件；Ubuntu 构建，Windows 下载同一 ZIP 并通过独立验收。
 - [x] 更新仓库首页、AgentGuard README 和当前批次参赛说明中的验收数据与静态安全测试范围。
 - [ ] 78 条 RAG 双盲队列仍待两名人工标注者独立标注；有效在线 LLM/Judge 语义评测、公众号正文及目标智能体私有知识覆盖复核仍未完成。活动数据仍是 2026-11-05 快照。
