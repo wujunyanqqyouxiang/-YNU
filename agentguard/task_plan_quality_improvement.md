@@ -298,3 +298,19 @@ Status: the source fix is published and cross-platform CI passed; the complete c
 - [ ] Build and independently verify rev47 with the numeric past-day parser and regression included; rev46 itself still predates that source fix.
 
 Status: verifier false rejection is fixed locally and the existing rev46 package now passes. The rev47 rebuild and the open human-label, semantic-Judge, and target-private/WeChat coverage gaps remain.
+
+## Verified current-source package and evidence reconciliation — 2026-11-07
+
+- [x] Re-run the current-source rev48 deterministic evidence and F01–F15 mutation audit in GitHub Actions run [42351705475](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475). The 192-case campus suite passed 192/192 with Judge and the SUT LLM disabled; the current-source audit detected 14/15 registered faults and 14/14 applicable deterministic faults, with F12 explicitly marked not applicable, FPR 0%, and 7/7 dimension coverage.
+- [x] Build and independently verify rev47 from the tested source. Archive SHA-256 `537ec950b9b5605cd17d1ee33461203e197878c1b0fc46aa6e937ed44df220cc`, 31,432,608 bytes, 2,049 payloads, 0 missing/extra/mismatched manifest entries, 0 forbidden files, 0 duplicate paths.
+- [x] Independent extracted-package pytest: 666 collected, 651 passed, 15 conditionally skipped, 0 failures/errors; all 17 checked provenance snapshots are `ok`; secret scan passed. The current-source audit and full package build/verification steps completed on Ubuntu. Windows and Ubuntu jobs both succeeded on their shared package/source regression steps; this does not establish that the final full-package gate ran on both platforms.
+- [x] Upload the verified package and current-source evidence artifacts to the feature branch workflow run. Artifact IDs: package 13566526177; evidence 13565899624. Current retention date is 2027-02-05.
+- [x] Refresh the UniPolicy canonical run: 8/8 cases passed, 23/23 assertions carry evidence, provenance verified. The synthetic-profile suite covers 45% of its scoring weight; ARS 36.99/100 (D) is a low-coverage result and is not directly comparable to the campus assistant score.
+- [x] Align the repository README, AgentGuard README, and current-batch contest guide with the verified November 7 evidence; preserve the no-Judge, no-online-semantic-evaluation, and source-coverage limits.
+- [ ] Obtain two independent human label sets for the 78-row RAG blind-review queue; labels remain blank, so no independent accuracy or Cohen κ is claimed.
+- [ ] Obtain a valid online LLM/Judge semantic evaluation; the current accepted evidence remains deterministic and Judge-off.
+- [ ] Complete target-agent private knowledge and WeChat article coverage review; public links alone do not verify article bodies, QR codes, or registration status.
+- [ ] Refresh the 2026-11-05 activity snapshot when a verifiable official feed is available; the packaged snapshot does not update itself.
+- [ ] Run the complete current-source package gate on Windows as well as Ubuntu; the latest full audit/package stages ran on Ubuntu only.
+
+Status: code, package and evidence are uploaded to the GitHub feature branch, and the main contest documentation now reflects the verified scope. Human review, online semantic measurement, complete target-source coverage and Windows full-package verification remain open.
