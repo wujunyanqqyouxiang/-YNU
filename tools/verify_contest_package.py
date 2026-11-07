@@ -36,6 +36,10 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 MANIFEST_NAME = "SHA256SUMS.txt"
+REQUIRED_DISTILLATION_DOCS_REV47 = frozenset({
+    "项目/yxy-agent/功能蒸馏与实现对照.md",
+    "项目/yxy-agent/原智能体功能蒸馏最终版.md",
+})
 MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
 MAX_UNPACKED_BYTES = 1024 * 1024 * 1024
 FORBIDDEN_DIRS = {
@@ -191,6 +195,15 @@ def inspect_archive(archive_path: Path) -> dict[str, object]:
         _check_path_collisions(names)
         if forbidden:
             raise VerificationError("forbidden package entries: " + ", ".join(forbidden[:10]))
+
+        revision_match = re.search(r"-rev(\\d+)\\.zip$", archive_path.name)
+        if revision_match and int(revision_match.group(1)) >= 47:
+            missing_distillation_docs = sorted(REQUIRED_DISTILLATION_DOCS_REV47 - set(names))
+            if missing_distillation_docs:
+                raise VerificationError(
+                    "rev47+ package is missing distilled-agent documents: "
+                    + ", ".join(missing_distillation_docs)
+                )
         if MANIFEST_NAME not in info_by_name:
             raise VerificationError(f"missing root {MANIFEST_NAME}")
 

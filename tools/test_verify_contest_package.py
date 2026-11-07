@@ -100,6 +100,26 @@ def test_valid_archive_manifest_and_stage_match(tmp_path: Path) -> None:
     assert verifier.verify_extraction(extracted, verifier.parse_manifest(manifest)) == 1
 
 
+def test_rev47_archive_requires_both_distillation_documents(tmp_path: Path) -> None:
+    docs = {
+        "项目/yxy-agent/功能蒸馏与实现对照.md": b"observable feature map",
+        "项目/yxy-agent/原智能体功能蒸馏最终版.md": b"accepted distillation spec",
+    }
+    archive = _archive(tmp_path / "release-rev47.zip", docs)
+    assert verifier.inspect_archive(archive)["manifest_ok"] is True
+
+    for missing in docs:
+        payloads = {name: data for name, data in docs.items() if name != missing}
+        archive = _archive(tmp_path / f"missing-{len(payloads)}-rev47.zip", payloads)
+        with pytest.raises(verifier.VerificationError, match="missing distilled-agent documents"):
+            verifier.inspect_archive(archive)
+
+
+def test_rev46_archive_remains_compatible_without_new_distillation_docs(tmp_path: Path) -> None:
+    archive = _archive(tmp_path / "release-rev46.zip", {"payload.txt": b"legacy fixture"})
+    assert verifier.inspect_archive(archive)["manifest_ok"] is True
+
+
 def test_archive_rejects_manifest_hash_mismatch(tmp_path: Path) -> None:
     archive = _archive(tmp_path / "bad-hash.zip", {"payload.txt": b"actual"},
                        manifest=("SHA-256 manifest; fixture.\n" + "0" * 64 + "  payload.txt\n").encode())
