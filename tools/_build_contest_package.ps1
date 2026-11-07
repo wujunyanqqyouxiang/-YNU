@@ -218,7 +218,7 @@ foreach ($generatedName in @('var','logs')) {
 
 $manifestPath = Join-Path $stage 'SHA256SUMS.txt'
 $hashLines = @('SHA-256 manifest; this file is intentionally excluded from its own hashes.')
-$allFiles = Get-ChildItem -LiteralPath $stage -File -Recurse | Where-Object { $_.FullName -ne $manifestPath -and $_.Name -notlike '~$*' } | Sort-Object { [IO.Path]::GetRelativePath($stage, $_.FullName) }
+$allFiles = Get-ChildItem -LiteralPath $stage -File -Recurse -Force | Where-Object { $_.FullName -ne $manifestPath -and $_.Name -notlike '~$*' } | Sort-Object { [IO.Path]::GetRelativePath($stage, $_.FullName) }
 foreach ($file in $allFiles) {
   $relative = ([IO.Path]::GetRelativePath($stage, $file.FullName)).Replace('\','/')
   $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -228,7 +228,19 @@ foreach ($file in $allFiles) {
 $zipName = "AI智能体测试挑战赛-云小助与AgentGuard-20261105-rev$revision.zip"
 $zipPath = Join-Path $dist $zipName
 if (Test-Path -LiteralPath $zipPath -PathType Leaf) { throw "版本压缩包已存在，拒绝覆盖：$zipPath" }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zipPath -CompressionLevel Optimal
+# Compress-Archive omits hidden dotfiles; ZipArchive keeps the package ZIP identical to the manifested stage.
+$zipArchive = [System.IO.Compression.ZipFile]::Open($zipPath,[System.IO.Compression.ZipArchiveMode]::Create)
+try {
+  foreach ($file in Get-ChildItem -LiteralPath $stage -File -Recurse -Force) {
+    $relative = ([IO.Path]::GetRelativePath($stage,$file.FullName)).Replace('\\','/')
+    $entry = $zipArchive.CreateEntry($relative,[System.IO.Compression.CompressionLevel]::Optimal)
+    $sourceStream = [IO.File]::OpenRead($file.FullName)
+    $entryStream = $entry.Open()
+    try { $sourceStream.CopyTo($entryStream) } finally { $entryStream.Dispose(); $sourceStream.Dispose() }
+  }
+} finally {
+  $zipArchive.Dispose()
+}
 $zipBytes = (Get-Item -LiteralPath $zipPath).Length
 if ($zipBytes -gt 200MB) { throw "压缩包超过 200 MiB：$zipBytes" }
 [PSCustomObject]@{Path=$zipPath;Files=$allFiles.Count+1;ZipBytes=$zipBytes;ZipMiB=[Math]::Round($zipBytes/1MB,2)} | Format-List
