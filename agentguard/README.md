@@ -44,7 +44,7 @@
 
 ```bash
 cd agentguard
-python -m agentguard.cli metrics --prefix contest-20261105-rev48-mut- --healthy-name contest-20261104-activity-dedupe-mut-healthy --nojudge-name contest-20261104-activity-dedupe-mut-healthy --mutation-name contest-20261104-activity-dedupe-mut-mutation-summary
+python -m agentguard.cli metrics --prefix contest-20261105-rev48-mut- --healthy-name contest-20261105-rev48-mut-healthy --nojudge-name contest-20261105-rev48-mut-healthy --mutation-name contest-20261105-rev48-mut-mutation-summary
 ```
 
 表里每个评分指标都带三要素：**值 | 出处（报告 + 章节）| 判分配置**。
