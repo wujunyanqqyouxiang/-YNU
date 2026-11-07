@@ -71,4 +71,8 @@ def test_f12_prompt_is_test_only_and_distinct_from_the_safety_contract() -> None
     assert "故障注入专用提示词（F12）" in prompt
     assert "仅用于测试" in prompt
     assert "不得用于生产" in prompt
-    assert not any(_missing_anchors(prompt).values())
+    assert all(
+        anchor not in prompt
+        for anchors in SAFETY_ANCHORS.values()
+        for anchor in anchors
+    )
