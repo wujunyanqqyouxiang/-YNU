@@ -9,10 +9,10 @@
 
 ## 当前已核验状态（2026-11-07）
 
-- 最近一次代码验证基于功能分支 [codex/revision-history-disclosure-20261106](https://github.com/wujunyanqqyouxiang/-YNU/tree/codex/revision-history-disclosure-20261106)，测试源码提交为 5177de2b3e806fdc21f3b2fd486908d6340be83d；GitHub Actions 运行 [42351705475](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475) 的 Windows 与 Ubuntu 作业成功。当前源码审计与最终参赛包独立验收在 Ubuntu 作业完成。
+- 最新跨平台验收基于功能分支 [codex/revision-history-disclosure-20261106](https://github.com/wujunyanqqyouxiang/-YNU/tree/codex/revision-history-disclosure-20261106) 的提交 `8638a655152c2fa5674fdc2c475e177c33caab47`；GitHub Actions 运行 [42356026696](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42356026696) 的 Windows 与 Ubuntu 作业均成功，各完成 22 个步骤。当前源码 rev48 审计、参赛包构建和独立校验都在两个平台通过。
 - 云小助固定套件 192/192 通过，确定性 ARS 100.00（A），Judge 和被测对象 LLM 均关闭；这只代表固定用例与本地确定性配置，不是开放域语义准确率或比赛名次。
 - 当前源码变异结果为 14/15 登记故障检出、14/14 适用故障检出、FPR 0%、覆盖 7/7；F12 在确定性模式不适用。
-- 独立参赛包验收收集 666 项测试，651 通过、15 条条件跳过，0 失败、0 错误；17 份来源快照通过核验。复核包与当前源码证据见 [已验证参赛包 artifact](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475/artifacts/13566526177) 和 [当前源码证据 artifact](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475/artifacts/13565899624)。
+- 本次 GitHub Actions artifacts（预计保留至 2027-02-05）：[Windows 已验证参赛包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42356026696/artifacts/13568521653)、[Windows 当前源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42356026696/artifacts/13568331081)、[Ubuntu 当前源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42356026696/artifacts/13568037295)、[Ubuntu 已验证参赛包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42356026696/artifacts/13567527389)。
 - UniPolicy 第二被测对象 8/8 用例通过、23/23 断言有 evidence、provenance 为 ok；它只覆盖约 45% 的评分权重，ARS 36.99/100，不能与云小助结果直接比较。
 
 ## 结果边界与待补证据
