@@ -61,6 +61,31 @@ foreach ($file in Get-ChildItem -LiteralPath $runsSource -File) {
   $include = $include -or ($file.Name -match '^contest-20261104-activity-dedupe-(?:evidence|provenance)\.json$') -or ($file.Name -match '^contest-20261104-activity-dedupe-mut-(?:healthy|mutation-summary|F\d{2}|provenance)\.json$') -or ($file.Name -eq 'contest-20261104-activity-dedupe-evidence-ragtrace-candidates.csv')
   if ($include) { [System.IO.File]::Copy($file.FullName,(Join-Path $runsTarget $file.Name),$true) }
 }
+# The source checkout omits two historical delivery snapshots; reuse them only from the already verified package.
+$historicalRunNames = @('v10-det.json','v10-mut-healthy.json')
+foreach ($historicalRunName in $historicalRunNames) {
+  $historicalTarget = Join-Path $runsTarget $historicalRunName
+  if (Test-Path -LiteralPath $historicalTarget -PathType Leaf) { continue }
+  $packageRootValue = $env:AGENTGUARD_PACKAGE_ROOT
+  $archiveRootValue = $env:AGENTGUARD_ARCHIVE_ROOT
+  if ([string]::IsNullOrWhiteSpace($packageRootValue) -or [string]::IsNullOrWhiteSpace($archiveRootValue)) {
+    throw "缺少历史交付快照 $historicalRunName，且当前没有已验收参赛包可供复用"
+  }
+  $verifiedPackageRoot = [IO.Path]::GetFullPath($packageRootValue)
+  $verifiedArchiveRoot = [IO.Path]::GetFullPath($archiveRootValue)
+  $verifiedArchivePrefix = $verifiedArchiveRoot.TrimEnd([char[]]@([char]92,[char]47)) + [IO.Path]::DirectorySeparatorChar
+  if (!$verifiedPackageRoot.StartsWith($verifiedArchivePrefix,[StringComparison]::OrdinalIgnoreCase)) {
+    throw "拒绝从已验收解包目录之外复用历史运行记录：$verifiedPackageRoot"
+  }
+  $historicalSource = [IO.Path]::GetFullPath((Join-Path (Join-Path $verifiedPackageRoot 'agentguard/runs') $historicalRunName))
+  $verifiedPackagePrefix = $verifiedPackageRoot.TrimEnd([char[]]@([char]92,[char]47)) + [IO.Path]::DirectorySeparatorChar
+  if (!$historicalSource.StartsWith($verifiedPackagePrefix,[StringComparison]::OrdinalIgnoreCase) -or !(Test-Path -LiteralPath $historicalSource -PathType Leaf)) {
+    throw "已验收参赛包缺少历史交付快照：$historicalRunName"
+  }
+  [System.IO.File]::Copy($historicalSource,$historicalTarget,$true)
+  Write-Host "复用已验收参赛包中的历史交付快照：$historicalRunName"
+}
+
 $reportsSource = Join-Path $root 'agentguard/reports'
 $reportsTarget = Join-Path $project 'agentguard/reports'
 New-Item -ItemType Directory -Force -Path $reportsTarget | Out-Null
