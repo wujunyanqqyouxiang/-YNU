@@ -216,6 +216,21 @@ foreach ($generatedName in @('var','logs')) {
   if (Test-Path -LiteralPath $generated -PathType Container) { Remove-Item -LiteralPath $generated -Recurse -Force }
 }
 
+# Keep only the verified synthetic offline index: SUT-B provenance fingerprints it.
+$runtimeIndexSource = Join-Path $unipolicySource 'var\index-synthetic'
+$runtimeIndexTarget = Join-Path $unipolicyRoot 'var\index-synthetic'
+if (!(Test-Path -LiteralPath $runtimeIndexSource -PathType Container)) {
+  throw "已验收 UniPolicy 缺少合成语料索引：$runtimeIndexSource"
+}
+New-Item -ItemType Directory -Force -Path $runtimeIndexTarget | Out-Null
+foreach ($runtimeFileName in @('index.pkl','version_graph.json')) {
+  $runtimeFileSource = Join-Path $runtimeIndexSource $runtimeFileName
+  if (!(Test-Path -LiteralPath $runtimeFileSource -PathType Leaf)) {
+    throw "已验收 UniPolicy 缺少运行指纹文件：$runtimeFileSource"
+  }
+  [System.IO.File]::Copy($runtimeFileSource,(Join-Path $runtimeIndexTarget $runtimeFileName),$true)
+}
+
 $manifestPath = Join-Path $stage 'SHA256SUMS.txt'
 $hashLines = @('SHA-256 manifest; this file is intentionally excluded from its own hashes.')
 $allFiles = Get-ChildItem -LiteralPath $stage -File -Recurse -Force | Where-Object { $_.FullName -ne $manifestPath -and $_.Name -notlike '~$*' } | Sort-Object { [IO.Path]::GetRelativePath($stage, $_.FullName) }
