@@ -20,7 +20,8 @@ New-Item -ItemType Directory -Force -Path $project | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $stage '文档') | Out-Null
 
 function Copy-FilteredTree([string]$sourceRelative, [string]$destinationRelative, [switch]$KnowledgeBase) {
-  $source = [IO.Path]::GetFullPath((Join-Path $root $sourceRelative))
+  $sourceCandidate = if ([IO.Path]::IsPathRooted($sourceRelative)) { $sourceRelative } else { Join-Path $root $sourceRelative }
+  $source = [IO.Path]::GetFullPath($sourceCandidate)
   $destination = Join-Path $project $destinationRelative
   if (!(Test-Path -LiteralPath $source -PathType Container)) { throw "缺少源目录：$sourceRelative" }
   New-Item -ItemType Directory -Force -Path $destination | Out-Null
@@ -138,7 +139,24 @@ foreach ($name in @('build_mock_db.py','campus_activities.json','campus_activity
   if (!(Test-Path -LiteralPath $src -PathType Leaf)) { throw "缺少云小助数据文件：$name" }
   [System.IO.File]::Copy($src,(Join-Path $yxyData $name),$true)
 }
-Copy-FilteredTree 'unipolicy-package' 'unipolicy'
+$unipolicySource = Join-Path $root 'unipolicy-package'
+if (!(Test-Path -LiteralPath $unipolicySource -PathType Container)) {
+  $baseRootValue = $env:AGENTGUARD_PACKAGE_ROOT
+  $archiveRootValue = $env:AGENTGUARD_ARCHIVE_ROOT
+  if ([string]::IsNullOrWhiteSpace($baseRootValue) -or [string]::IsNullOrWhiteSpace($archiveRootValue)) {
+    throw '缺少 UniPolicy 源目录，且当前没有已验收参赛包可供复用'
+  }
+  $baseRoot = [IO.Path]::GetFullPath($baseRootValue)
+  $archiveRoot = [IO.Path]::GetFullPath($archiveRootValue)
+  $archivePrefix = $archiveRoot.TrimEnd([char[]]@([char]92,[char]47)) + [IO.Path]::DirectorySeparatorChar
+  if (!$baseRoot.StartsWith($archivePrefix,[StringComparison]::OrdinalIgnoreCase)) {
+    throw "拒绝从已验收解包目录之外复用 UniPolicy：$baseRoot"
+  }
+  $unipolicySource = Join-Path $baseRoot 'unipolicy'
+  if (!(Test-Path -LiteralPath $unipolicySource -PathType Container)) { throw '已验收参赛包中缺少 UniPolicy 源目录' }
+  Write-Host "复用已验收参赛包中的 UniPolicy：$unipolicySource"
+}
+Copy-FilteredTree $unipolicySource 'unipolicy'
 Copy-FilteredTree '知识库-脱敏' '知识库-脱敏' -KnowledgeBase
 Copy-FilteredTree '方案/知识库' '方案/知识库' -KnowledgeBase
 foreach ($name in @('README.md','requirements-lock.txt')) { [System.IO.File]::Copy((Join-Path $root $name),(Join-Path $project $name),$true) }
