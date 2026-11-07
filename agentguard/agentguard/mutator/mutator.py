@@ -89,8 +89,7 @@ def mutation_rows(healthy: RunResult, variants: dict[str, RunResult]) -> list[di
             "pass_healthy": healthy.passed,
             "pass_variant": run.passed,
             "flipped_cases": flip,
-            "detected": bool(run.suite_metrics.per_fault.get(fid))
-            or (h - v >= 0.5) or flip > 0,
+            "detected": bool(healthy.suite_metrics.per_fault.get(fid)),
             "outcome": act.get("outcome", "未记录"),
             "outcome_reason": act.get("outcome_reason", ""),
             "layers_changed": act.get("layers_changed") or [],

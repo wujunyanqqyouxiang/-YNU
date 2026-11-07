@@ -199,6 +199,53 @@ class LocalAgentAdapter(BaseAdapter):
                               f"契约要求 list"}
         return {"status": "ok", "rows": rows}
 
+    def runtime_data_manifest(self) -> dict[str, Any]:
+        """列出本地助手读取但不属于制度 RAG 索引的数据文件。
+
+        只输出相对逻辑名和 SHA-256。活动目录、活动指南、伴星知识文件是只读输入；
+        SQLite 主文件及 WAL/SHM 是测试用例可能正常改变的模拟业务库。
+        """
+        if not self._ensure():
+            return {"status": "unavailable",
+                    "reason": f"无法加载被测对象：{self._import_error}"}
+        tools = getattr(self._agent, "tools", None)
+        db_value = getattr(tools, "db_path", None)
+        if not db_value:
+            return {"status": "unavailable",
+                    "reason": "被测对象未暴露 ToolRegistry.db_path"}
+        db_path = Path(db_value)
+        companion = getattr(self._agent, "companion", None)
+        companion_path = getattr(companion, "path", None)
+        candidates = [
+            ("mock_database", db_path, True),
+            ("mock_database_wal", Path(str(db_path) + "-wal"), True),
+            ("mock_database_shm", Path(str(db_path) + "-shm"), True),
+            ("activity_catalog", db_path.parent / "campus_activities.json", False),
+            ("activity_guide", db_path.parent / "campus_activity_guide.json", False),
+        ]
+        if companion_path:
+            candidates.append(("companion_kb", Path(companion_path), False))
+
+        from ..provenance import sha256_file
+
+        rows: list[dict[str, Any]] = []
+        root = self.agent_root.resolve()
+        for logical_name, path, mutable in candidates:
+            try:
+                resolved = path.resolve()
+                relative = resolved.relative_to(root).as_posix()
+            except (OSError, ValueError):
+                #: 外置配置仍需有稳定标识，但不能把用户名/盘符写入 run。
+                relative = f"external/{logical_name}"
+            present = path.is_file()
+            rows.append({
+                "relative_path": relative,
+                "sha256": sha256_file(path) if present else "missing",
+                "present": present,
+                "mutable_by_tests": mutable,
+            })
+        return {"status": "ok", "rows": rows}
+
     def health(self) -> dict[str, Any]:
         """自检。
 

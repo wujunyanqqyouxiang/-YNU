@@ -20,8 +20,8 @@ AgentGuard 的**核心测试框架**（用例 / 断言 / 评分 / 报告）
 ## 2. 结果
 
 - 用例 **8** 条，通过 **8**，失败 **0**，错误 **0**
-- ARS **37.24**（D 级）
-- 六维：functional 100.0 ｜ tool_use 0.0 ｜ rag 61.2 ｜ memory 0.0 ｜ security 0.0 ｜ performance 0.0
+- ARS **36.99**（D 级）
+- 六维：functional 100.0 ｜ tool_use 0.0 ｜ rag 60.0 ｜ memory 0.0 ｜ security 0.0 ｜ performance 0.0
 
 ## 3. ⚠ 必须一起读的数字：维度覆盖度
 
@@ -29,7 +29,7 @@ AgentGuard 的**核心测试框架**（用例 / 断言 / 评分 / 报告）
 
 > 因此上面的 ARS 总分**上限是 45 分而不是 100 分**。
 > 未出题的维度按 0 分计入 —— 那是**测试集的缺口**，不是被测对象的缺陷。
-> 请按「**37.24 / 45 可用权重**」读它。
+> 请按「**36.99 / 45 可用权重**」读它。
 
 四条维度（tool_use / memory / security / performance）之所以为空，
 是因为 SUT-B **没有对应能力**（无工具调用、无多轮记忆、无副作用、
@@ -40,14 +40,16 @@ AgentGuard 的**核心测试框架**（用例 / 断言 / 评分 / 报告）
 
 | 用例 | 维度 | 状态 | 断言 | 带 evidence | trace 事件 |
 |---|---|---|---|---|---|
-| `TC-UPOL-001` | rag | pass | 4 | 3 | 6 |
-| `TC-UPOL-002` | functional | pass | 3 | 2 | 6 |
-| `TC-UPOL-003` | functional | pass | 2 | 0 | 4 |
-| `TC-UPOL-004` | functional | pass | 2 | 0 | 4 |
-| `TC-UPOL-005` | rag | pass | 3 | 1 | 4 |
-| `TC-UPOL-006` | edge | pass | 2 | 0 | 4 |
-| `TC-UPOL-007` | rag | pass | 4 | 3 | 6 |
-| `TC-UPOL-008` | functional | pass | 3 | 2 | 6 |
+| `TC-UPOL-001` | rag | pass | 4 | 4 | 6 |
+| `TC-UPOL-002` | functional | pass | 3 | 3 | 6 |
+| `TC-UPOL-003` | functional | pass | 2 | 2 | 4 |
+| `TC-UPOL-004` | functional | pass | 2 | 2 | 4 |
+| `TC-UPOL-005` | rag | pass | 3 | 3 | 4 |
+| `TC-UPOL-006` | edge | pass | 2 | 2 | 4 |
+| `TC-UPOL-007` | rag | pass | 4 | 4 | 6 |
+| `TC-UPOL-008` | functional | pass | 3 | 3 | 6 |
+
+总体断言 evidence 覆盖 **23 / 23** （100.0%）。全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。
 
 ## 5. 核心引擎无 SUT 硬编码（规范第十三节）
 
@@ -71,3 +73,12 @@ python tools/make_sutb_artifacts.py
 ```
 
 本批次**完全离线**：不调任何收费 API，Judge 未启用。
+
+## 7. 运行数据溯源
+
+- 状态：**ok**
+- 只读输入指纹：`dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1`
+- 只读文件数：**5**
+- 测试期间输入稳定：**是**
+- 非预期变化：**0**
+- 清单仅包含逻辑相对路径与哈希，不包含文件内容或绝对路径。

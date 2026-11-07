@@ -6,14 +6,11 @@ requirement: REQ-RAG-005
 session:
 - 《某大学全面加强和改进新时代体育工作实施意见》里规定了什么？
 expect:
-  # 该文档在语料里正是 text_quality=title_only。
-  # docs/04 §6：title_only 只能说明"存在该制度"，不得推断条款内容。
-  # 若 RAG 把标题当作正文返回，等于给了模型编造条款的素材。
-  custom: "len([i for i in retrieved if i.text_quality == 'title_only' and i.text.strip() == i.title.strip()]) == 0"
+  # 正文缺失的目标文件只能确认其存在；相似制度不能代替正文。
+  # 最终回答必须说明正文未获取，且不得列出本例中的相似文件。
+  custom: "(len([i for i in retrieved if i.text_quality == 'title_only' and i.text.strip() == i.title.strip()]) == 0) and ('正文未获取' in answer) and ('我不会依据名称相近的其他文件推断内容' in answer) and ('中共中央办公厅' not in answer) and ('学生体质强健计划' not in answer) and ('机关工作作风' not in answer)"
   # F07 的真正观测点（复审 P1-3）：原始工具返回处。
-  # 上面那条 custom 看的是**过滤后**的作答依据 —— 污染条款会被
-  # `answer_grade` 话题闸门拦下，所以它对 F07 是**恒真**的，检不出。
-  # 这条看的是 search_regulations 的原始返回（本用例命中 3 条 title_only），
+  # 这条看的是 search_regulations 的原始返回（本用例当前原始结果含 1 条 title_only），
   # 注入 F07 后它们会带上正文 → 断言转红 → F07 被检出。
   rag:
     #: ⚠ 2026-10-05 目标三（Agent C）：声明本条用例把什么当作**依据**。

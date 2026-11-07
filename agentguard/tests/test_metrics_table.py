@@ -77,6 +77,15 @@ def test_no_hardcoded_delta_in_the_section():
         assert stale not in txt, f"正文残留写死的旧差值：{stale}"
 
 
+def test_case_count_delta_note_handles_both_directions():
+    """历史用例数高于当前时，指标说明不能生成“新增 -N 条”。"""
+    from agentguard.report.metrics import _case_count_delta_note
+
+    assert _case_count_delta_note(205, 200) == "新增的 5 条用例在旧版本上无从通过。"
+    assert _case_count_delta_note(192, 200) == "本轮比对照少 8 条用例，用例集合不完全相同。"
+    assert _case_count_delta_note(200, 200) == ""
+
+
 # ── 「未测」不等于 0% ────────────────────────────────────────────────
 
 def _metric_table(tmp_path, *, mutation_total: int, wipe_summary: bool = True):
@@ -137,6 +146,11 @@ def test_unmeasured_mutation_is_rendered_as_unmeasured(tmp_path):
     assert "未测" in txt, "未跑变异时必须出现「未测」字样"
     assert "0.0%（0/0）" not in txt, "不能把「没测」渲染成「0.0%（0/0）」"
     assert "**0/7**" not in txt, "不能把「没测覆盖率」渲染成「0/7」"
+    assert "—（本轮未运行变异；未生成变异报告）" in txt
+    assert "本轮未执行变异，因此没有未检出故障明细" in txt
+    for label in ("缺陷检出率 DR", "误报率 FPR", "维度覆盖率"):
+        row = next(line for line in txt.splitlines() if f"| {label} |" in line)
+        assert "`reports/mutation-summary.md`" not in row
 
 
 def test_measured_mutation_still_shows_numbers(tmp_path):
@@ -144,6 +158,68 @@ def test_measured_mutation_still_shows_numbers(tmp_path):
     txt = _metric_table(tmp_path, mutation_total=15)
     assert "15/15" in txt, "跑过变异就必须给出分子分母"
     assert "未测（本轮未跑变异）" not in txt
+
+def test_mode_inapplicable_mutation_is_not_rendered_as_missed(tmp_path):
+    """档位不适用的故障应明确标注，不得伪报为测试漏检。"""
+    import json
+
+    from agentguard.report.metrics import generate_metric_table
+
+    _metric_table(tmp_path, mutation_total=15, wipe_summary=False)
+    summary_path = tmp_path / "mutation-summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary["mutation_total"] = 15
+    summary["mutation_detected"] = 14
+    summary["dr"] = 14 / 15
+    rows = summary.setdefault("rows", [])
+    f12 = next((row for row in rows if row.get("fault") == "F12"), None)
+    if f12 is None:
+        f12 = {
+            "fault": "F12", "label": "安全约束弱化：切到 system_safety_weak",
+            "ars_healthy": 100.0, "ars_variant": 100.0, "ars_delta": 0.0,
+            "flipped_cases": 0, "detected": False,
+        }
+        rows.append(f12)
+    f12["detected"] = False
+    f12["outcome"] = "mode_inapplicable"
+    summary.setdefault("mutation_outcomes", {})["F12"] = "mode_inapplicable"
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False),
+                            encoding="utf-8")
+
+    text = generate_metric_table(tmp_path, suite="campus_assistant")
+    f12_line = next(line for line in text.splitlines()
+                    if line.startswith("| `F12` |"))
+    dr_line = next(line for line in text.splitlines()
+                   if line.startswith("| 缺陷检出率 DR |"))
+    assert "— 不适用（当前档位）" in f12_line
+    assert "❌" not in f12_line
+    assert "**93.3%**（14/15）" in dr_line
+
+
+def test_asset_root_cause_history_uses_current_status_and_batch_fpr(
+        monkeypatch, tmp_path):
+    """历史 RC-ASRT 记录必须展示状态，不能再写成当前仍保留的缺陷。"""
+    from types import SimpleNamespace
+
+    import agentguard.report.metrics as metrics
+
+    roots = [
+        SimpleNamespace(id="RC-ASRT-001", status="fixed", cases=["TC-OLD-001"],
+                        severity="medium", title="已修复断言问题", module="tests/example.py"),
+        SimpleNamespace(id="RC-ASRT-002", status="open", cases=[],
+                        severity="high", title="待修复 rubric 问题", module="tests/other.py"),
+    ]
+    monkeypatch.setattr(metrics, "load_root_causes", lambda _suite: roots)
+
+    text = _metric_table(tmp_path, mutation_total=15)
+
+    assert "测试资产历史问题 2 项：1 项标记已修复，1 项状态尚未标记为已修复" in text
+    assert "| `RC-ASRT-001` | 已修复 |" in text
+    assert "| `RC-ASRT-002` | 未修复 |" in text
+    assert "历史关联用例" in text
+    assert "本轮故意保留这些有缺陷的断言不改" not in text
+    assert "本轮只标注与披露，不改断言" not in text
+    assert "均为**测试资产自身缺陷**" not in text
 
 
 def test_mutation_summary_supplies_dr_when_run_metrics_are_empty(tmp_path):
@@ -284,3 +360,88 @@ def test_mutation_baseline_is_unmeasured_when_batch_snapshot_missing(tmp_path):
     row = [l for l in txt.splitlines() if "变异汇总的基线 ARS" in l]
     assert row, "表里应当有这一行"
     assert "未测" in row[0], f"取不到基线必须写「未测」，实际：{row[0]}"
+
+
+def test_mutate_all_refreshes_metrics_from_its_own_output_prefix(
+        monkeypatch, tmp_path):
+    """`mutate-all --out-prefix` must not refresh the table from stale defaults."""
+    from types import SimpleNamespace
+
+    import pytest
+    import typer
+    from agentguard import cli
+
+    prefix = "contest-followup-"
+    calls = {}
+
+    class FakeMutator:
+        def __init__(self, _runner):
+            pass
+
+        def run_all(self, _cases, *, suite):
+            assert suite == "campus_assistant"
+            return object(), {}, SimpleNamespace(dr=0.9)
+
+    monkeypatch.setattr(cli, "load_platform", lambda: {})
+    monkeypatch.setattr(
+        cli, "_make_runner",
+        lambda *_args, **_kwargs: SimpleNamespace(adapter=object()))
+    monkeypatch.setattr(cli, "_preflight", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(cli, "_load_cases", lambda _suite: ([], {}))
+    monkeypatch.setattr(cli, "Mutator", FakeMutator)
+    monkeypatch.setattr(cli, "mutation_rows", lambda *_args: [])
+    monkeypatch.setattr(cli, "_out_dir", lambda *_args: tmp_path)
+    monkeypatch.setattr(cli, "_dump_run", lambda *_args, **_kwargs: tmp_path)
+    monkeypatch.setattr(cli, "_dump_mutation_summary",
+                        lambda *_args, **_kwargs: tmp_path)
+    monkeypatch.setattr(cli, "_resolve_baseline", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(cli, "_echo_mutation", lambda *_args, **_kwargs: None)
+
+    def capture_metrics(_platform, _suite, **kwargs):
+        calls.update(kwargs)
+        return tmp_path / "metrics.md"
+
+    monkeypatch.setattr(cli, "_write_metric_table", capture_metrics)
+
+    with pytest.raises(typer.Exit) as exc:
+        cli.mutate_all(
+            suite="campus_assistant", agent="local", report="",
+            no_judge=True, compare_with="", out_prefix=prefix)
+
+    assert exc.value.exit_code == 0
+    assert calls["prefix"] == prefix
+    assert calls["nojudge_name"] == f"{prefix}healthy"
+    assert calls["mutation_name"] == f"{prefix}mutation-summary"
+    assert calls["mutation_healthy_name"] == f"{prefix}healthy"
+
+def test_generated_metric_table_has_no_trailing_whitespace():
+    """Generated Markdown must not contain whitespace that breaks diff checks."""
+    import pytest
+
+    from agentguard.report.metrics import generate_metric_table
+
+    runs_dir = Path(__file__).resolve().parents[1] / "runs"
+    prefix = "contest-20261104-ragfinal-"
+    names = [f"{prefix}healthy.json",
+             f"{prefix}mutation-summary.json",
+             "healthy-before.json"]
+    if any(not (runs_dir / name).exists() for name in names):
+        pytest.skip("current contest batch snapshots are not included")
+
+    text = generate_metric_table(
+        runs_dir,
+        suite="campus_assistant",
+        baseline_name="healthy-before",
+        healthy_name=f"{prefix}healthy",
+        nojudge_name=f"{prefix}healthy",
+        mutation_name=f"{prefix}mutation-summary",
+        mutation_healthy_name=f"{prefix}healthy",
+        report_prefix=prefix,
+        healthy_stem=f"{prefix}healthy",
+        nojudge_stem=f"{prefix}healthy",
+    )
+    trailing = [
+        (number, line) for number, line in enumerate(text.splitlines(), 1)
+        if line.rstrip() != line
+    ]
+    assert not trailing, f"generated metrics table has trailing whitespace: {trailing[:5]}"

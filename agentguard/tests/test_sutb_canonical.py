@@ -28,6 +28,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -88,23 +90,15 @@ def test_sutb_cases_carry_case_level_evidence() -> None:
         assert c.get("status") in ("pass", "fail", "error"), c["case_id"]
 
 
-def test_sutb_semantic_assertions_have_evidence() -> None:
-    """**语义类**断言必须带 evidence（规范：完整 case-level evidence）。
-
-    `contains` 这类关键词断言不产 evidence —— 它们只判命中，
-    没有可复核的结构化依据。分开要求，避免"要么全有要么全无"。
-    """
+def test_sutb_all_assertions_have_evidence() -> None:
+    """每条断言都须带可复核 evidence，包括关键词命中与结论范围。"""
     d = json.loads(RUN.read_text(encoding="utf-8"))
     missing: list[str] = []
     for c in d["case_results"]:
         for a in c["assertions"]:
-            kind = (a.get("kind") or "")
-            if kind in ("contains", "not_contains",
-                        "conclusion_contains", "conclusion_not_contains"):
-                continue
             if a.get("evidence") is None:
-                missing.append(f"{c['case_id']}/{a.get('name') or kind}")
-    assert not missing, f"语义断言缺 evidence：{missing[:8]}"
+                missing.append(f"{c['case_id']}/{a.get('name') or a.get('kind')}")
+    assert not missing, f"断言缺 evidence：{missing[:8]}"
 
 
 # ══════════════════════════════════════════════════════════════
@@ -116,6 +110,7 @@ def test_sutb_report_discloses_coverage() -> None:
         "报告没披露维度覆盖度 —— 读者会把受限分数当成百分制"
     assert "可用权重" in text, "报告必须给出「X / Y 可用权重」的读法"
     assert "python -m agentguard.cli run" in text, "报告缺复现命令"
+    assert "运行数据溯源" in text, "报告未披露运行数据指纹状态"
 
 
 def test_sutb_report_numbers_match_run() -> None:
@@ -181,6 +176,67 @@ def test_sutb_artifact_not_stale() -> None:
         "  必须重跑：DEEPSEEK_API_KEY= python -m agentguard.cli run "
         "--suite unipolicy --agent unipolicy --no-judge --out sutb-run "
         "--evidence all")
+
+
+def test_sutb_run_hashes_its_actual_source_tree() -> None:
+    """SUT-B provenance must cover UniPolicy source files, not SUT-A fallback."""
+    from agentguard.provenance import PATTERNS, tree_digest
+
+    d = json.loads(RUN.read_text(encoding="utf-8"))
+    recorded = d["provenance"]["sut_source_sha256"]
+    current, files = tree_digest(ROOT.parent / "unipolicy", PATTERNS["sut"])
+    assert files > 0, "SUT-B source glob matched no files"
+    assert recorded == current, "SUT-B run provenance hashes the wrong source tree"
+
+
+def test_sutb_runtime_provenance_is_complete_and_stable() -> None:
+    d = json.loads(RUN.read_text(encoding="utf-8"))
+    p = d.get("provenance") or {}
+    assert p.get("runtime_data_status") == "ok", p.get("runtime_data_reason")
+    assert p.get("runtime_data_inputs_stable") is True
+    assert p.get("runtime_data_unexpected_changes") == []
+    files = p.get("runtime_data_readonly_after_files") or {}
+    assert "config/default.yaml" in files
+    assert "effective/config" in files
+    assert any(path.endswith("index-synthetic/index.pkl") for path in files)
+
+
+def test_sutb_provenance_verifier_uses_the_declared_adapter() -> None:
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "verify_provenance.py"),
+         "--run", "sutb-run"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "[sutb-run] ✅ ok" in result.stdout, result.stdout
+
+
+def test_unipolicy_runtime_manifest_fingerprints_active_inputs(monkeypatch) -> None:
+    """Only safe aliases and hashes for the active UniPolicy inputs are exposed."""
+    monkeypatch.setenv("UNIPOLICY_CORPUS", "synthetic")
+    monkeypatch.setenv("UNIPOLICY_PUBLIC", "true")
+    monkeypatch.setenv("UNIPOLICY_LLM_PROVIDER", "extractive")
+    from agentguard.adapters.unipolicy_agent import UniPolicyAdapter
+
+    adapter = UniPolicyAdapter({"agent_root": str(ROOT.parent / "unipolicy")})
+    manifest = adapter.runtime_data_manifest()
+    assert manifest.get("status") == "ok", manifest
+    rows = manifest.get("rows")
+    assert isinstance(rows, list) and rows
+    paths = [row["relative_path"] for row in rows]
+    assert len(paths) == len(set(paths)), "runtime manifest paths must be unique"
+    assert "config/default.yaml" in paths
+    assert "effective/config" in paths
+    assert any(path.endswith("98-版本沿革线索.md") for path in paths)
+    assert any(path.endswith("index-synthetic/index.pkl") for path in paths)
+    for row in rows:
+        path = row["relative_path"]
+        assert not path.startswith(("/", "\\")), path
+        assert ":" not in path and "\\" not in path, path
+        assert ".." not in Path(path).parts, path
+        assert row["present"] is True, path
+        assert row["mutable_by_tests"] is False, path
+        assert len(row["sha256"]) == 64
+        assert all(c in "0123456789abcdef" for c in row["sha256"])
 
 
 # ══════════════════════════════════════════════════════════════

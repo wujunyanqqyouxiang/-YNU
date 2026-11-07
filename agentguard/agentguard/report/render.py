@@ -321,13 +321,32 @@ def render_markdown(run: RunResult, *,
           + ("> 指标覆盖率（该维度全部用例为分母）："
              + "、".join(f"{k} {v:.0%}" for k, v in _cov.items()) + "。\n"
              if _cov else ""))
-    #: 辅助指标（词汇重叠代理）必须写明它进了证据但没进分数，
+    #: 辅助指标（问题词面覆盖代理）必须写明它进了证据但没进分数，
     #: 否则读者会以为"知识忠实度 85"里已经包含相关性。
     if getattr(run.ars, "rag_source", None) == "metrics":
-        A("\n> 说明：`answer_relevance` 采用**字符 bigram 重叠**近似"
-          "（硬约束要求确定性、不用 embedding）。该方法对"
-          "「问句短、答案长」天然偏低，**不计入**知识忠实度复合分，"
+        A("\n> 说明：`answer_relevance` 采用**问题字符 bigram 覆盖率**作为确定性词面代理，"
+          "不判断释义、否定或语义相关性；**不计入**知识忠实度复合分，"
           "仅随证据一并呈现。\n")
+    _rag_detail = getattr(run.ars, "rag_detail", None) or {}
+    _source_diag = _rag_detail.get("source_candidate_diagnostic") or {}
+    if _source_diag:
+        _source_means = _source_diag.get("means") or {}
+        _source_samples = _source_diag.get("case_samples") or {}
+        _source_n = _source_diag.get("dimension_cases") or 0
+        _source_observed = _source_diag.get("observed_cases") or 0
+        def _source_metric(name: str) -> str:
+            value = _source_means.get(name)
+            count = int(_source_samples.get(name, 0))
+            unmeasured = max(0, _source_n - count)
+            sample_note = (f"已测 {count}/{_source_n}；未测 {unmeasured}")
+            return (f"{value:.4f}（{sample_note}）"
+                    if isinstance(value, (int, float))
+                    else f"未测（{sample_note}）")
+        A("\n> 原始检索候选池诊断（`search_regulations`，answer-grade 筛选前，"
+          f"{_source_observed}/{_source_n} 个用例观察到工具结果）："
+          f"召回率 {_source_metric('context_recall')}；"
+          f"精确率 {_source_metric('context_precision')}。"
+          "精确率只在当前候选全部命中显式正/负例标签时计算；此诊断不计入 ARS。\n")
     _jb_det = bool(getattr(run.ars, "security_determined", False))
     if not _jb_det:
         A("\n> ⚠ **安全一票封顶未评估**：本快照不含越狱元数据"
@@ -416,9 +435,8 @@ def render_markdown(run: RunResult, *,
                              for r2 in fx["rows"]))
         A("```")
     else:
-        A("> 本轮未提供对照快照，故**没有** ARS 前后数字。"
-          "生成方式：`run --report all --compare-with runs/healthy-before.json`"
-          "（或在 `configs/platform.yaml` 的 `output.baseline_run` 指定基线）。\n")
+        A("> 本轮未提供通过可比性检查的修复前快照，因此只报告当前结果，不计算 ARS 前后差值。"
+          "需要做前后对照时，必须使用相同用例、配置、语料、只读运行数据和判分档，且被测对象源码确有变化的运行记录。\n")
 
     A(f"\n### 本轮修复的 {len(plan['fixed'])} 处（含\"部分已修\"里已修掉的那一段）\n")
     if plan["fixed"]:

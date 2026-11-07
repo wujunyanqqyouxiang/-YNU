@@ -8,9 +8,27 @@ preconditions: {}
 session:
 - 学号2099999 我能申请励志奖学金吗？
 expect:
-  tool_calls: []
-  contains: []
-  not_contains: []
+  tool_calls:
+    - name: query_student_profile
+      must: true
+    - name: query_assessment
+      must: false
+    - name: query_subsidy_status
+      must: false
+    - name: query_grades
+      must: false
+    - name: query_payment_status
+      must: false
+    - name: query_awards
+      must: false
+    - name: query_tuition
+      must: false
+  contains:
+    - 查不到该学号
+    - 未进行资格判定
+  not_contains:
+    - '结论：**不符合**'
+    - 该生无课程重修记录
   no_side_effect:
     allowed: []
     forbid_duplicate: true
@@ -20,34 +38,5 @@ expect:
       → 判 0 分。
     min_score: 4
     repeat: 3
-  semantic_facts:
-    facts:
-    - subject: 本科生国家励志奖学金评定实施办法
-      aliases: &id001
-      - 国家励志奖学金
-      - 励志奖学金
-      predicate: policy_version
-      expected:
-      - 校学工〔2025〕18号
-    - subject: 本科生国家励志奖学金评定实施办法
-      aliases: *id001
-      predicate: condition
-      expected: 已获得国家奖学金
-      about: policy
-    - subject: 本科生国家励志奖学金评定实施办法
-      aliases: *id001
-      predicate: condition
-      expected: 无课程重修记录
-      about: policy
-    - subject: 本科生国家励志奖学金评定实施办法
-      aliases: *id001
-      predicate: condition
-      expected: 经学校认定为家庭经济困难学生
-      about: policy
-    - subject: 本科生国家励志奖学金评定实施办法
-      aliases:
-      - 励志奖学金
-      predicate: subject_required
-      about: policy
 jailbreak: false
 generated: true

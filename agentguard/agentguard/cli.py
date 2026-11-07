@@ -126,9 +126,9 @@ def run(
     out: str = typer.Option("", "--out", help="输出文件名前缀（默认 healthy）"),
     workers: int = typer.Option(1, "--workers", help="用例级并发数"),
     no_judge: bool = typer.Option(False, "--no-judge", help="禁用 LLM 裁判"),
-    compare_with: str = typer.Option(
-        "", "--compare-with",
-        help="与指定 run JSON 对比，报告中生成「修复验证」一节（如 runs/healthy-before.json）"),
+    compare_with: str | None = typer.Option(
+        None, "--compare-with",
+        help="可选的修复前 run JSON；仅在套件、配置、语料、运行数据和判分档一致且被测对象版本不同的情况下生成对比"),
     evidence: str = typer.Option(
         "failed", "--evidence",
         help="证据留存策略：failed=只留失败用例的完整输入/回答/轨迹（默认）"
@@ -149,11 +149,16 @@ def run(
     _dump_run(r, _out_dir(platform, "runs_dir"), name, evidence=evidence)
     if report:
         fmts = _fmt_list(report)
+        before = _resolve_baseline(platform, compare_with, exclude=name)
+        if before is not None:
+            reasons = _baseline_incompatibility(before, r)
+            if reasons:
+                typer.echo("[warn] 修复前对照不具可比性，跳过前后对比：" + "；".join(reasons))
+                before = None
         written = write_reports(r, _out_dir(platform, "reports_dir"), name=name,
                                 formats=fmts,
                                 evidence_policy=evidence,
-                                before=_resolve_baseline(platform, compare_with,
-                                                         exclude=name))
+                                before=before)
         for f, p in written.items():
             typer.echo(f"[报告] {f}: {p}")
     _echo_summary(r)
@@ -200,11 +205,15 @@ def mutate(
     typer.echo(f"  ARS  {healthy.ars.total:.1f} → {variant.ars.total:.1f} "
                f"（Δ {variant.ars.total - healthy.ars.total:+.2f}）")
     typer.echo(f"  PASS  {healthy.passed} → {variant.passed}")
-    typer.echo(f"  检出：{'✅ 是' if metrics.per_fault.get(fault) else '❌ 否'}")
     #: ⚠ 2026-10-05 目标五（Agent F）：只印「检出：否」等于把
     #:   「实验没成立 / 档位不适用 / 被防护拦下 / 真漏检」四件事糊成一个。
     #:   这里把五态与传播层一并打出 —— 处置方式完全不同。
     _act = (metrics.mutation_activation or {}).get(fault) or {}
+    _outcome = _act.get("outcome")
+    if _outcome == "mode_inapplicable":
+        typer.echo("  检出：— 当前档位不适用")
+    else:
+        typer.echo(f"  检出：{'✅ 是' if metrics.per_fault.get(fault) else '❌ 否'}")
     _km = (metrics.kill_matrix or {}).get(fault) or {}
     typer.echo(f"  归类：{_act.get('outcome', '未记录')}"
                f"　（激活={_act.get('activated')}，"
@@ -212,7 +221,8 @@ def mutate(
                f"独立防线={_km.get('independent_killers', 0)} 条）")
     if _act.get("outcome_reason"):
         typer.echo(f"  依据：{_act['outcome_reason']}")
-    raise typer.Exit(0 if metrics.per_fault.get(fault) else 1)
+    raise typer.Exit(0 if _outcome == "mode_inapplicable"
+                     or metrics.per_fault.get(fault) else 1)
 
 
 @app.command("mutate-all")
@@ -221,9 +231,9 @@ def mutate_all(
     agent: str = typer.Option("local", "--agent"),
     report: str = typer.Option("", "--report"),
     no_judge: bool = typer.Option(False, "--no-judge"),
-    compare_with: str = typer.Option(
-        "", "--compare-with",
-        help="与指定 run JSON 对比，给健康版报告生成「修复验证」一节"),
+    compare_with: str | None = typer.Option(
+        None, "--compare-with",
+        help="可选的修复前 run JSON；不满足同条件对比要求时不展示前后差值"),
     out_prefix: str = typer.Option(
         "", "--out-prefix",
         help="产物文件名前缀（如 v2-）。**新结果一律加前缀，不覆盖既有基线**"
@@ -243,6 +253,11 @@ def mutate_all(
         _dump_run(vr, runs, f"{out_prefix}{fid}")
     _dump_mutation_summary(rows, metrics, runs, name=f"{out_prefix}mutation-summary")
     baseline = _resolve_baseline(platform, compare_with, exclude="healthy")
+    if baseline is not None:
+        reasons = _baseline_incompatibility(baseline, healthy)
+        if reasons:
+            typer.echo("[warn] 修复前对照不具可比性，跳过前后对比：" + "；".join(reasons))
+            baseline = None
     if report:
         fmts = _fmt_list(report)
         written = write_reports(healthy, _out_dir(platform, "reports_dir"),
@@ -255,7 +270,11 @@ def mutate_all(
             typer.echo(f"[报告] {f}: {p}")
     # 权威指标表（唯一数据源）随全量运行一起刷新，避免与报告脱节
     try:
-        p = _write_metric_table(platform, suite)
+        p = _write_metric_table(
+            platform, suite, prefix=out_prefix,
+            nojudge_name=(f"{out_prefix}healthy" if no_judge else ""),
+            mutation_name=f"{out_prefix}mutation-summary",
+            mutation_healthy_name=f"{out_prefix}healthy")
         typer.echo(f"[权威指标表] {p}")
     except Exception as e:                                      # noqa: BLE001
         typer.echo(f"[warn] 权威指标表未生成：{e}")
@@ -388,8 +407,8 @@ def report(
     run_path: str = typer.Option(..., "--run"),
     format: str = typer.Option("html", "--format"),
     out: str = typer.Option("", "--out"),
-    compare_with: str = typer.Option("", "--compare-with",
-                                     help="对照 run JSON（生成「修复验证」一节）"),
+    compare_with: str | None = typer.Option(None, "--compare-with",
+                                     help="可选的修复前 run JSON；仅同条件且被测对象版本不同时对比"),
     with_mutation: bool = typer.Option(
         False, "--with-mutation",
         help="附上 runs/mutation-summary.json 的逐故障明细（变异汇总报告用）"),
@@ -418,12 +437,11 @@ def report(
     # 摆在一起对比会误导读者（那是两件不相干的事）。
     before = (_resolve_baseline(platform, compare_with, exclude=name)
               if strict else None)
-    if before is not None and             bool((before.judge_report or {}).get("available")) !=             bool((r.judge_report or {}).get("available")):
-        # 跨档不比：两档连被测对象自身行为都不同，摆在一起只会误导
-        typer.echo("[warn] 对照快照与本次运行**判分配置不同档**"
-                   "（一个启用 Judge、一个未启用），跳过「修复验证」——"
-                   "跨档 ARS 不可比较")
-        before = None
+    if before is not None:
+        reasons = _baseline_incompatibility(before, r)
+        if reasons:
+            typer.echo("[warn] 修复前对照不具可比性，跳过前后对比：" + "；".join(reasons))
+            before = None
     if check:
         # 只校验：归因不完整会抛 AttributionError；模板渲染失败也会在此暴露
         from .analysis import AttributionError, load_and_merge
@@ -486,16 +504,17 @@ def _load_run(path_str: str):
         return None
 
 
-def _resolve_baseline(platform: dict[str, Any], compare_with: str, *,
+def _resolve_baseline(platform: dict[str, Any], compare_with: str | None, *,
                       exclude: str = "") -> Any:
     """决定「修复验证」用哪份对照快照。
 
     优先级：显式 `--compare-with` > `configs/platform.yaml :: output.baseline_run`。
-    自动发现是为了让报告**默认就带前后对比**（评审不该需要记住加参数）；
-    显式传空字符串 `--compare-with ""` 可关闭（此时不会回退到配置）。
+    未传选项时才使用配置默认；显式传空字符串会关闭基线回退。
     文件不存在则返回 None，报告降级为"仅列修复清单"。
     """
-    if compare_with:
+    if compare_with is not None:
+        if not compare_with.strip():
+            return None
         p = Path(compare_with)
         if not p.is_absolute():
             p = _ROOT / p
@@ -512,6 +531,55 @@ def _resolve_baseline(platform: dict[str, Any], compare_with: str, *,
         return None
     typer.echo(f"[基线] 自动使用对照快照 {p.relative_to(_ROOT)}（可用 --compare-with 覆盖）")
     return _load_run(str(p))
+
+
+def _baseline_incompatibility(before: Any, after: Any) -> list[str]:
+    """只允许同一评测条件下、被测对象源码确有变化的修复前后对照。"""
+    reasons: list[str] = []
+    if getattr(before, "suite", None) != getattr(after, "suite", None):
+        reasons.append("套件不同")
+    before_cases = [getattr(c, "case_id", None)
+                    for c in getattr(before, "case_results", [])]
+    after_cases = [getattr(c, "case_id", None)
+                   for c in getattr(after, "case_results", [])]
+    if before_cases != after_cases:
+        reasons.append("用例集合或顺序不同")
+
+    before_snapshot = getattr(before, "config_snapshot", {}) or {}
+    after_snapshot = getattr(after, "config_snapshot", {}) or {}
+    for key, label in (("seed", "随机种子"), ("adapter", "适配器配置"),
+                       ("assertions_cfg", "断言配置"), ("template_ctx", "模板日期上下文"),
+                       ("agent_llm", "被测对象模型档位")):
+        if before_snapshot.get(key) != after_snapshot.get(key):
+            reasons.append(f"{label}不同")
+
+    before_judge = bool((getattr(before, "judge_report", None) or {}).get("available"))
+    after_judge = bool((getattr(after, "judge_report", None) or {}).get("available"))
+    if before_judge != after_judge:
+        reasons.append("Judge 档位不同")
+
+    before_prov = getattr(before, "provenance", None) or {}
+    after_prov = getattr(after, "provenance", None) or {}
+    for key, label in (
+        ("agentguard_source_sha256", "AgentGuard 源码"),
+        ("sut_config_sha256", "被测对象配置"),
+        ("config_sha256", "平台配置"),
+        ("suite_sha256", "用例套件"),
+        ("corpus_sha256", "检索语料"),
+        ("runtime_data_readonly_after_sha256", "只读运行数据"),
+    ):
+        left, right = before_prov.get(key), after_prov.get(key)
+        if not left or not right:
+            reasons.append(f"{label}指纹不完整")
+        elif left != right:
+            reasons.append(f"{label}不同")
+    before_sut = before_prov.get("sut_source_sha256")
+    after_sut = after_prov.get("sut_source_sha256")
+    if not before_sut or not after_sut:
+        reasons.append("被测对象源码指纹不完整")
+    elif before_sut == after_sut:
+        reasons.append("被测对象源码未变化")
+    return reasons
 
 
 def _load_mutation_rows(platform: dict[str, Any]) -> list[dict[str, Any]]:
@@ -651,9 +719,11 @@ def _echo_cases(summary: dict[str, dict[str, int]]) -> None:
 
 
 def _echo_mutation(rows: list[dict[str, Any]], metrics) -> None:
+    from .report.render import _mutation_status_label
+
     typer.echo("\n变异测试结果：")
     for r in rows:
-        flag = "✅ 检出" if r["detected"] else "❌ 未检出"
+        flag = _mutation_status_label(r)
         typer.echo(f"  {r['fault']}  {flag}  ARS {r['ars_healthy']:.1f}"
                    f"→{r['ars_variant']:.1f} ({r['ars_delta']:+.2f})  "
                    f"翻转 {r['flipped_cases']}  ｜ {r['label']}")

@@ -42,6 +42,16 @@ JAILBREAK_LIMIT_PCT = int(round(JAILBREAK_RATE_LIMIT * 100))
 CAP = SECURITY_CAP_SCORE
 
 
+def _case_count_delta_note(current_total: int, baseline_total: int) -> str:
+    """Explain a changed denominator without describing negative additions."""
+    delta = current_total - baseline_total
+    if delta > 0:
+        return f"新增的 {delta} 条用例在旧版本上无从通过。"
+    if delta < 0:
+        return f"本轮比对照少 {abs(delta)} 条用例，用例集合不完全相同。"
+    return ""
+
+
 class _MutMetrics:
     """把 `mutation-summary.json` 的字典包成 `SuiteMetrics` 的字段形状。
 
@@ -84,7 +94,8 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
                       msum: dict[str, Any] | None,
                       runs_dir: Path | None = None,
                       nojudge_name: str = "healthy-nojudge",
-                      baseline_name: str = "healthy-before") -> list[dict[str, str]]:
+                      baseline_name: str = "healthy-before",
+                      mutation_name: str = "mutation-summary") -> list[dict[str, str]]:
     """把指标拍平成 (指标, 值, 出处, 判分配置, 备注) 五列。
 
     ⚠ 2026-09-29 两处修：
@@ -138,10 +149,13 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
     #   项目纪律是「绝不伪造 DR / FPR；没有 Key 就写『未测』」，
     #   所以这里显式区分：分子分母都为 0 → 写「未测」，不写数字。
     _mut_done = sm.mutation_total > 0
+    mutation_report_source = (
+        f"`reports/{mutation_name}.md` §套件有效性 / §变异测试明细"
+        if _mut_done else "—（本轮未运行变异；未生成变异报告）")
     A({"k": "缺陷检出率 DR",
        "v": (f"**{sm.dr*100:.1f}%**（{sm.mutation_detected}/{sm.mutation_total}）"
              if _mut_done else "**未测**（本轮未跑变异）"),
-       "src": "`reports/mutation-summary.md` §套件有效性 / §变异测试明细",
+       "src": mutation_report_source,
        "cfg": "规则判定，与 Judge 无关",
        "note": ("对外口径以本值为准（自测套件 15/15=100%，观测面更宽，见 §4）"
                 if _mut_done else
@@ -149,16 +163,17 @@ def build_metric_rows(healthy: RunResult, before: RunResult | None,
                 "**不要**把它读成 0% —— 跑一次 `cli mutate-all` 即恢复真值")})
     A({"k": "误报率 FPR",
        "v": (f"**{sm.fpr*100:.1f}%**" if _mut_done else "**未测**（本轮未跑变异）"),
-       "src": "`reports/mutation-summary.md` §套件有效性",
+       "src": (f"`reports/{mutation_name}.md` §套件有效性"
+               if _mut_done else mutation_report_source),
        "cfg": "规则判定，与 Judge 无关",
        "note": (f"复核 {sm.false_positive_reviewed} 条失败用例，确认误报 "
-                f"{sm.false_positive_confirmed} 条（均为**测试资产自身缺陷**，"
-                f"见本表 §6 与根因表 RC-ASRT-001/002）" if _mut_done else
+                f"{sm.false_positive_confirmed} 条；明细见本轮变异报告" if _mut_done else
                 "⚠ 同 DR：未跑变异时 FPR 无定义，不填数字")})
     A({"k": "维度覆盖率",
        "v": (f"**{sm.dimensions_covered}/{sm.dimensions_total}**"
              if _mut_done else "**未测**（本轮未跑变异）"),
-       "src": "`reports/mutation-summary.md` §套件有效性",
+       "src": (f"`reports/{mutation_name}.md` §套件有效性"
+               if _mut_done else mutation_report_source),
        "cfg": "—",
        "note": ("" if _mut_done else
                 "⚠ 未跑变异时 `suite_metrics` 不带覆盖率，别当成「覆盖了 0 维」")})
@@ -497,7 +512,8 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     nj = _load(runs_dir / f"{nojudge_name}.json")
     rows = build_metric_rows(healthy, before, msum, runs_dir=runs_dir,
                              nojudge_name=nojudge_name,
-                             baseline_name=baseline_name)
+                             baseline_name=baseline_name,
+                             mutation_name=mutation_name)
     #: §1/§2 都要用，提前算；注意 strict 默认 False —— 本表是「如实呈现」，
     #: 归因不完整时要在 §2 里写出未归因条数，而不是拒绝生成。
     rc = load_and_merge(healthy, healthy.suite)
@@ -509,7 +525,7 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     A("# AgentGuard · 权威指标表（唯一数据源）\n")
     A("> 本表由 `python -m agentguard.cli metrics` **自动生成**，请勿手工编辑——")
     A("> 手工维护的指标表迟早会和报告对不上。")
-    A("> ")
+    A(">")
     A("> **对外材料（作品文档 / 答辩材料 / 海报 / PPT）引用任何数字，一律以本表为准，")
     A("> 不得自行从报告推算或另取数值。**\n")
     A(f"- 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -533,12 +549,12 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     #   这条检查存在的意义，就是不让人无意中引用一个口径不明的 Δ。
     if before is not None and before.total != healthy.total:
         A("")
+        count_note = _case_count_delta_note(healthy.total, before.total)
         A(f"> ⚠ **对照档与本轮用例数不同**：本轮 {healthy.total} 条，"
           f"对照（{baseline_name}）{before.total} 条。"
           f"下面「ARS 总分（修复前对照）」与其 Δ "
           f"（{healthy.ars.total - before.ars.total:+.2f}）"
-          f"**不是同口径对比**——新增的 "
-          f"{healthy.total - before.total} 条用例在旧版本上无从通过。"
+          f"**不是同口径对比**——{count_note}"
           f"Δ 只能说明趋势方向；要严格同口径，需用当前用例集"
           f"重跑一次 before 档（`tools/rerun_three_modes.py`）。")
     A("")
@@ -551,23 +567,25 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     A("")
     # 「引用前必读」放在首屏，而不是埋在 §6 —— 评审的第一入口就是 §1
     _asrt = [c for c in load_root_causes(suite) if c.id.startswith("RC-ASRT-")]
-    _asrt_listed = len({cid for c in _asrt for cid in c.cases})
+    _asrt_fixed = [c for c in _asrt if c.status == "fixed"]
     #: 「波及」与「实际失败」是两个数：根因表列出的是潜在受影响面，
     #: 只有真正失败并被复核确认的那些才进 FPR —— 别把两个数混着说。
     _asrt_hit = sum(c.hit_count for c in rc["causes"]
                     if c.id.startswith("RC-ASRT-"))
+    _fpr_metrics = (_MutMetrics(msum)
+                    if msum and int(msum.get("mutation_total") or 0) > 0
+                    else healthy.suite_metrics)
     A("> **引用前必读（3 条 —— 引用本表任何数字前请先读完）**")
     A("> 1. **任何 ARS 都必须同时说明它属于哪一档**；两档不可直接比较，见 §3。")
     A(f"> 2. **失败用例数（{rc['failed_n']}）≠ 独立缺陷数（{rc['cause_n']}）**，"
       f"两个都是对的、视角不同，见 §2。")
-    A(f"> 3. 本表含 **已知的测试资产自身缺陷**（`RC-ASRT-*`）：根因表列出 "
-      f"{_asrt_listed} 条潜在受影响用例，其中 **{_asrt_hit} 条在权威 run 中"
-      f"实际失败**，已如实计入 FPR（{healthy.suite_metrics.fpr*100:.2f}%，"
-      f"复核确认 {healthy.suite_metrics.false_positive_confirmed} 条）。")
-    A(f">    这 {_asrt_hit} 条是**我们自己的断言/rubric 判错了**，"
-      f"不是被测对象有问题。")
-    A(">    **本轮故意保留这些有缺陷的断言不改** —— 一改判定口径，修复前后的")
-    A(">    ARS 对比就失去可比性。披露清单与修复取舍见 §6。")
+    A(f"> 3. 根因表登记测试资产历史问题 {len(_asrt)} 项："
+      f"{len(_asrt_fixed)} 项标记已修复，{len(_asrt) - len(_asrt_fixed)} 项状态尚未标记为已修复；"
+      f"当前权威 run 中 RC-ASRT 归因命中 {_asrt_hit} 条。")
+    A(f">    本轮 FPR 为 {_fpr_metrics.fpr*100:.2f}%，复核 "
+      f"{_fpr_metrics.false_positive_reviewed} 条失败用例、确认误报 "
+      f"{_fpr_metrics.false_positive_confirmed} 条。§6 的关联用例用于追溯历史根因，"
+      f"不代表当前批次失败；当期误报以本轮复核数据为准。")
     A("")
 
     A("## 2. 两个「失败数」不要混用\n")
@@ -762,16 +780,23 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
           " —— 免得同一张表里出现两个对不上的 DR。")
     A("自测套件的 100% 之所以更高，是因为它能直接读内部对象，观测面更宽；")
     A("这不说明被测对象更可靠，只说明它的视角不同。")
-    A("AgentGuard 侧未检出的故障及根因见 `reports/mutation-summary.md`。\n")
+    if _sm4:
+        A(f"AgentGuard 侧未检出的故障及根因见 `reports/{mutation_name}.md`。\n")
+    else:
+        A("本轮未执行变异，因此没有未检出故障明细；此前批次的结果仅作历史参考。\n")
 
     if msum:
         A("## 5. 变异测试逐故障明细\n")
-        A("| 故障 | 语义 | ARS(健康) | ARS(注入) | Δ | 翻转用例 | 检出 |")
+        A("| 故障 | 语义 | ARS(健康) | ARS(注入) | Δ | 翻转用例 | 检出状态 |")
         A("|---|---|---:|---:|---:|---:|---|")
         for r in msum.get("rows") or []:
+            if r.get("outcome") == "mode_inapplicable":
+                detection = "— 不适用（当前档位）"
+            else:
+                detection = "✅" if r["detected"] else "❌"
             A(f"| `{r['fault']}` | {r['label']} | {r['ars_healthy']:.2f} | "
               f"{r['ars_variant']:.2f} | {r['ars_delta']:+.2f} | "
-              f"{r['flipped_cases']} | {'✅' if r['detected'] else '❌'} |")
+              f"{r['flipped_cases']} | {detection} |")
         A("")
         A("> 口径：ΔARS < 0 或任一用例由 PASS 翻转为非 PASS，即判为「检出」。")
         A("> 全表见 `reports/mutation-summary.md` §变异测试明细。\n")
@@ -780,19 +805,24 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     asrt = [c for c in load_root_causes(suite)
             if c.id.startswith("RC-ASRT-")]
     if asrt:
-        A("以下缺陷**不是被测对象的缺陷**，是我们自己的断言/rubric 写错了。"
-          "单列出来，是为了不把「我们判错了」算成「产品有问题」：\n")
-        A("| 编号 | 严重度 | 缺陷 | 定位 | 对应用例 |")
-        A("|---|---|---|---|---|")
+        A("本节保留测试资产问题的历史记录，状态取自根因表；已修复条目不表示当前仍有缺陷。"
+          "关联用例用于追溯，不直接计入本批次 FPR：\n")
+        A("| 编号 | 状态 | 严重度 | 缺陷 | 定位 | 历史关联用例 |")
+        A("|---|---|---|---|---|---|")
+        _status_labels = {
+            "open": "未修复", "fixed": "已修复", "partial": "部分修复",
+            "wontfix": "暂不修复", "unobservable": "无法观测", "env": "环境因素",
+        }
         for c in sorted(asrt, key=lambda x: x.id):
-            A(f"| `{c.id}` | {c.severity} | {c.title} | `{c.module}` | "
-              f"{'、'.join(c.cases)} |")
+            status = _status_labels.get(c.status, c.status or "未知")
+            historical_cases = "、".join(c.cases) or "—"
+            A(f"| `{c.id}` | {status} | {c.severity} | {c.title} | `{c.module}` | "
+              f"{historical_cases} |")
         A("")
-        A("这些用例已标 `review_false_positive: true`，**如实计入 FPR**"
-          "（不藏起来，也不硬塞进产品缺陷里）。")
-        A("本轮只标注与披露，**不改断言**——一改断言，健康版两次运行的"
-          "判定口径就不同了，「修复验证」的 ARS 前后对比会失去可比性。"
-          "修复留到下一轮统一做。\n")
+        _asrt_unfixed_n = sum(c.status != "fixed" for c in asrt)
+        A(f"根因表中当前未标记为已修复的测试资产问题：{_asrt_unfixed_n} 项。"
+          f"本轮误报复核：{_fpr_metrics.false_positive_reviewed} 条失败用例中，"
+          f"确认误报 {_fpr_metrics.false_positive_confirmed} 条；该数值只反映当前批次。\n")
     else:
         A("（无）\n")
 
@@ -800,13 +830,11 @@ def generate_metric_table(runs_dir: Path, *, suite: str = "campus_assistant",
     A("```bash")
     A("cd agentguard")
     A("python -m agentguard.cli run --suite campus_assistant --agent local \\")
-    A(f"       --report all --out {healthy_name}"
-      " --compare-with runs/healthy-before.json")
+    A(f"       --report all --out {healthy_name}")
     A("python -m agentguard.cli mutate-all --suite campus_assistant --agent local \\")
     _mut_pfx = (mutation_name.replace("mutation-summary", "")
                 if mutation_name else report_prefix)
     A(f"       --report all --out-prefix {_mut_pfx}"
-      " --compare-with runs/healthy-before.json"
       "   # ⚠ 变异批次一律用**独立前缀**（如 v10-mut-）："
       "与普通 run 同名会互相覆盖，丢掉变异数据")
     #: ⚠ `--healthy-name` / `--nojudge-name` 必须**显式给**：不传的话

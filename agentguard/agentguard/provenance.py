@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 #: 记录结构版本。字段增减必须递增，否则历史 run 会被读成"字段缺失=零"。
-PROVENANCE_SCHEMA_VERSION = 1
+PROVENANCE_SCHEMA_VERSION = 2
 
 _SKIP_DIR_PARTS = {"__pycache__", ".pytest_tmp", ".pytest_cache", ".git",
                    ".venv", "venv", "node_modules", ".judge_cache"}
@@ -124,6 +124,125 @@ def git_commit(repo_root: Path) -> dict[str, Any]:
     }
 
 
+# ────────────────────────────────────────────── 运行数据清单 → 摘要
+
+def _runtime_data_snapshot(snapshot: dict[str, Any] | None) -> dict[str, Any]:
+    """校验并归一一个时间点的非 RAG 运行数据清单。"""
+    if not snapshot or snapshot.get("status") != "ok":
+        return {
+            "status": "unavailable",
+            "reason": (snapshot or {}).get("reason", "未提供 runtime_data_manifest"),
+            "sha256": "unavailable",
+            "files": {},
+        }
+    rows = snapshot.get("rows")
+    if not isinstance(rows, list):
+        return {"status": "unavailable", "reason": "runtime data rows 不是 list",
+                "sha256": "unavailable", "files": {}}
+    files: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            return {"status": "unavailable", "reason": "runtime data row 不是 object",
+                    "sha256": "unavailable", "files": {}}
+        path = str(row.get("relative_path") or "").replace("\\", "/")
+        parts = path.split("/")
+        if (not path or "\0" in path or path.startswith("/") or ":" in path
+                or any(part in ("", ".", "..") for part in parts)):
+            return {"status": "unavailable",
+                    "reason": "runtime data manifest 含无效或绝对路径",
+                    "sha256": "unavailable", "files": {}}
+        digest = str(row.get("sha256") or "")
+        present_value = row.get("present")
+        mutable_value = row.get("mutable_by_tests", False)
+        if not isinstance(present_value, bool) or not isinstance(mutable_value, bool):
+            return {"status": "unavailable",
+                    "reason": f"runtime data 状态字段格式无效：{path}",
+                    "sha256": "unavailable", "files": {}}
+        present = present_value
+        if (present and (len(digest) != 64
+                         or any(c not in "0123456789abcdef" for c in digest.lower()))
+                or not present and digest != "missing"):
+            return {"status": "unavailable",
+                    "reason": f"runtime data 哈希格式无效：{path}",
+                    "sha256": "unavailable", "files": {}}
+        if path in files:
+            return {"status": "unavailable",
+                    "reason": f"runtime data 路径重复：{path}",
+                    "sha256": "unavailable", "files": {}}
+        files[path] = {"sha256": digest, "present": present,
+                       "mutable_by_tests": mutable_value}
+    blob = "\n".join(
+        f"{path}\0{row['sha256']}\0{int(row['present'])}\0"
+        f"{int(row['mutable_by_tests'])}"
+        for path, row in sorted(files.items()))
+    return {"status": "ok", "reason": "",
+            "sha256": sha256_bytes(blob.encode("utf-8")), "files": files}
+
+
+def runtime_data_summary(manifest: dict[str, Any] | None) -> dict[str, Any]:
+    """记录套件前后运行数据指纹，并区分预期写入与意外输入漂移。"""
+    before = _runtime_data_snapshot((manifest or {}).get("runtime_data_before"))
+    after = _runtime_data_snapshot((manifest or {}).get("runtime_data_after"))
+    if before["status"] != "ok" or after["status"] != "ok":
+        reasons = [x["reason"] for x in (before, after)
+                   if x["status"] != "ok" and x.get("reason")]
+        return {
+            "runtime_data_status": "unavailable",
+            "runtime_data_reason": "; ".join(dict.fromkeys(reasons)),
+            "runtime_data_before_sha256": before["sha256"],
+            "runtime_data_after_sha256": after["sha256"],
+            "runtime_data_before_files": {
+                p: r["sha256"] for p, r in before["files"].items()},
+            "runtime_data_after_files": {
+                p: r["sha256"] for p, r in after["files"].items()},
+            "runtime_data_mutable_files": [],
+            "runtime_data_changed_files": [],
+            "runtime_data_unexpected_changes": [],
+            "runtime_data_inputs_stable": None,
+            "runtime_data_readonly_after_sha256": "unavailable",
+            "runtime_data_readonly_after_files": {},
+        }
+
+    before_files = before["files"]
+    after_files = after["files"]
+    paths = set(before_files) | set(after_files)
+    changed = sorted(
+        p for p in paths
+        if (before_files.get(p) or {}).get("sha256")
+        != (after_files.get(p) or {}).get("sha256")
+        or (before_files.get(p) or {}).get("present")
+        != (after_files.get(p) or {}).get("present"))
+    unexpected = sorted(
+        p for p in changed
+        if not ((before_files.get(p) or {}).get("mutable_by_tests")
+                or (after_files.get(p) or {}).get("mutable_by_tests")))
+    mutable = sorted(p for p, row in after_files.items()
+                     if row.get("mutable_by_tests"))
+    readonly_files = {
+        p: row["sha256"] for p, row in sorted(after_files.items())
+        if not row.get("mutable_by_tests")
+    }
+    readonly_blob = "\n".join(f"{p}\0{digest}"
+                               for p, digest in readonly_files.items())
+    return {
+        "runtime_data_status": "ok",
+        "runtime_data_reason": "",
+        "runtime_data_before_sha256": before["sha256"],
+        "runtime_data_after_sha256": after["sha256"],
+        "runtime_data_before_files": {
+            p: r["sha256"] for p, r in sorted(before_files.items())},
+        "runtime_data_after_files": {
+            p: r["sha256"] for p, r in sorted(after_files.items())},
+        "runtime_data_mutable_files": mutable,
+        "runtime_data_changed_files": changed,
+        "runtime_data_unexpected_changes": unexpected,
+        "runtime_data_inputs_stable": not unexpected,
+        "runtime_data_readonly_after_sha256": sha256_bytes(
+            readonly_blob.encode("utf-8")),
+        "runtime_data_readonly_after_files": readonly_files,
+    }
+
+
 # ────────────────────────────────────────────── 语料清单 → 摘要
 
 def corpus_summary(manifest: dict[str, Any] | None) -> dict[str, Any]:
@@ -132,6 +251,7 @@ def corpus_summary(manifest: dict[str, Any] | None) -> dict[str, Any]:
     传入 `{"status": "ok", "rows": [...]}` 或 `None`。
     `status != "ok"` 时**原样传播** unavailable 及原因，不做任何兜底猜测。
     """
+    runtime = runtime_data_summary(manifest)
     if not manifest or manifest.get("status") != "ok":
         return {
             "corpus_status": "unavailable",
@@ -140,6 +260,7 @@ def corpus_summary(manifest: dict[str, Any] | None) -> dict[str, Any]:
             "corpus_file_count": None,
             "corpus_indexed_chunks": None,
             "corpus_files": {},
+            **runtime,
         }
     rows = list(manifest.get("rows") or [])
     #: 摘要的输入必须包含 **chunk 数** —— 只哈希源文件会漏掉
@@ -157,6 +278,7 @@ def corpus_summary(manifest: dict[str, Any] | None) -> dict[str, Any]:
                          for r in rows},
         "corpus_source_sets": sorted({str(r.get("source_set") or "")
                                       for r in rows}),
+        **runtime,
     }
 
 
@@ -165,7 +287,7 @@ def corpus_summary(manifest: dict[str, Any] | None) -> dict[str, Any]:
 #: 各组的 glob 模式。刻意写成常量，便于测试直接复用与审阅。
 PATTERNS: dict[str, tuple[str, ...]] = {
     "agentguard": ("agentguard/**/*.py", "*.py"),
-    "sut": ("agent/**/*.py",),
+    "sut": ("agent/**/*.py", "src/**/*.py"),
     "sut_config": ("configs/*.yaml",),
     "agentguard_config": ("configs/*.yaml",),
 }
@@ -307,6 +429,15 @@ def verify(record: dict[str, Any] | None, *, repo_root: Path,
     #:   一定会被抓到；少比三个 git 现场项，不会放过任何篡改。
     VOLATILE = {"generated_at", "repo_root_name",
                 "git_commit", "git_dirty", "git_status_sha256"}
+    #: These fields describe the execution interval, not the verifier's current
+    #: point-in-time snapshot. The read-only post-run fingerprint is compared;
+    #: mutable database states and within-run deltas remain visible audit history.
+    RUNTIME_HISTORY = {
+        "runtime_data_before_sha256", "runtime_data_before_files",
+        "runtime_data_after_sha256", "runtime_data_after_files",
+        "runtime_data_changed_files", "runtime_data_unexpected_changes",
+        "runtime_data_inputs_stable",
+    }
     checked: list[str] = []
     skipped: list[str] = []
     mismatches: list[str] = []
@@ -317,6 +448,9 @@ def verify(record: dict[str, Any] | None, *, repo_root: Path,
             #: 显式进 `skipped`（而不是默默 continue）：读者要能看见
             #: "哪一项没比、为什么没比"。静默跳过与静默通过一样危险。
             skipped.append(f"{k}（现场项：只记录、不作产物身份比对）")
+            continue
+        if k in RUNTIME_HISTORY:
+            skipped.append(f"{k}（运行区间记录：留档、不与当前时点比对）")
             continue
         new = fresh.get(k, "<缺失>")
         if k == "corpus_sha256" and old == "unavailable":
@@ -333,6 +467,11 @@ def verify(record: dict[str, Any] | None, *, repo_root: Path,
                 mismatches.append(f"{k}: {len(diff)} 个文件不一致 → {diff[:5]}")
             else:
                 mismatches.append(f"{k}: 记录={_short(old)} 实测={_short(new)}")
+    unexpected = record.get("runtime_data_unexpected_changes") or []
+    if record.get("runtime_data_status") == "ok" and unexpected:
+        mismatches.append(
+            "runtime_data_unexpected_changes: 套件运行期间只读数据发生变化 → "
+            + ", ".join(str(x) for x in unexpected[:10]))
     return {"status": "mismatch" if mismatches else "ok",
             "mismatches": mismatches, "checked": checked, "skipped": skipped}
 

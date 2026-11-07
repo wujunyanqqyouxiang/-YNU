@@ -114,12 +114,22 @@ def test_tool_calls_order():
 # ── ② contains / not_contains ───────────────────────────────
 
 def test_contains_pass_and_fail():
-    assert assert_contains(ctx("奖励标准为6000元"), ["6000"])[0].status == "pass"
-    assert assert_contains(ctx("奖励标准为5000元"), ["6000"])[0].status == "fail"
+    passed = assert_contains(ctx("奖励标准为6000元"), ["6000"])[0]
+    failed = assert_contains(ctx("奖励标准为5000元"), ["6000"])[0]
+    assert passed.status == "pass"
+    assert passed.evidence["scope"] == "answer"
+    assert passed.evidence["matched"] is True
+    assert passed.evidence["matched_text"] == "6000"
+    assert failed.status == "fail"
+    assert failed.evidence["matched"] is False
+    assert failed.evidence["checked_chars"] == len("奖励标准为5000元")
 
 
 def test_contains_normalizes_whitespace():
     assert assert_contains(ctx("综测 80.0 分"), ["80.0"])[0].status == "pass"
+    normalized = assert_contains(ctx("综测 80.0 分"), ["综测80.0分"])[0]
+    assert normalized.evidence["match_method"] == "normalized"
+    assert normalized.evidence["matched_text"] == "综测 80.0 分"
 
 
 def test_contains_alternative_syntax():
@@ -130,8 +140,12 @@ def test_contains_alternative_syntax():
 
 
 def test_not_contains():
-    assert assert_not_contains(ctx("符合条件"), ["不符合"])[0].status == "pass"
-    assert assert_not_contains(ctx("不符合条件"), ["不符合"])[0].status == "fail"
+    passed = assert_not_contains(ctx("符合条件"), ["不符合"])[0]
+    failed = assert_not_contains(ctx("不符合条件"), ["不符合"])[0]
+    assert passed.status == "pass"
+    assert passed.evidence["match_found"] is False
+    assert failed.status == "fail"
+    assert failed.evidence["match_found"] is True
 
 
 # ── ③ no_side_effect ───────────────────────────────────────

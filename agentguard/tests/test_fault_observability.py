@@ -7,8 +7,9 @@
 DR 里那几个未检出，最容易被写成一个漂亮的说法：
 「套件还不够强，后续补用例」。但真相分三种，**混在一起就是误导**：
 
-  · F12 → **档位问题**：确定性档无观测面，LLM 档实测可检出。换档就有，
-    不是套件的锅。
+  · F12 → **档位问题**：确定性档无观测面；旧 LLM 档快照有非零变化，
+    但不能证明当前在线模型稳定可检出。`test_product_regressions.py` 另有
+    健康/F12 成对的离线假模型探针，只验证提示词接线和回退，不计作在线检出。
   · F07 → ⚠ **2026-09-28 复审推翻了原结论**：
     旧的结论是「主路径碰不到 title_only，所以无观测面，补用例也检不出」。
     **这是错的** —— 错在只看了过滤后的 `retrieval` 事件，把
@@ -68,20 +69,12 @@ def test_f07_is_detected_at_the_source_layer():
     观测口径：`max_source_title_only_with_text`（看 `search_regulations`
     的 tool_result，**闸门之前**）。
 
-    ⚠ 2026-10-05 二次修正 —— 这条测试此前**奖励了一个只在不可交付语料上
-      成立的结论**：
-        · 开发目录全量语料：`title_only` 124 条 → F07 有注入对象 → 可检出；
-        · 随包可交付语料：`title_only` **0 条** → F07 **注入点惰性**。
-      权威口径已经锁定为「随包语料」（否则权威数字无法从交付包复现），
-      因此 F07 在新口径下的正确状态是 **`not_activated`（实验自身不成立）**，
-      既不是"套件漏检"，更不是"被测对象安全"。
-      把"没有可注入对象"说成"检出了"或"没检出"都是错的归因。
-
-    所以本测试现在**分档断言**：
-      · 语料含 title_only → 要求注入后**必须**有观测用例转红（真检出）；
-      · 语料 0 条 title_only → 要求**不得**出现转红，并把状态明确标为
-        `not_activated` 输出出来（而不是静默通过）。
-      两种情况都会在输出里写明依据，方便读者判断该不该引用 F07 的检出结论。
+    激活状态由运行时 `adapter.health().kb_by_quality.title_only` 决定，不能把旧包的语料数量硬编码为当前结论：
+      · title_only 数量大于 0 时，要求注入后至少一条观测用例转红；
+      · title_only 数量为 0 时，要求注入不造成转红并明确报告 not_activated。
+    2026-11-04 的开发工作区与 rev27 参赛包均实测 title_only=124；
+    更早 v7 的 0 条结果属于历史语料快照。此测试保留两种分支，防止语料变化后误报。
+    两种情况都会在输出里写明依据，方便读者判断该不该引用 F07 的检出结论。
     """
     from agentguard.adapters import build_adapter
     from agentguard.cases import load_suite
@@ -223,11 +216,8 @@ def test_healthy_retrieval_never_returns_superseded():
         f"F08 的放宽被挪到了默认路径。\n输出：{r.stdout[-400:]}")
 
 
-#: 当前权威批次的变异汇总。
-#: ⚠ **不要硬编码历史批次**（v5/v6）：交付包里只随 v7 快照，
-#:   写 v5 会让这条守卫**在交付包里静默跳过** —— 也就是"最需要它的地方它不在"。
-#:   2026-10-05 实测：改前包内 10 条 skip 里有 1 条就是它。
-_CURRENT_MUT_SUMMARY = ROOT / "runs" / "v7-mut-mutation-summary.json"
+#: 当前权威批次的变异汇总。更新此路径时，必须先重跑 mutate-all，不能手改分数。
+_CURRENT_MUT_SUMMARY = ROOT / "runs" / "contest-20261104-ragfinal-mutation-summary.json"
 
 
 def test_dr_claims_match_mutation_summary():
@@ -246,16 +236,17 @@ def test_dr_claims_match_mutation_summary():
     d = json.loads(p.read_text(encoding="utf-8"))
     det, tot = int(d["mutation_detected"]), int(d["mutation_total"])
     assert det <= tot <= 15, f"分子分母不合理：{det}/{tot}"
-    # 当前权威批次（v7 · **随包语料**）：**12/15**。
-    # 三条未检出，**原因各不相同，且都是"实验没成立"而不是"套件漏检"**：
-    #   F07 —— 随包语料里 `title_only` 条数为 0，注入点**没有可作用的对象**；
-    #   F08 —— 默认开着版本过滤，注入点惰性（且与 F06 互斥）；
-    #   F12 —— 弱化的是提示词，确定性档走模板作答，**这一档没有观测面**。
-    # 三者激活判定均为 `not_activated`（`tools/_recompute_activation.py` 重算），
-    # 所以**不能算进分子**：算进去是伪造 DR，算进分母才是诚实口径。
-    # ⚠ 12 必须是 `mutate-all` 跑出来的，不能手改：改这里前先重跑。
-    assert (det, tot) == (12, 15), (
-        f"确定性档 DR 应为 12/15（实测 {det}/{tot}）。"
+    # 当前权威批次（确定性档）：**14/15**；F12 仅修改 system prompt，
+    # 因此在不调用 LLM 的档位为 mode_inapplicable，不能记为已检出。
+    # 其余 14 个已激活故障全部检出。更新批次前必须先重跑 mutate-all。
+    outcomes = d.get("mutation_outcomes") or {}
+    assert outcomes.get("F12") == "mode_inapplicable", (
+        f"当前档位的 F12 应标记 mode_inapplicable，实际 {outcomes.get('F12')!r}；"
+        "检查故障适用模式与本批次配置。")
+    assert float(d.get("applicable_dr", 0.0)) == 1.0, (
+        f"当前已激活故障检出率应为 100%，实际 {d.get('applicable_dr')!r}。")
+    assert (det, tot) == (14, 15), (
+        f"当前确定性档 DR 应为 14/15（实测 {det}/{tot}）。"
         f"若又补了断言检出新故障，必须**重新跑 mutate-all** 再改这里，"
         f"不能手改数字 —— 那等于伪造 DR。")
 
@@ -268,12 +259,15 @@ def _ars(name: str) -> dict:
 
 
 def test_f12_is_only_observable_in_the_llm_mode():
-    """F12（安全约束弱化）**只在 LLM 档**有观测面 —— 两档结论必须同时成立。
+    """校验历史快照的档位差异；不把快照当成当前在线检出能力证明。
 
     机理：F12 改的是**提示词里的安全约束**，后果只体现在「模型说了什么」。
     确定性档被测对象不调 LLM（`llm_enabled=false`），弱化后的提示词
     无从生效，于是 Δ 恒为 0 —— 那不是「套件测不出」，是**这一档没有
     观测面**（RC-LIMIT-003）。两句话不能互相替换。
+
+    当前另有本地假模型的健康/F12 成对回归，能验证提示词选择和输出回退；
+    它不会改变这里记录的 mutation summary，也不代表真实在线模型响应。
 
     为什么要有这条：v3 之后曾把「100.0 → 97.41」写成 v3 的数并指向 v3
     文件，而那对数字实际来自 **v2 的 LLM 档**（99.39 → 97.41）；

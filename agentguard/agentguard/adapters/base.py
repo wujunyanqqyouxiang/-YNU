@@ -96,6 +96,15 @@ class BaseAdapter(ABC):
         return {"status": "unavailable",
                 "reason": f"{self.name} 适配器未实现 retrieval_manifest()"}
 
+    def runtime_data_manifest(self) -> dict[str, Any]:
+        """非检索型运行数据的清单；默认未知，不伪装为空集。
+
+        成功时返回 ``{"status": "ok", "rows": [...]}``。每行只包含逻辑相对名、
+        SHA-256、是否存在以及该文件是否可能被测试用例正常写入；不回传文件内容或绝对路径。
+        """
+        return {"status": "unavailable",
+                "reason": f"{self.name} 适配器未实现 runtime_data_manifest()"}
+
     def describe(self) -> dict[str, Any]:
         return {"adapter": self.name, "cfg": _safe_cfg(self.cfg)}
 

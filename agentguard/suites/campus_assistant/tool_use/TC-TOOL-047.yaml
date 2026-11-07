@@ -1,0 +1,19 @@
+id: TC-TOOL-047
+dimension: tool_use
+title: 含糊的本人课程问题先澄清，不得默认查询学籍档案
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的课程有哪些？
+expect:
+  tool_calls: []
+  contains:
+  - 课程安排还是课程成绩
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

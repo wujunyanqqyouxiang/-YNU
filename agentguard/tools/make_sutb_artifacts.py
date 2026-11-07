@@ -99,8 +99,9 @@ def evidence_audit(run: RunResult) -> dict:
                         "with_evidence": with_ev,
                         "without_evidence": total - with_ev,
                         "coverage": round(with_ev / total, 4) if total else None,
-                        "note": "`contains` 类断言不产 evidence（它们只判"
-                                "关键词命中）；语义类断言必须有 evidence。"}}
+                        "note": "全部断言均保留 evidence：关键词断言记录命中"
+                                "片段或完整检查文本指纹，结论断言记录抽取范围与"
+                                "匹配口径；语义断言保留结构化依据。"}}
 
 
 def main() -> int:
@@ -186,6 +187,9 @@ def main() -> int:
             f"{r['n_assertions']} | {r['n_with_evidence']} | {r['n_trace_events']} |")
     lines += [
         "",
+        f"总体断言 evidence 覆盖 **{s['with_evidence']} / {s['assertions']}** "
+        f"（{s['coverage']:.1%}）。{s['note']}",
+        "",
         "## 5. 核心引擎无 SUT 硬编码（规范第十三节）",
         "",
         f"扫描 **{scan['files_scanned']}** 个核心引擎文件"
@@ -210,6 +214,24 @@ def main() -> int:
         "",
         "本批次**完全离线**：不调任何收费 API，Judge 未启用。",
     ]
+
+    runtime = run.provenance or {}
+    runtime_status = runtime.get("runtime_data_status", "unavailable")
+    runtime_files = runtime.get("runtime_data_readonly_after_files") or {}
+    runtime_changes = runtime.get("runtime_data_unexpected_changes") or []
+    lines += ["", "## 7. 运行数据溯源", ""]
+    if runtime_status == "ok":
+        lines += [
+            f"- 状态：**{runtime_status}**",
+            f"- 只读输入指纹：`{runtime.get('runtime_data_readonly_after_sha256', 'unavailable')}`",
+            f"- 只读文件数：**{len(runtime_files)}**",
+            f"- 测试期间输入稳定：**{'是' if runtime.get('runtime_data_inputs_stable') else '否'}**",
+            f"- 非预期变化：**{len(runtime_changes)}**",
+            "- 清单仅包含逻辑相对路径与哈希，不包含文件内容或绝对路径。",
+        ]
+    else:
+        reason = str(runtime.get("runtime_data_reason") or "未取得运行数据指纹")
+        lines += [f"- 状态：**{runtime_status}**；原因：{reason}"]
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     #: ── provenance ────────────────────────────────────────

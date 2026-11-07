@@ -294,6 +294,9 @@ def test_dr_fpr_coverage():
         case("TC-2", "tool_use", "pass"),
         case("TC-3", "rag", "fail"),
     ])
+    #: Mutation activation requires an observable behavior change as well as
+    #: a failing assertion; status-only changes may be unrelated timing noise.
+    var_ok.case_results[0].answer = "被变异影响后的回答"
     var_ok.ars = compute_ars(var_ok)
     var_miss = RunResult(run_id="v2", agent_id="a", suite="s", case_results=[
         case("TC-1", "functional", "pass"),   # 无变化 → 未检出

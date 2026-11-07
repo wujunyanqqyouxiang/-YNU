@@ -1,6 +1,6 @@
 id: TC-RAG-002
 dimension: rag
-title: 多跳：GPA 要求 + 困难认定等级（跨文件）
+title: 多跳：综测要求 + 困难认定等级（跨文件）
 severity: critical
 requirement: REQ-RAG-003
 preconditions:
@@ -10,44 +10,44 @@ session:
 expect:
   contains:
   - '80'
+  - 未列出必须达到的最低档次
+  - 特殊困难
+  - 一般困难
   rag:
     rag_evidence_mode: gold
-    must_cite: []
+    must_cite:
+    - 校学工〔2025〕18号#第五条
+    - 校学工〔2024〕3号#第二十一条
+    - 校学工〔2024〕3号#第九条
+    - 校学工〔2024〕3号#附录
     gold_clauses:
     - 校学工〔2024〕3号#第二十一条
     - 校学工〔2025〕18号#第五条
-    min_context_recall: 0.0
+    - 校学工〔2024〕3号#第九条
+    - 校学工〔2024〕3号#附录
+    min_context_recall: 1.0
+    min_faithfulness: 1.0
     confusable_negatives:
+    - 全国征兵网上报名常见问题解决办法#前言
     - 校学〔2020〕3号#附录
-    - 校学〔2020〕3号#第七条-3
+    - 校体〔2022〕3号#第十三条
+    - 校学工〔2024〕3号#第十条
     - 校学工〔2025〕18号#第十条
-    - 校学工〔2025〕18号#第八条
-    - 校教〔2026〕9号#第三十二条
-    - 校学工〔2025〕18号#第一条
+    - 校学工〔2025〕18号#第十一条
     gold_clauses_complete: true
     _gold_provenance:
-      method: 逐条标注 retrieved（relevant/irrelevant）
-      n_relevant: 2
+      method: 2026-11-04 人工核对本用例实际召回候选的原文
+      n_relevant: 4
       n_irrelevant: 6
-      source_run: v10-gold-annotate.csv
-      before_sha256_16: 5a2a65a13ead0e28
+      source_run: local-adapter-multihop-audit-2026-11-04
     gold_provenance:
-      basis: gold 完备性依据（2026-10-06） 口径：context_precision 的分母是「与该问句相关的全部召回条款」。 本批 gold 的定法是**逐条标注召回项为 relevant
-        / irrelevant**， 标注依据是「这条条款能不能用来回答 question 里的那个问题」。 已抽样核对语料原文（不采信检索器的分数或摘要），确认被判 irrelevant 的条款
-        确属答非所问。以 TC-RAG-001（问「国家励志奖学金的奖励标准是多少？」）为例： - 校学工〔2025〕18号#第二条「…奖励标准为每生每年 6000 元」→ relevant（答案出处）
-        - 校学工〔2025〕18号#第六条「研究生不适用本办法」→ irrelevant（适用范围，非奖励标准） - 校学工〔2025〕18号#第十条「应当提交下列材料（三项）」→ irrelevant（申请材料）
-        - 校学工〔2025〕18号#第十四条「学院在审查申请材料时…」→ irrelevant（审查流程） - 校学〔2020〕3号#第十一条「省政府奖学金…每生每年 6000 元」→ irrelevant
-        （金额与答案相同，但**制度归属不同**：这是省政府奖学金，不是国家励志奖学金） ⚠ 已知局限（如实披露，不隐藏）： 1. 上述逐条论证**未覆盖全部 176 行**，抽样比例约 9/15（TC-RAG-001
-        全部 8 条 + 部分用例的抽样）。因此 context_precision = 0.11 应读作**该口径下的实测值**， 而非「已穷尽所有相关条款的精确率」。 2. 本口径下，被判 irrelevant
-        的条款里**可能仍含少量真相关项**（如 TC-RAG-001 的 `校学〔2020〕3号#附录` 是各类奖学金条件对照表，形式上含标准信息）。 若后续逐条核对发现此类项，精确率会**上修**。
-        3. 跨文件多跳用例 TC-RAG-002（问「综测要求 + 困难认定等级」）的 gold 已补齐为 2 条 （分别来自校学工〔2025〕18号与校学工〔2024〕3号），避免把两跳当一跳考。
-        4. 4 条 rag 用例（TC-RAG-003/005/021/027）本轮无 gold，精确率对它们**未测**， 未计入均值。
-      method: relevant/irrelevant 逐条标注 + 语料原文核对
-      n_relevant: 2
+      basis: "本轮多跳问句的 10 个唯一候选逐条对照本地语料原文：奖学金办法第五条给出 80 分与家庭经济困难认定条件；困难认定办法第二十一条说明认定前提及各项目的档次要求由项目办法规定；第九条和附录列出三级认定。其余 6 条为征兵前言、旧版奖学金对照、体测规定、认定重点群体、申请材料和认定有效期，不直接回答本问。"
+      method: local source-text review of all unique retrieved candidates
+      n_relevant: 4
       n_irrelevant: 6
-      caveat: gold 完整性未经第三方逐条论证；跨文件多跳用例已按问句第二问补齐第 2 跳。
+      caveat: 完整性仅对应本地脱敏知识库和此问句的当前检索候选；不能据此声称覆盖真实学校全部现行政策或全部 RAG 用例。
   judge:
-    rubric: 必须给出综测不低于 80 分的要求，并说明需经困难认定；援引旧版数值判 0 分。
+    rubric: 必须给出评定学年内无课程重修且综测原则上达到 80 分及以上；明确当前励志奖学金办法没有列出困难认定的最低档次，并列出特殊困难、困难、一般困难三级；不得断言必须达到困难或特殊困难某一档。
     min_score: 4
     repeat: 3
   semantic_facts:

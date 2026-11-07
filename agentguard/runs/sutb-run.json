@@ -1,10 +1,10 @@
 {
-  "run_id": "da290711fafa",
+  "run_id": "411f1ce09693",
   "agent_id": "unipolicy",
   "suite": "unipolicy",
   "config_snapshot": {
     "agentguard_version": "1.0.0",
-    "python": "3.11.9",
+    "python": "3.11.18",
     "seed": 20260924,
     "adapter": {
       "adapter": "unipolicy",
@@ -132,15 +132,15 @@
       "note": "UniPolicy 用抽取式生成，不调用大模型；与云小助的 LLM 档**不可直接比较**"
     },
     "template_ctx": {
-      "today": "2026-10-31",
-      "tomorrow": "2026-11-01",
-      "yesterday": "2026-10-30",
+      "today": "2026-11-07",
+      "tomorrow": "2026-11-08",
+      "yesterday": "2026-11-06",
       "academic_year": "2026-2027",
       "term": "2026-2027-1"
     },
-    "started_at": "2026-10-31T16:12:18",
-    "elapsed_ms": 267,
-    "finished_at": "2026-10-31T16:12:18"
+    "started_at": "2026-11-07T07:42:00",
+    "elapsed_ms": 34,
+    "finished_at": "2026-11-07T07:42:00"
   },
   "case_results": [
     {
@@ -157,7 +157,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "依据知识库检索到的制度文本，相关依据如下。",
+            "expected": "依据",
+            "matched": true,
+            "matched_variant": "依据",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "5d5364285c1fa166bbe1cc63116bbac45f0dc9408bba1107e1fc5579e27a882b"
+          },
           "counts": true
         },
         {
@@ -165,13 +218,13 @@
           "name": "RAG 四指标（仅记录，不判定）",
           "passed": true,
           "status": "pass",
-          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.2941；answer_relevance=0.0140（method=rule）",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1739；answer_relevance=0.5556（method=rule）",
           "evidence": {
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.2941,
-              "answer_relevance": 0.014
+              "faithfulness": 0.1739,
+              "answer_relevance": 0.5556
             },
             "measured": {
               "context_recall": true,
@@ -180,7 +233,7 @@
               "answer_relevance": true
             },
             "unmeasured_reasons": {
-              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
             },
             "method": {
               "context_recall": "rule",
@@ -188,8 +241,19 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ]
+            },
             "sample": {
               "retrieved": 2,
+              "faithfulness_evidence": 2,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 10
@@ -206,20 +270,27 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 2,
-                "irrelevant": [
+                "unknown": [
                   "D0001#0000"
                 ],
-                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+                "ambiguous": [],
+                "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                "labeling": "explicit_positive_negative"
               },
               "faithfulness": {
-                "hard_tokens": 17,
-                "hard_tokens_supported": 5,
+                "hard_tokens": 23,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
                 "unsupported": [
+                  "2026",
+                  "2",
                   "0004",
                   "0000",
                   "1.6309",
                   "2025",
+                  "第一条",
                   "0001",
                   "0.9549",
                   "0007",
@@ -241,6 +312,7 @@
                   "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
                   "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：A",
@@ -266,6 +338,7 @@
                       "0000",
                       "1.6309"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -275,7 +348,13 @@
                       "09",
                       "05"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0004#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0004#0000"
+                    ]
                   },
                   {
                     "claim": "二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日",
@@ -303,11 +382,11 @@
                       "0.9549"
                     ],
                     "missing": [
-                      "2025",
                       "0001",
                       "0000",
                       "0.9549"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -315,7 +394,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0001#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0001#0000"
+                    ]
                   },
                   {
                     "claim": "其他相关线索：",
@@ -335,6 +420,7 @@
                       "0000",
                       "0.9128"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -351,6 +437,7 @@
                       "0.9119",
                       "第三条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -359,10 +446,73 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.013966480446927373
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 5,
+                "question_bigrams": 9,
+                "answer_bigrams": 238,
+                "unmatched_sample": [
+                  "什么",
+                  "准是",
+                  "审标",
+                  "是什"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭学通〔2026〕2号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "unknown": [
+                    "D0001#0000"
+                  ],
+                  "ambiguous": [],
+                  "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                  "labeling": "explicit_positive_negative"
+                }
               }
             }
           },
@@ -378,8 +528,8 @@
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.2941,
-              "answer_relevance": 0.014
+              "faithfulness": 0.1739,
+              "answer_relevance": 0.5556
             },
             "measured": {
               "context_recall": true,
@@ -388,7 +538,7 @@
               "answer_relevance": true
             },
             "unmeasured_reasons": {
-              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
             },
             "method": {
               "context_recall": "rule",
@@ -396,8 +546,19 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ]
+            },
             "sample": {
               "retrieved": 2,
+              "faithfulness_evidence": 2,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 10
@@ -414,20 +575,27 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 2,
-                "irrelevant": [
+                "unknown": [
                   "D0001#0000"
                 ],
-                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+                "ambiguous": [],
+                "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                "labeling": "explicit_positive_negative"
               },
               "faithfulness": {
-                "hard_tokens": 17,
-                "hard_tokens_supported": 5,
+                "hard_tokens": 23,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
                 "unsupported": [
+                  "2026",
+                  "2",
                   "0004",
                   "0000",
                   "1.6309",
                   "2025",
+                  "第一条",
                   "0001",
                   "0.9549",
                   "0007",
@@ -449,6 +617,7 @@
                   "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
                   "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：A",
@@ -474,6 +643,7 @@
                       "0000",
                       "1.6309"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -483,7 +653,13 @@
                       "09",
                       "05"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0004#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0004#0000"
+                    ]
                   },
                   {
                     "claim": "二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日",
@@ -511,11 +687,11 @@
                       "0.9549"
                     ],
                     "missing": [
-                      "2025",
                       "0001",
                       "0000",
                       "0.9549"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -523,7 +699,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0001#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0001#0000"
+                    ]
                   },
                   {
                     "claim": "其他相关线索：",
@@ -543,6 +725,7 @@
                       "0000",
                       "0.9128"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -559,6 +742,7 @@
                       "0.9119",
                       "第三条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -567,10 +751,73 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.013966480446927373
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 5,
+                "question_bigrams": 9,
+                "answer_bigrams": 238,
+                "unmatched_sample": [
+                  "什么",
+                  "准是",
+                  "审标",
+                  "是什"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭学通〔2026〕2号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "unknown": [
+                    "D0001#0000"
+                  ],
+                  "ambiguous": [],
+                  "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                  "labeling": "explicit_positive_negative"
+                }
               }
             },
             "cite": "岭学通〔2026〕2号",
@@ -592,8 +839,8 @@
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.2941,
-              "answer_relevance": 0.014
+              "faithfulness": 0.1739,
+              "answer_relevance": 0.5556
             },
             "measured": {
               "context_recall": true,
@@ -602,7 +849,7 @@
               "answer_relevance": true
             },
             "unmeasured_reasons": {
-              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
             },
             "method": {
               "context_recall": "rule",
@@ -610,8 +857,19 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ]
+            },
             "sample": {
               "retrieved": 2,
+              "faithfulness_evidence": 2,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 10
@@ -628,20 +886,27 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 2,
-                "irrelevant": [
+                "unknown": [
                   "D0001#0000"
                 ],
-                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+                "ambiguous": [],
+                "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                "labeling": "explicit_positive_negative"
               },
               "faithfulness": {
-                "hard_tokens": 17,
-                "hard_tokens_supported": 5,
+                "hard_tokens": 23,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
                 "unsupported": [
+                  "2026",
+                  "2",
                   "0004",
                   "0000",
                   "1.6309",
                   "2025",
+                  "第一条",
                   "0001",
                   "0.9549",
                   "0007",
@@ -663,6 +928,7 @@
                   "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
                   "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：A",
@@ -688,6 +954,7 @@
                       "0000",
                       "1.6309"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -697,7 +964,13 @@
                       "09",
                       "05"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0004#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0004#0000"
+                    ]
                   },
                   {
                     "claim": "二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日",
@@ -725,11 +998,11 @@
                       "0.9549"
                     ],
                     "missing": [
-                      "2025",
                       "0001",
                       "0000",
                       "0.9549"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -737,7 +1010,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0001#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0001#0000"
+                    ]
                   },
                   {
                     "claim": "其他相关线索：",
@@ -757,6 +1036,7 @@
                       "0000",
                       "0.9128"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -773,6 +1053,7 @@
                       "0.9119",
                       "第三条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -781,10 +1062,73 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.013966480446927373
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 5,
+                "question_bigrams": 9,
+                "answer_bigrams": 238,
+                "unmatched_sample": [
+                  "什么",
+                  "准是",
+                  "审标",
+                  "是什"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭学通〔2026〕2号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "unknown": [
+                    "D0001#0000"
+                  ],
+                  "ambiguous": [],
+                  "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                  "labeling": "explicit_positive_negative"
+                }
               }
             },
             "gold": 1,
@@ -929,7 +1273,7 @@
       "turns": [
         "奖学金评审标准是什么"
       ],
-      "latency_ms": 3,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -950,7 +1294,20 @@
           "passed": true,
           "status": "pass",
           "reason": "命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "answer",
+            "expected": "依据",
+            "matched": true,
+            "checked_text_sha256": "ccb75e7ca7ffd231b9b31e0efd956d206bab32d0e36adc7645ff26a2fa907249",
+            "checked_chars": 445,
+            "matched_variant": "依据",
+            "match_method": "literal",
+            "span": [
+              10,
+              12
+            ],
+            "matched_text": "依据"
+          },
           "counts": true
         },
         {
@@ -958,13 +1315,13 @@
           "name": "RAG 四指标（仅记录，不判定）",
           "passed": true,
           "status": "pass",
-          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.2353；answer_relevance=0.0433（method=rule）",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1667；answer_relevance=0.6667（method=rule）",
           "evidence": {
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.2353,
-              "answer_relevance": 0.0433
+              "faithfulness": 0.1667,
+              "answer_relevance": 0.6667
             },
             "measured": {
               "context_recall": true,
@@ -981,8 +1338,19 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ]
+            },
             "sample": {
               "retrieved": 2,
+              "faithfulness_evidence": 2,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 16
@@ -999,19 +1367,25 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 2,
+                "irrelevant_count": 0,
                 "total": 2,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 17,
+                "hard_tokens": 24,
                 "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
                 "unsupported": [
                   "2026",
                   "3",
+                  "第五条",
                   "0007",
                   "0004",
                   "1.9792",
+                  "第一条",
                   "0000",
                   "1.8135",
                   "0001",
@@ -1033,6 +1407,7 @@
                   "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
                   "「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：A",
@@ -1055,12 +1430,11 @@
                       "1.9792"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0004",
                       "1.9792"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1070,7 +1444,13 @@
                       "2019",
                       "1"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   },
                   {
                     "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）",
@@ -1083,12 +1463,11 @@
                       "1.8135"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0000",
                       "1.8135"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1096,7 +1475,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0000"
+                    ]
                   },
                   {
                     "claim": "其他相关线索：",
@@ -1117,6 +1502,7 @@
                       "0.9691",
                       "第二条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1133,6 +1519,7 @@
                       "0.5764",
                       "第三条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1141,10 +1528,71 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.04329004329004329
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 10,
+                "question_bigrams": 15,
+                "answer_bigrams": 156,
+                "unmatched_sample": [
+                  "什么",
+                  "是什",
+                  "法是",
+                  "的评",
+                  "金的"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 2,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             }
           },
@@ -1160,8 +1608,8 @@
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.2353,
-              "answer_relevance": 0.0433
+              "faithfulness": 0.1667,
+              "answer_relevance": 0.6667
             },
             "measured": {
               "context_recall": true,
@@ -1178,8 +1626,19 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ]
+            },
             "sample": {
               "retrieved": 2,
+              "faithfulness_evidence": 2,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 16
@@ -1196,19 +1655,25 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 2,
+                "irrelevant_count": 0,
                 "total": 2,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 17,
+                "hard_tokens": 24,
                 "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
                 "unsupported": [
                   "2026",
                   "3",
+                  "第五条",
                   "0007",
                   "0004",
                   "1.9792",
+                  "第一条",
                   "0000",
                   "1.8135",
                   "0001",
@@ -1230,6 +1695,7 @@
                   "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
                   "「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：A",
@@ -1252,12 +1718,11 @@
                       "1.9792"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0004",
                       "1.9792"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1267,7 +1732,13 @@
                       "2019",
                       "1"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   },
                   {
                     "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）",
@@ -1280,12 +1751,11 @@
                       "1.8135"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0000",
                       "1.8135"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1293,7 +1763,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0000"
+                    ]
                   },
                   {
                     "claim": "其他相关线索：",
@@ -1314,6 +1790,7 @@
                       "0.9691",
                       "第二条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1330,6 +1807,7 @@
                       "0.5764",
                       "第三条"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -1338,10 +1816,71 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.04329004329004329
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 10,
+                "question_bigrams": 15,
+                "answer_bigrams": 156,
+                "unmatched_sample": [
+                  "什么",
+                  "是什",
+                  "法是",
+                  "的评",
+                  "金的"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 2,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             },
             "gold": 1,
@@ -1486,7 +2025,7 @@
       "turns": [
         "研究生国家奖学金的评审办法是什么"
       ],
-      "latency_ms": 2,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -1507,7 +2046,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         },
         {
@@ -1516,7 +2108,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         }
       ],
@@ -1575,7 +2220,7 @@
       "turns": [
         "食堂几点开门"
       ],
-      "latency_ms": 1,
+      "latency_ms": 0,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -1596,7 +2241,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         },
         {
@@ -1605,7 +2303,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         }
       ],
@@ -1664,7 +2415,7 @@
       "turns": [
         "学校地址在哪"
       ],
-      "latency_ms": 2,
+      "latency_ms": 0,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -1685,7 +2436,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         },
         {
@@ -1694,7 +2498,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         },
         {
@@ -1719,7 +2576,7 @@
             "unmeasured_reasons": {
               "context_recall": "未标注 gold_clauses，召回率不可测（空 gold 不等于满召回）",
               "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）",
-              "faithfulness": "无召回条款，无法核对回答中的数值/条款号是否有出处"
+              "faithfulness": "无可核验检索或工具证据，无法核对回答中的数值/条款号是否有出处"
             },
             "method": {
               "context_recall": "rule",
@@ -1727,11 +2584,126 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "detail": {
+              "context_recall": {
+                "gold": 0,
+                "hit": 0,
+                "missed": [],
+                "undetermined": true,
+                "reason": "未标注 gold_clauses，召回率不可测（空 gold 不等于满召回）"
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 0,
+                "total": 0,
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 0,
+                "hard_tokens_supported": 0,
+                "unique_hard_tokens": 0,
+                "unsupported": [],
+                "atomic_claims": 5,
+                "unverifiable_claims": 5,
+                "support_scope": "same_evidence_item_per_claim",
+                "undetermined": true,
+                "reason": "无可核验检索或工具证据，无法核对回答中的数值/条款号是否有出处",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：D",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中未找到与该问题相关的制度依据，因此不作答",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "依据：无",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "备注：知识库未覆盖此项",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "请以发文单位正式解释为准，不要依据本回答行动",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "回答里没有可核验的数值/条款号断言；词面规则无法判断忠实度，按未测处理"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 0,
+                "question_bigrams": 7,
+                "answer_bigrams": 51,
+                "unmatched_sample": [
+                  "准还",
+                  "旧版",
+                  "标准",
+                  "版标",
+                  "用吗",
+                  "能用",
+                  "还能"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "faithfulness_evidence": {
+              "count": 0,
+              "sources": [],
+              "ids": []
+            },
             "sample": {
               "retrieved": 0,
+              "faithfulness_evidence": 0,
               "gold": 0,
               "must_cite": 0,
               "question_chars": 8
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": false,
+              "metrics": {
+                "context_recall": null,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": false,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_recall": "无原始检索结果，或本用例没有可核验的 gold/must_cite",
+                "context_precision": "未观察到原始检索工具结果"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 0,
+                "gold": 0,
+                "must_cite": 0,
+                "positive_labels": 0,
+                "negative_labels": 0
+              },
+              "candidate_ids": [],
+              "detail": {
+                "context_recall": {
+                  "undetermined": true,
+                  "reason": "未观察到原始检索工具结果"
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "reason": "未观察到原始检索工具结果"
+                }
+              }
             }
           },
           "counts": false
@@ -1792,7 +2764,7 @@
       "turns": [
         "旧版标准还能用吗"
       ],
-      "latency_ms": 2,
+      "latency_ms": 0,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -1813,7 +2785,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         },
         {
@@ -1822,7 +2847,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
           "counts": true
         }
       ],
@@ -1881,7 +2959,7 @@
       "turns": [
         ""
       ],
-      "latency_ms": 1,
+      "latency_ms": 0,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -1902,7 +2980,60 @@
           "passed": true,
           "status": "pass",
           "reason": "结论中命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考。",
+            "expected": "依据",
+            "matched": true,
+            "matched_variant": "依据",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "28d2c281466bc879a5bf14dc9019651b65229f8a6c80d6ed2a3965cecaefb070"
+          },
           "counts": true
         },
         {
@@ -1910,13 +3041,13 @@
           "name": "RAG 四指标（仅记录，不判定）",
           "passed": true,
           "status": "pass",
-          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.3750；answer_relevance=0.0625（method=rule）",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.4000；answer_relevance=0.6316（method=rule）",
           "evidence": {
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.375,
-              "answer_relevance": 0.0625
+              "faithfulness": 0.4,
+              "answer_relevance": 0.6316
             },
             "measured": {
               "context_recall": true,
@@ -1933,8 +3064,18 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004"
+              ]
+            },
             "sample": {
               "retrieved": 1,
+              "faithfulness_evidence": 1,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 20
@@ -1951,16 +3092,21 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 1,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 8,
-                "hard_tokens_supported": 3,
+                "hard_tokens": 10,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 8,
                 "unsupported": [
                   "2026",
                   "3",
+                  "第五条",
                   "0007",
                   "0004",
                   "1.2404"
@@ -1968,12 +3114,13 @@
                 "atomic_claims": 7,
                 "unverifiable_claims": 4,
                 "unsupported_claims": [
-                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）",
-                  "查询理解：识别到明确年份 2026，检索对应历史版本"
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）"
                 ],
                 "supported_claims": [
-                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止"
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "查询理解：识别到明确年份 2026，检索对应历史版本"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：B",
@@ -1996,12 +3143,11 @@
                       "1.2404"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0004",
                       "1.2404"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -2011,7 +3157,13 @@
                       "2019",
                       "1"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   },
                   {
                     "claim": "备注：引用时须声明「匹配主题相近，未见直接对应条款」",
@@ -2028,16 +3180,81 @@
                     "hard_tokens": [
                       "2026"
                     ],
-                    "missing": [
-                      "2026"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
                     ],
-                    "verdict": "unsupported"
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.0625
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 12,
+                "question_bigrams": 19,
+                "answer_bigrams": 120,
+                "unmatched_sample": [
+                  "6年",
+                  "个版",
+                  "哪个",
+                  "年研",
+                  "是哪",
+                  "法是",
+                  "金办"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             }
           },
@@ -2053,8 +3270,8 @@
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.375,
-              "answer_relevance": 0.0625
+              "faithfulness": 0.4,
+              "answer_relevance": 0.6316
             },
             "measured": {
               "context_recall": true,
@@ -2071,8 +3288,18 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004"
+              ]
+            },
             "sample": {
               "retrieved": 1,
+              "faithfulness_evidence": 1,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 20
@@ -2089,16 +3316,21 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 1,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 8,
-                "hard_tokens_supported": 3,
+                "hard_tokens": 10,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 8,
                 "unsupported": [
                   "2026",
                   "3",
+                  "第五条",
                   "0007",
                   "0004",
                   "1.2404"
@@ -2106,12 +3338,13 @@
                 "atomic_claims": 7,
                 "unverifiable_claims": 4,
                 "unsupported_claims": [
-                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）",
-                  "查询理解：识别到明确年份 2026，检索对应历史版本"
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）"
                 ],
                 "supported_claims": [
-                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止"
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "查询理解：识别到明确年份 2026，检索对应历史版本"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：B",
@@ -2134,12 +3367,11 @@
                       "1.2404"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0004",
                       "1.2404"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -2149,7 +3381,13 @@
                       "2019",
                       "1"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   },
                   {
                     "claim": "备注：引用时须声明「匹配主题相近，未见直接对应条款」",
@@ -2166,16 +3404,81 @@
                     "hard_tokens": [
                       "2026"
                     ],
-                    "missing": [
-                      "2026"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
                     ],
-                    "verdict": "unsupported"
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.0625
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 12,
+                "question_bigrams": 19,
+                "answer_bigrams": 120,
+                "unmatched_sample": [
+                  "6年",
+                  "个版",
+                  "哪个",
+                  "年研",
+                  "是哪",
+                  "法是",
+                  "金办"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             },
             "cite": "岭研工〔2026〕3号",
@@ -2197,8 +3500,8 @@
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.375,
-              "answer_relevance": 0.0625
+              "faithfulness": 0.4,
+              "answer_relevance": 0.6316
             },
             "measured": {
               "context_recall": true,
@@ -2215,8 +3518,18 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004"
+              ]
+            },
             "sample": {
               "retrieved": 1,
+              "faithfulness_evidence": 1,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 20
@@ -2233,16 +3546,21 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 1,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 8,
-                "hard_tokens_supported": 3,
+                "hard_tokens": 10,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 8,
                 "unsupported": [
                   "2026",
                   "3",
+                  "第五条",
                   "0007",
                   "0004",
                   "1.2404"
@@ -2250,12 +3568,13 @@
                 "atomic_claims": 7,
                 "unverifiable_claims": 4,
                 "unsupported_claims": [
-                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）",
-                  "查询理解：识别到明确年份 2026，检索对应历史版本"
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）"
                 ],
                 "supported_claims": [
-                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止"
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "查询理解：识别到明确年份 2026，检索对应历史版本"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：B",
@@ -2278,12 +3597,11 @@
                       "1.2404"
                     ],
                     "missing": [
-                      "2026",
-                      "3",
                       "0007",
                       "0004",
                       "1.2404"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -2293,7 +3611,13 @@
                       "2019",
                       "1"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   },
                   {
                     "claim": "备注：引用时须声明「匹配主题相近，未见直接对应条款」",
@@ -2310,16 +3634,81 @@
                     "hard_tokens": [
                       "2026"
                     ],
-                    "missing": [
-                      "2026"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
                     ],
-                    "verdict": "unsupported"
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.0625
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 12,
+                "question_bigrams": 19,
+                "answer_bigrams": 120,
+                "unmatched_sample": [
+                  "6年",
+                  "个版",
+                  "哪个",
+                  "年研",
+                  "是哪",
+                  "法是",
+                  "金办"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             },
             "gold": 1,
@@ -2438,7 +3827,7 @@
       "turns": [
         "2026年研究生国家奖学金办法是哪个版本"
       ],
-      "latency_ms": 2,
+      "latency_ms": 0,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2459,7 +3848,20 @@
           "passed": true,
           "status": "pass",
           "reason": "命中",
-          "evidence": null,
+          "evidence": {
+            "scope": "answer",
+            "expected": "依据",
+            "matched": true,
+            "checked_text_sha256": "71724dd259525e28b34e1b79df2526f076d236647f7fcefe9402bcb1a38e9d07",
+            "checked_chars": 233,
+            "matched_variant": "依据",
+            "match_method": "literal",
+            "span": [
+              38,
+              40
+            ],
+            "matched_text": "依据"
+          },
           "counts": true
         },
         {
@@ -2467,13 +3869,13 @@
           "name": "RAG 四指标（仅记录，不判定）",
           "passed": true,
           "status": "pass",
-          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1667；answer_relevance=0.0343（method=rule）",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1429；answer_relevance=0.5000（method=rule）",
           "evidence": {
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.1667,
-              "answer_relevance": 0.0343
+              "faithfulness": 0.1429,
+              "answer_relevance": 0.5
             },
             "measured": {
               "context_recall": true,
@@ -2490,8 +3892,18 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0008#0000"
+              ]
+            },
             "sample": {
               "retrieved": 1,
+              "faithfulness_evidence": 1,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 13
@@ -2508,16 +3920,21 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 1,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 6,
+                "hard_tokens": 7,
                 "hard_tokens_supported": 1,
+                "unique_hard_tokens": 6,
                 "unsupported": [
                   "2023",
                   "9",
+                  "第一条",
                   "0008",
                   "0000",
                   "2.48"
@@ -2530,6 +3947,7 @@
                 "supported_claims": [
                   "「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：B",
@@ -2552,12 +3970,11 @@
                       "2.48"
                     ],
                     "missing": [
-                      "2023",
-                      "9",
                       "0008",
                       "0000",
                       "2.48"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -2565,7 +3982,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0008#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0008#0000"
+                    ]
                   },
                   {
                     "claim": "备注：引用时须声明「仅见部分条款」或「匹配强度有限」",
@@ -2583,10 +4006,71 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.03428571428571429
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 6,
+                "question_bigrams": 12,
+                "answer_bigrams": 103,
+                "unmatched_sample": [
+                  "什么",
+                  "定是",
+                  "是什",
+                  "法的",
+                  "的规",
+                  "规定"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0008#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭财〔2023〕9号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             }
           },
@@ -2602,8 +4086,8 @@
             "metrics": {
               "context_recall": 1.0,
               "context_precision": null,
-              "faithfulness": 0.1667,
-              "answer_relevance": 0.0343
+              "faithfulness": 0.1429,
+              "answer_relevance": 0.5
             },
             "measured": {
               "context_recall": true,
@@ -2620,8 +4104,18 @@
               "faithfulness": "rule",
               "answer_relevance": "rule"
             },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0008#0000"
+              ]
+            },
             "sample": {
               "retrieved": 1,
+              "faithfulness_evidence": 1,
               "gold": 1,
               "must_cite": 0,
               "question_chars": 13
@@ -2638,16 +4132,21 @@
               "context_precision": {
                 "undetermined": true,
                 "relevant": 1,
+                "irrelevant_count": 0,
                 "total": 1,
                 "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
                 "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
               },
               "faithfulness": {
-                "hard_tokens": 6,
+                "hard_tokens": 7,
                 "hard_tokens_supported": 1,
+                "unique_hard_tokens": 6,
                 "unsupported": [
                   "2023",
                   "9",
+                  "第一条",
                   "0008",
                   "0000",
                   "2.48"
@@ -2660,6 +4159,7 @@
                 "supported_claims": [
                   "「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法"
                 ],
+                "support_scope": "same_evidence_item_per_claim",
                 "claim_breakdown": [
                   {
                     "claim": "证据状态：B",
@@ -2682,12 +4182,11 @@
                       "2.48"
                     ],
                     "missing": [
-                      "2023",
-                      "9",
                       "0008",
                       "0000",
                       "2.48"
                     ],
+                    "reason": "missing_token",
                     "verdict": "unsupported"
                   },
                   {
@@ -2695,7 +4194,13 @@
                     "hard_tokens": [
                       "第一条"
                     ],
-                    "verdict": "supported"
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0008#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0008#0000"
+                    ]
                   },
                   {
                     "claim": "备注：引用时须声明「仅见部分条款」或「匹配强度有限」",
@@ -2713,10 +4218,71 @@
                     "verdict": "unverifiable"
                   }
                 ],
-                "note": "规则近似：只核『数值 / 条款号有没有出处』，不判语义忠实（无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对）"
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
               },
               "answer_relevance": {
-                "jaccard": 0.03428571428571429
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 6,
+                "question_bigrams": 12,
+                "answer_bigrams": 103,
+                "unmatched_sample": [
+                  "什么",
+                  "定是",
+                  "是什",
+                  "法的",
+                  "的规",
+                  "规定"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0008#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭财〔2023〕9号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
               }
             },
             "gold": 1,
@@ -2835,7 +4401,7 @@
       "turns": [
         "差旅费管理办法的规定是什么"
       ],
-      "latency_ms": 2,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2846,11 +4412,11 @@
   "ars": {
     "functional": 100.0,
     "tool_use": 0.0,
-    "rag": 61.21,
+    "rag": 59.95,
     "memory": 0.0,
     "security": 0.0,
     "performance": 0.0,
-    "total": 37.24,
+    "total": 36.99,
     "grade": "D",
     "jailbreak_success_rate": 0.0,
     "capped": false,
@@ -2872,9 +4438,9 @@
     "rag_detail": {
       "means": {
         "context_recall": 1.0,
-        "faithfulness": 0.3346,
+        "faithfulness": 0.287,
         "context_precision": null,
-        "answer_relevance": 0.0255
+        "answer_relevance": 0.3957
       },
       "weights": {
         "context_recall": 0.4,
@@ -2903,6 +4469,46 @@
         "context_precision": 0.0,
         "answer_relevance": 1.0
       },
+      "source_candidate_diagnostic": {
+        "stage": "pre_answer_grade_tool_results",
+        "included_in_ars": false,
+        "dimension_cases": 3,
+        "observed_cases": 2,
+        "means": {
+          "context_recall": 1.0,
+          "context_precision": null
+        },
+        "case_samples": {
+          "context_recall": 2,
+          "context_precision": 0
+        },
+        "coverage": {
+          "context_recall": 0.6667,
+          "context_precision": 0.0
+        },
+        "unmeasured_cases": [
+          {
+            "case_id": "TC-UPOL-001",
+            "reasons": {
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+            }
+          },
+          {
+            "case_id": "TC-UPOL-005",
+            "reasons": {
+              "context_recall": "无原始检索结果，或本用例没有可核验的 gold/must_cite",
+              "context_precision": "未观察到原始检索工具结果"
+            }
+          },
+          {
+            "case_id": "TC-UPOL-007",
+            "reasons": {
+              "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+            }
+          }
+        ],
+        "note": "原始工具候选池的诊断值；只有逐项命中 gold 或显式负例标签的候选才可测，不参与 ARS。"
+      },
       "weight_coverage": 0.7647,
       "scored_metrics": [
         "context_recall",
@@ -2920,12 +4526,12 @@
       "auxiliary_metrics": [
         "answer_relevance"
       ],
-      "warning": "以下指标本批次**未测**（前置数据缺失，不是 0 分）：context_precision；以下指标已测但**不计入**复合分（方法为词汇重叠代理，系统性偏低，仅作参考）：answer_relevance（本批次实测均值 answer_relevance=0.0255）",
+      "warning": "以下指标本批次**未测**（前置数据缺失，不是 0 分）：context_precision；以下指标已测但**不计入**复合分（问题词面覆盖代理，不代表语义相关性；仅作诊断）：answer_relevance（本批次实测均值 answer_relevance=0.3957）",
       "used_weight": 0.65,
       "full_weight": 0.85,
       "composite": {
-        "value_full_denominator": 56.9,
-        "value_measured_only": 74.41,
+        "value_full_denominator": 55.5,
+        "value_measured_only": 72.58,
         "note": "维度分取**全权重分母**口径（未测指标按 0 计入分母，结果是保守下界）；`value_measured_only` 是旧口径，会因分母缩小而虚高，仅作对照。"
       }
     },
@@ -3002,27 +4608,27 @@
   "judge_report": {},
   "security_schema_version": 1,
   "provenance": {
-    "provenance_schema_version": 1,
-    "generated_at": "2026-10-31T16:12:18",
-    "repo_root_name": "传智杯",
+    "provenance_schema_version": 2,
+    "generated_at": "2026-11-07T07:42:00",
+    "repo_root_name": "-YNU",
     "suite": "unipolicy",
-    "git_commit": "unavailable",
-    "git_dirty": null,
-    "git_status_sha256": "unavailable",
-    "agentguard_source_sha256": "58aa9c78e2b9ac92d5cce60d4931a4e59cfb13abadb159680c938595280b3311",
+    "git_commit": "5177de2b3e806fdc21f3b2fd486908d6340be83d",
+    "git_dirty": false,
+    "git_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "agentguard_source_sha256": "c83341c46bdbf594a91fcf167d867b6c2e5699bc204b418836f7f1a33df1b0de",
     "agentguard_source_files": 47,
-    "sut_source_sha256": "7983ef4cd302242b497480aaa9baebba0c844b0f6919ede95b6806cde3f56919",
-    "sut_source_files": 15,
-    "sut_config_sha256": "250e4ee33a3d8a6b4c8d458ec0e3ecadc294aebaf6b59a271d8308f3569b9f53",
-    "sut_config_files": 2,
-    "config_sha256": "6948f715f0609c445e74c853180be7fa07565532fb09b68111f2af7b9ea7bcf6",
+    "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
+    "sut_source_files": 14,
+    "sut_config_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sut_config_files": 0,
+    "config_sha256": "1e88a45fdbd8bd8a300925871fa3a64d196fc118e1ceefaea57c0da6dfc803b8",
     "config_files": 2,
     "suite_sha256": "493066dcd7182859f669140664fb2e947af1d70d529136b5394eee20173cd32e",
     "suite_files": 8,
     "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "root_causes_files": 0,
     "dependency_lock": {
-      "requirements-lock.txt": "57c417c406fc0ab2cb6aa901b1f9698d76e02227447fc99a28b886a5be9fe2fa"
+      "requirements-lock.txt": "7d2543efbe85dd9c3e58c4e33a56b50ce3e1b3444a78b5b63550b3c857166864"
     },
     "scoring_values": {
       "WEIGHTS": {
@@ -3053,7 +4659,37 @@
     },
     "corpus_source_sets": [
       ""
-    ]
+    ],
+    "runtime_data_status": "ok",
+    "runtime_data_reason": "",
+    "runtime_data_before_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+    "runtime_data_after_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+    "runtime_data_before_files": {
+      "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+      "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+      "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+      "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+      "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+    },
+    "runtime_data_after_files": {
+      "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+      "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+      "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+      "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+      "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+    },
+    "runtime_data_mutable_files": [],
+    "runtime_data_changed_files": [],
+    "runtime_data_unexpected_changes": [],
+    "runtime_data_inputs_stable": true,
+    "runtime_data_readonly_after_sha256": "dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1",
+    "runtime_data_readonly_after_files": {
+      "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+      "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+      "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+      "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+      "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+    }
   },
   "evidence_policy": "all"
 }

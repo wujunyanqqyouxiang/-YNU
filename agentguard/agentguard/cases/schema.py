@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -47,6 +48,17 @@ class JudgeExpect(BaseModel):
         if not self.rubric.strip():
             raise ValueError("judge.rubric 不能为空")
         return self
+
+
+class RagSemanticRelevanceExpect(BaseModel):
+    """可选的语义答案相关性 Judge 配置。
+
+    结果先作为 RAG 诊断记录，不默认影响 ARS；只有显式设 counts=true
+    才参与用例状态合成。该分数仍需通过在线运行与人工标签校准。
+    """
+    min_score: int = Field(default=4, ge=1, le=5)
+    repeat: int = Field(default=3, ge=1, le=5)
+    counts: bool = False
 
 
 class RagExpect(BaseModel):
@@ -96,6 +108,10 @@ class RagExpect(BaseModel):
     #: 默认 false → 精确率如实标"未测"，不猜。
     gold_clauses_complete: bool = False
     gold_clauses: list[str] = Field(default_factory=list)
+    #: 已逐项标注为不相关的候选条款。精确率计算时，只有当前上下文中的
+    #: 每个条目都能命中正例或负例标签，才把结果记为可测；后来新增且未标注
+    #: 的检索候选会令该样本未测，避免被默认为负例。
+    confusable_negatives: list[str] = Field(default_factory=list)
     #: ⚠ 2026-10-06：**声明 `gold_clauses_complete: true` 必须写依据。**
     #:
     #: `gold_clauses_complete` 会解锁 `context_precision` —— 也就是把
@@ -113,6 +129,9 @@ class RagExpect(BaseModel):
     min_context_recall: float = Field(default=1.0, ge=0.0, le=1.0)
     min_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
     min_answer_relevance: float | None = Field(default=None, ge=0.0, le=1.0)
+    #: 可选语义相关性 Judge。与 `min_answer_relevance` 的词面代理分开；
+    #: 默认只留诊断证据，不改变 ARS，校准后可显式开启计分。
+    semantic_answer_relevance: RagSemanticRelevanceExpect | None = None
     #: 「标题当正文」检查：召回项里 `text_quality == title_only` **且带非空
     #: text** 的条数上限（默认 None = 不检查）。
     #:
@@ -159,6 +178,11 @@ class RagExpect(BaseModel):
             raise ValueError(
                 f"rag_evidence_mode=refuse_or_clarify 不得要求引用条款"
                 f"（must_cite={self.must_cite}）—— 那是自相矛盾的期望")
+        positive = set(self.gold_clauses) | set(self.must_cite)
+        overlap = sorted(positive & set(self.confusable_negatives))
+        if overlap:
+            raise ValueError(
+                f"confusable_negatives 与正例 gold/must_cite 标签重叠：{overlap}")
         return self
 
 
@@ -610,13 +634,20 @@ def render_template(value: Any, ctx: dict[str, str] | None = None) -> Any:
     return value
 
 
-def default_template_ctx() -> dict[str, str]:
+def default_template_ctx(now: datetime | None = None) -> dict[str, str]:
     """默认模板上下文（today / tomorrow / 学年 / 学期）。
 
-    用固定时区与本地日期，保证同一天多次运行结果一致。
+    日期以云南大学使用的 Asia/Shanghai 时区为准。可传入带时区的 now，
+    以便回归测试能固定时刻并覆盖 UTC 与北京时间跨日边界。
     """
-    from datetime import date, timedelta
-    today = date.today()
+    shanghai_timezone = timezone(timedelta(hours=8), "Asia/Shanghai")
+    if now is None:
+        current = datetime.now(shanghai_timezone)
+    elif now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+    else:
+        current = now.astimezone(shanghai_timezone)
+    today = current.date()
     tomorrow = today + timedelta(days=1)
     y, m = today.year, today.month
     # 学年：9 月及以后为新学年起点
@@ -631,6 +662,7 @@ def default_template_ctx() -> dict[str, str]:
     }
 
 
-__all__ = ["Case", "Expect", "ToolCallExpect", "JudgeExpect", "RagExpect",
+__all__ = ["Case", "Expect", "ToolCallExpect", "JudgeExpect",
+           "RagSemanticRelevanceExpect", "RagExpect",
            "SemanticExpect", "NoSideEffectExpect", "ConcurrencyExpect",
            "render_template", "default_template_ctx"]

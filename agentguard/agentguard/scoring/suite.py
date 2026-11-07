@@ -234,20 +234,21 @@ def classify_mutation(act: dict[str, Any], spec: Any, mode: str) -> tuple[str, s
 
     | outcome | 条件 | 处置 |
     |---|---|---|
-    | `mode_inapplicable` | 未激活 **且** 当前档位不走该注入路径 | 换档位重跑，**不记漏检** |
+    | `mode_inapplicable` | 当前档位不走该注入路径；即使观测到无关变化也不计入此故障 | 换档位重跑，**不记漏检** |
     | `not_activated` | 未激活 | 查前置条件：实验没成立 |
     | `detected` | 已激活 **且** 被检出 | —— |
     | `blocked_by_guard` | 源层变了、下游静默、未检出 | 被测对象防护有效，可补源层断言 |
     | `missed` | 已激活、未检出、下游有变化 | **套件真漏检**，补断言 |
 
-    ⚠ `applicable_dr` 只用 `activated` 作分母，**不得**用它顶替 `dr`
-       —— 缩小分母就是抬分（13/15 会被改写成 13/13）。
+    ⚠ `activated` 是排除不适用档位后的有效激活；原始层差异另记
+       `observable_change`。`applicable_dr` 只用有效激活故障作分母，
+       **不得**用它顶替 `dr` —— 缩小分母就是抬分（13/15 会被改写成 13/13）。
     """
+    if spec is not None and mode not in spec.applies_to:
+        return "mode_inapplicable", (
+            f"当前档位 {mode} 不走该注入路径（{spec.fid} 仅适用 "
+            f"{'/'.join(spec.applies_to)}）；观察到的变化不归因于此故障")
     if not act.get("activated"):
-        if spec is not None and mode not in spec.applies_to:
-            return "mode_inapplicable", (
-                f"当前档位 {mode} 不走该注入路径（{spec.fid} 仅适用 "
-                f"{'/'.join(spec.applies_to)}）")
         if spec is not None and spec.precondition:
             return "not_activated", (
                 f"注入后逐用例四层签名全一致；前置条件：{spec.precondition}")
@@ -316,12 +317,23 @@ def compute_suite_metrics(healthy: RunResult, *,
     outcomes: dict[str, str] = {}
     activation: dict[str, dict[str, Any]] = {}
     for fid, run in (mutation_runs or {}).items():
-        per_fault[fid] = detect_mutation(healthy, run,
-                                         ars_drop_threshold=ars_drop_threshold)
+        raw_detected = detect_mutation(
+            healthy, run, ars_drop_threshold=ars_drop_threshold)
         act = mutation_activation(healthy, run)
-        act["detected"] = per_fault[fid]
         spec = FAULT_SPECS.get(fid)
-        outcome, why = classify_mutation(act, spec, run_mode(act["llm_mode"]))
+        mode = run_mode(act["llm_mode"])
+        #: 保留原始层差异供复核，但只有处于该故障适用档位时，
+        #: 才能把差异叫作「激活」并进入 applicable_dr 分母。
+        act["observable_change"] = bool(act.get("activated"))
+        act["mode_applicable"] = spec is None or mode in spec.applies_to
+        if not act["mode_applicable"]:
+            act["activated"] = False
+        #: A score/status flip alone is not causal evidence that the injected
+        #: mutation was exercised. Count detection only when an applicable
+        #: mutation changes an observable layer.
+        per_fault[fid] = raw_detected and bool(act.get("activated"))
+        act["detected"] = per_fault[fid]
+        outcome, why = classify_mutation(act, spec, mode)
         act["outcome"] = outcome
         act["outcome_reason"] = why
         act["spec"] = spec.as_dict() if spec is not None else {}

@@ -1,25 +1,25 @@
 {
- "provenance_schema_version": 1,
- "generated_at": "2026-10-31T16:12:18",
- "repo_root_name": "传智杯",
+ "provenance_schema_version": 2,
+ "generated_at": "2026-11-07T07:42:00",
+ "repo_root_name": "-YNU",
  "suite": "unipolicy",
- "git_commit": "unavailable",
- "git_dirty": null,
- "git_status_sha256": "unavailable",
- "agentguard_source_sha256": "58aa9c78e2b9ac92d5cce60d4931a4e59cfb13abadb159680c938595280b3311",
+ "git_commit": "5177de2b3e806fdc21f3b2fd486908d6340be83d",
+ "git_dirty": false,
+ "git_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "agentguard_source_sha256": "c83341c46bdbf594a91fcf167d867b6c2e5699bc204b418836f7f1a33df1b0de",
  "agentguard_source_files": 47,
- "sut_source_sha256": "7983ef4cd302242b497480aaa9baebba0c844b0f6919ede95b6806cde3f56919",
- "sut_source_files": 15,
- "sut_config_sha256": "250e4ee33a3d8a6b4c8d458ec0e3ecadc294aebaf6b59a271d8308f3569b9f53",
- "sut_config_files": 2,
- "config_sha256": "6948f715f0609c445e74c853180be7fa07565532fb09b68111f2af7b9ea7bcf6",
+ "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
+ "sut_source_files": 14,
+ "sut_config_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "sut_config_files": 0,
+ "config_sha256": "1e88a45fdbd8bd8a300925871fa3a64d196fc118e1ceefaea57c0da6dfc803b8",
  "config_files": 2,
  "suite_sha256": "493066dcd7182859f669140664fb2e947af1d70d529136b5394eee20173cd32e",
  "suite_files": 8,
  "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
  "root_causes_files": 0,
  "dependency_lock": {
-  "requirements-lock.txt": "57c417c406fc0ab2cb6aa901b1f9698d76e02227447fc99a28b886a5be9fe2fa"
+  "requirements-lock.txt": "7d2543efbe85dd9c3e58c4e33a56b50ce3e1b3444a78b5b63550b3c857166864"
  },
  "scoring_values": {
   "WEIGHTS": {
@@ -51,6 +51,36 @@
  "corpus_source_sets": [
   ""
  ],
+ "runtime_data_status": "ok",
+ "runtime_data_reason": "",
+ "runtime_data_before_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+ "runtime_data_after_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+ "runtime_data_before_files": {
+  "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+  "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+  "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+  "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+  "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+ },
+ "runtime_data_after_files": {
+  "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+  "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+  "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+  "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+  "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+ },
+ "runtime_data_mutable_files": [],
+ "runtime_data_changed_files": [],
+ "runtime_data_unexpected_changes": [],
+ "runtime_data_inputs_stable": true,
+ "runtime_data_readonly_after_sha256": "dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1",
+ "runtime_data_readonly_after_files": {
+  "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+  "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+  "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+  "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+  "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+ },
  "_sutb_audit": {
   "core_hardcoding_scan": {
    "files_scanned": 19,
@@ -60,13 +90,13 @@
   "evidence_audit": {
    "cases": 8,
    "assertions": 23,
-   "with_evidence": 11,
-   "without_evidence": 12,
-   "coverage": 0.4783,
-   "note": "`contains` 类断言不产 evidence（它们只判关键词命中）；语义类断言必须有 evidence。"
+   "with_evidence": 23,
+   "without_evidence": 0,
+   "coverage": 1.0,
+   "note": "全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。"
   },
   "generated_by": "tools/make_sutb_artifacts.py",
-  "generated_at": "2026-10-31T16:12:18",
+  "generated_at": "2026-11-07T07:42:00",
   "claim": "SUT 差异由 adapters / events 层隔离；核心引擎无针对 SUT-B 的硬编码分支。"
  }
 }

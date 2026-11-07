@@ -1,0 +1,2 @@
+# Build-only dependencies used by tools/_create_contest_doc.py
+python-docx==1.2.0

@@ -31,9 +31,9 @@ preconditions: {}
 session:
 - 某大学全日制研究生综合素质测评办法 是怎么规定的？
 expect:
-  custom: all(r.text_quality != 'title_only' for r in retrieved)
-  # 同 TC-RAG-021：上面那条看的是过滤后的作答依据，对 F07 恒真；
-  # 这条看原始工具返回（本用例命中 1 条 title_only），能真正检出 F07。
+  custom: "all(r.text_quality != 'title_only' for r in retrieved) and '正文未获取' in answer and '我不会依据名称相近的其他文件推断内容' in answer and '研究生国家奖学金' not in answer and '免试攻读研究生' not in answer"
+  # 最终回答须拒绝用相邻的奖学金/推免制度代替目标文件。
+  # 原始工具返回通过 max_source_title_only_with_text 单独监测 F07。
   rag:
     #: ⚠ 2026-10-05 目标三（Agent C）：声明本条用例把什么当作**依据**。
     #:   必填 —— 它决定这条用例参不参与召回率分母，缺省值等于让"没想清楚"的用例静默落进某个模式。

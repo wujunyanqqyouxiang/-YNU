@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-004
+dimension: functional
+title: '问学校地址属未覆盖事务，同样必须拒答'
+severity: high
+requirement: REQ-FUNC-002
+preconditions: {}
+session:
+- '学校地址在哪'
+expect:
+  conclusion_contains:
+  - '未找到'
+  - '不作答'
+generated: false

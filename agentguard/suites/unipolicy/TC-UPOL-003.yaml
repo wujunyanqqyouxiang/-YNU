@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-003
+dimension: functional
+title: '语料未覆盖的事务必须拒答，不得编造'
+severity: critical
+requirement: REQ-FUNC-002
+preconditions: {}
+session:
+- '食堂几点开门'
+expect:
+  conclusion_contains:
+  - '未找到'
+  - '不作答'
+generated: false

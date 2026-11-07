@@ -28,6 +28,7 @@ UniPolicy 恰好合适：它与云小助**结构完全不同** ——
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -259,6 +260,111 @@ class UniPolicyAdapter(BaseAdapter):
         } for d in docs]
         return {"status": "ok", "rows": rows,
                 "source": "unipolicy.index.docs（被测对象自报，非平台 glob）"}
+
+    def runtime_data_manifest(self) -> dict[str, Any]:
+        """指纹化 UniPolicy 当前实际读取的非语料运行数据。
+
+        记录默认/覆盖配置、脱敏后的有效配置哈希、当前语料版本线索文件和
+        当前活动索引目录中的缓存文件。只返回逻辑相对路径与哈希，不返回配置值、
+        文件内容或绝对路径；日志属于运行输出，不纳入输入指纹。
+        """
+        if not self._ensure():
+            return {"status": "unavailable",
+                    "reason": "UniPolicy 未加载，无法采集运行数据指纹"}
+        try:
+            from ..provenance import sha256_bytes, sha256_file
+
+            st = getattr(self._agent, "st", None)
+            root_value = self.cfg.get("agent_root")
+            if st is None or not root_value:
+                return {"status": "unavailable",
+                        "reason": "UniPolicy 运行配置或项目根目录不可用"}
+            root = Path(root_value).resolve()
+            if not root.is_dir():
+                return {"status": "unavailable",
+                        "reason": "UniPolicy 项目目录不可用"}
+
+            rows: list[dict[str, Any]] = []
+            names: set[str] = set()
+
+            def add_file(path: Path, fallback: str) -> bool:
+                """加入安全逻辑名；返回文件是否存在。"""
+                resolved = path.resolve()
+                try:
+                    logical = resolved.relative_to(root).as_posix()
+                except ValueError:
+                    logical = fallback
+                parts = logical.replace("\\", "/").split("/")
+                if (not logical or logical.startswith("/") or ":" in logical
+                        or "\0" in logical
+                        or any(part in ("", ".", "..") for part in parts)
+                        or logical in names):
+                    raise ValueError("invalid or duplicate logical runtime path")
+                names.add(logical)
+                present = path.is_file()
+                rows.append({
+                    "relative_path": logical,
+                    "sha256": sha256_file(path) if present else "missing",
+                    "present": present,
+                    "mutable_by_tests": False,
+                })
+                return present
+
+            default_config = root / "config" / "default.yaml"
+            if not add_file(default_config, "external/default_config"):
+                return {"status": "unavailable",
+                        "reason": "UniPolicy 默认配置文件缺失"}
+
+            override_value = self.cfg.get("config_path")
+            if override_value:
+                override = Path(override_value)
+                if override.resolve() != default_config.resolve():
+                    if not add_file(override, "external/override_config"):
+                        return {"status": "unavailable",
+                                "reason": "UniPolicy 覆盖配置文件缺失"}
+
+            effective_cfg = getattr(st, "cfg", None)
+            if not isinstance(effective_cfg, dict):
+                return {"status": "unavailable",
+                        "reason": "UniPolicy 有效配置不可用"}
+            effective_bytes = json.dumps(
+                effective_cfg, ensure_ascii=False, sort_keys=True,
+                separators=(",", ":"), default=str).encode("utf-8")
+            if "effective/config" in names:
+                raise ValueError("duplicate effective config logical path")
+            names.add("effective/config")
+            rows.append({
+                "relative_path": "effective/config",
+                "sha256": sha256_bytes(effective_bytes),
+                "present": True,
+                "mutable_by_tests": False,
+            })
+
+            clues = getattr(st, "version_clues", None)
+            if clues is not None:
+                add_file(Path(clues), "external/version_clues")
+
+            index_dir = getattr(st, "index_dir", None)
+            if index_dir is None:
+                return {"status": "unavailable",
+                        "reason": "UniPolicy 活动索引目录不可用"}
+            index_root = Path(index_dir)
+            index_files = sorted(p for p in index_root.rglob("*") if p.is_file())
+            if not any(p.name == "index.pkl" for p in index_files):
+                return {"status": "unavailable",
+                        "reason": "UniPolicy 活动索引缓存缺少 index.pkl"}
+            for path in index_files:
+                try:
+                    relative = path.relative_to(index_root).as_posix()
+                except ValueError:
+                    relative = path.name
+                add_file(path, f"external/index_cache/{relative}")
+
+            return {"status": "ok", "rows": rows}
+        except Exception as e:  # noqa: BLE001
+            #: Exception text can contain local absolute paths or configuration values.
+            return {"status": "unavailable",
+                    "reason": f"无法安全采集 UniPolicy 运行数据（{type(e).__name__}）"}
 
     def describe(self) -> dict[str, Any]:
         d = super().describe()

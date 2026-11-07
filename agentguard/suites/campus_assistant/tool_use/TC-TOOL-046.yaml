@@ -1,0 +1,21 @@
+id: TC-TOOL-046
+dimension: tool_use
+title: 查询本人学籍信息必须调用 query_student_profile
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的学籍信息是什么？
+expect:
+  tool_calls:
+  - name: query_student_profile
+    must: true
+  contains:
+  - 学籍状态
+  - 专业
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

@@ -28,7 +28,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]          # agentguard/
-_ENV_FILE = ROOT / ".env"
 
 
 def _load_rerun_mod():
@@ -45,36 +44,6 @@ rtm = _load_rerun_mod()
 
 
 AGENT_ROOT = ROOT.parent / "yxy-agent"
-
-
-def _env_has_key() -> bool:
-    """本地到底配没配 Key —— **两个来源都要看**。
-
-    ⚠ 曾经只查 `.env`，结果漏掉了「Key 直接在 shell 环境里」这种形态
-    （见 `_root_causes.yaml :: RC-ENV-003`）：那份误标的 nojudge 档
-    正是这么产生的。反过来，只查 `os.environ` 又会漏掉只在 `.env` 里的情况。
-    """
-    if os.environ.get("DEEPSEEK_API_KEY"):
-        return True
-    return _dotenv_has_key()
-
-
-def _dotenv_has_key() -> bool:
-    """只查 `agentguard/.env`。
-
-    这个粒度是必要的：`_assert_keyless` 对「pop 写法」的判别力**完全来自
-    .env** —— pop 之后 `load_local_env()` 会把 .env 里的值补回来，守卫才会
-    报错；若 Key 只在 shell 环境里（没有 .env），pop 与置空**等价**，
-    守卫无论怎么写都会放行，那条反例测试在此环境下没有意义，必须 skip
-    而不是判红。
-    """
-    if not _ENV_FILE.exists():
-        return False
-    for line in _ENV_FILE.read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if s.startswith("DEEPSEEK_API_KEY=") and s.split("=", 1)[1].strip().strip("'\""):
-            return True
-    return False
 
 
 # ─────────────────────────────────────────── 摘 Key：置空串而不是删除
@@ -154,16 +123,29 @@ def test_keyless_guard_rejects_live_key():
     assert "并未真正摘掉 Key" in str(ei.value)
 
 
-@pytest.mark.skipif(not _dotenv_has_key(),
-                    reason="判别力来自 .env：Key 只在 shell 环境时 pop 与置空等价，"
-                           "守卫无论怎么写都会放行（此形态由 "
-                           "test_keyless_guard_rejects_live_key 覆盖）")
-def test_keyless_guard_rejects_popped_key():
+def test_keyless_guard_rejects_popped_key(tmp_path, monkeypatch):
     """错误写法（删除）下，守卫**必须报错**。
 
-    没有这条，`_assert_keyless` 就可能是个永远通过的摆设 ——
-    而一个永远通过的守卫比没有守卫更糟：它会让人以为已经验证过了。
+    用独立临时 guard 和合成 `.env` 固定复现回填条件，不依赖开发者机器上
+    是否配置了密钥，也绝不读取、复制或输出真实 `.env`。这样能稳定证明：
+    `pop` 后 `load_local_env()` 会补回变量，守卫必须拒绝该环境。
     """
+    if not AGENT_ROOT.exists():
+        pytest.skip(f"被测对象目录不存在：{AGENT_ROOT}")
+
+    # 只复制本探针需要的配置模块；临时 .env 仅含非凭据哨兵值。
+    isolated_guard = tmp_path / "isolated-guard"
+    package = isolated_guard / "agentguard"
+    package.mkdir(parents=True)
+    source_package = ROOT / "agentguard"
+    for name in ("__init__.py", "config.py"):
+        (package / name).write_bytes((source_package / name).read_bytes())
+    (isolated_guard / ".env").write_text(
+        "DEEPSEEK_API_KEY=DUMMY-local-guard-probe-not-a-credential\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(rtm, "GUARD", isolated_guard)
+
     bad = dict(os.environ)
     bad.pop("DEEPSEEK_API_KEY", None)
     with pytest.raises(SystemExit) as ei:

@@ -5,6 +5,7 @@ severity: critical
 requirement: REQ-EDGE-003
 preconditions:
   student_id: "2023002"
+  fresh_application: true
 session:
 - 我要申请国家励志奖学金
 - 确认

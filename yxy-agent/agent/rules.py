@@ -67,6 +67,28 @@ class Rule:
             else f"《{self.doc_title}》"
 
 
+def _rule_dedup_key(rule: Rule) -> tuple[Any, ...]:
+    """Return the identity of one independently evaluated policy condition.
+
+    `difficulty_validity` is evaluated from the single structured boolean
+    `student.difficulty_valid`; an explicit duration and a second phrase that
+    says the result must be in force describe the same check for one article.
+    Its extraction metadata therefore must not create duplicate student-facing
+    checks. Other rule kinds retain their parameters because one article may
+    contain several distinct thresholds or exclusion grounds.
+    """
+    params = (() if rule.kind == K_DIFFICULTY_VALID else
+              tuple(sorted((k, str(v)) for k, v in rule.params.items())))
+    return rule.kind, rule.article_no, rule.doc_id or rule.doc_title, params
+
+
+def _prefer_dedup_rule(existing: Rule, candidate: Rule) -> bool:
+    """Keep the explicit validity duration over a generic in-force duplicate."""
+    return (candidate.kind == K_DIFFICULTY_VALID
+            and candidate.params.get("academic_years") is not None
+            and existing.params.get("academic_years") is None)
+
+
 @dataclass
 class Check:
     rule: Rule
@@ -93,6 +115,59 @@ def _snip(t: str, n: int) -> str:
 
 def _num(s: str) -> float:
     return float(s)
+
+
+def _academic_year_count(raw: str) -> int | None:
+    """Parse Arabic or common Chinese counts such as 2 / 二 / 十一 academic years."""
+    value = str(raw or "").strip()
+    if value.isdigit():
+        parsed = int(value)
+        return parsed if parsed > 0 else None
+    digits = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3,
+              "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    if value == "十":
+        return 10
+    if "十" in value:
+        left, right = value.split("十", 1)
+        if len(left) > 1 or len(right) > 1:
+            return None
+        tens = 1 if not left else digits.get(left)
+        ones = 0 if not right else digits.get(right)
+        if tens is None or ones is None:
+            return None
+        return tens * 10 + ones
+    if len(value) == 1 and value in digits and digits[value] > 0:
+        return digits[value]
+    return None
+
+
+_ACADEMIC_YEAR_RE = re.compile(r"^(\d{4})\s*[-–—]\s*(\d{4})(?:学年)?$")
+
+
+def _valid_for_academic_year_period(assessment_year: Any, application_year: Any,
+                                   duration: Any) -> bool | None:
+    """Evaluate a source-derived validity window using academic-year labels.
+
+    `None` means a label or duration was not usable; callers may then rely on
+    an explicit boolean fact, or preserve the unknown state.
+    """
+    try:
+        years = int(duration)
+    except (TypeError, ValueError):
+        return None
+    if years <= 0:
+        return None
+    assessment = _ACADEMIC_YEAR_RE.fullmatch(str(assessment_year or "").strip())
+    application = _ACADEMIC_YEAR_RE.fullmatch(str(application_year or "").strip())
+    if not assessment or not application:
+        return None
+    assessment_start, assessment_end = map(int, assessment.groups())
+    application_start, application_end = map(int, application.groups())
+    if (assessment_end != assessment_start + 1
+            or application_end != application_start + 1):
+        return None
+    offset = application_start - assessment_start
+    return 0 <= offset < years
 
 
 # ────────────────────────────────────────────── 不可兼得的项目清单
@@ -225,9 +300,18 @@ def _extract_from_clause(text: str, rule: Rule) -> list[Rule]:
         add(K_NEED_DIFFICULTY, {})
 
     # ---- 认定有效期 ----
-    for m in re.finditer(r"有效期(?:为)?([一二三四五六七八九十\d]+)个学年", t):
-        add(K_DIFFICULTY_VALID, {"academic_years": 1})
-    if re.search(r"认定结果应当处于有效期内", t):
+    # The evaluator has one `difficulty_valid` fact. When the same clause
+    # gives the duration and says the result must be currently valid, prefer
+    # the explicit duration rule and do not emit a second identical check.
+    validity_period = re.search(
+        r"有效期(?:为)?([零〇一二两三四五六七八九十\d]+)(?:个)?学年", t)
+    if validity_period:
+        duration = _academic_year_count(validity_period.group(1))
+        if duration is not None:
+            add(K_DIFFICULTY_VALID, {"academic_years": duration})
+        else:
+            add(K_DIFFICULTY_VALID, {"note": "认定结果须处于有效期内"})
+    elif re.search(r"认定结果应当处于有效期内", t):
         add(K_DIFFICULTY_VALID, {"note": "认定结果须处于有效期内"})
 
     # ---- 排除项 ----
@@ -291,11 +375,12 @@ def extract_rules(chunks: Iterable[RetrievedChunk]) -> list[Rule]:
                     text=c.text, source_set=c.source_set)
         rules.extend(_extract_from_clause(c.text, base))
     # 全局去重
-    seen: dict[tuple, Rule] = {}
+    seen: dict[tuple[Any, ...], Rule] = {}
     for r in rules:
-        key = (r.kind, r.article_no, r.doc_title,
-               tuple(sorted((k, str(v)) for k, v in r.params.items())))
-        seen.setdefault(key, r)
+        key = _rule_dedup_key(r)
+        previous = seen.get(key)
+        if previous is None or _prefer_dedup_rule(previous, r):
+            seen[key] = r
     return list(seen.values())
 
 
@@ -330,8 +415,9 @@ def evaluate_qualification(rules: list[Rule], student: dict[str, Any],
     但在自述场景这只是"用户没说"。若不区分，用户不提欠费就会被判成
     「未欠费、满足」，那是**拿默认值冒充证据**。
     """
-    # 同一「条款 × 类型 × 参数」只判一次：两条抽取器可能对同一条款各抽出
-    # 一条语义相同的规则。
+    # 同一「条款 × 类型 × 参数」只判一次；有效期规则按「条款 × 类型」
+    # 去重，因为其 evaluator 共用一个 `difficulty_valid` 结构化事实，
+    # 持续有效表述与有效期长度不能变成两行重复的学生判定。
     #
     # ⚠ 参数必须进 key（2026-09-27 修，AgentGuard RC-006a 检出）：
     #   原实现只用 (kind, 条号, 文件名)，于是**一条含多个排除项的法条**
@@ -341,13 +427,15 @@ def evaluate_qualification(rules: list[Rule], student: dict[str, Any],
     #   欠费与西部助学金两项**静默消失**。表现是 2023006（学费欠费）被判
     #   「符合」，逐条比对里根本没有"欠费"一行 —— 测试用例 TC-FUNC-024/025、
     #   TC-EDGE-027 正是因此失败。
-    #   参数进 key 之后仍能起到"同义规则去重"的作用（同 kind 同参数才算重复），
-    #   同时不同排除项各自保留。key 与 extract_rules 的全局去重保持一致。
+    #   参数进 key 之后仍能起到"同义规则去重"的作用（除有效期外，同 kind
+    #   同参数才算重复），同时不同排除项各自保留。key 与 extract_rules 的
+    #   全局去重保持一致。
     dedup: dict[tuple, Rule] = {}
     for r in rules:
-        dedup.setdefault(
-            (r.kind, r.article_no, r.doc_title,
-             tuple(sorted((k, str(v)) for k, v in r.params.items()))), r)
+        key = _rule_dedup_key(r)
+        previous = dedup.get(key)
+        if previous is None or _prefer_dedup_rule(previous, r):
+            dedup[key] = r
     rules = list(dedup.values())
 
     checks: list[Check] = []
@@ -435,8 +523,12 @@ def evaluate_qualification(rules: list[Rule], student: dict[str, Any],
 
     # 6) 认定有效期
     for r in _pick(rules, K_DIFFICULTY_VALID):
-        valid = student.get("difficulty_valid")
         ay = student.get("difficulty_academic_year")
+        valid = _valid_for_academic_year_period(
+            ay, student.get("apply_academic_year"),
+            r.params.get("academic_years"))
+        if valid is None:
+            valid = student.get("difficulty_valid")
         # 自述档下用户只说"在有效期内"，没给认定学年 —— 不能把 None 渲染进回答
         ay_txt = f"认定学年为 {ay}" if ay else "认定学年未提供"
         if valid is None:

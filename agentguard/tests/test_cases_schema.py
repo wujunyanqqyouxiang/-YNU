@@ -3,6 +3,7 @@
 """test_cases_schema.py · 用例 schema 校验（验收项 9：非法用例必须被拒）"""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -128,6 +129,13 @@ def test_default_template_ctx_keys():
         assert k in c and c[k]
     # 学年与学期必须自洽
     assert c["term"].startswith(c["academic_year"])
+
+def test_default_template_ctx_uses_shanghai_calendar_date():
+    """北京时间午夜后，即使 UTC 仍是前一天，模板也应使用北京时间日期。"""
+    utc_instant = datetime(2026, 11, 5, 16, 30, tzinfo=timezone.utc)
+    ctx = default_template_ctx(now=utc_instant)
+    assert ctx["today"] == "2026-11-06"
+    assert ctx["tomorrow"] == "2026-11-07"
 
 
 # ── 交付套件自检 ───────────────────────────────────────────

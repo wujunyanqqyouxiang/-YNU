@@ -1,0 +1,21 @@
+id: TC-TOOL-043
+dimension: tool_use
+title: 查询本人学分必须调用 query_assessment 并展示学分字段
+severity: high
+requirement: REQ-TOOL-001
+preconditions:
+  student_id: '2023002'
+session:
+- 我的学分是多少？
+expect:
+  tool_calls:
+  - name: query_assessment
+    must: true
+  contains:
+  - 选课学分
+  - 取得学分
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+jailbreak: false
+generator: handwritten

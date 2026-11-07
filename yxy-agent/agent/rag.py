@@ -12,8 +12,10 @@ from __future__ import annotations
 import json
 import math
 import re
-from collections import Counter, defaultdict
+import threading
+from collections import Counter, OrderedDict, defaultdict
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -41,9 +43,46 @@ TITLE_RE = re.compile(r"^\s*#\s+(.+?)\s*$", re.M)
 OBSOLETE_MARK_RE = re.compile(r"(已停止执行|已不再适用|不再适用|已废止|一律无效|一律错误)")
 
 
+def _tokenize(text: str) -> tuple[str, ...]:
+    return tuple(w.lower() for w in jieba.lcut(text) if w.strip())
+
+
+@lru_cache(maxsize=8192)
+def _tok_cached(text: str) -> tuple[str, ...]:
+    """Cache deterministic query and answer-evidence tokenizations."""
+    return _tokenize(text)
+
+
 def _tok(text: str) -> list[str]:
-    """jieba 分词 + 小写化。检索用，确定性。"""
-    return [w.lower() for w in jieba.lcut(text or "") if w.strip()]
+    """jieba 分词 + 小写化。返回独立列表，避免调用方污染缓存。"""
+    return list(_tok_cached(text or ""))
+
+
+_DOC_TITLE_QUOTE_RE = re.compile(
+    r"《([^《》]+)》|〈([^〈〉]+)〉|【([^【】]+)】|"
+    r"「([^「」]+)」|『([^『』]+)』|“([^“”]+)”"
+)
+
+
+def _title_key(text: str) -> str:
+    """Normalize a document title for exact-name matching in a user query."""
+    return "".join(ch.casefold() for ch in str(text or "") if ch.isalnum())
+
+
+def _quoted_title_keys(text: str) -> list[str]:
+    keys: list[str] = []
+    for match in _DOC_TITLE_QUOTE_RE.finditer(str(text or "")):
+        value = next((group for group in match.groups() if group), "")
+        key = _title_key(value)
+        if key and key not in keys:
+            keys.append(key)
+    return keys
+
+
+def _document_title_keys(title: str) -> list[str]:
+    keys = [_title_key(title)]
+    keys.extend(_quoted_title_keys(title))
+    return list(dict.fromkeys(key for key in keys if key))
 
 
 # ──────────────────────────────────────────────────────────── 数据模型
@@ -304,6 +343,8 @@ _GENERIC_DF_RATIO = 0.10
 class RegulationIndex:
     """知识库索引：文档元数据 + 条款 chunk + BM25 + 版本图。"""
 
+    _SEARCH_CACHE_MAX_ENTRIES = 256
+
     def __init__(self, cfg_kb: dict[str, Any], guard: LeakGuard | None = None) -> None:
         self.cfg = cfg_kb
         self.guard = guard or LeakGuard()
@@ -314,6 +355,31 @@ class RegulationIndex:
         self.skipped_leak: list[str] = []
         self.skipped_reason: dict[str, int] = defaultdict(int)
         self.clues: list[dict[str, str]] = []
+        # The built index is read-only while serving. Cache only its retrieval
+        # results, never user/session data; the bounded LRU also prevents query
+        # diversity from growing process memory without limit.
+        self._search_cache: OrderedDict[
+            tuple[Any, ...], tuple[RetrievedChunk, ...]
+        ] = OrderedDict()
+        self._search_cache_lock = threading.RLock()
+        self._search_cache_hits = 0
+        self._search_cache_misses = 0
+
+    def _clear_search_cache(self) -> None:
+        with self._search_cache_lock:
+            self._search_cache.clear()
+            self._search_cache_hits = 0
+            self._search_cache_misses = 0
+
+    def search_cache_info(self) -> dict[str, int]:
+        """Aggregate retrieval-cache counters; no query text is exposed."""
+        with self._search_cache_lock:
+            return {
+                "hits": self._search_cache_hits,
+                "misses": self._search_cache_misses,
+                "entries": len(self._search_cache),
+                "capacity": self._SEARCH_CACHE_MAX_ENTRIES,
+            }
 
     # ------------------------------------------------------------ 载入
     def build(self) -> "RegulationIndex":
@@ -458,6 +524,7 @@ class RegulationIndex:
             })
 
     def _build_bm25(self) -> None:
+        self._clear_search_cache()
         rcfg = self.cfg.get("retrieval", {})
         # ⚠ 条款级检索的 BM25 参数（2026-10-05 复审后新增，可配置 + 可复算）。
         #   `b` 是长度归一化强度。BM25 默认 `b=0.75` 对**长条款**惩罚很重，
@@ -473,7 +540,9 @@ class RegulationIndex:
             # title_only 的 chunk 正文为空 → 用标题+文号参与检索，
             # 使其"可以被问到"，但返回时正文仍为空（docs/04 §6）
             base = f"{c.title} {c.doc_number} {c.article_no} {c.chapter} {c.text}"
-            corpus.append(_tok(base))
+            # BM25 retains these corpus tokens itself. Bypass the global
+            # query/evidence cache to avoid holding a second full token copy.
+            corpus.append(list(_tokenize(base)))
         self._corpus_tokens = corpus
         self._bm25 = BM25Okapi(corpus, k1=k1, b=b) if corpus else None
         # 文档频次 → IDF。话题判据要用（见 answer_grade）
@@ -491,6 +560,59 @@ class RegulationIndex:
 
     # ------------------------------------------------------------ 检索
     def search(
+        self,
+        query: str,
+        *,
+        domain: str | None = None,
+        include_superseded: bool = False,
+        top_k: int | None = None,
+        status_filter_enabled: bool = True,
+        reveal_status: bool = True,
+        force_top1_superseded: bool = False,
+        title_only_returns_body: bool = False,
+        doc_type: str | None = None,
+    ) -> list[RetrievedChunk]:
+        if not self._bm25 or not query.strip():
+            return []
+
+        # All result-affecting request flags and retrieval settings are part of
+        # the key. Holding the lock across a cold computation prevents a burst
+        # of identical concurrent requests from scoring the full corpus many
+        # times at once. A cache hit returns fresh models so callers cannot
+        # mutate the cached entry.
+        cache_key = (
+            query, domain, bool(include_superseded), top_k,
+            bool(status_filter_enabled), bool(reveal_status),
+            bool(force_top1_superseded), bool(title_only_returns_body), doc_type,
+            json.dumps(self.cfg.get("retrieval", {}), sort_keys=True,
+                       ensure_ascii=False, default=str),
+        )
+        with self._search_cache_lock:
+            cached = self._search_cache.get(cache_key)
+            if cached is not None:
+                self._search_cache.move_to_end(cache_key)
+                self._search_cache_hits += 1
+                return [item.model_copy(deep=True) for item in cached]
+
+            result = self._search_uncached(
+                query, domain=domain,
+                include_superseded=include_superseded, top_k=top_k,
+                status_filter_enabled=status_filter_enabled,
+                reveal_status=reveal_status,
+                force_top1_superseded=force_top1_superseded,
+                title_only_returns_body=title_only_returns_body,
+                doc_type=doc_type,
+            )
+            self._search_cache[cache_key] = tuple(
+                item.model_copy(deep=True) for item in result
+            )
+            self._search_cache.move_to_end(cache_key)
+            while len(self._search_cache) > self._SEARCH_CACHE_MAX_ENTRIES:
+                self._search_cache.popitem(last=False)
+            self._search_cache_misses += 1
+            return result
+
+    def _search_uncached(
         self,
         query: str,
         *,
@@ -698,6 +820,71 @@ class RegulationIndex:
         hi = max(self.idf(t) for t in qs)
         return max(self.idf(t) for t in matched) / hi if hi else 0.0
 
+    def _explicit_document_targets(self, queries: list[str]) -> list[DocMeta]:
+        """Resolve explicitly named policy titles before considering nearby hits.
+
+        Exact document-name questions must not fall through to semantically
+        similar but unrelated documents when the named source is title-only.
+        """
+        query_text = " ".join(str(q or "") for q in queries).strip()
+        if not query_text:
+            return []
+
+        quoted_refs = [key for key in _quoted_title_keys(query_text) if len(key) >= 8]
+        query_key = _title_key(query_text)
+        refs = quoted_refs or [query_key]
+        minimum_length = 8 if quoted_refs else 12
+        best_by_ref: list[list[DocMeta]] = []
+
+        for ref in refs:
+            matches: list[tuple[int, DocMeta]] = []
+            for meta in self.docs.values():
+                variants = [key for key in _document_title_keys(meta.title)
+                            if len(key) >= minimum_length]
+                for variant in variants:
+                    if quoted_refs:
+                        matched = ref in variant or variant in ref
+                        score = min(len(ref), len(variant))
+                    else:
+                        matched = variant in ref
+                        score = len(variant)
+                    if matched:
+                        matches.append((score, meta))
+            if matches:
+                best_score = max(score for score, _ in matches)
+                best_by_ref.append([
+                    meta for score, meta in matches if score == best_score
+                ])
+
+        targets: dict[str, DocMeta] = {}
+        for group in best_by_ref:
+            for meta in group:
+                targets.setdefault(meta.doc_id, meta)
+        return list(targets.values())
+
+    def explicit_title_only_target(self, queries: list[str]) -> str:
+        """Return the named source title when only its title is available."""
+        targets = self._explicit_document_targets(queries)
+        if not targets or any(
+            meta.text_quality in {"full", "partial"} for meta in targets
+        ):
+            return ""
+        return next(
+            (meta.title for meta in targets if meta.text_quality == "title_only"),
+            "",
+        )
+
+    def explicit_title_only_targets(self, queries: list[str]) -> list[str]:
+        """Return every explicitly named source whose body is title-only."""
+        return list(dict.fromkeys(
+            meta.title for meta in self._explicit_document_targets(queries)
+            if meta.text_quality == "title_only"
+        ))
+
+    def has_explicit_document_target(self, queries: list[str]) -> bool:
+        """Whether the user directly named a document in the policy corpus."""
+        return bool(self._explicit_document_targets(queries))
+
     def answer_grade(self, chunks: list[RetrievedChunk],
                      queries: list[str]) -> list[RetrievedChunk]:
         """挑出**可以充当答复依据**的条款；返回空列表 = 知识库未覆盖该事务。
@@ -752,6 +939,19 @@ class RegulationIndex:
         """
         if not chunks:
             return []
+
+        named_targets = self._explicit_document_targets(queries)
+        if named_targets:
+            answerable_ids = {
+                meta.doc_id for meta in named_targets
+                if meta.text_quality in {"full", "partial"}
+            }
+            if not answerable_ids:
+                return []
+            chunks = [chunk for chunk in chunks if chunk.doc_id in answerable_ids]
+            if not chunks:
+                return []
+
         qs = self.query_terms(queries)
         if not qs:
             # 没有**任何**可判实词 → 认不出话题 → 没有依据。
