@@ -313,6 +313,11 @@ jobs:
             throw "Current-source mutation audit gate failed: $env:AUDIT_OUTCOME"
           }
 
+      - name: Install contestant document build dependency
+        if: ${{ matrix.os == 'ubuntu-latest' && steps.rev48_audit.outcome == 'success' }}
+        shell: pwsh
+        run: python -m pip install --disable-pip-version-check --requirement tools/requirements-build.txt
+
       - name: Build the audited current-source contestant package
         if: ${{ matrix.os == 'ubuntu-latest' && steps.rev48_audit.outcome == 'success' }}
         shell: pwsh
