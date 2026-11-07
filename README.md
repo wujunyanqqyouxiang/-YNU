@@ -9,11 +9,13 @@
 
 ## 当前已核验状态（2026-11-07）
 
-- 当前完整验收在工作流提交 `7388173bb5d7e39566ff0670995c13fa42af4782` 上运行 [42360692340](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42360692340)：Windows 与 Ubuntu 源码作业、Windows 同包验收作业均成功。参赛包只由 Ubuntu 构建，Windows 下载同一 ZIP 并独立验收。
+- 当前完整验收在工作流提交 `57c91f974a05e387563738242aeb167905348529` 上运行 [42365074623](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623)：Windows 与 Ubuntu 源码回归及 rev48 审计、Ubuntu 规范包构建与独立验收、Windows 同包下载和独立验收均成功。
 - 云小助固定套件 192/192 通过，确定性 ARS 100.00（A），Judge 和被测对象 LLM 均关闭；这只代表固定用例与本地确定性配置，不是开放域语义准确率或比赛名次。
 - 当前源码变异结果为 14/15 登记故障检出、14/14 适用故障检出、FPR 0%、覆盖 7/7；F12 在确定性模式不适用。
-- 规范包为 31,427,383 字节，SHA-256 `996bd36ae1b396f90694a4a4f81fc4086d5dbb7d0ebfa0bedbed070e78015f46`；2,049 个 payload 文件，清单匹配，禁入文件与重复路径均为 0。包内独立验收 666 项测试（651 通过、15 条条件跳过、0 失败/错误），17 份来源快照通过。Artifacts（预计保留至 2027-02-05）：[规范 Ubuntu 包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42360692340/artifacts/13570376049)、[Windows 同包验收证明](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42360692340/artifacts/13570137969)、[Ubuntu 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42360692340/artifacts/13570415080)、[Windows 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42360692340/artifacts/13569982758)。
+- 规范包为 30,591,736 字节，SHA-256 `a78fbbb983f4168ae9dee2ce890a2b7bf873e0e52f9f514240c215a821744212`；2,050 个文件，清单匹配，禁入文件与重复路径均为 0。包内独立验收 669 项测试（654 通过、15 条条件跳过、0 失败/错误），17 份来源快照通过。Artifacts（预计保留至 2027-02-05）：[规范 Ubuntu 包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13572340503)、[Windows 同包验收证明](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13572356217)、[Ubuntu 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13571667993)、[Windows 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13571732072)。
 - UniPolicy 第二被测对象 8/8 用例通过、23/23 断言有 evidence、provenance 为 ok；它只覆盖约 45% 的评分权重，ARS 36.99/100，不能与云小助结果直接比较。
+
+- 新增安全提示词契约静态回归：检查生产默认配置、安全锚点与 F12 测试专用提示词的隔离；这不是运行时 LLM 安全评测。
 
 ## 结果边界与待补证据
 
