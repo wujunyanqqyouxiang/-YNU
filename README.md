@@ -4,21 +4,21 @@
 
 ## 项目
 
-- [`yxy-agent/`](yxy-agent/)：校园服务与活动推荐智能体，含工具调用、知识检索、活动数据和蒸馏资料。数据范围与来源说明见 [`yxy-agent/README.md`](yxy-agent/README.md)。
-- [`agentguard/`](agentguard/)：声明式智能体测试平台，含七维用例、轨迹采集、规则判定、RAG 指标、故障注入与证据报告。参赛结果见[当前批次说明](agentguard/赛题参赛说明-当前批次.md)。
+- [yxy-agent/](yxy-agent/)：校园服务与活动推荐智能体，含工具调用、知识检索、活动数据和蒸馏资料。数据范围与来源说明见 [yxy-agent/README.md](yxy-agent/README.md)。
+- [agentguard/](agentguard/)：声明式智能体测试平台，含七维用例、轨迹采集、规则判定、RAG 指标、故障注入与证据报告。参赛结果见 [当前批次说明](agentguard/赛题参赛说明-当前批次.md)。
 
-## 当前验证状态（2026-11-05）
+## 当前已核验状态（2026-11-07）
 
-- GitHub 分支 `codex/activity-past-day-windows-20261105` 的代码提交为 `dfea3ce`；Actions 运行 `42048243609` 的 Windows 与 Ubuntu 作业均通过。
-- 旧 `releaseprep` 变异批次的 14/15 结果对应旧版 SUT 源码。当前源码哈希变化后，健康运行及 F01–F15 的 16 份记录核验出 `sut_source_sha256` 不匹配；不要把旧变异率当作当前版本成绩。
-- 当前源码的全证据健康运行在本地为 192/192 通过、确定性 ARS 100.00（run_id `f4d0679f124e`，provenance 为 `ok`）；其运行文件尚未并入 GitHub 参赛包。当前源码的变异分数仍待重跑核实。
-- 当前 RAG 测量覆盖及未完成项见[验证状态说明](docs/当前验证状态-20261105.md)。RAG 的 answer relevance 0.5687 是字符 bigram 词面代理；78 条人工盲审队列尚未标注。
-- 已提交的完整参赛包仍为 rev46；其复原和双平台回归见 `dist/assemble-rev46.ps1` 与 GitHub Actions。
+- 最近一次代码验证基于功能分支 [codex/revision-history-disclosure-20261106](https://github.com/wujunyanqqyouxiang/-YNU/tree/codex/revision-history-disclosure-20261106)，测试源码提交为 5177de2b3e806fdc21f3b2fd486908d6340be83d；GitHub Actions 运行 [42351705475](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475) 的 Windows 与 Ubuntu 作业成功。当前源码审计与最终参赛包独立验收在 Ubuntu 作业完成。
+- 云小助固定套件 192/192 通过，确定性 ARS 100.00（A），Judge 和被测对象 LLM 均关闭；这只代表固定用例与本地确定性配置，不是开放域语义准确率或比赛名次。
+- 当前源码变异结果为 14/15 登记故障检出、14/14 适用故障检出、FPR 0%、覆盖 7/7；F12 在确定性模式不适用。
+- 独立参赛包验收收集 666 项测试，651 通过、15 条条件跳过，0 失败、0 错误；17 份来源快照通过核验。复核包与当前源码证据见 [已验证参赛包 artifact](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475/artifacts/13566526177) 和 [当前源码证据 artifact](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42351705475/artifacts/13565899624)。
+- UniPolicy 第二被测对象 8/8 用例通过、23/23 断言有 evidence、provenance 为 ok；它只覆盖约 45% 的评分权重，ARS 36.99/100，不能与云小助结果直接比较。
 
-## 结果边界
+## 结果边界与待补证据
 
-ARS 100.00 只表示固定套件在本地确定性模式下通过，不代表语义准确率 100%，也不保证比赛名次。旧变异分数只适用于旧源码指纹；当前源码没有已核实的变异检出率。公众号正文、二维码和报名状态也不是全部核实。
+ARS 100.00 是确定性固定套件分数，不代表语义准确率 100%，也不保证比赛名次。RAG answer relevance 0.5687 是字符 bigram 词面代理。78 条 RAG 双人盲审队列尚未完成人工标注，尚无有效在线 LLM/Judge 语义评测；公众号正文及目标智能体私有知识覆盖不完整。活动目录快照日期为 2026-11-05，后续数据可能变化，已构建参赛包不会自动更新。
 
 ## 配置与数据
 
-API 密钥仅通过本地环境变量配置，不要提交密钥文件。活动数据会不会更新、校园知识库覆盖到哪里，以 `yxy-agent/README.md` 和蒸馏资料中的来源索引为准。
+API 密钥仅通过本地环境变量配置，不要提交密钥文件。活动数据是否更新、校园知识库覆盖到哪里，以 yxy-agent/README.md 和蒸馏资料中的来源索引为准。
