@@ -374,12 +374,12 @@ jobs:
             }
 
       - name: Install contestant document build dependency
-        if: ${{ steps.rev48_audit.outcome == 'success' }}
+        if: ${{ steps.rev48_audit.outcome == 'success' && matrix.os == 'ubuntu-latest' }}
         shell: pwsh
         run: python -m pip install --disable-pip-version-check --requirement tools/requirements-build.txt
 
       - name: Build the audited current-source contestant package
-        if: ${{ steps.rev48_audit.outcome == 'success' }}
+        if: ${{ steps.rev48_audit.outcome == 'success' && matrix.os == 'ubuntu-latest' }}
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -404,7 +404,7 @@ jobs:
 
       - name: Independently scan and verify the new package
         id: verify_rev47_package
-        if: ${{ steps.rev48_audit.outcome == 'success' }}
+        if: ${{ steps.rev48_audit.outcome == 'success' && matrix.os == 'ubuntu-latest' }}
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -417,13 +417,129 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Independent package verification failed ($LASTEXITCODE)." }
           "AGENTGUARD_PACKAGE_VERIFICATION=$summary" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
 
-      - name: Upload verified rev47 contestant package
-        if: ${{ success() && steps.verify_rev47_package.outcome == 'success' }}
+      - name: Upload canonical Ubuntu rev47 contestant package
+        if: ${{ success() && steps.verify_rev47_package.outcome == 'success' && matrix.os == 'ubuntu-latest' }}
         uses: actions/upload-artifact@v7
         with:
-          name: agentguard-contest-package-rev47-verified-${{ matrix.os }}
+          name: agentguard-contest-package-rev47-canonical
           path: |
             ${{ env.AGENTGUARD_PACKAGE_ARCHIVE }}
             ${{ env.AGENTGUARD_PACKAGE_VERIFICATION }}
+          if-no-files-found: error
+          retention-days: 90
+
+  verify-canonical-package-windows:
+    name: Verify the canonical Ubuntu package on Windows
+    needs: pytest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || contains(github.event.head_commit.message, '[run-rev48-audit]') }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      actions: read
+      contents: read
+    env:
+      DEEPSEEK_API_KEY: ""
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - name: Check out the tested source without persisted credentials
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            agentguard/requirements.txt
+            tools/requirements-build.txt
+
+      - name: Download canonical Ubuntu package
+        uses: actions/download-artifact@v8
+        with:
+          name: agentguard-contest-package-rev47-canonical
+          path: ${{ runner.temp }}/agentguard-canonical-package
+
+      - name: Check package identity and extract locked dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $downloadDir = Join-Path $env:RUNNER_TEMP 'agentguard-canonical-package'
+          $archives = @(Get-ChildItem -LiteralPath $downloadDir -Filter '*-rev47.zip' -File -Recurse)
+          $reports = @(Get-ChildItem -LiteralPath $downloadDir -Filter '*verification.json' -File -Recurse)
+          if ($archives.Count -ne 1) { throw "Expected one canonical rev47 ZIP, found $($archives.Count)." }
+          if ($reports.Count -ne 1) { throw "Expected one Ubuntu verification report, found $($reports.Count)." }
+          $archive = $archives[0]
+          $ubuntuReport = Get-Content -LiteralPath $reports[0].FullName -Raw | ConvertFrom-Json -AsHashtable
+          $actualHash = (Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actualHash -ne $ubuntuReport['archive_sha256']) { throw "Downloaded canonical ZIP hash mismatch: expected $($ubuntuReport['archive_sha256']), got $actualHash." }
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($archive.FullName)
+          try {
+            $locks = @($zip.Entries | Where-Object { $_.FullName -eq '项目/requirements-lock.txt' })
+            if ($locks.Count -ne 1) { throw "Expected one packaged 项目/requirements-lock.txt, found $($locks.Count)." }
+            $lockPath = Join-Path $env:RUNNER_TEMP 'agentguard-canonical-requirements-lock.txt'
+            $source = $locks[0].Open()
+            $target = [System.IO.File]::Create($lockPath)
+            try { $source.CopyTo($target) } finally { $target.Dispose(); $source.Dispose() }
+          } finally { $zip.Dispose() }
+          @(
+            "AGENTGUARD_CANONICAL_ARCHIVE=$($archive.FullName)"
+            "AGENTGUARD_CANONICAL_ARCHIVE_SHA256=$actualHash"
+            "AGENTGUARD_CANONICAL_REQUIREMENTS=$lockPath"
+          ) | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Verified downloaded canonical package SHA-256: $actualHash"
+
+      - name: Install the canonical package's locked dependencies
+        shell: pwsh
+        run: python -m pip install --requirement "$env:AGENTGUARD_CANONICAL_REQUIREMENTS"
+
+      - name: Scan the canonical package for secrets
+        shell: pwsh
+        run: |
+          Set-Location $env:GITHUB_WORKSPACE
+          python agentguard/tools/check_no_secrets.py "$env:AGENTGUARD_CANONICAL_ARCHIVE"
+          if ($LASTEXITCODE -ne 0) { throw "Secret scan failed ($LASTEXITCODE)." }
+
+      - name: Independently verify the same canonical package on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location $env:GITHUB_WORKSPACE
+          $extract = Join-Path $env:RUNNER_TEMP 'agentguard-canonical-package-windows-extract'
+          $summary = Join-Path $env:RUNNER_TEMP 'agentguard-canonical-package-windows-verification.json'
+          python tools/verify_contest_package.py "$env:AGENTGUARD_CANONICAL_ARCHIVE" --extract-to "$extract" --full --provenance-prefix 'contest-20261105-rev48-' --json "$summary"
+          if ($LASTEXITCODE -ne 0) { throw "Windows canonical package verification failed ($LASTEXITCODE)." }
+          $verification = Get-Content -LiteralPath $summary -Raw | ConvertFrom-Json -AsHashtable
+          if ($verification['archive_sha256'] -ne $env:AGENTGUARD_CANONICAL_ARCHIVE_SHA256) { throw 'Windows verifier did not inspect the exact Ubuntu artifact.' }
+          $identity = [ordered]@{
+            canonical_archive_sha256 = $env:AGENTGUARD_CANONICAL_ARCHIVE_SHA256
+            windows_verified_archive_sha256 = $verification['archive_sha256']
+            same_artifact = ($verification['archive_sha256'] -eq $env:AGENTGUARD_CANONICAL_ARCHIVE_SHA256)
+            tests = $verification['isolated_checks']['pytest']['tests']
+            passed = $verification['isolated_checks']['pytest']['passed']
+            skipped = $verification['isolated_checks']['pytest']['skipped']
+            failures = $verification['isolated_checks']['pytest']['failures']
+            errors = $verification['isolated_checks']['pytest']['errors']
+            provenance_ok = $verification['isolated_checks']['provenance_ok']
+          }
+          $identityPath = Join-Path $env:RUNNER_TEMP 'agentguard-canonical-package-windows-identity.json'
+          $identity | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $identityPath -Encoding utf8
+          "AGENTGUARD_CANONICAL_IDENTITY=$identityPath" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Upload Windows verification of the canonical package
+        uses: actions/upload-artifact@v7
+        with:
+          name: agentguard-contest-package-rev47-canonical-windows-verification
+          path: |
+            ${{ runner.temp }}/agentguard-canonical-package-windows-verification.json
+            ${{ runner.temp }}/agentguard-canonical-package-windows-identity.json
           if-no-files-found: error
           retention-days: 90
