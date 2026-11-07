@@ -232,7 +232,7 @@ if (Test-Path -LiteralPath $zipPath -PathType Leaf) { throw "版本压缩包已�
 $zipArchive = [System.IO.Compression.ZipFile]::Open($zipPath,[System.IO.Compression.ZipArchiveMode]::Create)
 try {
   foreach ($file in Get-ChildItem -LiteralPath $stage -File -Recurse -Force) {
-    $relative = ([IO.Path]::GetRelativePath($stage,$file.FullName)).Replace('\\','/')
+    $relative = ([IO.Path]::GetRelativePath($stage,$file.FullName)).Replace('\','/')
     $entry = $zipArchive.CreateEntry($relative,[System.IO.Compression.CompressionLevel]::Optimal)
     $sourceStream = [IO.File]::OpenRead($file.FullName)
     $entryStream = $entry.Open()
