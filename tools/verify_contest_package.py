@@ -196,7 +196,7 @@ def inspect_archive(archive_path: Path) -> dict[str, object]:
         if forbidden:
             raise VerificationError("forbidden package entries: " + ", ".join(forbidden[:10]))
 
-        revision_match = re.search(r"-rev(\\d+)\\.zip$", archive_path.name)
+        revision_match = re.search(r"-rev(\d+)\.zip$", archive_path.name)
         if revision_match and int(revision_match.group(1)) >= 47:
             missing_distillation_docs = sorted(REQUIRED_DISTILLATION_DOCS_REV47 - set(names))
             if missing_distillation_docs:
