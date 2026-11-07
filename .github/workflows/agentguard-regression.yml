@@ -25,7 +25,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: agentguard-regression-${{ github.ref }}
@@ -228,11 +228,11 @@ jobs:
           else:
               print(f"All {len(actual)} logical runtime input hashes match.")
           '@ | python -
-      - name: Run the full offline regression suite from the extracted package
+      - name: Run baseline package regressions (legacy SUT-B snapshot refreshed below)
         shell: pwsh
         run: |
           Set-Location $env:AGENTGUARD_TEST_DIR
-          python -m pytest -q -rs
+          python -m pytest -q -rs --ignore=tests/test_sutb_canonical.py
 
       - name: Prepare the current source checkout for regression
         shell: pwsh
@@ -269,6 +269,23 @@ jobs:
             & python (Join-Path $dataDir 'build_mock_db.py')
             if ($LASTEXITCODE -ne 0) { throw "Synthetic database build failed ($LASTEXITCODE)." }
           }
+          $packageUnipolicy = Join-Path $env:AGENTGUARD_PACKAGE_ROOT 'unipolicy'
+          $workspaceUnipolicy = Join-Path $env:GITHUB_WORKSPACE 'unipolicy'
+          if (!(Test-Path -LiteralPath $packageUnipolicy -PathType Container)) { throw "Verified package is missing UniPolicy source: $packageUnipolicy" }
+          if (Test-Path -LiteralPath $workspaceUnipolicy) { throw "Refusing to overwrite checkout path: $workspaceUnipolicy" }
+          Copy-Item -LiteralPath $packageUnipolicy -Destination $workspaceUnipolicy -Recurse
+          $env:UNIPOLICY_CORPUS = 'synthetic'
+          $env:UNIPOLICY_PUBLIC = 'true'
+          $env:UNIPOLICY_LLM_PROVIDER = 'extractive'
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
+          python -m agentguard.cli run --suite unipolicy --agent unipolicy --no-judge --out sutb-run --evidence all
+          if ($LASTEXITCODE -ne 0) { throw "Current-source SUT-B run failed ($LASTEXITCODE)." }
+          python tools/make_sutb_artifacts.py
+          if ($LASTEXITCODE -ne 0) { throw "SUT-B report/provenance generation failed ($LASTEXITCODE)." }
+          python tools/verify_provenance.py --run sutb-run
+          if ($LASTEXITCODE -ne 0) { throw "Current-source SUT-B provenance verification failed ($LASTEXITCODE)." }
+          python -m pytest -q tests/test_sutb_canonical.py
+          if ($LASTEXITCODE -ne 0) { throw "Current-source SUT-B canonical tests failed ($LASTEXITCODE)." }
           Set-Location $env:GITHUB_WORKSPACE
           Reset-SyntheticDatabase
           Set-Location (Join-Path $env:GITHUB_WORKSPACE 'agentguard')
@@ -312,6 +329,49 @@ jobs:
           if ($env:AUDIT_OUTCOME -ne 'success') {
             throw "Current-source mutation audit gate failed: $env:AUDIT_OUTCOME"
           }
+
+      - name: Publish refreshed SUT-B canonical evidence to the branch
+        if: ${{ matrix.os == 'ubuntu-latest' && steps.rev48_audit.outcome == 'success' }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            if (!context.ref.startsWith("refs/heads/")) {
+              throw new Error("SUT-B evidence can only be published from a branch ref.");
+            }
+            const branch = context.ref.slice("refs/heads/".length);
+            const current = await github.rest.git.getRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: "heads/" + branch,
+            });
+            if (current.data.object.sha !== context.sha) {
+              throw new Error("Branch moved after SUT-B was generated; refusing to publish stale evidence.");
+            }
+            for (const path of [
+              "agentguard/runs/sutb-run.json",
+              "agentguard/runs/sutb-report.md",
+              "agentguard/runs/sutb-provenance.json",
+            ]) {
+              const existing = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path,
+                ref: branch,
+              });
+              if (Array.isArray(existing.data) || !existing.data.sha) {
+                throw new Error("Expected an existing canonical evidence file: " + path);
+              }
+              await github.rest.repos.createOrUpdateFileContents({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path,
+                message: "Refresh SUT-B canonical evidence [skip ci]",
+                content: fs.readFileSync(path).toString("base64"),
+                sha: existing.data.sha,
+                branch,
+              });
+            }
 
       - name: Install contestant document build dependency
         if: ${{ matrix.os == 'ubuntu-latest' && steps.rev48_audit.outcome == 'success' }}
