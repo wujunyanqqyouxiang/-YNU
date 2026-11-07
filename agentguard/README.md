@@ -53,13 +53,15 @@ python -m agentguard.cli metrics --prefix contest-20261105-rev48-mut- --healthy-
 
 ### 1.2 当前验证状态（2026-11-07）
 
-最近一次可核验的 GitHub Actions 工作流是 [42365074623](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623)，基于源码提交 `57c91f974a05e387563738242aeb167905348529`。Windows 与 Ubuntu 源码回归和 rev48 审计、Ubuntu 规范参赛包构建与独立验包、Windows 下载同一包并独立验收均成功。规范包为 30,591,736 字节，SHA-256 `a78fbbb983f4168ae9dee2ce890a2b7bf873e0e52f9f514240c215a821744212`，含 2,050 个文件；包内 669 项测试（654 通过、15 条条件跳过、0 失败/错误）。Artifacts（预计保留至 2027-02-05）：[Ubuntu 规范包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13572340503)、[Windows 同包验证](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13572356217)、[Ubuntu 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13571667993)、[Windows 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42365074623/artifacts/13571732072)。
+最近一次可核验的 GitHub Actions 工作流是 [42374012051](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051)，基于源码提交 `8b7d384535e361d135523c5f98791c39c372bb49`。Windows 与 Ubuntu 源码回归和 rev48 审计、Ubuntu 规范参赛包构建与独立验包、Windows 下载同一包并独立验收均成功。规范包为 31,429,688 字节，SHA-256 `f640e64b78e0a7149cc85dab6d15249dd1155a81c92aa6f2c9d62d8f18ce35a1`，含 2,050 个 payload 文件；包内 670 项测试（655 通过、15 条条件跳过、0 失败/错误）。Artifacts（预计保留至 2027-02-05）：[Ubuntu 规范包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13574639035)、[Windows 同包验证](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13575855532)、[Ubuntu 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13575705211)、[Windows 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13575710679)。
 
 **云小助固定评分套件**：192/192 通过，0 失败、0 错误；确定性模式 ARS 100.00（A），Judge 与被测对象 LLM 均关闭。这个分数只描述固定用例和本地确定性配置，不代表开放域语义准确率或比赛名次。
 
 **当前源码故障注入**：登记故障检出 14/15；确定性模式适用故障检出 14/14，FPR 0%，七维覆盖 7/7。F12 依赖 LLM 执行提示词，确定性模式不适用，不能计为已检出。来源校验与验包详见当前工作流证据 artifact。
 
 **安全提示词契约静态回归**：检查生产配置默认启用安全提示词、S1–S4 安全锚点保留，以及 F12 测试专用提示词明确隔离。这只保护提示词/配置约定，不代表运行时 LLM 安全能力。
+
+**官方活动源刷新回归**：模拟本科生院真实赛程，验证过期体验阶段不会继续混入当前初赛日期；仅检验刷新解析，不宣称内置静态目录已同步到当天。
 
 **RAG 证据**：全证据运行中 context recall 18/22、context precision 18/22、faithfulness 20/22 可测，已测均值均为 1.0000；answer relevance 0.5687 是字符 bigram 词面代理，不是语义相关性。78 条双人盲审队列仍未完成真人标注，在线 Judge 尚无有效语义评测。
 
