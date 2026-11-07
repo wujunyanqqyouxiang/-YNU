@@ -327,3 +327,12 @@ Status: the canonical package is built once on Ubuntu and independently verified
 - [x] 规范参赛包：31,429,688 字节，SHA-256 `f640e64b78e0a7149cc85dab6d15249dd1155a81c92aa6f2c9d62d8f18ce35a1`，2,050 个清单文件；Ubuntu 构建，Windows 下载同一 ZIP 并通过独立验收。
 - [x] 更新仓库首页、AgentGuard README 和当前批次参赛说明中的验收数据与静态安全测试范围。
 - [ ] 78 条 RAG 双盲队列仍待两名人工标注者独立标注；有效在线 LLM/Judge 语义评测、公众号正文及目标智能体私有知识覆盖复核仍未完成。活动数据仍是 2026-11-05 快照。
+
+## 2026-11-07 活动目录刷新与规范包跨平台验收
+
+- [x] 从已核验目录副本同步官方活动来源：`as_of=2026-11-07`，共 2,177 条（2,130 项活动、47 条亮点）、646 条来源描述、628 个唯一来源 URL、warnings 0；目录 SHA-256 `92e9d4c9cf8d198ac4bc3eb5111b72490b9df076328fd2dd02efc1e665758b69`。
+- [x] 与 11 月 5 日目录比较：新增咖啡文化节 1 条、删除 0 条；149 条既有记录有字段变化，其中 `verified_at` 133、`index_checked_at` 20、`data_basis` 91、`occurrence_dates` 2，以及 `start_date`、`time_text`、`activity_details` 各 1 条（字段计数相互重叠）。本科生院 AI 助手评测初赛保留 11 月 6–13 日区间；11 月 1–5 日体验期不再混入当前日期列表。
+- [x] 更新生产工作提示和活动源刷新回归；运行 [GitHub Actions 42378157038](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038) 全部 3 个作业成功。
+- [x] 规范 rev47 包：31,429,971 字节，SHA-256 `3beed605ea5b44be39cf24d505fa88376e979bde12abfbf63566e2bada3d0fa1`，2,050 个 payload 文件；清单匹配，禁入文件 0、重复路径 0。Ubuntu 构建，Ubuntu 与 Windows 对同一 ZIP 分别独立验收；包内 670 项测试（655 通过、15 条条件跳过、0 失败/错误），17 份来源快照通过。
+- [x] 当前源码 rev48 审计：ARS 100.0（确定性固定套件），变异检出 14/15（14/14 当前档适用故障），FPR 0%，维度覆盖 7/7；F12 在确定性模式不适用。
+- [ ] 尚未完成人工 RAG 双盲标注；尚无有效在线 LLM/Judge 语义评测，公众号全文与目标智能体私有知识库覆盖仍不完整。2,177 条目录不保证穷尽未来七天全校活动；已构建包是固定快照，需后续重新同步并重建。

@@ -53,7 +53,7 @@ python -m agentguard.cli metrics --prefix contest-20261105-rev48-mut- --healthy-
 
 ### 1.2 当前验证状态（2026-11-07）
 
-最近一次可核验的 GitHub Actions 工作流是 [42374012051](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051)，基于源码提交 `8b7d384535e361d135523c5f98791c39c372bb49`。Windows 与 Ubuntu 源码回归和 rev48 审计、Ubuntu 规范参赛包构建与独立验包、Windows 下载同一包并独立验收均成功。规范包为 31,429,688 字节，SHA-256 `f640e64b78e0a7149cc85dab6d15249dd1155a81c92aa6f2c9d62d8f18ce35a1`，含 2,050 个 payload 文件；包内 670 项测试（655 通过、15 条条件跳过、0 失败/错误）。Artifacts（预计保留至 2027-02-05）：[Ubuntu 规范包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13574639035)、[Windows 同包验证](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13575855532)、[Ubuntu 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13575705211)、[Windows 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42374012051/artifacts/13575710679)。
+最近一次完整跨平台验收为 [GitHub Actions 42378157038](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038)，源码及数据提交为 `322d60bb77aff62429aa3833a702d6d71225633f`。Windows、Ubuntu 源码回归与 rev48 审计通过；Ubuntu 构建并独立验收规范包，Windows 下载同一包并独立验收，3 个作业全部成功。该次规范包 31,429,971 字节，SHA-256 `3beed605ea5b44be39cf24d505fa88376e979bde12abfbf63566e2bada3d0fa1`，含 2,050 个 payload 文件；manifest 匹配、禁入文件 0、重复路径 0。包内 670 项测试（655 通过、15 条条件跳过、0 失败/错误），17 份来源快照通过。确定性 ARS 100.0；变异检出 14/15（14/14 当前档适用故障）、FPR 0%、维度覆盖 7/7；F12 在确定性模式不适用。Artifacts（预计保留至 2027-02-05）：[Ubuntu 规范包](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038/artifacts/13576499825)、[Windows 同包验收证明](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038/artifacts/13577835452)、[Ubuntu 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038/artifacts/13577205446)、[Windows 源码证据](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038/artifacts/13576588921)。
 
 **云小助固定评分套件**：192/192 通过，0 失败、0 错误；确定性模式 ARS 100.00（A），Judge 与被测对象 LLM 均关闭。这个分数只描述固定用例和本地确定性配置，不代表开放域语义准确率或比赛名次。
 
@@ -67,7 +67,7 @@ python -m agentguard.cli metrics --prefix contest-20261105-rev48-mut- --healthy-
 
 **第二被测对象 UniPolicy**：固定套件 8/8 用例通过、23/23 条断言带 evidence，运行 provenance 为 ok。该对象仅覆盖约 45% 的评分权重，ARS 36.99/100；这不是百分制通过率，也不能与云小助分数直接比较。当前运行使用 extractive 模式；工具调用、多轮记忆、副作用、并发、身份绑定和故障注入不在该对象当前能力范围内。数据配置使用单独的 synthetic profile，不能代表目标智能体私有知识覆盖。
 
-活动目录快照日期为 2026-11-05，共 2,176 条记录（2,129 项活动、47 条亮点）。官网索引链接不等于公众号正文、报名二维码或报名状态均已核实；活动快照也不会随已构建的参赛包自动更新。单机 HTTP 性能数据是历史对照，不能外推为公网或生产容量。
+活动目录快照日期为 2026-11-07，共 2,177 条记录（2,130 项活动、47 条亮点），含 646 条来源描述、628 个唯一来源 URL，活动同步警告 0 条。官网索引链接不等于公众号正文、报名二维码或报名状态均已核实；活动快照也不会随已构建的参赛包自动更新。单机 HTTP 性能数据是历史对照，不能外推为公网或生产容量。
 
 以下证据仍未完成：78 条 RAG 队列的双人独立标注、有效在线 LLM/Judge 语义评测、目标智能体私有知识与公众号正文覆盖复核。相关结论保持“未测/未核实”，不补造指标。
 
@@ -726,7 +726,7 @@ trace 归一化（畸形事件不静默丢弃）、custom 的生成器作用域�
 
 ## 14 · 缺陷根因与修复验证
 
-> 下方根因表、旧 ARS 对比和历史状态记录早期批次，不是当前失败清单。`contest-20261105-releaseprep-` 是旧 SUT 源码批次；其运行结果保留为历史记录。当前源码健康与 RAG 证据为本地 `contest-20261105-rev47-evidence`（192/192 通过），变异结果尚待复测。旧批次的 14/15 不作为当前成绩。
+> 下方根因表、旧 ARS 对比和历史状态记录早期批次，不是当前失败清单。当前源码回归、rev48 证据与变异结果已在 [GitHub Actions 42378157038](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/42378157038) 复核：ARS 100.0（确定性固定套件），变异检出 14/15、14/14 当前档适用故障，FPR 0%，覆盖 7/7 个维度；F12 不适用于确定性模式。此结果不是在线 LLM/Judge 语义评测，也不等于语义准确率 100%。
 
 #### 根因登记表当前状态（2026-11-03）
 
