@@ -1,0 +1,41 @@
+{
+  "package": "AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-complete.zip",
+  "sha256": "d41899ca7361dfd7d20899fd4ed3a30bcce4d7d54216cee7309a9ccb84fe5602",
+  "archive_bytes": 78338856,
+  "zip_entries": 2318,
+  "payload_files": 2317,
+  "unpacked_bytes": 600424739,
+  "manifest_ok": true,
+  "stage_files": 2317,
+  "extracted_files": 2317,
+  "forbidden_files": 0,
+  "duplicate_paths": 0,
+  "isolated_tests": {
+    "tests": 662,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 661,
+    "duration_seconds": 266.86
+  },
+  "provenance_ok": 17,
+  "provenance_runs": [
+    "contest-20261113-rev50-F01",
+    "contest-20261113-rev50-F02",
+    "contest-20261113-rev50-F03",
+    "contest-20261113-rev50-F04",
+    "contest-20261113-rev50-F05",
+    "contest-20261113-rev50-F06",
+    "contest-20261113-rev50-F07",
+    "contest-20261113-rev50-F08",
+    "contest-20261113-rev50-F09",
+    "contest-20261113-rev50-F10",
+    "contest-20261113-rev50-F11",
+    "contest-20261113-rev50-F12",
+    "contest-20261113-rev50-F13",
+    "contest-20261113-rev50-F14",
+    "contest-20261113-rev50-F15",
+    "contest-20261113-rev50-evidence",
+    "contest-20261113-rev50-healthy"
+  ]
+}

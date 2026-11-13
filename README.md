@@ -10,7 +10,7 @@
 - 修复了副作用用例缺少初始数据库状态隔离的问题。新批次中 F12 没有未归因的答案漂移；无关观察仍保存在证据中，且不进入激活率、检出率或击杀矩阵。
 - 17 份当前运行来源指纹通过核验。活动快照含 2,141 项活动、47 条亮点、658 条来源描述。
 
-竞赛完整提交包：[`dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final.zip`](dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final.zip)。SHA-256 见 ZIP 旁的 `.zip.sha256` 校验文件。当前作品介绍、参赛说明和独立验收记录位于 `docs/`；最终 ZIP 的逐项验收数据见 [`dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-verification.json`](dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-verification.json)。
+竞赛完整提交包：[`dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-complete.zip`](dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-complete.zip)。SHA-256 见 ZIP 旁的 `.zip.sha256` 校验文件。当前作品介绍的 Markdown、Word 和 PDF 版本、参赛说明与独立验收记录位于 `docs/`；最终 ZIP 的逐项验收数据见 [`dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-complete-verification.json`](dist/AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev50-final-complete-verification.json)。
 
 ## 快速运行
 
