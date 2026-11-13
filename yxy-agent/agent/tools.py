@@ -1868,13 +1868,35 @@ class ToolRegistry:
         def month_count(value: str) -> int:
             if value.isdigit():
                 return int(value)
-            numerals = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
-                        "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
-            if value == "十":
-                return 10
-            if value.startswith("十"):
-                return 10 + numerals.get(value[1:], 0)
-            return numerals.get(value, 0)
+            numerals = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2,
+                        "三": 3, "四": 4, "五": 5, "六": 6, "七": 7,
+                        "八": 8, "九": 9}
+            units = {"十": 10, "百": 100, "千": 1000}
+            if not value or any(char not in numerals and char not in units
+                                for char in value):
+                return 0
+            if not any(char in units for char in value):
+                if len(value) == 1:
+                    return numerals[value]
+                return int("".join(str(numerals[char]) for char in value))
+
+            total = current = 0
+            previous_unit = 10_000
+            for char in value:
+                if char in numerals:
+                    current = numerals[char]
+                    continue
+                unit = units[char]
+                if unit >= previous_unit:
+                    return 0
+                total += (current or 1) * unit
+                current = 0
+                previous_unit = unit
+            if value[-1] in {"零", "〇"}:
+                return 0
+            return total + current
+
+        day_count_pattern = r"(?:\d{1,3}|[零〇一二两三四五六七八九十百千]{1,6})"
 
         if date_matches:
             try:
@@ -1974,7 +1996,7 @@ class ToolRegistry:
             date_from, date_to = today, today + timedelta(days=6)
         elif (past_days := re.search(
                 r"(?:过去(?:的)?|最近|近)\s*"
-                r"(\d{1,3}|十[一二三四五六七八九]?|[一二两三四五六七八九])"
+                + f"({day_count_pattern})"
                 r"\s*天(?:以内|之内|内)?", filter_q)):
             count = month_count(past_days.group(1))
             if count < 1 or count > 366:
@@ -1982,8 +2004,8 @@ class ToolRegistry:
             date_from, date_to = today - timedelta(days=count - 1), today
         elif (future_days := re.search(
                 r"(?:(?:未来|接下来|今后)(?:的)?\s*"
-                r"(\d{1,3}|十[一二三四五六七八九]?|[一二两三四五六七八九])\s*天(?:内|中)?|"
-                r"(\d{1,3}|十[一二三四五六七八九]?|[一二两三四五六七八九])\s*天"
+                + f"({day_count_pattern})\\s*天(?:内|中)?|"
+                + f"({day_count_pattern})\\s*天"
                 r"(?:内|以内|之内))", filter_q)):
             count = month_count(future_days.group(1) or future_days.group(2))
             if count < 1 or count > 366:

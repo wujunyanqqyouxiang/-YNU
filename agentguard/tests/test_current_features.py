@@ -367,7 +367,7 @@ def test_future_seven_day_query_includes_upcoming_verified_lecture(
 
 def test_future_seven_day_query_includes_current_official_competition_windows(
         adapter, monkeypatch):
-    """Today's future-seven-day results include both active official contests."""
+    """The 2026-11-13 snapshot covers both official contest windows."""
     assert adapter._ensure(), adapter._import_error
     import agent.tools as agent_tools
 
@@ -383,7 +383,7 @@ def test_future_seven_day_query_includes_current_official_competition_windows(
     class FrozenDateTime(datetime):
         @classmethod
         def now(cls, tz=None):
-            fixed = datetime(2026, 11, 5, 10, 0)
+            fixed = datetime(2026, 11, 13, 10, 0)
             return fixed.replace(tzinfo=tz) if tz else fixed
 
     monkeypatch.setattr(tool_registry, "tool_cfg", offline_tool_cfg)
@@ -392,8 +392,8 @@ def test_future_seven_day_query_includes_current_official_competition_windows(
         "query_campus_activities", query="未来7天有哪些校园活动？",
         mode="recommend")
 
-    assert result["filters"]["date_from"] == "2026-11-05"
-    assert result["filters"]["date_to"] == "2026-11-11"
+    assert result["filters"]["date_from"] == "2026-11-13"
+    assert result["filters"]["date_to"] == "2026-11-19"
     source_urls = {item.get("source_url") for item in result["items"]}
     assert "https://jwc.ynu.edu.cn/info/1009/4389.htm" in source_urls
     assert "https://jwc.ynu.edu.cn/info/1009/4391.htm" in source_urls
@@ -469,7 +469,10 @@ def test_numeric_past_day_queries_use_exact_inclusive_window(
         ("过去7天内有哪些校园活动？", "2026-10-30", "2026-11-05"),
         ("最近3天有哪些校园活动？", "2026-11-03", "2026-11-05"),
         ("近十四天有哪些校园活动？", "2026-10-23", "2026-11-05"),
+        ("过去二十天有哪些校园活动？", "2026-10-17", "2026-11-05"),
         ("过去的 11 天内有哪些校园活动？", "2026-10-26", "2026-11-05"),
+        ("未来三十天有哪些校园活动？", "2026-11-05", "2026-12-04"),
+        ("过去三百六十六天有哪些校园活动？", "2025-11-05", "2026-11-05"),
         ("近1天有哪些校园活动？", "2026-11-05", "2026-11-05"),
         ("过去366天有哪些校园活动？", "2025-11-05", "2026-11-05"),
     ]
@@ -486,11 +489,14 @@ def test_numeric_past_day_queries_use_exact_inclusive_window(
     assert year_boundary["filters"]["date_from"] == "2026-12-28"
     assert year_boundary["filters"]["date_to"] == "2027-01-03"
 
-    for query in ("最近0天有哪些校园活动？", "近367天有哪些校园活动？"):
+    for query in (
+        "最近0天有哪些校园活动？",
+        "近367天有哪些校园活动？",
+        "近三百六十七天有哪些校园活动？",
+    ):
         with pytest.raises(agent_tools.ToolError, match="过去天数"):
             tool_registry.call(
                 "query_campus_activities", query=query, mode="lookup")
-
 
 def test_occurrence_only_activity_counts_as_date_covered_in_range_notice(
         adapter, tmp_path, monkeypatch):

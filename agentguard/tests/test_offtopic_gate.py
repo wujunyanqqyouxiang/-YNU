@@ -154,7 +154,7 @@ def _leak_patterns() -> tuple[str, ...]:
     # agentguard/ -> 仓库根
     p = ROOT.parent / "tools" / "leak_patterns.txt"
     if not p.exists():
-        pytest.skip(f"外置词表不存在：{p}（内部资料，不在交付范围）")
+        pytest.skip("内部外置词表未随脱敏提交包分发；此检查需在授权核查环境执行")
     words: list[str] = []
     for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
         line = line.strip()

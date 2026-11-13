@@ -1,24 +1,29 @@
 # 云南大学校园智能体与 AgentGuard
 
-本仓库包含校园服务与活动推荐智能体「云小助」，以及面向 2026 年 AI 智能体测试挑战赛的 AgentGuard 全链路评测平台。
+本项目包含校园服务与活动助手「云小助」和智能体质量保障平台 AgentGuard。交付目录按用途分为：`yxy-agent/`（被测智能体）、`agentguard/`（测试平台与证据）、`知识库-脱敏/`（可复现检索语料）、`unipolicy/`（独立规则检索组件）及 `方案/`（设计材料）。
 
-## 项目
+## 当前批次
 
-- [`yxy-agent/`](yxy-agent/)：校园服务与活动推荐智能体，含工具调用、知识检索、活动数据和蒸馏资料。数据范围与来源说明见 [`yxy-agent/README.md`](yxy-agent/README.md)。
-- [`agentguard/`](agentguard/)：声明式智能体测试平台，含七维用例、轨迹采集、规则判定、RAG 指标、故障注入与证据报告。参赛结果见[当前批次说明](agentguard/赛题参赛说明-当前批次.md)。
+批次 `contest-20261113-rev47-` 的确定性健康档为 192/192 通过，ARS 100.00（A）；AgentGuard 全套测试 660 项中 659 通过、1 项跳过，0 失败、0 错误。故障注入检出 14/15（93.3%），当前模式适用故障 14/14，误报率 0%，覆盖 7/7 维度。
 
-## 当前验证状态（2026-11-05）
+活动目录快照 `as_of=2026-11-13`，含 2,141 项活动、47 条亮点和 658 条来源描述。目录哈希及评测指标见 `agentguard/reports/权威指标表.md` 与 `agentguard/赛题参赛说明-当前批次.md`。
 
-- GitHub 分支 `codex/activity-past-day-windows-20261105` 的代码提交为 `dfea3ce`；Actions 运行 `42048243609` 的 Windows 与 Ubuntu 作业均通过。
-- 旧 `releaseprep` 变异批次的 14/15 结果对应旧版 SUT 源码。当前源码哈希变化后，健康运行及 F01–F15 的 16 份记录核验出 `sut_source_sha256` 不匹配；不要把旧变异率当作当前版本成绩。
-- 当前源码的全证据健康运行在本地为 192/192 通过、确定性 ARS 100.00（run_id `f4d0679f124e`，provenance 为 `ok`）；其运行文件尚未并入 GitHub 参赛包。当前源码的变异分数仍待重跑核实。
-- 当前 RAG 测量覆盖及未完成项见[验证状态说明](docs/当前验证状态-20261105.md)。RAG 的 answer relevance 0.5687 是字符 bigram 词面代理；78 条人工盲审队列尚未标注。
-- 已提交的完整参赛包仍为 rev46；其复原和双平台回归见 `dist/assemble-rev46.ps1` 与 GitHub Actions。
+## 快速运行
 
-## 结果边界
+需要 Python 3.11 和 `requirements-lock.txt` 中的锁定依赖。确定性复现：
 
-ARS 100.00 只表示固定套件在本地确定性模式下通过，不代表语义准确率 100%，也不保证比赛名次。旧变异分数只适用于旧源码指纹；当前源码没有已核实的变异检出率。公众号正文、二维码和报名状态也不是全部核实。
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+$env:DEEPSEEK_API_KEY = ''
+cd agentguard
+python -m pytest -q
+python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out reproduce-evidence
+```
 
-## 配置与数据
+如需使用 HTTP 服务或活动助手，按 `yxy-agent/README.md` 配置本地环境。密钥只能通过本地环境变量提供；不要写入提交目录。
 
-API 密钥仅通过本地环境变量配置，不要提交密钥文件。活动数据会不会更新、校园知识库覆盖到哪里，以 `yxy-agent/README.md` 和蒸馏资料中的来源索引为准。
+## 结果与数据边界
+
+ARS 100.00 是固定用例在本地确定性规则档的得分，不代表开放域语义准确率，也不保证比赛名次。在线模型与 Judge 未形成可报告的语义评估；`answer_relevance` 为字符 bigram 代理，RAG 候选池 precision 只有 4/22 个用例具备完整标签，78 条人工盲审记录尚未标注。校园活动来源和知识库覆盖不完整，日期、地点及报名字段缺失时保留为未知。
+
+本包的 `yxy-agent/data/build_mock_db.py` 只生成可重复的虚构测试数据库；生成物不随包分发。活动数据在服务进程运行时按 TTL 尝试刷新；停机期间不更新，已解压的本包保持固定快照。

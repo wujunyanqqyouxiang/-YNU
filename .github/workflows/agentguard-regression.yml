@@ -228,6 +228,20 @@ jobs:
           else:
               print(f"All {len(actual)} logical runtime input hashes match.")
           '@ | python -
+      - name: Verify release run provenance (17 snapshots)
+        shell: pwsh
+        run: |
+          Set-Location $env:AGENTGUARD_TEST_DIR
+          $names = @('contest-20261105-rev47-evidence', 'contest-20261105-rev47-mut-healthy') +
+            (1..15 | ForEach-Object { 'contest-20261105-rev47-mut-F{0:D2}' -f $_ })
+          $output = & python tools/verify_provenance.py --run $names 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | ForEach-Object { Write-Output $_ }
+          if ($exitCode -ne 0) { throw "Release run provenance command failed ($exitCode)." }
+          if (($output -join "`n") -notmatch '汇总：ok 17') {
+            throw "Expected 17 verified provenance runs; the summary does not report ok 17."
+          }
+
       - name: Run the full offline regression suite from the extracted package
         shell: pwsh
         run: |
