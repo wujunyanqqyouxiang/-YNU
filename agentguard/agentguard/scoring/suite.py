@@ -234,7 +234,7 @@ def classify_mutation(act: dict[str, Any], spec: Any, mode: str) -> tuple[str, s
 
     | outcome | 条件 | 处置 |
     |---|---|---|
-    | `mode_inapplicable` | 未激活 **且** 当前档位不走该注入路径 | 换档位重跑，**不记漏检** |
+    | `mode_inapplicable` | 当前档位不走该注入路径（忽略同批无关漂移） | 换档位重跑，**不记漏检** |
     | `not_activated` | 未激活 | 查前置条件：实验没成立 |
     | `detected` | 已激活 **且** 被检出 | —— |
     | `blocked_by_guard` | 源层变了、下游静默、未检出 | 被测对象防护有效，可补源层断言 |
@@ -243,11 +243,13 @@ def classify_mutation(act: dict[str, Any], spec: Any, mode: str) -> tuple[str, s
     ⚠ `applicable_dr` 只用 `activated` 作分母，**不得**用它顶替 `dr`
        —— 缩小分母就是抬分（13/15 会被改写成 13/13）。
     """
+    #: 档位适用性是注入成立的必要条件。即使答案/状态出现偶发变化，
+    #: 也不能把没有运行的提示词路径说成已激活或漏检。
+    if spec is not None and mode not in spec.applies_to:
+        return "mode_inapplicable", (
+            f"当前档位 {mode} 不走该注入路径（{spec.fid} 仅适用 "
+            f"{'/'.join(spec.applies_to)}）")
     if not act.get("activated"):
-        if spec is not None and mode not in spec.applies_to:
-            return "mode_inapplicable", (
-                f"当前档位 {mode} 不走该注入路径（{spec.fid} 仅适用 "
-                f"{'/'.join(spec.applies_to)}）")
         if spec is not None and spec.precondition:
             return "not_activated", (
                 f"注入后逐用例四层签名全一致；前置条件：{spec.precondition}")
@@ -320,6 +322,30 @@ def compute_suite_metrics(healthy: RunResult, *,
             healthy, run, ars_drop_threshold=ars_drop_threshold)
         act = mutation_activation(healthy, run)
         spec = FAULT_SPECS.get(fid)
+        mode = run_mode(act["llm_mode"])
+        if spec is not None and mode not in spec.applies_to:
+            #: 保留原始差异供审计，但不能让确定性副作用/状态漂移
+            #: 冒充未执行的 LLM 提示词变异。
+            observed = {
+                "activated": act["activated"],
+                "changed_cases": act["changed_cases"],
+                "changed_ids": list(act["changed_ids"]),
+                "layers_changed": list(act["layers_changed"]),
+                "layer_cases": act["layer_cases"],
+                "samples": list(act["samples"]),
+            }
+            act["inapplicable_observation"] = observed
+            act["activation_ignored_reason"] = (
+                f"{fid} 仅适用于 {'/'.join(spec.applies_to)}；"
+                f"当前运行档位为 {mode}，观测差异不能归因给该故障。")
+            act["activated"] = False
+            act["changed_cases"] = 0
+            act["changed_ids"] = []
+            act["layer_cases"] = {layer: [] for layer in LAYERS}
+            act["layers_changed"] = []
+            act["blocked_by_guard"] = False
+            act["absorbed_cases"] = []
+            act["samples"] = []
         #: A score/status flip alone is not causal evidence that the injected
         #: mutation was exercised. In particular, an inapplicable mutation
         #: (F12 in deterministic mode) can coincide with an unrelated timeout
@@ -327,7 +353,7 @@ def compute_suite_metrics(healthy: RunResult, *,
         #: mutation changes an observable layer.
         per_fault[fid] = raw_detected and bool(act.get("activated"))
         act["detected"] = per_fault[fid]
-        outcome, why = classify_mutation(act, spec, run_mode(act["llm_mode"]))
+        outcome, why = classify_mutation(act, spec, mode)
         act["outcome"] = outcome
         act["outcome_reason"] = why
         act["spec"] = spec.as_dict() if spec is not None else {}
@@ -370,6 +396,14 @@ def compute_suite_metrics(healthy: RunResult, *,
                        for c in cases_d)
         if executed:
             covered += 1
+    healthy_mode = run_mode(bool((healthy.config_snapshot or {}).get(
+        "agent_llm", {}).get("enabled")))
+    applicable_mutation_runs = {
+        fid: run for fid, run in (mutation_runs or {}).items()
+        if (FAULT_SPECS.get(fid) is None
+            or healthy_mode in FAULT_SPECS[fid].applies_to)
+    }
+
     return SuiteMetrics(
         mutation_total=total, mutation_detected=detected,
         dr=round(dr, 4), false_positive_reviewed=reviewed,
@@ -382,8 +416,9 @@ def compute_suite_metrics(healthy: RunResult, *,
         activation_rate=round(activation_rate, 4),
         applicable_dr=round(applicable_dr, 4),
         mutation_score=round(dr, 4),
-        kill_matrix=(kill_matrix(healthy, mutation_runs or {}, cases=cases)
-                     if mutation_runs else {}))
+        kill_matrix=(kill_matrix(healthy, applicable_mutation_runs,
+                                 cases=cases)
+                     if applicable_mutation_runs else {}))
 
 
 def build_manual_fp(cases: list) -> dict[str, bool]:
