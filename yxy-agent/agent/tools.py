@@ -1871,7 +1871,8 @@ class ToolRegistry:
             numerals = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2,
                         "三": 3, "四": 4, "五": 5, "六": 6, "七": 7,
                         "八": 8, "九": 9}
-            units = {"十": 10, "百": 100, "千": 1000}
+            units = {"十": 10, "百": 100, "千": 1000,
+                     "万": 10_000, "亿": 100_000_000}
             if not value or any(char not in numerals and char not in units
                                 for char in value):
                 return 0
@@ -1896,7 +1897,17 @@ class ToolRegistry:
                 return 0
             return total + current
 
-        day_count_pattern = r"(?:\d{1,3}|[零〇一二两三四五六七八九十百千]{1,6})"
+        def bounded_day_count(value: str) -> int | None:
+            if value.isdigit():
+                normalized = value.lstrip("0") or "0"
+                if len(normalized) > 3:
+                    return None
+                return int(normalized)
+            if len(value) > 12:
+                return None
+            return month_count(value)
+
+        day_count_pattern = r"(?:\d+|[零〇一二两三四五六七八九十百千万亿]+)"
 
         if date_matches:
             try:
@@ -1998,8 +2009,8 @@ class ToolRegistry:
                 r"(?:过去(?:的)?|最近|近)\s*"
                 + f"({day_count_pattern})"
                 r"\s*天(?:以内|之内|内)?", filter_q)):
-            count = month_count(past_days.group(1))
-            if count < 1 or count > 366:
+            count = bounded_day_count(past_days.group(1))
+            if count is None or count < 1 or count > 366:
                 raise ToolError("请提供有效的过去天数（1–366）")
             date_from, date_to = today - timedelta(days=count - 1), today
         elif (future_days := re.search(
@@ -2007,8 +2018,9 @@ class ToolRegistry:
                 + f"({day_count_pattern})\\s*天(?:内|中)?|"
                 + f"({day_count_pattern})\\s*天"
                 r"(?:内|以内|之内))", filter_q)):
-            count = month_count(future_days.group(1) or future_days.group(2))
-            if count < 1 or count > 366:
+            count = bounded_day_count(
+                future_days.group(1) or future_days.group(2))
+            if count is None or count < 1 or count > 366:
                 raise ToolError("请提供有效的未来天数（1–366）")
             date_from, date_to = today, today + timedelta(days=count - 1)
         elif (past_months := re.search(

@@ -298,3 +298,16 @@ Status: the source fix is published and cross-platform CI passed; the complete c
 - [ ] Build and independently verify rev47 with the numeric past-day parser and regression included; rev46 itself still predates that source fix.
 
 Status: verifier false rejection is fixed locally and the existing rev46 package now passes. The rev47 rebuild and the open human-label, semantic-Judge, and target-private/WeChat coverage gaps remain.
+
+
+## 2026-11-13 rev49
+
+- [x] 修复活动日期查询对四位及超长数字范围静默回退默认窗口的问题；过去/未来天数统一限制为 1–366，超限明确报错。
+- [x] 回归覆盖阿拉伯数字、中文数词、366 天边界、跨年、1000 天、一万天与超长数字串。
+- [x] 在独立解压后的 rev49 提交包执行全量验收：660 项，659 通过、1 项因内部敏感词表未分发而明确跳过、0 失败、0 错误；17/17 provenance `ok`。
+- [x] 核验提交包工具测试：16/16 通过；归档 2,282 个 payload 文件，0 个禁入文件或重复路径。
+- [x] 生成 rev49 ZIP 与 SHA-256 sidecar，包含源码、用例、脱敏语料、证据、作品材料和复现工具。
+- [ ] 复核 F12：本批统计为 14/15；虽静态登记为 LLM 适用，离线运行有一例答案层变化但未触发断言。需配对复跑定位差异，并在获得有效在线模型条件后评估提示注入。
+- [ ] 人工 RAG 双人盲审 78 条标签及在线 Judge 语义评估仍未完成；校园公众号正文覆盖仍有缺口。
+
+验证摘要：`D:\CodexBuildAgentGuard-20261113\rev49-final-verification.json`。

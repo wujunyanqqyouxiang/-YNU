@@ -400,7 +400,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage-dir", type=Path, help="also compare each payload hash to the build staging directory")
     parser.add_argument("--extract-to", type=Path, help="fresh directory for safe independent extraction")
     parser.add_argument("--full", action="store_true", help="after extraction, build the mock DB, run full pytest and provenance")
-    parser.add_argument("--provenance-prefix", default="contest-20261113-rev47-",
+    parser.add_argument("--provenance-prefix", default="contest-20261113-rev49-",
                         help="prefix for the evidence, healthy, and F01–F15 run files")
     parser.add_argument("--junit-xml", type=Path, help="JUnit output path (default: beside extraction directory)")
     parser.add_argument("--json", type=Path, help="write the verification summary as JSON")

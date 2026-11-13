@@ -184,8 +184,8 @@ def test_provenance_selection_keeps_legacy_mutation_batch_names(tmp_path: Path) 
     assert not any("mutation-summary" in name for name in names)
 
 
-def test_provenance_selection_covers_current_rev47_release_batch(tmp_path: Path) -> None:
-    prefix = "contest-20261113-rev47-"
+def test_provenance_selection_covers_current_rev49_release_batch(tmp_path: Path) -> None:
+    prefix = "contest-20261113-rev49-"
     (tmp_path / f"{prefix}evidence.json").touch()
     (tmp_path / f"{prefix}healthy.json").touch()
     (tmp_path / f"{prefix}mutation-summary.json").touch()

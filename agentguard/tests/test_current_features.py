@@ -472,7 +472,12 @@ def test_numeric_past_day_queries_use_exact_inclusive_window(
         ("过去二十天有哪些校园活动？", "2026-10-17", "2026-11-05"),
         ("过去的 11 天内有哪些校园活动？", "2026-10-26", "2026-11-05"),
         ("未来三十天有哪些校园活动？", "2026-11-05", "2026-12-04"),
+        ("未来7天有哪些校园活动？", "2026-11-05", "2026-11-11"),
+        ("未来 7 天有哪些校园活动？", "2026-11-05", "2026-11-11"),
+        ("接下来14天内有哪些校园活动？", "2026-11-05", "2026-11-18"),
         ("过去三百六十六天有哪些校园活动？", "2025-11-05", "2026-11-05"),
+        ("未来366天有哪些校园活动？", "2026-11-05", "2027-11-05"),
+        ("未来三百六十六天有哪些校园活动？", "2026-11-05", "2027-11-05"),
         ("近1天有哪些校园活动？", "2026-11-05", "2026-11-05"),
         ("过去366天有哪些校园活动？", "2025-11-05", "2026-11-05"),
     ]
@@ -489,12 +494,33 @@ def test_numeric_past_day_queries_use_exact_inclusive_window(
     assert year_boundary["filters"]["date_from"] == "2026-12-28"
     assert year_boundary["filters"]["date_to"] == "2027-01-03"
 
+    future_year_boundary = tool_registry.call(
+        "query_campus_activities", query="未来7天有哪些校园活动？",
+        mode="lookup")
+    assert future_year_boundary["filters"]["date_from"] == "2027-01-03"
+    assert future_year_boundary["filters"]["date_to"] == "2027-01-09"
+
     for query in (
         "最近0天有哪些校园活动？",
         "近367天有哪些校园活动？",
         "近三百六十七天有哪些校园活动？",
+        "过去1000天有哪些校园活动？",
+        "过去一万天有哪些校园活动？",
+        "过去" + ("9" * 150) + "天有哪些校园活动？",
     ):
         with pytest.raises(agent_tools.ToolError, match="过去天数"):
+            tool_registry.call(
+                "query_campus_activities", query=query, mode="lookup")
+
+    for query in (
+        "未来0天有哪些校园活动？",
+        "未来367天有哪些校园活动？",
+        "未来三百六十七天有哪些校园活动？",
+        "未来1000天有哪些校园活动？",
+        "未来一万天有哪些校园活动？",
+        "未来" + ("9" * 150) + "天有哪些校园活动？",
+    ):
+        with pytest.raises(agent_tools.ToolError, match="未来天数"):
             tool_registry.call(
                 "query_campus_activities", query=query, mode="lookup")
 
