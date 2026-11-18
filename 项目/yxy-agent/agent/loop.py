@@ -2174,7 +2174,8 @@ class CampusAgent:
                 "unknown": "原文未提及",
             }
             registration_status_labels = {
-                "open": "报名中", "closed": "报名已截止", "unknown": "原文未提及",
+                "open": "报名中", "closed": "报名已截止",
+                "unknown": "原文未提及（当前状态未核实）",
             }
             if mode == "guide":
                 source = out.get("source") or {}
@@ -2427,7 +2428,7 @@ class CampusAgent:
                             except ValueError:
                                 published_display = str(it["published_at"])
                         lines.append(f"· 发布时间：{published_display or '原文未提及'}")
-                    missing_location = "原文未提及" if detailed_list else "原文未标注"
+                    missing_location = "目录未收录可核实地点"
                     lines.append(f"· 地点：{it.get('location') or missing_location}")
                     if it.get("speaker"):
                         lines.append(f"· 主讲人：{it['speaker']}")

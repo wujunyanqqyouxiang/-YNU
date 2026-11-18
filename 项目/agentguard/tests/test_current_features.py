@@ -365,6 +365,42 @@ def test_future_seven_day_query_includes_upcoming_verified_lecture(
     assert "报名状态仍为未知" in result.answer
 
 
+def test_activity_answer_does_not_infer_missing_location_or_registration(
+        adapter, monkeypatch):
+    """目录缺少活动地点/报名状态时，答案必须明确保留未知。"""
+    assert adapter._ensure(), adapter._import_error
+    import agent.tools as agent_tools
+
+    tool_registry = adapter._agent.tools
+    original_tool_cfg = tool_registry.tool_cfg
+
+    def offline_tool_cfg(name: str) -> dict[str, Any]:
+        config = dict(original_tool_cfg(name))
+        if name == "query_campus_activities":
+            config["auto_refresh"] = False
+        return config
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = datetime(2026, 11, 13, 10, 0)
+            return fixed.replace(tzinfo=tz) if tz else fixed
+
+    monkeypatch.setattr(tool_registry, "tool_cfg", offline_tool_cfg)
+    monkeypatch.setattr(agent_tools, "datetime", FrozenDateTime)
+    result = adapter.invoke([
+        "关于组织参加2026年全国大学生软件测试大赛的通知—省赛的活动地点和报名状态是什么？"
+    ])
+
+    assert result.ok, result.error
+    assert "query_campus_activities" in _tool_names(result)
+    assert "关于组织参加2026年全国大学生软件测试大赛的通知—省赛" in result.answer
+    assert "地点：目录未收录可核实地点" in result.answer
+    assert "报名状态：原文未提及（当前状态未核实）" in result.answer
+    assert "呈贡校区" not in result.answer
+    assert "东陆校区" not in result.answer
+
+
 def test_future_seven_day_query_includes_current_official_competition_windows(
         adapter, monkeypatch):
     """The 2026-11-13 snapshot covers both official contest windows."""
