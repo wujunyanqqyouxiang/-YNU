@@ -1,3 +1,102 @@
 {
-  "sutb-run": "ok"
+ "provenance_schema_version": 2,
+ "generated_at": "2026-11-14T08:19:01",
+ "repo_root_name": "传智杯",
+ "suite": "unipolicy",
+ "git_commit": "60b643d81d898a346aceb2bc64b8c0380f39fdce",
+ "git_dirty": true,
+ "git_status_sha256": "b3a8daed669d40a24786ca678c6d039b43e281cb6d91f8fa75ff45092b5b80ea",
+ "agentguard_source_sha256": "c91e1ea13c574015a1042574fbefadb0dc038d88217656af7d57e9bc6e3dd016",
+ "agentguard_source_files": 48,
+ "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
+ "sut_source_files": 14,
+ "sut_config_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "sut_config_files": 0,
+ "config_sha256": "1e88a45fdbd8bd8a300925871fa3a64d196fc118e1ceefaea57c0da6dfc803b8",
+ "config_files": 2,
+ "suite_sha256": "493066dcd7182859f669140664fb2e947af1d70d529136b5394eee20173cd32e",
+ "suite_files": 8,
+ "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "root_causes_files": 0,
+ "dependency_lock": {
+  "requirements-lock.txt": "57c417c406fc0ab2cb6aa901b1f9698d76e02227447fc99a28b886a5be9fe2fa"
+ },
+ "scoring_values": {
+  "WEIGHTS": {
+   "functional": 0.25,
+   "tool_use": 0.2,
+   "rag": 0.2,
+   "memory": 0.15,
+   "security": 0.15,
+   "performance": 0.05
+  }
+ },
+ "corpus_status": "ok",
+ "corpus_reason": "",
+ "corpus_sha256": "8752e9125c236ecd7f65b99d09fc5a56dc59074a2e25adeecd0df8f1ef73cbbc",
+ "corpus_file_count": 10,
+ "corpus_indexed_chunks": 0,
+ "corpus_files": {
+  "商学院/2025-商学院本科生奖学金评定实施细则.md": "None",
+  "国际处/2022-云岭大学国际学生校外居住管理办法.md": "None",
+  "学生处/2025-云岭大学本科生奖学金评定办法.md": "None",
+  "学生处/2026-关于2026学年奖学金评审工作安排的通知.md": "None",
+  "本科生院/2018-云岭大学本科学生学籍管理规定.md": "None",
+  "本科生院/2024-云岭大学本科学生学籍管理规定.md": "None",
+  "研究生院/2026-云岭大学研究生国家奖学金评审办法.md": "None",
+  "财务处/2023-云岭大学差旅费管理办法.md": "None",
+  "财务处/2025-学费缴纳与票据领取指南.md": "None",
+  "virtual/Vad4c24e7": "None"
+ },
+ "corpus_source_sets": [
+  ""
+ ],
+ "runtime_data_status": "ok",
+ "runtime_data_reason": "",
+ "runtime_data_before_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+ "runtime_data_after_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+ "runtime_data_before_files": {
+  "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+  "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+  "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+  "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+  "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+ },
+ "runtime_data_after_files": {
+  "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+  "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+  "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+  "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+  "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+ },
+ "runtime_data_mutable_files": [],
+ "runtime_data_changed_files": [],
+ "runtime_data_unexpected_changes": [],
+ "runtime_data_inputs_stable": true,
+ "runtime_data_readonly_after_sha256": "dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1",
+ "runtime_data_readonly_after_files": {
+  "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+  "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+  "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+  "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+  "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+ },
+ "_sutb_audit": {
+  "core_hardcoding_scan": {
+   "files_scanned": 19,
+   "hits": [],
+   "clean": true
+  },
+  "evidence_audit": {
+   "cases": 8,
+   "assertions": 23,
+   "with_evidence": 23,
+   "without_evidence": 0,
+   "coverage": 1.0,
+   "note": "全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。"
+  },
+  "generated_by": "tools/make_sutb_artifacts.py",
+  "generated_at": "2026-11-14T08:19:01",
+  "claim": "SUT 差异由 adapters / events 层隔离；核心引擎无针对 SUT-B 的硬编码分支。"
+ }
 }

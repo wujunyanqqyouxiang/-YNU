@@ -447,12 +447,47 @@ def _normalize_activity_status(value: Any) -> str:
     return "unknown"
 
 
+def _has_current_multistage_schedule(row: dict[str, Any] | None,
+                                    today: date) -> bool:
+    """Recognize a contest with completed and upcoming competition stages."""
+    if not row:
+        return False
+    schedule_labels = {"赛程与竞赛安排", "赛事安排", "赛项安排"}
+    schedule_terms = ("比赛时间", "竞赛时间", "赛事时间", "赛程", "初赛",
+                      "复赛", "决赛", "知识赛", "实践赛", "校赛时间",
+                      "选拔时间", "评审时间", "比赛日期")
+    excluded_terms = ("报名", "截止", "提交", "预约", "宣讲", "公布", "结果")
+    dates: set[date] = set()
+    for detail in row.get("activity_details") or []:
+        if not isinstance(detail, dict) or detail.get("label") not in schedule_labels:
+            continue
+        value = str(detail.get("value") or "")
+        if (not any(term in value for term in schedule_terms)
+                or any(term in value for term in excluded_terms)):
+            continue
+        for match in _ACTIVITY_DATE_TOKEN_RE.finditer(value):
+            year_text = match.group("year")
+            if not year_text:
+                continue
+            try:
+                dates.add(date(int(year_text), int(match.group("month")),
+                               int(match.group("day"))))
+            except ValueError:
+                continue
+    return bool(dates and min(dates) < today <= max(dates))
+
+
 def _activity_lifecycle_status(raw_status: Any, registration_status: str,
                                start: date | None, end: date | None,
                                today: date, row: dict[str, Any] | None = None,
                                now: datetime | None = None) -> str:
     """Keep activity lifecycle separate from whether signup is open."""
     explicit = _normalize_activity_status(raw_status)
+    # A contest can span several rounds even when start_date/end_date point to
+    # only its next exact round. Do not downgrade an explicit ongoing status
+    # while its structured schedule has both completed and upcoming rounds.
+    if explicit == "ongoing" and _has_current_multistage_schedule(row, today):
+        return "ongoing"
     if explicit == "ended" or (end and end < today) or (
             start and end and start == end and start < today):
         return "ended"
