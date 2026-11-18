@@ -180,6 +180,8 @@ python agentguard\tools\http_soak.py --duration-seconds 120 --concurrency 50
 
 HTTP 长时负载报告与逐批 JSON 会写入 `agentguard/reports/` 和 `agentguard/runs/`。该测试用于测本机单服务实例的 HTTP 路由与并发身份隔离，不能代替公网部署容量测试；Windows 使用原生进程 API 采集服务 CPU/RSS，其他平台可使用已安装的 `psutil`，否则明确报告“未测”。
 
+普通 `pytest` 启动时会先清空 `DEEPSEEK_API_KEY` 和 `OPENAI_API_KEY`，避免 shell 或 `.env` 中预置的密钥让本地集成用例意外访问模型。只有明确要跑在线模型集成时，才使用 `python -m pytest --allow-live-llm -q`；该选项会保留密钥，测试可能向外部模型发送问句并消耗额度。命令行单独运行智能体/裁判不受此 pytest 保护。
+
 **不配 API Key 也能跑通全部流程**：LLM 裁判会降级为 `skipped`（不计入通过率），
 报告里如实写"自一致性 = 未测 / κ = 未测"——**不伪造**。
 
@@ -226,7 +228,7 @@ agentguard/
 ├── runs/                 结果 JSON（可在 CI 里 diff）
 ├── reports/              报告样例（healthy / F07 / mutation-summary）
 ├── tools/                种子、smoke、快照一致性复查脚本
-├── tests/                pytest 平台自测（680 项，680 通过 / 0 跳过）
+├── tests/                pytest 平台自测（rev66.12 共 683 项；本次全量结果见验收记录）
 └── 验收输出.md            §11 十二条验收的原始输出
 ```
 
