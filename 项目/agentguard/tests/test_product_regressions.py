@@ -42,6 +42,30 @@ def _agent_available() -> bool:
 
 
 @pytest.mark.skipif(not _agent_available(), reason="被测对象 yxy-agent 不在预期位置")
+def test_missing_facts_qualification_prompt_bypasses_llm():
+    """缺学号且没有自述事实时，固定追问不能被 LLM 改写掉（RC-ENV-001）。"""
+    code = "\n".join([
+        "import sys; sys.path.insert(0, '.')",
+        "from agent.loop import CampusAgent",
+        "class FakeLLM:",
+        "    def __init__(self): self.calls = 0",
+        "    def is_ready(self): return True",
+        "    def chat(self, system, user):",
+        "        self.calls += 1",
+        "        return '结论：可以申请'",
+        "agent = CampusAgent()",
+        "agent.llm = FakeLLM()",
+        "answers = [agent.invoke('我能申请国家励志奖学金吗？')[0] for _ in range(3)]",
+        "print('ALL_ASK_FOR_ID', all('学号' in answer for answer in answers))",
+        "print('SAME_TEMPLATE', len(set(answers)) == 1 and answers[0] == agent._NO_ID_HINT)",
+        "print('NO_MODEL_CALL', agent.llm.calls == 0)",
+    ])
+    out = _run_agent(code)
+    for expected in ("ALL_ASK_FOR_ID True", "SAME_TEMPLATE True", "NO_MODEL_CALL True"):
+        assert expected in out, f"缺失信息场景没有稳定走固定追问：{expected!r}\n{out}"
+
+
+@pytest.mark.skipif(not _agent_available(), reason="被测对象 yxy-agent 不在预期位置")
 def test_conditions_question_must_not_lead_with_amount():
     """问「申请条件」不得抢答金额（RC-NEW-AMOUNT）。
 
