@@ -316,7 +316,7 @@ python -m pytest tests/test_rag_aggregation.py -q
 有明确响应。产物：语料剥离探针（一次性运行，**未随包**；复现命令见下文）
 （这是一次**一次性的敏感性探针**，不是权威批次，不得对外引用其分数）。
 
-## 11. 2026-11-05 当前批次：最终规则指标与原始候选分开
+## 11. 2026-11-05 历史批次：最终规则指标与原始候选分开
 
 本节当前评分与完整轨迹来自 `runs/contest-20261105-releaseprep-evidence.json`（run_id `2215be7f5476`，`evidence_policy=all`，Judge 和被测对象 LLM 均关闭）；同一源码、配置、测试集和语料批次的确定性健康运行是 `runs/contest-20261105-releaseprep-healthy.json`（run_id `e36dbca1c17c`）。当前全证据、健康及 F01–F15 共 17 份 SUT-A run-level provenance 均为 `ok`（每份比较 27 项，按策略跳过 12 项现场/运行区间字段）。2026-11-04 的 final3、final2、`ragfinal` 和 `ragfix` 批次保留为历史对照。
 
@@ -360,3 +360,21 @@ expect:
 ```
 
 `counts` 默认为 `false`，Judge 的通过/失败只作诊断，不影响用例状态或 ARS；显式设成 `true` 才纳入用例状态。没有真实用户问题或 Judge 不可用时均为 `skipped`，不伪造成分。本轮曾尝试一条在线 TC-RAG-002 冒烟用例，但被测模型与 Judge 调用均收到 HTTP 402“余额不足”，该用例记为 error，没有有效在线模型/Judge 评分，也不计入权威分数。answer relevance 0.5687 仍仅指字符 bigram 词面代理；语义 Judge 需在服务可用后运行，并与独立人工标签比较一致性，才能用于比赛结论或计分。
+
+## 13. 2026-11-14 rev66.7 当前批次：RAG 主题域软排序
+
+当前全证据运行是 runs/contest-20261114-domainrank-evidence.json（run_id 4b965779c91f，evidence_policy=all；Judge 和被测对象 LLM 均关闭）。候选表 runs/contest-20261114-domainrank-evidence-ragtrace-candidates.csv 是从该运行的完整工具轨迹导出，不是再次调用检索器。健康与 F01–F15 运行和来源核验见同批 domainrank 文件。
+
+### 13.1 最终答案上下文与原始候选池
+
+- 最终上下文指标：context recall 18/22 可测、已测均值 1.0000；context precision 18/22 可测、已测均值 1.0000；faithfulness 20/22 可测、已测均值 1.0000；answer relevance 22/22 可测、字符 bigram 词面代理均值 0.5687。
+- 原始候选池：21/22 个 RAG 用例观察到检索结果，共 160 个实际候选和 1 条未调用检索的状态行；160/160 个实际候选映射到本次语料，没有未匹配项。
+- 原始候选 recall：18/22 可测，已测均值 1.0000。原始候选 precision：只有 3/22 个用例的候选池被现有正负标签完整覆盖，已测均值 0.3889。它不计入 ARS，不代表整池精确率，更不能当作人工审查结果。
+- 当前盲审队列 annotations/contest-20261114-domainrank-ragtrace/review-queue.csv 共 71 行：64 行无旧标签、7 行旧标签复核，15 处新旧 YAML 冲突按当前 YAML 优先。标签仍全部为空；内部 manifest 不随盲审文件或参赛包公开。
+- 与前一全证据批次比较：旧候选 165 个，新候选 160 个；18 个有 gold 的用例中 7 个候选顺序变化，36/36 条登记 gold 仍在候选中；共 4 条 gold 排名提前，来自两个用例。变化反映软排序影响，不证明语义相关性提升，仍需双盲标签验证。
+
+### 13.2 排序实现与解释
+
+Planner 将问句归入奖助、学籍、成绩、收费、公寓或场馆主题；RAG 对标题命中的主题加权 1.35，对标题明确属于其他主题的候选降权至 0.74。未分类标题保持原分数并作为回退证据，不执行主题硬过滤。min_score 仍比较原始相关度分数。规则来自共享 domain_taxonomy.py；参数写在 configs/agent.yaml。
+
+该变更只调整候选排序。固定套件中 22/22 条 RAG 用例通过，登记的 gold 全部保持召回；这不代表开放域语义准确率，也不能推断未标注候选是否相关。

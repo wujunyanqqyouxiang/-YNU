@@ -53,13 +53,13 @@ python -m agentguard.cli metrics --prefix contest-20261104-activity-dedupe-mut- 
 
 ### 1.2 当前批次（2026-11-14）
 
-当前权威确定性健康运行是 `contest-20261114-current-healthy`（run_id `b7d53a4e660a`）：192/192 通过、ARS 100.00。Judge 与被测对象 LLM 均关闭；该分数只说明固定用例在本地确定性配置下通过，不代表在线语义准确率。
+当前权威确定性健康运行是 `contest-20261114-domainrank-healthy`（run_id `4e4b4d9b5305`）：192/192 通过、ARS 100.00。Judge 与被测对象 LLM 均关闭；该分数只说明固定用例在本地确定性配置下通过，不代表在线语义准确率。
 
-同一源码与目录批次的 F01–F15 变异结果为 14/15 登记故障检出、14/14 适用故障检出、FPR 0%、维度覆盖 7/7。F12 只影响系统提示词，在确定性档不适用。全证据运行 `runs/contest-20261114-current-evidence.json`（run_id `b703ba83a05e`，`evidence_policy=all`）用于 RAG 轨迹与指标审计；健康、全证据与 F01–F15 共 17 份 run-level provenance 均为 `ok`，记录见[来源核验](reports/contest-20261114-current-provenance.json)。见[当前健康报告](reports/contest-20261114-current-healthy.md)、[当前全证据报告](reports/contest-20261114-current-evidence.md)、[当前变异报告](reports/contest-20261114-current-mutation-summary.md)和唯一权威表 `reports/权威指标表.md`。
+同一源码与目录批次的 F01–F15 变异结果为 14/15 登记故障检出、14/14 适用故障检出、FPR 0%、维度覆盖 7/7。F12 只影响系统提示词，在确定性档不适用。全证据运行 `runs/contest-20261114-domainrank-evidence.json`（run_id `4b965779c91f`，`evidence_policy=all`）用于 RAG 轨迹与指标审计；健康、全证据与 F01–F15 共 17 份 run-level provenance 均为 `ok`，记录见[来源核验](reports/contest-20261114-domainrank-provenance.json)。见[当前健康报告](reports/contest-20261114-domainrank-healthy.md)、[当前全证据报告](reports/contest-20261114-domainrank-evidence.md)、[当前变异报告](reports/contest-20261114-domainrank-mutation-summary.md)和唯一权威表 `reports/权威指标表.md`。
 
 校园活动目录快照 `as_of=2026-11-14`：2,189 条（2,142 项活动、47 条亮点）、661 条来源描述、1 条告警（云就业双选会 32272 的参会对象未知）；SHA-256 `9DF268C340DF82328B75E26807D336164EF4F9C3BDECD1FDC5682145E9FC3437`。活动链接不代表公众号正文、二维码或报名状态都已核实；无法确认的信息继续标为未知。活动目录与“未来7天”查询修复见 `reports/contest-20261104-activityfresh-followup.md`，服务运行期间自动刷新见 `reports/contest-20261104-activityrefresh-followup.md`；这些是修复记录，当前数据快照以目录哈希为准。
 
-当前 RAG 原始候选池由全证据 trace 提取：165 个去重候选，另有 1 条无候选状态行。22 个 RAG 用例中只有 4 个已具备完整正负标签；这 4 个用例的候选 precision 均值为 0.3917，只作为有限样本诊断，不计入 ARS，也不能外推整池。当前盲审队列见 `annotations/contest-20261114-current-ragtrace/review-queue.csv`：78 行待双人独立标注（72 行无旧标签、6 行旧标签复核），15 处新旧 YAML 标签冲突按当前 YAML 优先。标注标签仍为空；不把排队或机器评分当成已完成的人审证据。只把 `盲审说明.md` 与 CSV 发给标注者，不发送同目录内部 manifest 或原始候选 CSV。
+当前 RAG 原始候选池由全证据 trace 提取：160 个实际候选，另有 1 条无候选状态行。22 个 RAG 用例中只有 3 个候选池具备完整正负标签；这 3 个用例的候选 precision 均值为 0.3889，只作为有限样本诊断，不计入 ARS，也不能外推整池。新版盲审队列见 `annotations/contest-20261114-domainrank-ragtrace/review-queue.csv`：71 行待双人独立标注（64 行无旧标签、7 行旧标签复核），15 处新旧 YAML 标签冲突按当前 YAML 优先。标注标签仍为空；不把排队或机器评分当成已完成的人审证据。只把 `盲审说明.md` 与 CSV 发给标注者，不发送同目录内部 manifest 或原始候选 CSV。与旧批次相比，18 个有 gold 的用例中 7 个候选排序发生变化，36/36 条已登记 gold 仍在原始候选中；两例的 gold 排名上升，共有 4 条 gold 候选前移。完整回归 192/192 通过，不能据此声称开放域语义准确率已达 100%。
 | 指标 | 当前值 | 口径 |
 |---|---:|---|
 | 用例 | 192 / 192 通过 | 7 个 YAML 维度；完整 AgentGuard pytest 结果见下文验收记录，不计入 ARS |
@@ -68,15 +68,16 @@ python -m agentguard.cli metrics --prefix contest-20261104-activity-dedupe-mut- 
 | 变异检出率 | **14 / 15 = 93.3%** | 适用故障 14/14；F12 只改提示词，确定性档不可观测 |
 | 误报率 / 维度覆盖 | **0.0% / 7/7** | 当前批次规则判定 |
 | RAG 最终答案上下文指标覆盖 | recall 18/22、precision 18/22（已测均值均为 1.0000）；faithfulness 20/22（已测均值 1.0000）；answer_relevance 22/22（bigram 均值 0.5687） | 来自当前代码全证据运行；词面相关性不代表语义，未测样本不补造分数 |
-| HTTP 检索性能（11/14 当前） | **950/950 正确；零串号** | 本机单实例 Uvicorn/FastAPI；50 并发、30 秒、19 批，31.547 秒实测；30.114 req/s；最差批次 P95/P99 为 1,770/1,771 ms；服务 RSS 净增 12.28 MB、采样峰值 427.50 MB，CPU 增量 33.938 秒；[报告](reports/contest-20261114-current-http-soak-20261114-084248-7ba6d615f614.md) |
-| 当前压测输入完整性 | SQLite 测试库与知识库源指纹均未变化 | 外部 LLM 关闭；前后数据库 SHA-256 相同；服务代码/用例及知识库 `source_unchanged=true`；见同名 JSON 报告 |
+| 原始检索候选池诊断 | recall 18/22（已测均值 1.0000）；precision 3/22（已测均值 0.3889）；21/22 个用例观察到工具结果 | 160 个候选；显式标签覆盖不足，不计入 ARS，不代表整池精确率 |
+| HTTP 检索性能（11/14 domainrank 当前） | **900/900 正确；零串号** | 本机单实例 Uvicorn/FastAPI；50 并发、目标 30 秒、18 批，30.172 秒实测；29.829 req/s；最差批次 P95/P99 为 1,837/1,837 ms；服务 RSS 净增 9.82 MB、采样峰值 427.41 MB，CPU 增量 33.906 秒；[报告](reports/contest-20261114-domainrank-http-soak-20261114-093133-23f4938de909.md) |
+| 当前压测输入完整性 | SQLite 测试库与知识库源指纹均未变化 | 外部 LLM 关闭；前后数据库 SHA-256 相同；服务代码/用例及知识库 `source_unchanged=true`；见[原始 JSON](runs/contest-20261114-domainrank-http-soak-20261114-093133-23f4938de909.json) |
 | 历史性能对照（11/04） | **吞吐约 12.9 倍；最差批次 P95 降低约 91.2%** | 同机同数据的 100 请求基线与 850 请求优化后对照；与 11/14 的 30 秒负载不可直接比较 |
 | 运行数据追溯 | schema 2；SUT-A 本轮17份 run provenance 均为 `ok`；SUT-B 只读输入指纹覆盖5项且运行期间稳定 | SUT-B 使用独立 canonical 新鲜度门禁 |
 | 相关性辅助值 | **0.5687** | 当前代码全证据运行的问题字符 bigram 覆盖率词面代理；不计入 ARS，不代表语义相关性 |
 
 本机性能对照详见[本轮优化复核](reports/contest-20261104-perfopt-followup.md)、[优化后逐批报告](reports/contest-20261104-perfopt-final-20261104-094949-9da222440734.md)和[原始 JSON](runs/contest-20261104-perfopt-final-20261104-094949-9da222440734.json)；基线记录也保留在 `runs/codex-20261104-perfbaseline-20261104-062128-3da0970bfa60.json`。复跑工具为 `tools/http_soak.py`。
 
-rev33、rev35 和 rev42 均为历史参赛包；当前 2026-11-05 参赛包为 rev44。独立解压、完整 pytest、来源核验、ZIP 分卷及合并校验结果见 `../docs/参赛包验收-20261105-rev44.md`；GitHub 分卷复原脚本为 `../dist/assemble-rev44.ps1`。本轮全证据、健康及 F01–F15 运行共 17 份 SUT-A provenance 均为 `ok`。此前专项回归与产品修复详情见下文历史记录。RAG 指标、聚合、schema 与可选语义 Judge 专项回归为 85 项通过；Judge benchmark 与 blind holdout 专项回归为 35 项通过。当前能力与产品回归文件合计 48 项（32+16），均已通过；活动功能回归32/32；新增活动目录后台刷新生命周期9项。本轮新增体育制度标题路由回归：显式点名的制度不再被活动标题模糊匹配截走；混合制度标题问题会明确披露正文缺失。另新增“未来7天”解析和讲座字段核验展示的端到端检查，并提高显式日期查询的展示上限。本轮另增加 6 项检索缓存回归：模型隔离、故障参数与配置隔离、并发冷缓存合并，以及不重复缓存整个 BM25 语料分词。本轮新增未知学号短路和敏感请求明确拒绝回归；其中包含一条真实 F12 预设路径的本地假模型成对探针：健康提示作对照，弱提示下的违规输出被运行时护栏拒绝。它验证提示词接线与本地回退，不替代在线模型攻击评估。本轮为 LLM 输入增加不可信数据边界，
+rev33、rev35、rev42 和 rev44 均为历史参赛包；当前 2026-11-14 交付为 rev66.7 普通文件夹（未压缩），当前批次说明见 `赛题参赛说明-当前批次.md`，文件夹验收见 `../docs/参赛包验收-20261114-rev66.7.md`。本轮全证据、健康及 F01–F15 运行共 17 份 SUT-A provenance 均为 `ok`。此前专项回归与产品修复详情见下文历史记录。RAG 指标、聚合、schema 与可选语义 Judge 专项回归为 85 项通过；Judge benchmark 与 blind holdout 专项回归为 35 项通过。当前能力与产品回归文件合计 48 项（32+16），均已通过；活动功能回归32/32；新增活动目录后台刷新生命周期9项。本轮新增体育制度标题路由回归：显式点名的制度不再被活动标题模糊匹配截走；混合制度标题问题会明确披露正文缺失。另新增“未来7天”解析和讲座字段核验展示的端到端检查，并提高显式日期查询的展示上限。本轮另增加 6 项检索缓存回归：模型隔离、故障参数与配置隔离、并发冷缓存合并，以及不重复缓存整个 BM25 语料分词。本轮新增未知学号短路和敏感请求明确拒绝回归；其中包含一条真实 F12 预设路径的本地假模型成对探针：健康提示作对照，弱提示下的违规输出被运行时护栏拒绝。它验证提示词接线与本地回退，不替代在线模型攻击评估。本轮为 LLM 输入增加不可信数据边界，
 拦截提示词泄露、模板范围外的新数字/条款，以及重排或重复已有数字/条款；不确定时回退到确定性模板。资格回答会校验结论正文的常见正反极性；制度有效期按来源期限计算。
 忠实度规则要求每条含数值/条号的断言由同一条证据同时支持全部硬 token；没有可核验硬 token 时标记“未测”，不再按 1.0 纳入均值。检索轨迹保留结构化公文号，供规则核验回答中的正式文号；另对硬 token 邻近的明确肯定/否定做窄范围比较，直接极性相反时标为 `polarity_mismatch`。历史全证据 `ragfix-healthy` 的 faithfulness 为 22/22；当前制度标题路由修复后的全证据运行有 20/22 项可测，已测均值为 1.0。此规则仍是词面代理，不覆盖复杂语义蕴含、条件范围或代词指代。
 

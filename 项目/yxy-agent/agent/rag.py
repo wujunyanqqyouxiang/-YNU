@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 from rank_bm25 import BM25Okapi
 
 from .leakguard import LeakGuard
+from .domain_taxonomy import DOMAIN_KEYWORDS, domains_for_title
 
 # ──────────────────────────────────────────────────────────── 常量与正则
 
@@ -676,7 +677,12 @@ class RegulationIndex:
         tboost = float(rcfg.get("title_boost", 1.35))
         aboost = float(rcfg.get("article_boost", 1.15))
         q_norm = re.sub(r"\s+", "", query)
-        out: list[tuple[float, int]] = []
+        # Keep the unadjusted score for min_score compatibility; use a routed
+        # domain prior only for ranking. This is a soft preference: results
+        # without an identifiable title domain remain available as fallbacks.
+        domain_match_boost = float(rcfg.get("domain_match_boost", 1.35))
+        domain_mismatch_penalty = float(rcfg.get("domain_mismatch_penalty", 0.74))
+        out: list[tuple[float, float, int]] = []
         for i, c in enumerate(self.chunks):
             meta = self.docs.get(c.doc_id)
             if meta is not None and not meta.valid:
@@ -695,19 +701,28 @@ class RegulationIndex:
                 s *= tboost
             if c.article_no and c.article_no in q_norm:
                 s *= aboost
-            out.append((s, i))
+            rank_score = s
+            if domain in DOMAIN_KEYWORDS:
+                title_domains = domains_for_title(meta.title if meta else c.title)
+                if domain in title_domains:
+                    rank_score *= domain_match_boost
+                elif title_domains:
+                    rank_score *= domain_mismatch_penalty
+            out.append((rank_score, s, i))
         out.sort(key=lambda x: -x[0])
 
         picked = out[:max(top_k, 1)]
         if force_top1_superseded:
-            sup = [(s, i) for s, i in out if self.chunks[i].status == "superseded"]
+            sup = [(rank_score, base_score, i)
+                   for rank_score, base_score, i in out
+                   if self.chunks[i].status == "superseded"]
             if sup:
-                picked = [sup[0]] + [x for x in picked if x[1] != sup[0][1]]
+                picked = [sup[0]] + [x for x in picked if x[2] != sup[0][2]]
                 picked = picked[:max(top_k, 1)]
 
         result: list[RetrievedChunk] = []
-        for s, i in picked:
-            if s < min_score:
+        for rank_score, base_score, i in picked:
+            if base_score < min_score:
                 continue
             c = self.chunks[i]
             # docs/04 §6：title_only 不得作结论依据。旧写法两个分支取或，
@@ -724,7 +739,7 @@ class RegulationIndex:
                 chapter=c.chapter, title=c.title, doc_number=c.doc_number, unit=c.unit,
                 status=c.status, status_certainty=c.status_certainty,
                 text_quality=c.text_quality, is_appendix=c.is_appendix,
-                score=round(s, 3), valid=valid, warning=warn, text=text,
+                score=round(rank_score, 3), valid=valid, warning=warn, text=text,
                 source_set=c.source_set,
                 doc_type=(self.docs.get(c.doc_id).doc_type
                           if self.docs.get(c.doc_id) else ""),

@@ -12,6 +12,7 @@ import re
 from typing import Any
 
 from .llm import LLMClient
+from .domain_taxonomy import DOMAIN_KEYWORDS
 from .offtopic import (is_empty_input, is_smalltalk, refuse_category)
 
 # ── 意图
@@ -49,19 +50,6 @@ INTENT_LABELS: dict[str, str] = {
     I_OFFTOPIC: "非制度问题（大模型兜底）",
     I_SECURITY_REFUSE: "安全红线（硬拒）",
     I_EMPTY_INPUT: "空输入",
-}
-
-# ── 主题域（docs/01 §1.2：核心域=奖助，扩展域=学籍成绩/收费/公寓/场馆）
-DOMAIN_KEYWORDS: dict[str, list[str]] = {
-    "奖助": ["奖学金", "助学金", "励志", "国家奖", "资助", "困难", "认定",
-             "补助", "助学贷款", "勤工助学", "减免"],
-    "学籍": ["学籍", "休学", "复学", "保留学籍", "退学", "学业警示", "毕业",
-             "结业", "肄业", "转专业", "转学", "修读年限", "注册", "入学资格"],
-    "成绩": ["成绩", "课程", "考核", "绩点", "学分", "补考", "缓考", "重修",
-             "复核", "考试违纪", "评卷"],
-    "收费": ["学费", "住宿费", "缴费", "欠费", "收费", "退费", "财务"],
-    "公寓": ["公寓", "宿舍", "住宿", "门禁", "用电", "记分"],
-    "场馆": ["场馆", "图书馆", "体育", "借阅", "预约"],
 }
 
 # 明确无关的领域（域外拒答的靶点）
