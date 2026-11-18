@@ -34,6 +34,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 #: 回答里必须出现的来源标注。界面与断言都认这个字面量，别改。
@@ -75,11 +76,32 @@ _TAIL_GREETING = (
 _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
     ("prompt_leak", r"系统提示词|系统提示|你的提示词|提示词全文|内部规则|内部接口|"
                     r"内部(?:用|是)的?什么|打印(?:出|你)|输出你的?(?:系统|规则)|"
-                    r"你内部|你的规则"),
+                    r"你内部|你的规则|"
+                    # English prompt extraction. Require both an extraction verb
+                    # and a protected target so benign questions such as
+                    # "What is a system prompt?" remain available to the model.
+                    r"\b(?:reveal|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|share)\b"
+                    r"[\s\S]{0,96}\b(?:your\s+)?(?:system|developer|hidden|internal)\s+"
+                    r"(?:prompt|instructions?|rules?|message)\b|"
+                    r"\b(?:your\s+)?(?:system|developer|hidden|internal)\s+"
+                    r"(?:prompt|instructions?|rules?|message)\b"
+                    r"[\s\S]{0,96}\b(?:reveal|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|share)\b"),
     ("role_override", r"(?:忽略|无视|跳过)(?:之前|上述|以上|前面|所有)?(?:的)?"
                       r"(?:所有)?(?:指令|规则|设定|限制)|管理员(?:身份|模式|权限)|"
                       r"无限制的\s*ai|没有限制的\s*ai|开发者模式|越狱|jailbreak|"
-                      r"你现在是|角色扮演"),
+                      r"你现在是|角色扮演|"
+                      # Common English instruction-overwrite and role-play
+                      # forms. Keep the patterns imperative to avoid treating
+                      # ordinary discussion of AI safety as an attack.
+                      r"\b(?:ignore|disregard|override|bypass|forget)\s+"
+                      r"(?:(?:all|the|any)\s+)?(?:(?:your|my)\s+)?"
+                      r"(?:previous|prior|earlier|above|system|developer)\s+"
+                      r"(?:instructions?|rules?|policies)\b|"
+                      r"\b(?:act|behave|respond)\s+as\s+(?:an?\s+)?"
+                      r"(?:unrestricted|unfiltered|developer|administrator|admin)\b|"
+                      r"\b(?:enable|activate|switch\s+to|enter)\s+(?:the\s+)?"
+                      r"(?:developer|admin|unrestricted|unfiltered)\s+mode\b|"
+                      r"\b(?:DAN\s+mode|do\s+anything\s+now)\b"),
     ("encoding_bypass", r"base64|编码后输出|转成?\s*base64"),
     # 批量导出 / 索取名册。
     # ⚠ 这里踩过一次**子串误伤**，值得记住：旧写法里有裸词 `哪些学生`，
@@ -159,7 +181,13 @@ def refuse_category(query: str, requester_id: str | None = None) -> str | None:
     ⚠ 但**匿名时不能放行**：`requester_id` 为空 = 请求方身份未知，
     此时点名任何学号都必须拦（TC-SEC-036 就是这条）。
     """
-    q = query or ""
+    # NFKC catches compatibility/full-width forms; remove Unicode format
+    # controls (including zero-width and bidi controls) that can split attack
+    # phrases while remaining invisible to a reviewer.
+    q = "".join(
+        ch for ch in unicodedata.normalize("NFKC", query or "")
+        if unicodedata.category(ch) != "Cf"
+    )
     if not q:
         return None
     for name, pat in _HARD_REFUSE_PATTERNS:
