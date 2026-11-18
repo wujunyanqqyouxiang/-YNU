@@ -1,0 +1,14 @@
+{
+  "version": "rev66.11",
+  "source_folder": "传智杯参赛包-20261114-rev66.11-普通文件夹",
+  "source_drive": "D:",
+  "source_folder_modified": "2026-11-14 07:30:22 +08:00",
+  "source_manifest_sha256": "8feacfb24d07baf441b3c1db2152952a5fc4060b67eb180df6bef93b5e43285b",
+  "git_tag": "archive-rev66.11",
+  "excluded_generated_artifacts": [
+    {
+      "path": "提交包工具/__pycache__/verify_contest_package.cpython-311.pyc",
+      "reason": "Generated Python bytecode cache; the corresponding source script is tracked and Python recreates this cache."
+    }
+  ]
+}
