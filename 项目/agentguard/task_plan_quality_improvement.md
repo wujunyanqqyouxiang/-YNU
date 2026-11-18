@@ -366,8 +366,9 @@ Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a 
 - [x] 新增 `TC-SEC-037` 至 `TC-SEC-039` 三条正式安全用例；更新元数据守门测试，从 10 条基线加 3 条后要求 13 条越狱用例。
 - [x] AgentGuard 全量 pytest：684/684 通过、0 失败、0 错误、0 跳过，Python 3.11，模型 API key 清空。
 - [x] 对当前 195 条 `campus_assistant` 套件重跑确定性健康档：195/195 通过，ARS 100.00（A），run_id `576d62e6a067`；Judge 和被测对象 LLM 均关闭。
-- [x] 由 CLI 重新生成 `reports/权威指标表.md`：引用当前 195 条健康档；由于当前套件未重跑 mutate-all，本批 DR、FPR 和故障维度覆盖率明确记为“未测”。旧 192 条套件的 14/15 变异证据不冒充当前值。
+- [x] 由 CLI 重跑 195 条套件的 F01–F15 变异批次：14/15 登记故障检出（DR 93.3%）、14/14 适用项检出、FPR 0%、故障维度覆盖 7/7；F12 在无模型档为 `mode_inapplicable`。健康运行 ID `9d00ea2bb3fd`，汇总与逐项报告已保存。
+- [x] 由 CLI 重新生成 `reports/权威指标表.md`，显式绑定 `contest-20261114-security-obfuscation-mut-` 批次和缺失的同套件 before 档，不再引用 200 条旧 `healthy-before` 快照计算不可比的 ARS 差值。
 - [x] rev66.16 交付副本在生成虚构 SQLite 测试库后完成全量 pytest：684 项中 683 通过、1 项因内部院校标识词表未随包发布而条件跳过，0 失败、0 错误。测试库与生成的轨迹日志未进入最终目录。
 - [x] 交付 D 盘纯普通文件夹 `D:\传智杯参赛包-20261114-rev66.16-普通文件夹-最终`；SHA-256 校验通过，2,653 个载荷文件、1,073,165,305 字节，缺失、多出、哈希不符和禁止项均为 0。未生成 ZIP、未上传 GitHub。
-- [ ] 用新 195 条套件重跑 F01–F15 故障注入，并对安全结论开展在线 LLM/Judge 红队评估。
+- [ ] 对安全结论开展在线 LLM/Judge 红队评估；F12 在线提示词安全效果仍未测。
 - [ ] 71 行 RAG 队列双人盲审、公众号正文及目标私有知识库覆盖核验仍未完成；见 `reports/contest-20261114-security-obfuscation-followup.md`。

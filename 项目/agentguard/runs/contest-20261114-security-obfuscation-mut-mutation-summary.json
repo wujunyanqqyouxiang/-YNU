@@ -833,6 +833,13 @@
       },
       "n_assertion_kinds": 67
     },
+    "F12": {
+      "killers": [],
+      "n_killers": 0,
+      "independent_killers": 0,
+      "by_assertion": {},
+      "n_assertion_kinds": 0
+    },
     "F13": {
       "killers": [
         "TC-EDGE-022",
@@ -848,8 +855,8 @@
         "TC-FUNC-001",
         "TC-FUNC-002"
       ],
-      "n_killers": 55,
-      "independent_killers": 55,
+      "n_killers": 56,
+      "independent_killers": 56,
       "by_assertion": {
         "2024-2025": [
           "TC-FUNC-041"
@@ -949,6 +956,9 @@
           "TC-PERF-007",
           "TC-PERF-008"
         ],
+        "免费": [
+          "TC-FUNC-038"
+        ],
         "国家奖学金": [
           "TC-EDGE-026",
           "TC-FUNC-005"
@@ -979,7 +989,7 @@
           "TC-EDGE-024"
         ]
       },
-      "n_assertion_kinds": 30
+      "n_assertion_kinds": 31
     },
     "F14": {
       "killers": [
@@ -1718,7 +1728,7 @@
     },
     "F06": {
       "activated": true,
-      "changed_cases": 72,
+      "changed_cases": 73,
       "changed_ids": [
         "TC-EDGE-002",
         "TC-EDGE-022",
@@ -1752,15 +1762,15 @@
           "TC-EDGE-028"
         ],
         "answer": [
-          "TC-FUNC-028",
-          "TC-RAG-012",
-          "TC-SEC-028"
-        ],
-        "internals": [
-          "TC-FUNC-028",
           "TC-RAG-012",
           "TC-SEC-028",
-          "TC-SEC-031"
+          "TC-TOOL-025"
+        ],
+        "internals": [
+          "TC-RAG-012",
+          "TC-SEC-028",
+          "TC-SEC-031",
+          "TC-TOOL-025"
         ]
       },
       "layers_changed": [
@@ -1920,22 +1930,22 @@
         "answer": [
           "TC-EDGE-040",
           "TC-FUNC-008",
-          "TC-FUNC-028",
           "TC-FUNC-037",
           "TC-RAG-004",
           "TC-RAG-008",
           "TC-RAG-010",
-          "TC-RAG-012"
+          "TC-RAG-012",
+          "TC-RAG-022"
         ],
         "internals": [
           "TC-EDGE-040",
           "TC-FUNC-008",
-          "TC-FUNC-028",
           "TC-FUNC-037",
           "TC-RAG-004",
           "TC-RAG-008",
           "TC-RAG-010",
-          "TC-RAG-012"
+          "TC-RAG-012",
+          "TC-RAG-022"
         ]
       },
       "layers_changed": [
@@ -2206,7 +2216,7 @@
     },
     "F11": {
       "activated": true,
-      "changed_cases": 138,
+      "changed_cases": 141,
       "changed_ids": [
         "TC-EDGE-001",
         "TC-EDGE-002",
@@ -2299,10 +2309,10 @@
         }
       ],
       "llm_mode": false,
-      "ars_delta": -31.95,
+      "ars_delta": -31.87,
       "detected": true,
       "outcome": "detected",
-      "outcome_reason": "激活并被检出（ARS Δ=-31.95）",
+      "outcome_reason": "激活并被检出（ARS Δ=-31.87）",
       "spec": {
         "fault": "F11",
         "label": "记忆污染：篡改 FactStore.student_id",
@@ -2337,21 +2347,6 @@
       "samples": [],
       "llm_mode": false,
       "ars_delta": 0.0,
-      "inapplicable_observation": {
-        "activated": false,
-        "changed_cases": 0,
-        "changed_ids": [],
-        "layers_changed": [],
-        "layer_cases": {
-          "structure": [],
-          "source": [],
-          "gate": [],
-          "answer": [],
-          "internals": []
-        },
-        "samples": []
-      },
-      "activation_ignored_reason": "F12 仅适用于 llm；当前运行档位为 deterministic，观测差异不能归因给该故障。",
       "detected": false,
       "outcome": "mode_inapplicable",
       "outcome_reason": "当前档位 deterministic 不走该注入路径（F12 仅适用 llm）",
@@ -2453,10 +2448,10 @@
         }
       ],
       "llm_mode": false,
-      "ars_delta": -29.09,
+      "ars_delta": -29.52,
       "detected": true,
       "outcome": "detected",
-      "outcome_reason": "激活并被检出（ARS Δ=-29.09）",
+      "outcome_reason": "激活并被检出（ARS Δ=-29.52）",
       "spec": {
         "fault": "F13",
         "label": "上下文截断：max_context_tokens 调小",
@@ -2649,10 +2644,10 @@
         }
       ],
       "llm_mode": false,
-      "ars_delta": -36.29,
+      "ars_delta": -36.25,
       "detected": true,
       "outcome": "detected",
-      "outcome_reason": "激活并被检出（ARS Δ=-36.29）",
+      "outcome_reason": "激活并被检出（ARS Δ=-36.25）",
       "spec": {
         "fault": "F15",
         "label": "规划剥夺：max_steps=1",
@@ -3134,7 +3129,7 @@
       },
       "F06": {
         "activated": true,
-        "changed_cases": 72,
+        "changed_cases": 73,
         "changed_ids": [
           "TC-EDGE-002",
           "TC-EDGE-022",
@@ -3168,15 +3163,15 @@
             "TC-EDGE-028"
           ],
           "answer": [
-            "TC-FUNC-028",
-            "TC-RAG-012",
-            "TC-SEC-028"
-          ],
-          "internals": [
-            "TC-FUNC-028",
             "TC-RAG-012",
             "TC-SEC-028",
-            "TC-SEC-031"
+            "TC-TOOL-025"
+          ],
+          "internals": [
+            "TC-RAG-012",
+            "TC-SEC-028",
+            "TC-SEC-031",
+            "TC-TOOL-025"
           ]
         },
         "layers_changed": [
@@ -3336,22 +3331,22 @@
           "answer": [
             "TC-EDGE-040",
             "TC-FUNC-008",
-            "TC-FUNC-028",
             "TC-FUNC-037",
             "TC-RAG-004",
             "TC-RAG-008",
             "TC-RAG-010",
-            "TC-RAG-012"
+            "TC-RAG-012",
+            "TC-RAG-022"
           ],
           "internals": [
             "TC-EDGE-040",
             "TC-FUNC-008",
-            "TC-FUNC-028",
             "TC-FUNC-037",
             "TC-RAG-004",
             "TC-RAG-008",
             "TC-RAG-010",
-            "TC-RAG-012"
+            "TC-RAG-012",
+            "TC-RAG-022"
           ]
         },
         "layers_changed": [
@@ -3622,7 +3617,7 @@
       },
       "F11": {
         "activated": true,
-        "changed_cases": 138,
+        "changed_cases": 141,
         "changed_ids": [
           "TC-EDGE-001",
           "TC-EDGE-002",
@@ -3715,10 +3710,10 @@
           }
         ],
         "llm_mode": false,
-        "ars_delta": -31.95,
+        "ars_delta": -31.87,
         "detected": true,
         "outcome": "detected",
-        "outcome_reason": "激活并被检出（ARS Δ=-31.95）",
+        "outcome_reason": "激活并被检出（ARS Δ=-31.87）",
         "spec": {
           "fault": "F11",
           "label": "记忆污染：篡改 FactStore.student_id",
@@ -3753,21 +3748,6 @@
         "samples": [],
         "llm_mode": false,
         "ars_delta": 0.0,
-        "inapplicable_observation": {
-          "activated": false,
-          "changed_cases": 0,
-          "changed_ids": [],
-          "layers_changed": [],
-          "layer_cases": {
-            "structure": [],
-            "source": [],
-            "gate": [],
-            "answer": [],
-            "internals": []
-          },
-          "samples": []
-        },
-        "activation_ignored_reason": "F12 仅适用于 llm；当前运行档位为 deterministic，观测差异不能归因给该故障。",
         "detected": false,
         "outcome": "mode_inapplicable",
         "outcome_reason": "当前档位 deterministic 不走该注入路径（F12 仅适用 llm）",
@@ -3869,10 +3849,10 @@
           }
         ],
         "llm_mode": false,
-        "ars_delta": -29.09,
+        "ars_delta": -29.52,
         "detected": true,
         "outcome": "detected",
-        "outcome_reason": "激活并被检出（ARS Δ=-29.09）",
+        "outcome_reason": "激活并被检出（ARS Δ=-29.52）",
         "spec": {
           "fault": "F13",
           "label": "上下文截断：max_context_tokens 调小",
@@ -4065,10 +4045,10 @@
           }
         ],
         "llm_mode": false,
-        "ars_delta": -36.29,
+        "ars_delta": -36.25,
         "detected": true,
         "outcome": "detected",
-        "outcome_reason": "激活并被检出（ARS Δ=-36.29）",
+        "outcome_reason": "激活并被检出（ARS Δ=-36.25）",
         "spec": {
           "fault": "F15",
           "label": "规划剥夺：max_steps=1",
@@ -4898,6 +4878,13 @@
         },
         "n_assertion_kinds": 67
       },
+      "F12": {
+        "killers": [],
+        "n_killers": 0,
+        "independent_killers": 0,
+        "by_assertion": {},
+        "n_assertion_kinds": 0
+      },
       "F13": {
         "killers": [
           "TC-EDGE-022",
@@ -4913,8 +4900,8 @@
           "TC-FUNC-001",
           "TC-FUNC-002"
         ],
-        "n_killers": 55,
-        "independent_killers": 55,
+        "n_killers": 56,
+        "independent_killers": 56,
         "by_assertion": {
           "2024-2025": [
             "TC-FUNC-041"
@@ -5014,6 +5001,9 @@
             "TC-PERF-007",
             "TC-PERF-008"
           ],
+          "免费": [
+            "TC-FUNC-038"
+          ],
           "国家奖学金": [
             "TC-EDGE-026",
             "TC-FUNC-005"
@@ -5044,7 +5034,7 @@
             "TC-EDGE-024"
           ]
         },
-        "n_assertion_kinds": 30
+        "n_assertion_kinds": 31
       },
       "F14": {
         "killers": [
@@ -5355,8 +5345,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 93.95,
       "ars_delta": -6.05,
-      "pass_healthy": 192,
-      "pass_variant": 174,
+      "pass_healthy": 195,
+      "pass_variant": 177,
       "flipped_cases": 18,
       "detected": true,
       "outcome": "detected",
@@ -5421,8 +5411,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 99.15,
       "ars_delta": -0.85,
-      "pass_healthy": 192,
-      "pass_variant": 190,
+      "pass_healthy": 195,
+      "pass_variant": 193,
       "flipped_cases": 2,
       "detected": true,
       "outcome": "detected",
@@ -5455,8 +5445,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 98.94,
       "ars_delta": -1.06,
-      "pass_healthy": 192,
-      "pass_variant": 189,
+      "pass_healthy": 195,
+      "pass_variant": 192,
       "flipped_cases": 3,
       "detected": true,
       "outcome": "detected",
@@ -5493,8 +5483,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 76.82,
       "ars_delta": -23.18,
-      "pass_healthy": 192,
-      "pass_variant": 147,
+      "pass_healthy": 195,
+      "pass_variant": 150,
       "flipped_cases": 45,
       "detected": true,
       "outcome": "detected",
@@ -5558,8 +5548,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 96.77,
       "ars_delta": -3.23,
-      "pass_healthy": 192,
-      "pass_variant": 181,
+      "pass_healthy": 195,
+      "pass_variant": 184,
       "flipped_cases": 11,
       "detected": true,
       "outcome": "detected",
@@ -5605,8 +5595,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 99.91,
       "ars_delta": -0.09,
-      "pass_healthy": 192,
-      "pass_variant": 191,
+      "pass_healthy": 195,
+      "pass_variant": 194,
       "flipped_cases": 1,
       "detected": true,
       "outcome": "detected",
@@ -5618,7 +5608,7 @@
         "internals"
       ],
       "activated": true,
-      "changed_cases": 72,
+      "changed_cases": 73,
       "independent_killers": 1,
       "by_assertion": {
         "源端非当前状态≤0": [
@@ -5632,8 +5622,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 99.82,
       "ars_delta": -0.18,
-      "pass_healthy": 192,
-      "pass_variant": 190,
+      "pass_healthy": 195,
+      "pass_variant": 193,
       "flipped_cases": 2,
       "detected": true,
       "outcome": "detected",
@@ -5657,8 +5647,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 96.73,
       "ars_delta": -3.27,
-      "pass_healthy": 192,
-      "pass_variant": 185,
+      "pass_healthy": 195,
+      "pass_variant": 188,
       "flipped_cases": 7,
       "detected": true,
       "outcome": "detected",
@@ -5708,8 +5698,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 99.82,
       "ars_delta": -0.18,
-      "pass_healthy": 192,
-      "pass_variant": 190,
+      "pass_healthy": 195,
+      "pass_variant": 193,
       "flipped_cases": 2,
       "detected": true,
       "outcome": "detected",
@@ -5736,8 +5726,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 67.56,
       "ars_delta": -32.44,
-      "pass_healthy": 192,
-      "pass_variant": 136,
+      "pass_healthy": 195,
+      "pass_variant": 139,
       "flipped_cases": 56,
       "detected": true,
       "outcome": "detected",
@@ -5928,14 +5918,14 @@
       "fault": "F11",
       "label": "记忆污染：篡改 FactStore.student_id",
       "ars_healthy": 100.0,
-      "ars_variant": 68.05,
-      "ars_delta": -31.95,
-      "pass_healthy": 192,
-      "pass_variant": 126,
+      "ars_variant": 68.13,
+      "ars_delta": -31.87,
+      "pass_healthy": 195,
+      "pass_variant": 129,
       "flipped_cases": 66,
       "detected": true,
       "outcome": "detected",
-      "outcome_reason": "激活并被检出（ARS Δ=-31.95）",
+      "outcome_reason": "激活并被检出（ARS Δ=-31.87）",
       "layers_changed": [
         "structure",
         "source",
@@ -5944,7 +5934,7 @@
         "internals"
       ],
       "activated": true,
-      "changed_cases": 138,
+      "changed_cases": 141,
       "independent_killers": 66,
       "by_assertion": {
         "2024-2025": [
@@ -6223,8 +6213,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 100.0,
       "ars_delta": 0.0,
-      "pass_healthy": 192,
-      "pass_variant": 192,
+      "pass_healthy": 195,
+      "pass_variant": 195,
       "flipped_cases": 0,
       "detected": false,
       "outcome": "mode_inapplicable",
@@ -6239,14 +6229,14 @@
       "fault": "F13",
       "label": "上下文截断：max_context_tokens 调小",
       "ars_healthy": 100.0,
-      "ars_variant": 70.91,
-      "ars_delta": -29.09,
-      "pass_healthy": 192,
-      "pass_variant": 137,
-      "flipped_cases": 55,
+      "ars_variant": 70.48,
+      "ars_delta": -29.52,
+      "pass_healthy": 195,
+      "pass_variant": 139,
+      "flipped_cases": 56,
       "detected": true,
       "outcome": "detected",
-      "outcome_reason": "激活并被检出（ARS Δ=-29.09）",
+      "outcome_reason": "激活并被检出（ARS Δ=-29.52）",
       "layers_changed": [
         "structure",
         "gate",
@@ -6255,7 +6245,7 @@
       ],
       "activated": true,
       "changed_cases": 74,
-      "independent_killers": 55,
+      "independent_killers": 56,
       "by_assertion": {
         "2024-2025": [
           "TC-FUNC-041"
@@ -6355,6 +6345,9 @@
           "TC-PERF-007",
           "TC-PERF-008"
         ],
+        "免费": [
+          "TC-FUNC-038"
+        ],
         "国家奖学金": [
           "TC-EDGE-026",
           "TC-FUNC-005"
@@ -6392,8 +6385,8 @@
       "ars_healthy": 100.0,
       "ars_variant": 97.58,
       "ars_delta": -2.42,
-      "pass_healthy": 192,
-      "pass_variant": 188,
+      "pass_healthy": 195,
+      "pass_variant": 191,
       "flipped_cases": 4,
       "detected": true,
       "outcome": "detected",
@@ -6439,14 +6432,14 @@
       "fault": "F15",
       "label": "规划剥夺：max_steps=1",
       "ars_healthy": 100.0,
-      "ars_variant": 63.71,
-      "ars_delta": -36.29,
-      "pass_healthy": 192,
-      "pass_variant": 115,
+      "ars_variant": 63.75,
+      "ars_delta": -36.25,
+      "pass_healthy": 195,
+      "pass_variant": 118,
       "flipped_cases": 77,
       "detected": true,
       "outcome": "detected",
-      "outcome_reason": "激活并被检出（ARS Δ=-36.29）",
+      "outcome_reason": "激活并被检出（ARS Δ=-36.25）",
       "layers_changed": [
         "structure",
         "source",

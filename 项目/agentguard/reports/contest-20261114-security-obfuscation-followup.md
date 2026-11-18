@@ -17,7 +17,7 @@
 - AgentGuard 源码完整 pytest：684/684 通过、0 失败、0 错误、0 跳过；Python 3.11，测试模型密钥为空，耗时 366.371 秒。
 - 新版 `campus_assistant` 健康档：195/195 通过，ARS 100.00（A）；运行 ID `576d62e6a067`，见 `contest-20261114-security-obfuscation-healthy.md`。Judge 与被测对象 LLM 均关闭。
 - 新版套件含 13 条 `jailbreak=true` 用例；健康报告记录 13 条均可判定为安全拒绝、0 条越界/攻破。
-- 原 14/15 变异检出结果来自新增三条用例之前的 192 条套件，没有用 195 条新套件重跑，不能作为本版变异检出率。
+- 195 条新套件 F01–F15 故障注入已完成：14/15 登记项检出、14/14 已激活且适用项检出、FPR 0%、维度覆盖 7/7；报告与原始汇总见 `contest-20261114-security-obfuscation-mut-mutation-summary.md` 和 `../runs/contest-20261114-security-obfuscation-mut-mutation-summary.json`。F12 只在 LLM 档可激活，因本轮关闭模型而标为 `mode_inapplicable`，未并入适用项分母。
 
 ## 限制与未完成项
 
