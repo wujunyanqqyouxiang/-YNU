@@ -1,7 +1,7 @@
-# AgentGuard 报告 · unipolicy · `9d55389516fa`
+# AgentGuard 报告 · unipolicy · `011ba9504ad3`
 
 - 被测对象：`unipolicy` ｜ AgentGuard v1.0.0 ｜ Python 3.11.9
-- 运行时间：2026-11-14T00:11:41 ｜ 耗时 212 ms ｜ seed 20260924
+- 运行时间：2026-11-14T03:38:37 ｜ 耗时 128 ms ｜ seed 20260924
 - **判分配置：Judge 未启用（--no-judge）**（纯规则判定，100% 可复现）
 - 指标口径以 `reports/权威指标表.md` 为准
 

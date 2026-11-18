@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "synced_at": "2026-11-13T13:47:18+00:00",
-  "as_of": "2026-11-13",
+  "synced_at": "2026-11-13T21:39:12+00:00",
+  "as_of": "2026-11-14",
   "sources": [
     {
       "name": "YNU云小二《活动预报》（2021-11-09 09:27）",
@@ -157140,7 +157140,7 @@
         "https://www.ynu.edu.cn/whxy/wthd.htm",
         "https://www.ynu.edu.cn/index.htm"
       ],
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "recommendation_reason": "适合正在准备“挑战杯”课外学术科技作品竞赛、需要选题和项目打磨支持的团队。",
       "related_sources": [
         {
@@ -157191,7 +157191,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39704.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-14",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "听师长讲云南：一代簧臣开省立，半生实业惠三迤\r\n                2026.10.14",
@@ -157263,7 +157263,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-13",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "关于地理空间智能\r\n                2026.10.13",
@@ -157327,7 +157327,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "中国西南马文化里的文明交流互鉴史\r\n                2026.10.10",
@@ -157396,7 +157396,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-06",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "长征：前所未闻的故事—纪念红军长征胜利九十年\r\n                2026.10.06",
@@ -157465,7 +157465,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-09-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "翠湖小课堂·听师长讲云南\r\n                2026.09.24",
@@ -157535,7 +157535,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-09-23",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "长征：前所未闻的故事\r\n                2026.09.23",
@@ -157605,7 +157605,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-09-23",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "东陆讲坛第四期：“沐国公”家族与明代云南社会\r\n                2026.09.23",
@@ -157747,7 +157747,7 @@
       ],
       "published_time": "09:00",
       "published_at_display": "2026年10月16日 09:00",
-      "index_checked_at": "2026-11-13"
+      "index_checked_at": "2026-11-14"
     },
     {
       "activity_id": "ynu-event-云南大学第二届魁阁学术周系列活动",
@@ -157874,7 +157874,7 @@
         "https://www.ynu.edu.cn/whxy/wthd.htm",
         "https://www.ynu.edu.cn/index.htm"
       ],
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "activity_status": "ended"
     },
     {
@@ -157999,7 +157999,7 @@
         "https://www.ynu.edu.cn/whxy/wthd.htm",
         "https://www.ynu.edu.cn/index.htm"
       ],
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "activity_status": "planned"
     },
     {
@@ -158127,7 +158127,7 @@
           "value": "A、B、C级赛均录取男子和女子前20名；男、女前三名颁发奖杯，所有完赛选手可获完赛奖牌。各组奖金表位于图片中，当前文字层未读取到金额。"
         }
       ],
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "signup_start_date": "2026-10-14",
       "activity_status": "planned"
     },
@@ -160004,7 +160004,7 @@
       "source_url": "https://mp.weixin.qq.com/s/v45H1rZq3EnMNwfjw1N3jg",
       "verification_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
       "discovery_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网云大融媒社交媒体索引"
       }
@@ -160020,7 +160020,7 @@
       "source_url": "https://mp.weixin.qq.com/s/B48JS7Y6-CJDfr3k27hfwg",
       "verification_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
       "discovery_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网云大融媒社交媒体索引"
       }
@@ -160036,7 +160036,7 @@
       "source_url": "https://mp.weixin.qq.com/s/Wqjs6Z1YmN7bp5RTR3yxFg",
       "verification_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
       "discovery_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网云大融媒社交媒体索引"
       }
@@ -160052,7 +160052,7 @@
       "source_url": "https://mp.weixin.qq.com/s/n46NvlauBIocbnvUfFeIjA",
       "verification_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
       "discovery_url": "https://www.ynu.edu.cn/ydrm/sjmt.htm",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网云大融媒社交媒体索引"
       }
@@ -160090,7 +160090,7 @@
       },
       "published_time": "18:00",
       "published_at_display": "2026年9月26日 18:00",
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://www.ynu.edu.cn/ydrm/sjmt.htm"
       ]
@@ -160198,7 +160198,7 @@
           "value": "现场招新活动已结束；原文未说明活动后是否继续接受社团报名。"
         }
       ],
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://www.ynu.edu.cn/whxy/wthd.htm",
         "https://www.ynu.edu.cn/whxy/wthd/4.htm"
@@ -160238,7 +160238,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-09-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "登高寻静，步履观心——重阳正念行走活动\r\n                2026.09.24",
@@ -160253,7 +160253,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "登高寻静，步履观心——重阳正念行走活动\r\n                2026.09.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160295,7 +160295,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-09-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "暂别屏幕，月下观心——中秋静观体验活动\r\n                2026.09.24",
@@ -160310,7 +160310,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "暂别屏幕，月下观心——中秋静观体验活动\r\n                2026.09.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160349,7 +160349,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-06-07",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“云上”青年之刘三姐的歌今天我们唱\r\n                2026.06.07",
@@ -160385,7 +160385,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“云上”青年之刘三姐的歌今天我们唱\r\n                2026.06.07",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160444,7 +160444,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39605.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
       "published_at": "2026-09-07",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "RNA病毒转录复制机器\r\n                2026.09.07",
@@ -160457,7 +160457,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-09-09，end_date=2026-09-09）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "RNA病毒转录复制机器\r\n                2026.09.07",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160496,7 +160496,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
       "published_at": "2026-09-02",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "东陆讲坛：街头摄影与社会生活\r\n                2026.09.02",
@@ -160516,7 +160516,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛：街头摄影与社会生活\r\n                2026.09.02",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160557,7 +160557,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39433.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
       "published_at": "2026-06-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "董泽与东陆大学创立三人谈\r\n                2026.06.24",
@@ -160570,7 +160570,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-06-25，end_date=2026-06-25）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/5.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "董泽与东陆大学创立三人谈\r\n                2026.06.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160607,7 +160607,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-06-06",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学第一届春季趣味运动会报名开启\r\n                2026.06.06",
@@ -160616,7 +160616,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学第一届春季趣味运动会报名开启\r\n                2026.06.06",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160652,7 +160652,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-06-05",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“草本驱蚊·清新校园”药包DIY体验活动\r\n                2026.06.05",
@@ -160661,7 +160661,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“草本驱蚊·清新校园”药包DIY体验活动\r\n                2026.06.05",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160697,7 +160697,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-06-02",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "守护“睛\"彩视界，共筑健康中国\r\n                2026.06.02",
@@ -160706,7 +160706,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "守护“睛\"彩视界，共筑健康中国\r\n                2026.06.02",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160742,7 +160742,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-06-02",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "6月6日—7日，2026年毕业季跳蚤市场开市啦！\r\n                2026.06.02",
@@ -160751,7 +160751,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "6月6日—7日，2026年毕业季跳蚤市场开市啦！\r\n                2026.06.02",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160791,7 +160791,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1423/39328.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-05-27",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年毕业青春思享会\r\n                2026.05.27",
@@ -160803,7 +160803,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-05-28，end_date=2026-05-28）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年毕业青春思享会\r\n                2026.05.27",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160839,7 +160839,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-05-25",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "日光·暮光·星光 | “与光同行”追光三部曲\r\n                2026.05.25",
@@ -160848,7 +160848,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "日光·暮光·星光 | “与光同行”追光三部曲\r\n                2026.05.25",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160884,7 +160884,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "与光同行，民族学与社会学学院领跑\r\n                2026.05.24",
@@ -160893,7 +160893,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "与光同行，民族学与社会学学院领跑\r\n                2026.05.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160929,7 +160929,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "与光同行，外国语学院领跑\r\n                2026.05.24",
@@ -160938,7 +160938,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "与光同行，外国语学院领跑\r\n                2026.05.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -160974,7 +160974,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "南博会吉祥物等你来取名\r\n                2026.05.21",
@@ -160983,7 +160983,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "南博会吉祥物等你来取名\r\n                2026.05.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161019,7 +161019,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-14",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“典”亮生活，法护青春——法治文化节系列活动\r\n                2026.05.14",
@@ -161028,7 +161028,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“典”亮生活，法护青春——法治文化节系列活动\r\n                2026.05.14",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161064,7 +161064,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-13",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年“十佳歌手”年度总决赛\r\n                2026.05.13",
@@ -161073,7 +161073,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年“十佳歌手”年度总决赛\r\n                2026.05.13",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161113,7 +161113,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1423/39194.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "民族民间创意产品设计结课展暨沉浸式美育体验\r\n                2026.05.12",
@@ -161125,7 +161125,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-05-13，end_date=2026-05-13）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "民族民间创意产品设计结课展暨沉浸式美育体验\r\n                2026.05.12",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161161,7 +161161,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年“5·25”心理健康宣传月\r\n                2026.05.12",
@@ -161170,7 +161170,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年“5·25”心理健康宣传月\r\n                2026.05.12",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161206,7 +161206,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-11",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学毕业歌会邀你参与打卡！\r\n                2026.05.11",
@@ -161215,7 +161215,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学毕业歌会邀你参与打卡！\r\n                2026.05.11",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161251,7 +161251,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“石榴信箱 万里同心”信件征集活动\r\n                2026.05.10",
@@ -161260,7 +161260,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“石榴信箱 万里同心”信件征集活动\r\n                2026.05.10",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161296,7 +161296,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-07",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "探寻民族文化中的“非遗”密码\r\n                2026.05.07",
@@ -161305,7 +161305,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "探寻民族文化中的“非遗”密码\r\n                2026.05.07",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161341,7 +161341,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-05-06",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "毕业生说·毕业故事征集｜你的云大时光，值得被铭记\r\n                2026.05.06",
@@ -161350,7 +161350,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "毕业生说·毕业故事征集｜你的云大时光，值得被铭记\r\n                2026.05.06",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161386,7 +161386,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
       "published_at": "2026-04-30",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年春季校园超越赛补充通知\r\n                2026.04.30",
@@ -161395,7 +161395,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年春季校园超越赛补充通知\r\n                2026.04.30",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161431,7 +161431,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-28",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "《舞径·拾光》舞蹈专场演出\r\n                2026.04.28",
@@ -161440,7 +161440,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "《舞径·拾光》舞蹈专场演出\r\n                2026.04.28",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161476,7 +161476,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-27",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "星光里的云大-空手道体验课\r\n                2026.04.27",
@@ -161485,7 +161485,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "星光里的云大-空手道体验课\r\n                2026.04.27",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161521,7 +161521,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-27",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "暮光里的云大-书画表演\r\n                2026.04.27",
@@ -161530,7 +161530,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "暮光里的云大-书画表演\r\n                2026.04.27",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161566,7 +161566,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-25",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年春季校园超越赛等你来参加！\r\n                2026.04.25",
@@ -161575,7 +161575,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年春季校园超越赛等你来参加！\r\n                2026.04.25",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161663,7 +161663,7 @@
         }
       ],
       "audience": "青年学生和公众（科普环节）",
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://www.ynu.edu.cn/whxy/wthd/2.htm"
       ]
@@ -161736,7 +161736,7 @@
           "value": "呈贡校区学生会堂。"
         }
       ],
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://www.ynu.edu.cn/whxy/wthd/2.htm"
       ]
@@ -161770,7 +161770,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "2026年云南大学第二十届女生节暨数统文化周\r\n                2026.04.21",
@@ -161779,7 +161779,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "2026年云南大学第二十届女生节暨数统文化周\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161817,7 +161817,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "第三届“魁阁文化艺术节”之“非遗文化进校园”\r\n                2026.04.21",
@@ -161826,7 +161826,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "第三届“魁阁文化艺术节”之“非遗文化进校园”\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161862,7 +161862,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“云上”青春“学艺人”系列栏目之探寻民族文化中的“非遗”密码\r\n                2026.04.21",
@@ -161871,7 +161871,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“云上”青春“学艺人”系列栏目之探寻民族文化中的“非遗”密码\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161907,7 +161907,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-19",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "2026年云南大学第五届“至公杯”羽毛球团体赛\r\n                2026.04.19",
@@ -161916,7 +161916,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "2026年云南大学第五届“至公杯”羽毛球团体赛\r\n                2026.04.19",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161954,7 +161954,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-18",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "第四季“雲圖杯”摄影大赛\r\n                2026.04.18",
@@ -161963,7 +161963,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "第四季“雲圖杯”摄影大赛\r\n                2026.04.18",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -161999,7 +161999,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
       "published_at": "2026-04-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学第十七届科技节\r\n                2026.04.16",
@@ -162013,7 +162013,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学第十七届科技节\r\n                2026.04.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162063,7 +162063,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "published_at": "2026-04-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“同心筑梦·青春同行”铸牢中华民族共同体意识主题剪纸展\r\n                2026.04.16",
@@ -162077,7 +162077,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“同心筑梦·青春同行”铸牢中华民族共同体意识主题剪纸展\r\n                2026.04.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162127,7 +162127,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "published_at": "2026-04-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "第七周“与光同行”追光三部曲预告\r\n                2026.04.16",
@@ -162136,7 +162136,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "第七周“与光同行”追光三部曲预告\r\n                2026.04.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162172,7 +162172,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "published_at": "2026-04-13",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“云上”青春“学艺人”系列栏目之探寻民族文化中的“非遗”密码\r\n                2026.04.13",
@@ -162181,7 +162181,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“云上”青春“学艺人”系列栏目之探寻民族文化中的“非遗”密码\r\n                2026.04.13",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162217,7 +162217,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "published_at": "2026-04-07",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“云岭丹青” 书画大赛启动啦！\r\n                2026.04.07",
@@ -162226,7 +162226,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“云岭丹青” 书画大赛启动啦！\r\n                2026.04.07",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162262,7 +162262,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "published_at": "2026-04-07",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "关于征集云南大学“校园越野跑”活动名称及2026年度活动主题的通知\r\n                2026.04.07",
@@ -162271,7 +162271,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "关于征集云南大学“校园越野跑”活动名称及2026年度活动主题的通知\r\n                2026.04.07",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162309,7 +162309,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
       "published_at": "2026-03-23",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年群众性体育赛事日历新鲜出炉\r\n                2026.03.23",
@@ -162318,7 +162318,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年群众性体育赛事日历新鲜出炉\r\n                2026.03.23",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162358,7 +162358,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39415.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-17",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "地缘看世界:大交通、全媒体时代的安全、发展与认同\r\n                2026.06.17",
@@ -162371,7 +162371,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-06-18，end_date=2026-06-18）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "地缘看世界:大交通、全媒体时代的安全、发展与认同\r\n                2026.06.17",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162412,7 +162412,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39416.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "开启有机光伏后富勒烯时代\r\n                2026.06.16",
@@ -162425,7 +162425,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-06-17，end_date=2026-06-17）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "开启有机光伏后富勒烯时代\r\n                2026.06.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162466,7 +162466,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39406.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "设施园艺之光\r\n                2026.06.16",
@@ -162488,7 +162488,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "设施园艺之光\r\n                2026.06.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162529,7 +162529,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39393.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "李曰垓贡献三人谈\r\n                2026.06.10",
@@ -162542,7 +162542,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-06-11，end_date=2026-06-11）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "李曰垓贡献三人谈\r\n                2026.06.10",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162583,7 +162583,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39392.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "体外胚胎发育重构与研究\r\n                2026.06.10",
@@ -162606,7 +162606,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "体外胚胎发育重构与研究\r\n                2026.06.10",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162647,7 +162647,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39391.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "高等细胞分裂增殖调控的分子机制\r\n                2026.06.10",
@@ -162670,7 +162670,7 @@
         },
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "高等细胞分裂增殖调控的分子机制\r\n                2026.06.10",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162711,7 +162711,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39390.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "科学应对传染病和慢乙肝治愈挑战\r\n                2026.06.10",
@@ -162724,7 +162724,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-06-11，end_date=2026-06-11）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "科学应对传染病和慢乙肝治愈挑战\r\n                2026.06.10",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162765,7 +162765,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39389.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "基因沉默和转座子跳跃的分子机理研究\r\n                2026.06.10",
@@ -162778,7 +162778,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-06-12，end_date=2026-06-12）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "基因沉默和转座子跳跃的分子机理研究\r\n                2026.06.10",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162815,7 +162815,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-08",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "光催化水处理规模化实践及可再生除磷材料工程应用\r\n                2026.06.08",
@@ -162824,7 +162824,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "光催化水处理规模化实践及可再生除磷材料工程应用\r\n                2026.06.08",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162860,7 +162860,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-06-03",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "泰国北部的云南人——云南与世界命运共同体\r\n                2026.06.03",
@@ -162869,7 +162869,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "泰国北部的云南人——云南与世界命运共同体\r\n                2026.06.03",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162905,7 +162905,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-05-30",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "森林生物多样性与生产力关系\r\n                2026.05.30",
@@ -162914,7 +162914,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "森林生物多样性与生产力关系\r\n                2026.05.30",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162950,7 +162950,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
       "published_at": "2026-05-25",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年第2期辅导员素质能力提升培训预告\r\n                2026.05.25",
@@ -162959,7 +162959,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年第2期辅导员素质能力提升培训预告\r\n                2026.05.25",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -162995,7 +162995,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-25",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "结合生态网络与稳态转换方向的新视野\r\n                2026.05.25",
@@ -163004,7 +163004,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "结合生态网络与稳态转换方向的新视野\r\n                2026.05.25",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163040,7 +163040,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-20",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "涉外刑事案件证据的审查和判断\r\n                2026.05.20",
@@ -163049,7 +163049,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "涉外刑事案件证据的审查和判断\r\n                2026.05.20",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163085,7 +163085,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-20",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "表界面结构动力学和相互作用的超快非线性振动光谱学表征进展和机遇\r\n                2026.05.20",
@@ -163094,7 +163094,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "表界面结构动力学和相互作用的超快非线性振动光谱学表征进展和机遇\r\n                2026.05.20",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163130,7 +163130,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-20",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "中间层治理：农民合作社“家长制”的运行逻辑\r\n                2026.05.20",
@@ -163139,7 +163139,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "中间层治理：农民合作社“家长制”的运行逻辑\r\n                2026.05.20",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163175,7 +163175,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-20",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "东陆讲坛第十二期：快乐人生\r\n                2026.05.20",
@@ -163184,7 +163184,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第十二期：快乐人生\r\n                2026.05.20",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163220,7 +163220,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-14",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "人工智能赋能生态学前沿进展\r\n                2026.05.14",
@@ -163229,7 +163229,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "人工智能赋能生态学前沿进展\r\n                2026.05.14",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163265,7 +163265,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "教师技能专题讲座\r\n                2026.05.12",
@@ -163274,7 +163274,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "教师技能专题讲座\r\n                2026.05.12",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163312,7 +163312,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年“学长学姐说就业”系列讲座\r\n                2026.05.12",
@@ -163321,7 +163321,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年“学长学姐说就业”系列讲座\r\n                2026.05.12",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163357,7 +163357,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-05-06",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "雁门月冷，滇海云沉—— “孔雀胆”与元末云南政局\r\n                2026.05.06",
@@ -163366,7 +163366,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "雁门月冷，滇海云沉—— “孔雀胆”与元末云南政局\r\n                2026.05.06",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163406,7 +163406,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39087.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-04-30",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "碳中和评估模型及其应用\r\n                2026.04.30",
@@ -163419,7 +163419,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-05-06，end_date=2026-05-06）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "碳中和评估模型及其应用\r\n                2026.04.30",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163460,7 +163460,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39086.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-04-30",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "生态环境曲面的量子机器学习方法\r\n                2026.04.30",
@@ -163473,7 +163473,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-05-06，end_date=2026-05-06）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "生态环境曲面的量子机器学习方法\r\n                2026.04.30",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163510,7 +163510,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
       "published_at": "2026-04-27",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云南大学2026年本科招生宣讲\r\n                2026.04.27",
@@ -163519,7 +163519,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/3.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云南大学2026年本科招生宣讲\r\n                2026.04.27",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163559,7 +163559,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/38942.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "学习贯彻党的思政工作条例 落实立德树人根本任务\r\n                2026.04.24",
@@ -163572,7 +163572,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-04-28，end_date=2026-04-28）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "学习贯彻党的思政工作条例 落实立德树人根本任务\r\n                2026.04.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163613,7 +163613,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39057.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "程序化治愈:基因编辑的临床跃迁\r\n                2026.04.24",
@@ -163626,7 +163626,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-04-24，end_date=2026-04-24）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "程序化治愈:基因编辑的临床跃迁\r\n                2026.04.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163663,7 +163663,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“戎装虽解心向党，民族团结一家亲”\r\n                2026.04.24",
@@ -163672,7 +163672,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“戎装虽解心向党，民族团结一家亲”\r\n                2026.04.24",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163708,7 +163708,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "浅谈民族文化的三维特征与四维视角\r\n                2026.04.21",
@@ -163717,7 +163717,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "浅谈民族文化的三维特征与四维视角\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163753,7 +163753,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "旅居·民宿·乡村·振兴\r\n                2026.04.21",
@@ -163762,7 +163762,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "旅居·民宿·乡村·振兴\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163802,7 +163802,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/38884.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "全球变化背景下流域洪涝与干旱灾害风险研究\r\n                2026.04.21",
@@ -163815,7 +163815,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-04-23，end_date=2026-04-23）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "全球变化背景下流域洪涝与干旱灾害风险研究\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163856,7 +163856,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/38883.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "生态安全格局:从七大议题到六类权衡\r\n                2026.04.21",
@@ -163869,7 +163869,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-04-23，end_date=2026-04-23）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "生态安全格局:从七大议题到六类权衡\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163910,7 +163910,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/38880.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "听师长讲云南：亚洲中心 黄金纬度——云南的区位优势\r\n                2026.04.21",
@@ -163923,7 +163923,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-04-23，end_date=2026-04-23）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "听师长讲云南：亚洲中心 黄金纬度——云南的区位优势\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -163964,7 +163964,7 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/38879.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“云上”青年——我们为什么要阅读\r\n                2026.04.21",
@@ -163977,7 +163977,7 @@
         "activity_status_inference": "依据已有结构化举办日期（start_date=2026-04-23，end_date=2026-04-23）及2026-10-23（Asia/Shanghai）核对日推导为ended；不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“云上”青年——我们为什么要阅读\r\n                2026.04.21",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -164014,7 +164014,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "2026年度大学生志愿服务西部计划招募宣传暨云南大学第26届研究生支教团返校宣讲会\r\n                2026.04.16",
@@ -164023,7 +164023,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "2026年度大学生志愿服务西部计划招募宣传暨云南大学第26届研究生支教团返校宣讲会\r\n                2026.04.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -164059,7 +164059,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "蛋白质翻译调控的进化基因组学研究\r\n                2026.04.16",
@@ -164068,7 +164068,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "蛋白质翻译调控的进化基因组学研究\r\n                2026.04.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -164104,7 +164104,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
       "published_at": "2026-04-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "快速射电暴研究：过去、现在和未来\r\n                2026.04.16",
@@ -164113,7 +164113,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/2.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "快速射电暴研究：过去、现在和未来\r\n                2026.04.16",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -164151,7 +164151,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/1.htm",
       "published_at": "2026-04-14",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "东陆讲坛第七期：喜马拉雅艺术的瑰宝：唐卡\r\n                2026.04.14",
@@ -164160,7 +164160,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第七期：喜马拉雅艺术的瑰宝：唐卡\r\n                2026.04.14",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -164196,7 +164196,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/jzlt/1.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/jzlt/1.htm",
       "published_at": "2025-04-07",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "东陆讲坛第六期：城市文化遗产的保护与传承\r\n                2025.04.07",
@@ -164205,7 +164205,7 @@
         "activity_status_inference": "截至2026-10-23（Asia/Shanghai），目录没有足以判定活动状态的结构化举办日期（缺失、待定或冲突）；保留unknown，不代表报名状态。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt/1.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第六期：城市文化遗产的保护与传承\r\n                2025.04.07",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -164910,7 +164910,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1033/6747.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/",
       "published_at": "2026-06-29",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -164959,7 +164959,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1033/6687.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/",
       "published_at": "2026-05-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -165006,7 +165006,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1038/6711.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/",
       "published_at": "2026-06-04",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -166711,7 +166711,7 @@
           "limitations": "仅采用公告可见正文；附件、二维码及后续群内通知未解析。没有公告依据的精确时刻、地点或报名结果不作推断。"
         }
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ],
@@ -166794,7 +166794,7 @@
           "rule": "Filled blank fields and replaced unknown statuses only when the official notice supports a concrete value."
         }
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ],
@@ -166914,7 +166914,7 @@
           "limitations": "仅采用公告可见正文；附件、二维码及后续群内通知未解析。没有公告依据的精确时刻、地点或报名结果不作推断。"
         }
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ],
@@ -167043,7 +167043,7 @@
           "limitations": "仅采用公告可见正文；附件、二维码及后续群内通知未解析。没有公告依据的精确时刻、地点或报名结果不作推断。"
         }
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ],
@@ -167125,7 +167125,7 @@
           "date_conflict": "原文赛程第二项写作2026年12月至2025年3月31日，存在年份倒置；未据此推断校赛具体活动日期。"
         }
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ],
@@ -167235,7 +167235,7 @@
           "scope_limit": "通知正文可读；公告图片或需登录下载的附件未解析。"
         }
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ],
@@ -209504,7 +209504,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6884.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-09-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209563,7 +209563,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6879.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-09-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209622,7 +209622,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6795.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-08-27",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209681,7 +209681,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6715.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-06-08",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209740,7 +209740,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6693.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-05-22",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209801,7 +209801,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6413.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209864,7 +209864,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6409.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-18",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -209919,7 +209919,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6407.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-18",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "官网文章未提供可读正文文字",
@@ -209964,7 +209964,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6402.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-17",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -210020,7 +210020,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6401.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-17",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -210076,7 +210076,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6391.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-13",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -210135,7 +210135,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6389.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-04-09",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -210194,7 +210194,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6359.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-03-16",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -210253,7 +210253,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6335.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-01-17",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -210310,7 +210310,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6331.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-01-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -210369,7 +210369,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6316.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2025-12-20",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -210425,7 +210425,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6255.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2025-10-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -210481,7 +210481,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6124.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2025-06-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -210537,7 +210537,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6021.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2025-03-24",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -210595,7 +210595,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/5944.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg/1.htm",
       "published_at": "2024-11-22",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "campus_observation_2026_10_24": {
           "observed_at": "2026-10-24",
@@ -211586,7 +211586,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-14",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "与光同行 | 图书馆打卡活动\r\n                2026.10.14",
@@ -211664,7 +211664,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-13",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "与光同行—校园探秘再出发！九大地标集结，邀你解锁不一样的云大！\r\n                2026.10.13",
@@ -211728,7 +211728,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-10-11",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "“日光里的云大”读书会\r\n                2026.10.11",
@@ -211736,7 +211736,7 @@
         "event_details": "索引页只提供标题和发布日期；活动日期、地点与报名状态未从正文核验。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“日光里的云大”读书会\r\n                2026.10.11",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -211772,7 +211772,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
       "published_at": "2026-10-09",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "云大“晨育”——书香启智，邀你共赴清晨之约\r\n                2026.10.09",
@@ -211780,7 +211780,7 @@
         "event_details": "索引页只提供标题和发布日期；活动日期、地点与报名状态未从正文核验。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd/4.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "云大“晨育”——书香启智，邀你共赴清晨之约\r\n                2026.10.09",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -211820,7 +211820,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "东陆讲坛第七期：老子答问\r\n                2026.10.21",
@@ -211831,7 +211831,7 @@
         "classification": "由标题关键词生成的检索标签，不代表主办方分类",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第七期：老子答问\r\n                2026.10.21",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-10-21",
@@ -211839,7 +211839,7 @@
         },
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "东陆讲坛第七期：老子答问",
           "time_text": "讲座时间：10月22日19:00",
           "location": "东陆校区文津楼A报告厅"
@@ -211888,7 +211888,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "魂的旋律：爱在深秋，柔美入心\r\n                2026.10.21",
@@ -211899,7 +211899,7 @@
         "classification": "由标题关键词生成的检索标签，不代表主办方分类",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "魂的旋律：爱在深秋，柔美入心\r\n                2026.10.21",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-10-21",
@@ -211907,7 +211907,7 @@
         },
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "魂的旋律：爱在深秋，柔美入心",
           "time_text": "讲座时间：10月22日19:00",
           "location": "呈贡校区图书馆西附楼报告厅"
@@ -211956,7 +211956,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-21",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "云大学子军旅故事与成长感悟分享会\r\n                2026.10.21",
@@ -212024,7 +212024,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-20",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "《习近平与大学生朋友们》新生朋辈读书会\r\n                2026.10.20",
@@ -212102,7 +212102,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-15",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "研途有我·考研经验分享会（第一期）\r\n                2026.10.15",
@@ -212170,7 +212170,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-13",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "新时代企业管理新趋势\r\n                2026.10.13",
@@ -212243,7 +212243,7 @@
       "verification_url": "https://www.srees.ynu.edu.cn/info/1450/6922.htm",
       "discovery_url": "https://www.srees.ynu.edu.cn/xksz/dqkxx/dqkxx_xwkx/dqkxx_hdgg.htm",
       "published_at": "2026-10-26",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学地球科学学院官网文章",
         "summary": "学院官网文章正文开头",
@@ -212308,7 +212308,7 @@
         "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879"
       ],
       "published_at": null,
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学云就业平台公开双选会清单与专场详情",
         "event_date": "详情页 PAGE_DATA.jobfair.meet_time / meet_end_time；并与清单日期核对",
@@ -212372,7 +212372,6 @@
       "start_date": "2026-11-01",
       "end_date": "2026-11-20",
       "occurrence_dates": [
-        "2026-11-13",
         "2026-11-14",
         "2026-11-15",
         "2026-11-16",
@@ -212406,7 +212405,7 @@
       "verification_url": "https://jwc.ynu.edu.cn/info/1009/4391.htm",
       "discovery_url": "https://jwc.ynu.edu.cn/sjjxk.htm",
       "published_at": "2026-10-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "audience": "本科生组参赛学生；完成报名后须通过知识赛方可参加实践赛。",
       "registration_method": "本科生组、研究生组和在华留学生组参赛学生均需在竞赛官网（www.china-cssc.org）按附件2中的参赛报名须知完成报名。本届比赛本科组参赛报名截止时间为：2026年10月31日；研究生组和在华留学生组参赛报名截止时间为：2026年11月15日。",
       "activity_details": [
@@ -212430,7 +212429,7 @@
         "event_details": "按官网编号标题分节提取未来赛程；不同阶段分别建条目。",
         "unverified_fields": "通知附件未解析；省赛具体形式和地点若原文未定则保持空缺。"
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://jwc.ynu.edu.cn/sjjxk.htm"
       ]
@@ -212915,7 +212914,7 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-01",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "百草趣闯关，一珠寄清欢：中药手串趣味闯关活动来啦\r\n                2026.11.01",
@@ -212926,7 +212925,7 @@
         "classification": "由标题关键词生成的检索标签，不代表主办方分类",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "百草趣闯关，一珠寄清欢：中药手串趣味闯关活动来啦\r\n                2026.11.01",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-01",
@@ -212934,7 +212933,7 @@
         },
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "百草趣闯关，一珠寄清欢：中药手串趣味闯关活动来啦",
           "time_text": "时间：11月2日-4日",
           "location": "呈贡校区食堂"
@@ -212978,7 +212977,7 @@
       "verification_url": "https://www.ynu.edu.cn/whxy/wthd.htm",
       "discovery_url": "https://www.ynu.edu.cn/whxy/wthd.htm",
       "published_at": "2026-10-12",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网文体活动/讲座论坛索引",
         "published_at": "\"书香润心·笃行致远\"系列读书会\r\n                2026.10.12",
@@ -212986,7 +212985,7 @@
         "event_details": "索引页只提供标题和发布日期；活动日期、地点与报名状态未从正文核验。",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "\"书香润心·笃行致远\"系列读书会\r\n                2026.10.12",
           "scope": "索引可见标题与发布日期；正文级活动详情未在此页核验。"
         }
@@ -213080,7 +213079,7 @@
         "event_details": "公告正文可见文字已直接读取；多赛项日期按原文分项保存。",
         "unverified_fields": "公告中的图片或需登录下载的附件未解析；相关细节不据此推断。"
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ]
@@ -213118,14 +213117,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-04",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "东陆讲坛第九期：元代政治家赛典赤与云南\r\n                2026.11.04",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第九期：元代政治家赛典赤与云南\r\n                2026.11.04",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-04",
@@ -213136,7 +213135,7 @@
         "location": "东陆校区文津楼B报告厅",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "东陆讲坛第九期：元代政治家赛典赤与云南",
           "time_text": "讲座时间：11月5日19:00",
           "location": "东陆校区文津楼B报告厅"
@@ -213248,14 +213247,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-04",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "Lipid Droplet Dynamic in Health and Disease\r\n                2026.11.04",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "Lipid Droplet Dynamic in Health and Disease\r\n                2026.11.04",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-04",
@@ -213266,7 +213265,7 @@
         "location": "东陆校区科学馆1楼报告厅",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "Lipid Droplet Dynamic in Health and Disease",
           "time_text": "讲座时间：11月5日14:30",
           "location": "东陆校区科学馆1楼报告厅"
@@ -213311,14 +213310,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "初遇打卡，晒出你借阅的第一本书\r\n                2026.11.10",
         "format": "官网活动卡明示线上形式",
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "初遇打卡，晒出你借阅的第一本书\r\n                2026.11.10",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-10",
@@ -213329,7 +213328,7 @@
         "location": "线上",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "初遇打卡，晒出你借阅的第一本书",
           "time_text": "时间：即日起至11月15日",
           "location": "线上"
@@ -213374,14 +213373,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "到世界找敦煌——敦煌流散海外文物复制展\r\n                2026.11.10",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "到世界找敦煌——敦煌流散海外文物复制展\r\n                2026.11.10",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-10",
@@ -213392,7 +213391,7 @@
         "location": "呈贡校区校史馆二楼展厅",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "到世界找敦煌——敦煌流散海外文物复制展",
           "time_text": "时间：2026年11月12日-2027年1月12日",
           "location": "呈贡校区校史馆二楼展厅"
@@ -213437,14 +213436,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-04",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "“有你必咖”云南大学第二届咖啡文化节\r\n                2026.11.04",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/wthd.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "“有你必咖”云南大学第二届咖啡文化节\r\n                2026.11.04",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-04",
@@ -213455,7 +213454,7 @@
         "location": "校园咖啡节主题活动现场",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "“有你必咖”云南大学第二届咖啡文化节",
           "time_text": "时间：11月6日—11月7日",
           "location": "校园咖啡节主题活动现场"
@@ -213504,14 +213503,14 @@
       "verification_url": "https://www.ynu.edu.cn/info/1422/39789.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-10",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "田野资料的“准确性”与“真实性”问题\r\n                2026.11.10",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "田野资料的“准确性”与“真实性”问题\r\n                2026.11.10",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-10",
@@ -213524,7 +213523,7 @@
         "speaker": "详情页表格明确标注：袁同凯",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "田野资料的“准确性”与“真实性”问题",
           "time_text": "讲座时间：11月13日9:00",
           "location": "东陆校区科学馆1楼报告厅"
@@ -213574,14 +213573,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-09",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "区域重塑与话语建构——近代以来西方视野下的中国西南边疆\r\n                2026.11.09",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "区域重塑与话语建构——近代以来西方视野下的中国西南边疆\r\n                2026.11.09",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-09",
@@ -213592,7 +213591,7 @@
         "location": "东陆校区科学馆1楼报告厅",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "区域重塑与话语建构——近代以来西方视野下的中国西南边疆",
           "time_text": "讲座时间：11月10日9:00",
           "location": "东陆校区科学馆1楼报告厅"
@@ -213641,14 +213640,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-11-04",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "东陆讲坛第九期：我的量子遗传学\r\n                2026.11.04",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第九期：我的量子遗传学\r\n                2026.11.04",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-11-04",
@@ -213659,7 +213658,7 @@
         "location": "呈贡校区图书馆西附楼报告厅",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "东陆讲坛第九期：我的量子遗传学",
           "time_text": "讲座时间：11月5日19:00",
           "location": "呈贡校区图书馆西附楼报告厅"
@@ -213708,14 +213707,14 @@
       "verification_url": "https://www.ynu.edu.cn/index.htm",
       "discovery_url": "https://www.ynu.edu.cn/index.htm",
       "published_at": "2026-10-27",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学官网首页活动卡",
         "published_at": "东陆讲坛第八期：黄金纬度与亚洲中心：云南的区位优势\r\n                2026.10.27",
         "format": null,
         "activity_index_observation": {
           "url": "https://www.ynu.edu.cn/whxy/jzlt.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "published_at_text": "东陆讲坛第八期：黄金纬度与亚洲中心：云南的区位优势\r\n                2026.10.27",
           "scope": "用于核对活动标题及发布日期；时间和地点以首页活动卡字段为依据。",
           "published_at": "2026-10-27",
@@ -213726,7 +213725,7 @@
         "location": "东陆校区文津楼A报告厅",
         "home_activity_card_observation": {
           "url": "https://www.ynu.edu.cn/index.htm",
-          "observed_at": "2026-11-13",
+          "observed_at": "2026-11-14",
           "title": "东陆讲坛第八期：黄金纬度与亚洲中心：云南的区位优势",
           "time_text": "讲座时间：10月29日19:00",
           "location": "东陆校区文津楼A报告厅"
@@ -213816,7 +213815,7 @@
         "event_details": "公告正文可见文字已直接读取；多赛项日期按原文分项保存。",
         "unverified_fields": "公告中的图片或需登录下载的附件未解析；相关细节不据此推断。"
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ]
@@ -213881,7 +213880,7 @@
         "event_details": "公告正文可见文字已直接读取；多赛项日期按原文分项保存。",
         "unverified_fields": "公告中的图片或需登录下载的附件未解析；相关细节不据此推断。"
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
       ]
@@ -213937,7 +213936,7 @@
       "verification_url": "https://jwc.ynu.edu.cn/info/1009/4415.htm",
       "discovery_url": "https://jwc.ynu.edu.cn/sjjxk.htm",
       "published_at": "2026-11-11",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "audience": null,
       "registration_method": null,
       "activity_details": [
@@ -213953,7 +213952,7 @@
         "event_details": "按官网编号标题分节提取未来赛程；不同阶段分别建条目。",
         "unverified_fields": "通知附件未解析；省赛具体形式和地点若原文未定则保持空缺。"
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://jwc.ynu.edu.cn/sjjxk.htm"
       ]
@@ -213995,7 +213994,7 @@
       "verification_url": "https://jwc.ynu.edu.cn/info/1009/4405.htm",
       "discovery_url": "https://jwc.ynu.edu.cn/sjjxk.htm",
       "published_at": "2026-11-02",
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "audience": null,
       "registration_method": "报名系统：http://energy.qibebt.ac.cn/eneco/contribution/（注：唯一报名渠道）。报名系统为实名制注册；报名由作品联系人统一办理，报名后不得更换。系统生成作品编号后即视为报名成功，无须等待邮件确认。大赛实行“先报名、后提交作品”的方式，未在规定期限内完成报名的团队，不能参加后续作品提交。",
       "activity_details": [
@@ -214015,7 +214014,7 @@
         "event_details": "按官网编号标题分节提取未来赛程；不同阶段分别建条目。",
         "unverified_fields": "通知附件未解析；省赛具体形式和地点若原文未定则保持空缺。"
       },
-      "index_checked_at": "2026-11-13",
+      "index_checked_at": "2026-11-14",
       "discovery_urls": [
         "https://jwc.ynu.edu.cn/sjjxk.htm"
       ]
@@ -214086,7 +214085,7 @@
         "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879"
       ],
       "published_at": null,
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学云就业平台公开双选会清单与专场详情",
         "event_date": "详情页 PAGE_DATA.jobfair.meet_time / meet_end_time；并与清单日期核对",
@@ -214181,7 +214180,7 @@
         "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879"
       ],
       "published_at": null,
-      "verified_at": "2026-11-13",
+      "verified_at": "2026-11-14",
       "data_basis": {
         "title": "云南大学云就业平台公开双选会清单与专场详情",
         "event_date": "详情页 PAGE_DATA.jobfair.meet_time / meet_end_time；并与清单日期核对",

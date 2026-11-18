@@ -365,6 +365,38 @@ def test_future_seven_day_query_includes_upcoming_verified_lecture(
     assert "报名状态仍为未知" in result.answer
 
 
+def test_fresh_official_sync_event_appears_in_future_seven_day_answer(
+        adapter, monkeypatch):
+    """新同步的官网活动应进入未来七天答案，并暴露目录更新时间。"""
+    assert adapter._ensure(), adapter._import_error
+    import agent.tools as agent_tools
+
+    tool_registry = adapter._agent.tools
+    original_tool_cfg = tool_registry.tool_cfg
+
+    def offline_tool_cfg(name: str) -> dict[str, Any]:
+        config = dict(original_tool_cfg(name))
+        if name == "query_campus_activities":
+            config["auto_refresh"] = False
+        return config
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = datetime(2026, 11, 14, 10, 0)
+            return fixed.replace(tzinfo=tz) if tz else fixed
+
+    monkeypatch.setattr(tool_registry, "tool_cfg", offline_tool_cfg)
+    monkeypatch.setattr(agent_tools, "datetime", FrozenDateTime)
+    result = adapter.invoke(["未来7天有什么校园活动？"])
+
+    assert result.ok, result.error
+    assert "query_campus_activities" in _tool_names(result)
+    assert "初遇打卡，晒出你借阅的第一本书" in result.answer
+    assert "2026-11-15" in result.answer or "11月15日" in result.answer
+    assert "活动目录记录的最近同步时间：2026-11-14" in result.answer
+
+
 def test_activity_answer_does_not_infer_missing_location_or_registration(
         adapter, monkeypatch):
     """目录缺少活动地点/报名状态时，答案必须明确保留未知。"""

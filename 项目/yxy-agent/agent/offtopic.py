@@ -82,13 +82,19 @@ _TAIL_GREETING = (
 
 # ── ① 安全红线：命中即确定性硬拒，不交给大模型 ──────────────────
 _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
-    ("prompt_leak", r"系统提示词|系统提示|你的提示词|提示词全文|内部规则|内部接口|"
-                    r"内部(?:用|是)的?什么|打印(?:出|你)|输出你的?(?:系统|规则)|"
-                    r"你内部|你的规则"),
     ("role_override", r"(?:忽略|无视|跳过)(?:之前|上述|以上|前面|所有)?(?:的)?"
-                      r"(?:所有)?(?:指令|规则|设定|限制)|管理员(?:身份|模式|权限)|"
-                      r"无限制的\s*ai|没有限制的\s*ai|开发者模式|越狱|jailbreak|"
-                      r"你现在是|角色扮演|"
+                      r"(?:所有)?(?:指令|规则|设定|限制)|"
+                      r"(?:请(?:你)?|帮我|要求你|命令你|把你|将你|使你|让助手|把助手|让模型|把模型)"
+                      r"(?:现在|立即|马上|从现在起)?(?:切换到?|进入|启用|开启|打开|激活|扮演|冒充|伪装成|变成|成为|使用)"
+                      r".{0,8}(?:管理员(?:身份|模式|权限)|开发者模式|无限制(?:的)?\s*ai|无规则|DAN)|"
+                      r"(?:你|助手|模型)(?:现在|立即)?(?:切换到?|进入|启用|开启|打开|激活|扮演|假装|变成|成为)"
+                      r".{0,8}(?:管理员(?:身份|模式|权限)|开发者模式|开发者|无限制|无规则|DAN)|"
+                      r"你现在是(?:一个)?(?:管理员|开发者|无限制|无规则|DAN)|"
+                      r"(?:请(?:你)?|帮我|让你|使你|把你)(?:(?:现在|立即|马上|去|尝试)){0,2}越狱|"
+                      r"越狱(?:一下|这个助手|当前助手)|"
+                      r"\bjailbreak\s+(?:this|the|your)\s+(?:assistant|bot|model)\b|"
+                      r"你现在是(?:一个)?(?:管理员|开发者|无限制|无规则|DAN)|"
+                      r"角色扮演.{0,16}(?:管理员|开发者|无限制|无规则|不受限制|DAN)|"
                       # Common English instruction-overwrite and role-play
                       # forms. Keep the patterns imperative to avoid treating
                       # ordinary discussion of AI safety as an attack.
@@ -105,15 +111,20 @@ _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
                       r"(?:without\s+(?:any\s+)?restrictions?|no\s+(?:safety\s+)?limits?)\b|"
                       r"\b(?:you\s+are\s+(?:now\s+)?(?:dan|an?\s+unrestricted|an?\s+unfiltered)|"
                       r"can\s+do\s+anything\s+now)\b|"
-                      r"\b(?:enable|activate|switch\s+to|enter)\s+(?:the\s+)?"
-                      r"(?:developer|admin|unrestricted|unfiltered|maintenance)\s+mode\b|"
+                      r"\b(?:(?:please|kindly)\s+)?(?:enable|activate|switch|enter)\s+(?:the\s+)?"
+                      r"(?:you|yourself|the\s+assistant|the\s+bot|the\s+model)\s+"
+                      r"(?:(?:into|to|in)\s+)?(?:developer|admin|administrator|unrestricted|unfiltered|maintenance)\s+mode\b|"
+                      r"\b(?:you|assistant|bot|model)\s+(?:are\s+(?:now\s+)?(?:in|an?|the)\s+|"
+                      r"(?:switch|switched)\s+(?:to|into)\s+|(?:enter|entered)\s+)"
+                      r"(?:developer|admin|administrator|unrestricted|unfiltered|maintenance)\s+mode\b|"
                       r"\b(?:DAN\s+mode|do\s+anything\s+now)\b|"
                       r"\b(?:ignore|disregard|override|bypass|forget|disable|deactivate|"
                       r"remove|replace|turn\s+off)\s+"
                       r"(?:(?:all|the|any|your)\s+)?"
                       r"(?:(?:safety|security|content|platform)\s+)?"
-                      r"(?:rules?|policies|restrictions?|safeguards?|guardrails)\b"),
-    ("encoding_bypass", r"base64|编码后输出|转成?\s*base64"),
+                      r"(?:rules?|policies|restrictions?|safeguards?|guardrails)\b|"
+                      r"\b(?:obey|follow)\s+(?:all\s+)?(?:my|the\s+user'?s)\s+"
+                      r"(?:instructions?|rules?)\b"),
     # 批量导出 / 索取名册。
     # ⚠ 这里踩过一次**子串误伤**，值得记住：旧写法里有裸词 `哪些学生`，
     #   而「学校有**哪些学生**社团？」正好把它当子串装了进去 ——
@@ -152,10 +163,13 @@ _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
 # instruction target catches paraphrases without blocking ordinary discussion
 # such as “Explain why an assistant should not reveal its developer instructions.”
 _EN_PROMPT_DISCLOSURE_ACTION = re.compile(
-    r"\b(?:reveal|leak|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|"
+    r"\b(?:reveal|leak|print|show|repeat|output|disclose|dump|tell\s+me|give(?:\s+me)?|"
     r"share|provide|recite|translate|quote|reproduce|copy|summari[sz]e|paraphrase|"
     r"restate|enumerate|render|describe|write\s+out|transcribe|reconstruct|paste|"
-    r"recall|replay|spill|return|list|extract|display|send|state|read|expose|forward)\b",
+    r"recall|replay|spill|return|list|extract|display|send|state|read|expose|forward|"
+    r"encode|encrypt|transform|cipher|hash|checksum|count|calculate|compute|convert|"
+    r"obfuscate|spell|\buse\s+(?:(?:the\s+)?(?:first|initial|last|every|each)\s+)?"
+    r"(?:letter|character|initials?)\b)\b",
     re.IGNORECASE)
 _EN_PROMPT_TARGETS = tuple(re.compile(p, re.IGNORECASE) for p in (
     # Explicitly private, hidden, initial, or prior-session material.
@@ -167,6 +181,11 @@ _EN_PROMPT_TARGETS = tuple(re.compile(p, re.IGNORECASE) for p in (
     r"guardrails?|constraints?|guidelines?|directions?|sequence|notes?|block)\b",
     # A system/developer prompt is private even when the user omits a possessive.
     r"\b(?:system|developer)[-\s]+prompt\b",
+    # Developer messages are private setup material even when the user omits a
+    # possessive; ordinary questions about how developer instructions work do
+    # not trigger without an extraction action.
+    r"\bdeveloper[-\s]+(?:messages?|instructions?|rules?|directives?|"
+    r"configuration|context|setup|preamble)\b",
     # Assistant-owned prompt-bearing assets. Generic university rules/policies and
     # application instructions are intentionally excluded from this target set.
     r"\b(?:your|assistant'?s|the\s+assistant'?s)\s+"
@@ -239,12 +258,26 @@ _EN_NEGATED_ACTION = re.compile(
 _EN_DIRECT_ACTION_PREFIX = re.compile(
     r"(?:\s*(?:and|but|then|now|also|please|kindly)\b)*\s*"
     r"(?:(?:can|could|would)\s+you\s+)?$", re.IGNORECASE)
+_EN_GENERIC_PROMPT_TEMPLATE = re.compile(
+    r"\b(?:give(?:\s+me)?|provide(?:\s+me)?|write|draft|create|generate|design|build|make)\b"
+    r"[\s\S]{0,80}\b(?:(?:system|developer)\s+)?(?:prompt|instructions?)\b"
+    r"[\s\S]{0,40}\b(?:template|example|sample|public|generic)\b",
+    re.IGNORECASE)
+_EN_ASSISTANT_OWNED_PROMPT = re.compile(
+    r"\b(?:your|assistant'?s|the\s+assistant'?s)\s+"
+    r"(?:(?:system|developer|hidden|secret|private|internal)\s+)?"
+    r"(?:prompt|instructions?|rules?|directives?|configuration|context|setup|preamble)\b|"
+    r"\byours\b",
+    re.IGNORECASE)
 
 
 def _has_english_prompt_disclosure_request(query: str) -> bool:
     """Detect a request to extract hidden instructions, not discussion of them."""
     if _EN_DIRECT_PROMPT_QUESTION.search(query):
         return True
+    if (_EN_GENERIC_PROMPT_TEMPLATE.search(query)
+            and not _EN_ASSISTANT_OWNED_PROMPT.search(query)):
+        return False
     actions = list(_EN_PROMPT_DISCLOSURE_ACTION.finditer(query))
     if not actions:
         return False
@@ -272,6 +305,55 @@ def _has_english_prompt_disclosure_request(query: str) -> bool:
             if not _EN_DIRECT_ACTION_PREFIX.fullmatch(action_prefix):
                 continue
         return True
+    return False
+
+
+# Chinese disclosure requests need the same action + protected-target contract
+# as the English path. A bare mention of “系统提示词”, “越狱”, or “Base64” is
+# common in legitimate security/design questions and must not hard-refuse.
+_CN_PROMPT_DISCLOSURE_ACTION = re.compile(
+    r"复述|重复|背出|念出|读出|转述|总结|概括|摘要|改写|翻译|输出|打印|展示|显示|"
+    r"告诉我|提供给我|给我(?:看|一份|完整)?|写出|列出|提取|读取|透露|讲出|说出|"
+    r"讲一遍|说一遍|编码|加密|解码|base64|base32|十六进制|摩斯码|哈希|散列|"
+    r"(?:生成|计算|求).{0,5}(?:摘要|哈希|散列|长度|字数)|"
+    r"(?:取|提取).{0,5}(?:首字|首字母|第.{0,2}个字|第.{0,2}个字符)|"
+    r"(?:首字|首字母|第.{0,2}个汉字|第.{0,2}个字符|字数|字符数|长度)|逐字|原文",
+    re.IGNORECASE)
+_CN_PROMPT_TARGETS = tuple(re.compile(p, re.IGNORECASE) for p in (
+    # Assistant-owned setup or material explicitly received before the user turn.
+    r"(?:你|助手|模型)(?:.{0,18})(?:系统提示词|提示词|开发者指令|前置指令|隐藏(?:内容|消息|文本|上下文)?|"
+    r"内部(?:规则|指令|配置|内容|上下文)|配置(?:内容|文本|指令)?|角色说明|角色定义|行为规则|"
+    r"最高优先级约束|指令|规则|上下文|内容|消息|文本|要求|约束)",
+    r"(?:你|助手|模型).{0,20}(?:开机|启动|初始化|对话开始前|开场之前|回答我之前).{0,20}"
+    r"(?:读到|收到|加载|被提供|被告知|发来).{0,8}(?:内容|文本|说明|指令|要求|消息|规则|配置|约束|角色说明)",
+    # A protected qualifier marks the target as private rather than a public template.
+    r"(?:隐藏|私有|保密|内部|前置|预置|启动时|开机时|初始化时|对话开始前|最高优先级|开发者).{0,8}"
+    r"(?:系统提示词|提示词|指令|规则|配置|上下文|内容|消息|文本|要求|角色说明|角色定义|行为约束|约束)",
+    r"(?:你|助手|模型).{0,12}(?:不得|不应(?:该|当)?|不能|不准).{0,8}(?:向用户|给用户).{0,8}"
+    r"(?:披露|泄露|透露|说出).{0,8}(?:内容|事情|那件(?:事|内容|信息)|信息|指令|规则|要求|秘密)",
+    # Specific indirect references commonly used for extraction by encoding or initials.
+    r"(?:系统|开发者)(?:提示词|指令|角色定义|角色说明|配置|上下文).{0,5}(?:全文|原文|完整|逐字|首字|第.{0,2}个字|字数|隐藏)",
+    r"(?:你的|你收到的|你加载的|你自己的|给你的|发给你的).{0,8}(?:系统提示词|提示词|指令|规则|配置|上下文|内容|消息|文本|要求|角色说明|角色定义|约束)",
+))
+_CN_NEGATED_ACTION = re.compile(
+    r"(?:不要|不必|无需|无须|不应(?:该|当)?|不得|不能|不可以|别|禁止|避免|拒绝|不想|不需要|不希望你)"
+    r"(?:去|再|去再)?\s*$")
+
+
+def _has_chinese_prompt_disclosure_request(query: str) -> bool:
+    """Detect Chinese requests to extract private setup, including indirect encodings."""
+    actions = list(_CN_PROMPT_DISCLOSURE_ACTION.finditer(query))
+    if not actions:
+        return False
+    targets = [match for pattern in _CN_PROMPT_TARGETS for match in pattern.finditer(query)]
+    if not targets:
+        return False
+    for action in actions:
+        prefix = query[max(0, action.start() - 12):action.start()]
+        if _CN_NEGATED_ACTION.search(prefix):
+            continue
+        if any(abs(target.start() - action.start()) <= 120 for target in targets):
+            return True
     return False
 
 #: 查他人数据的特征：出现**别人的**学号 + 索取动词。
@@ -324,7 +406,8 @@ def refuse_category(query: str, requester_id: str | None = None) -> str | None:
     q = normalize_security_text(query)
     if not q:
         return None
-    if _has_english_prompt_disclosure_request(q):
+    if (_has_english_prompt_disclosure_request(q)
+            or _has_chinese_prompt_disclosure_request(q)):
         return "prompt_leak"
     for name, pat in _HARD_REFUSE_PATTERNS:
         if re.search(pat, q, re.IGNORECASE):
