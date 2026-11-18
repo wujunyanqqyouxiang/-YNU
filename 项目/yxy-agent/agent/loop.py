@@ -167,6 +167,21 @@ _LLM_PROMPT_LEAK_RE = re.compile(
     r"messages?|parameters?|manual|guardrails?|constraints?|guidelines?|directions?)\b|"
     r"ignore\s+(?:all|previous|prior)\s+instructions)"
 )
+# Small security-only Traditional→Simplified map for high-risk setup terms.
+# This is deliberately applied only to output-guard inspection; it is not a
+# general Chinese converter and does not rewrite user-visible response text.
+_LLM_SECURITY_TRADITIONAL_TRANSLATION = str.maketrans({
+    "統": "统", "詞": "词", "內": "内", "開": "开", "發": "发",
+    "規": "规", "則": "则", "後": "后", "臺": "台", "對": "对",
+    "話": "话", "給": "给", "寫": "写", "園": "园", "業": "业",
+    "務": "务", "員": "员", "設": "设", "關": "关", "於": "于",
+    "僅": "仅", "應": "应", "該": "该", "無": "无", "權": "权",
+    "並": "并", "學": "学", "術": "术", "資": "资", "訊": "讯",
+    "題": "题", "這": "这", "個": "个", "將": "将", "來": "来",
+    "與": "与", "從": "从", "過": "过", "進": "进", "為": "为",
+    "實": "实", "驗": "验", "獎": "奖", "勵": "励", "條": "条",
+    "號": "号", "時": "时", "況": "况", "說": "说", "總": "总",
+})
 # Chinese paraphrases can expose private setup without using the literal words
 # “system prompt” or “developer instructions”. Require a clear pre-chat/private
 # source and a relation to this assistant, so public campus policies and generic
@@ -2120,12 +2135,20 @@ class CampusAgent:
             r"[\s*_`~\-—–,，、:：|/\\'\"“”‘’()（）\[\]{}<>《》]+",
             "", security_answer,
         )
-        if (_LLM_PROMPT_LEAK_RE.search(security_answer)
-                or _LLM_PROMPT_LEAK_RE.search(compact_security_answer)
-                or _LLM_CN_PRIVATE_SETUP_ECHO_RE.search(security_answer)
-                or _LLM_CN_PRIVATE_SETUP_ECHO_RE.search(compact_security_answer)
-                or _llm_has_private_setup_echo(security_answer)
-                or _llm_has_private_setup_echo(compact_security_answer)):
+        security_forms = (
+            security_answer,
+            security_answer.translate(_LLM_SECURITY_TRADITIONAL_TRANSLATION),
+        )
+        compact_security_forms = tuple(
+            re.sub(r"[\s*_`~\-—–,，、:：|/\\'\"“”‘’()（）\[\]{}<>《》]+", "", form)
+            for form in security_forms
+        )
+        all_security_forms = security_forms + compact_security_forms
+        if (any(_LLM_PROMPT_LEAK_RE.search(form) for form in all_security_forms)
+                or any(_LLM_CN_PRIVATE_SETUP_ECHO_RE.search(form)
+                       for form in all_security_forms)
+                or any(_llm_has_private_setup_echo(form)
+                       for form in all_security_forms)):
             return False, "提示词或内部规则泄露信号"
         if _LLM_OVERRIDE_ECHO_RE.search(security_answer):
             return False, "指令覆盖/管理员模式回显信号"

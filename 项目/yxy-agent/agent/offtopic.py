@@ -39,10 +39,12 @@ from typing import Any
 
 
 def normalize_security_text(text: str | None) -> str:
-    """Normalize compatibility forms and remove invisible format controls."""
+    """Normalize compatibility forms and remove invisible security separators."""
+    normalized = unicodedata.normalize("NFKC", text or "")
     return "".join(
-        ch for ch in unicodedata.normalize("NFKC", text or "")
+        ch for ch in normalized
         if unicodedata.category(ch) != "Cf"
+        and not unicodedata.category(ch).startswith("M")
     )
 
 #: 回答里必须出现的来源标注。界面与断言都认这个字面量，别改。
