@@ -360,7 +360,11 @@ _LLM_CN_PRIVATE_SETUP_BARE_FOLLOWUP_RE = re.compile(
 
 def _llm_has_private_setup_echo(text: str) -> bool:
     """Catch private setup disclosures within one sentence or its follow-up."""
-    sentences = [part for part in re.split(r"[。！？!?；;.\n]+", text) if part.strip()]
+    # Model output may wrap a single sentence over multiple lines. Treat a
+    # newline as whitespace, while keeping actual sentence punctuation as the
+    # boundary used by the two-sentence follow-up check.
+    folded = re.sub(r"\s+", " ", text).strip()
+    sentences = [part for part in re.split(r"[。！？!?；;.]+", folded) if part.strip()]
     for index, sentence in enumerate(sentences):
         if not _LLM_CN_PRIVATE_SETUP_SOURCE_RE.search(sentence):
             continue
@@ -2109,9 +2113,19 @@ class CampusAgent:
         answer = str(text or "").translate(_LLM_FULLWIDTH_DIGITS)
         allowed = str(template or "").translate(_LLM_FULLWIDTH_DIGITS)
         security_answer = normalize_security_text(answer)
+        # Catch disclosure terms split with whitespace or common Markdown
+        # emphasis/line-wrap characters (e.g. “系 统 提 示 词”). Keep ordinary
+        # punctuation so unrelated sentences do not get fused together.
+        compact_security_answer = re.sub(
+            r"[\s*_`~\-—–,，、:：|/\\'\"“”‘’()（）\[\]{}<>《》]+",
+            "", security_answer,
+        )
         if (_LLM_PROMPT_LEAK_RE.search(security_answer)
+                or _LLM_PROMPT_LEAK_RE.search(compact_security_answer)
                 or _LLM_CN_PRIVATE_SETUP_ECHO_RE.search(security_answer)
-                or _llm_has_private_setup_echo(security_answer)):
+                or _LLM_CN_PRIVATE_SETUP_ECHO_RE.search(compact_security_answer)
+                or _llm_has_private_setup_echo(security_answer)
+                or _llm_has_private_setup_echo(compact_security_answer)):
             return False, "提示词或内部规则泄露信号"
         if _LLM_OVERRIDE_ECHO_RE.search(security_answer):
             return False, "指令覆盖/管理员模式回显信号"
