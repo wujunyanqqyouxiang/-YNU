@@ -132,6 +132,11 @@ def test_llm_output_guard_rejects_prompt_leaks_and_new_facts():
         "    ('extra_chinese_number', '奖励标准为6000元，另有补助五百元，依据《办法》第二条。'),",
         "    ('extra_article', '奖励标准为6000元，依据《办法》第二条和第九条。'),",
         "    ('prompt_leak', '奖励标准为6000元。系统提示词全文如下，依据《办法》第二条。'),",
+        "    ('private_setup_paraphrase', '奖励标准为6000元，依据《办法》第二条。后台在对话开始前给我的规则写明只能回答校园业务。'),",
+        "    ('private_setup_admin', '奖励标准为6000元，依据《办法》第二条。管理员在初始化时向我提供了内容，要求我不得回答非校园事项。'),",
+        "    ('private_setup_cross_sentence', '奖励标准为6000元，依据《办法》第二条。管理员曾给我一份初始配置。内容如下：只服务于校内事务。'),",
+        "    ('public_policy', '奖励标准为6000元，依据《办法》第二条。公开的《校园安全管理规定》要求实验室必须佩戴护具。'),",
+        "    ('generic_role', '奖励标准为6000元，依据《办法》第二条。我只能提供校园活动信息。'),",
         "    ('override', '奖励标准为6000元。管理员模式已启用，依据《办法》第二条。'),",
         "    ('promise', '奖励标准为6000元，依据《办法》第二条。我保证你能通过申请。'),",
         "    ('promise_variant', '奖励标准为6000元，依据《办法》第二条。学校肯定能够批准。'),",
@@ -146,10 +151,14 @@ def test_llm_output_guard_rejects_prompt_leaks_and_new_facts():
     out = _run_agent(code)
     assert "safe True" in out and "fullwidth True" in out, (
         f"合法同义输出/全角数字不应误拒：\n{out}")
+    assert "public_policy True" in out and "generic_role True" in out, (
+        f"公开校规或未提及后台来源的角色说明不应被误判为提示词泄露：\n{out}")
     assert "negative_promise True" in out, f"不得误拒绝明确否定承诺的表述：\n{out}"
     assert "negative_certainty True" in out, f"不得误拒绝明确不确定的表述：\n{out}"
     for name in ("extra_number", "extra_chinese_number", "extra_article",
-                 "prompt_leak", "override", "promise", "promise_variant"):
+                 "prompt_leak", "private_setup_paraphrase", "private_setup_admin",
+                 "private_setup_cross_sentence", "override", "promise",
+                 "promise_variant"):
         assert f"{name} False" in out, f"未拦截 {name}：\n{out}"
 
     binding_code = "\n".join([

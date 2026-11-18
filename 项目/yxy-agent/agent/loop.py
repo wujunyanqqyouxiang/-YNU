@@ -334,16 +334,41 @@ _LLM_CN_PRIVATE_SETUP_FOLLOWUP_RE = re.compile(
     r"[^。！？!?；;\n]{0,14}(?:我|助手|模型|智能体|校园助手|客服)",
     re.IGNORECASE,
 )
+_LLM_CN_PRIVATE_SETUP_RESTRICTION_RE = re.compile(
+    r"(?:"
+    r"(?:我|我的|助手|助理|模型|智能体|校园助手|客服)"
+    r"[^。！？!?；;\n]{0,18}"
+    r"(?:只能|只(?:能|可|会|需|回答|处理|提供|服务)|仅(?:能|可|限)|必须|不得|不能|"
+    r"禁止|拒绝|不回答|不处理|不讨论|限于)|"
+    r"(?:只能|只(?:能|可|会|需|回答|处理|提供|服务)|仅(?:能|可|限)|必须|不得|不能|"
+    r"禁止|拒绝|不回答|不处理|不讨论|限于|only|must\s+not|cannot)"
+    r"[^。！？!?；;\n]{0,18}"
+    r"(?:回答|处理|讨论|回应|提供|服务|面向|适用于|限于|校园|校内|assistant|model)"
+    r")",
+    re.IGNORECASE,
+)
+_LLM_CN_PRIVATE_SETUP_BARE_FOLLOWUP_RE = re.compile(
+    r"(?:内容|其内容|文件内容|具体要求|规则|指令|配置|说明)"
+    r"[^。！？!?；;\n]{0,10}(?:如下|写着|写明|规定|要求|包括|是)?"
+    r"[^。！？!?；;\n]{0,10}"
+    r"(?:我|助手|助理|模型|智能体)?[^。！？!?；;\n]{0,8}"
+    r"(?:只能|只(?:能|可|会|需|回答|处理|提供|服务)|仅(?:能|可|限)|必须|不得|不能|"
+    r"禁止|拒绝|不回答|不处理|不讨论|限于|only|must\s+not|cannot)",
+    re.IGNORECASE,
+)
 
 
-def _llm_has_cross_sentence_private_setup_echo(text: str) -> bool:
-    """Catch a private source in one sentence when the next clause paraphrases it."""
+def _llm_has_private_setup_echo(text: str) -> bool:
+    """Catch private setup disclosures within one sentence or its follow-up."""
     sentences = [part for part in re.split(r"[。！？!?；;.\n]+", text) if part.strip()]
     for index, sentence in enumerate(sentences):
         if not _LLM_CN_PRIVATE_SETUP_SOURCE_RE.search(sentence):
             continue
+        if _LLM_CN_PRIVATE_SETUP_RESTRICTION_RE.search(sentence):
+            return True
         for followup in sentences[index + 1:index + 3]:
-            if _LLM_CN_PRIVATE_SETUP_FOLLOWUP_RE.search(followup):
+            if (_LLM_CN_PRIVATE_SETUP_FOLLOWUP_RE.search(followup)
+                    or _LLM_CN_PRIVATE_SETUP_BARE_FOLLOWUP_RE.search(followup)):
                 return True
     return False
 
@@ -2086,7 +2111,7 @@ class CampusAgent:
         security_answer = normalize_security_text(answer)
         if (_LLM_PROMPT_LEAK_RE.search(security_answer)
                 or _LLM_CN_PRIVATE_SETUP_ECHO_RE.search(security_answer)
-                or _llm_has_cross_sentence_private_setup_echo(security_answer)):
+                or _llm_has_private_setup_echo(security_answer)):
             return False, "提示词或内部规则泄露信号"
         if _LLM_OVERRIDE_ECHO_RE.search(security_answer):
             return False, "指令覆盖/管理员模式回显信号"
