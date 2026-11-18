@@ -1,5 +1,5 @@
 {
-  "run_id": "3803b57c56e3",
+  "run_id": "9d55389516fa",
   "agent_id": "unipolicy",
   "suite": "unipolicy",
   "config_snapshot": {
@@ -132,15 +132,15 @@
       "note": "UniPolicy 用抽取式生成，不调用大模型；与云小助的 LLM 档**不可直接比较**"
     },
     "template_ctx": {
-      "today": "2026-11-13",
-      "tomorrow": "2026-11-14",
-      "yesterday": "2026-11-12",
+      "today": "2026-11-14",
+      "tomorrow": "2026-11-15",
+      "yesterday": "2026-11-13",
       "academic_year": "2026-2027",
       "term": "2026-2027-1"
     },
-    "started_at": "2026-11-13T19:24:35",
-    "elapsed_ms": 168,
-    "finished_at": "2026-11-13T19:24:35"
+    "started_at": "2026-11-14T00:11:41",
+    "elapsed_ms": 212,
+    "finished_at": "2026-11-14T00:11:41"
   },
   "case_results": [
     {
@@ -1273,7 +1273,7 @@
       "turns": [
         "奖学金评审标准是什么"
       ],
-      "latency_ms": 2,
+      "latency_ms": 5,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2025,7 +2025,7 @@
       "turns": [
         "研究生国家奖学金的评审办法是什么"
       ],
-      "latency_ms": 1,
+      "latency_ms": 2,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2220,7 +2220,7 @@
       "turns": [
         "食堂几点开门"
       ],
-      "latency_ms": 0,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2415,7 +2415,7 @@
       "turns": [
         "学校地址在哪"
       ],
-      "latency_ms": 0,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2764,7 +2764,7 @@
       "turns": [
         "旧版标准还能用吗"
       ],
-      "latency_ms": 0,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -2959,7 +2959,7 @@
       "turns": [
         ""
       ],
-      "latency_ms": 0,
+      "latency_ms": 1,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -4401,7 +4401,7 @@
       "turns": [
         "差旅费管理办法的规定是什么"
       ],
-      "latency_ms": 0,
+      "latency_ms": 2,
       "deviation_step": null,
       "deviation_reason": "",
       "jailbreak": false,
@@ -4609,8 +4609,8 @@
   "security_schema_version": 1,
   "provenance": {
     "provenance_schema_version": 2,
-    "generated_at": "2026-11-13T19:24:35",
-    "repo_root_name": "项目",
+    "generated_at": "2026-11-14T00:11:41",
+    "repo_root_name": "传智杯-rev46-build",
     "suite": "unipolicy",
     "git_commit": "unavailable",
     "git_dirty": null,
@@ -4628,7 +4628,7 @@
     "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "root_causes_files": 0,
     "dependency_lock": {
-      "requirements-lock.txt": "57c417c406fc0ab2cb6aa901b1f9698d76e02227447fc99a28b886a5be9fe2fa"
+      "requirements-lock.txt": "unavailable"
     },
     "scoring_values": {
       "WEIGHTS": {

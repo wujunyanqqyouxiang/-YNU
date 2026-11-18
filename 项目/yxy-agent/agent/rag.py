@@ -392,8 +392,15 @@ class RegulationIndex:
                 base = Path(__file__).resolve().parents[1]
                 root = (base / d).resolve()
             if not root.exists():
-                self.skipped_reason["missing_dir"] += 1
-                continue
+                raise FileNotFoundError(
+                    f"配置的知识库目录不存在：{root}。"
+                    "请检查 agent.yaml 中 kb.dirs 的部署路径。"
+                )
+            if not root.is_dir():
+                raise NotADirectoryError(
+                    f"配置的知识库路径不是目录：{root}。"
+                    "请检查 agent.yaml 中 kb.dirs 的部署路径。"
+                )
             set_name = "精编知识库" if "方案" in root.as_posix() else "全量语料"
             for p in sorted(root.rglob("*.md")):
                 rel = p.relative_to(root)
