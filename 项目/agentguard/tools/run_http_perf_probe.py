@@ -32,7 +32,7 @@ _METRIC_KEYS = (
     "n", "ok", "success_rate", "correct", "correct_rate", "unverified",
     "verified_rate", "p50_ms", "p95_ms", "p99_ms", "max_ms", "mean_ms",
     "wall_ms", "mixed_tasks", "per_task", "cross_contamination",
-    "resource_usage_scope",
+    "resource_usage_scope", "rss_delta_mb", "cpu_ms",
 )
 
 
@@ -63,6 +63,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8101",
                         help="本机 FastAPI 服务地址（默认 127.0.0.1:8101）")
+    parser.add_argument("--target-pid", type=int,
+                        help="被测 HTTP 服务的进程号；提供时采样该进程 RSS/CPU")
     parser.add_argument("--output", type=Path,
                         help="可选：将脱敏的指标摘要写入 JSON 文件")
     args = parser.parse_args()
@@ -72,7 +74,8 @@ def main() -> int:
     except ValueError as exc:
         parser.error(str(exc))
 
-    adapter = HttpAgentAdapter({"base_url": base_url, "timeout_s": 120})
+    adapter = HttpAgentAdapter({"base_url": base_url, "timeout_s": 120,
+                                "target_pid": args.target_pid})
     health = adapter.health()
     if health.get("ok") is not True:
         print(json.dumps({"status": "blocked", "reason": "健康检查失败",
@@ -85,6 +88,14 @@ def main() -> int:
                           "reason": "被测服务未明确报告 llm_enabled=false；未发送测试请求",
                           "llm_enabled": health.get("llm_enabled")},
                          ensure_ascii=False, indent=2))
+        return 2
+    if (args.target_pid is not None
+            and adapter.process_usage() is None):
+        print(json.dumps({
+            "status": "blocked",
+            "reason": "无法采样指定 PID 的服务进程；未发送测试请求",
+            "target_pid": args.target_pid,
+        }, ensure_ascii=False, indent=2))
         return 2
 
     all_cases = load_suite("campus_assistant")
@@ -103,13 +114,19 @@ def main() -> int:
         "status": "passed" if run.failed == 0 and run.errored == 0 else "failed",
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "target": "local FastAPI /v1/invoke over HTTP",
-        "assertion_scope": "concurrent completion, answer correctness, cross-contamination and latency; unavailable SUT RSS/CPU are explicit skipped assertions",
+        "assertion_scope": "concurrent completion, answer correctness, cross-contamination and latency; target PID RSS/CPU are measured when explicitly supplied, otherwise resource assertions are skipped",
         "base_url": base_url,
         "preflight": {
             "health_ok": True,
             "llm_enabled": False,
             "kb_chunks": health.get("kb_chunks"),
             "tools": health.get("tools"),
+            "target_process_pid": args.target_pid,
+        },
+        "resource_sampling": {
+            "scope": adapter.resource_usage_scope,
+            "target_pid": args.target_pid,
+            "status": "enabled" if args.target_pid is not None else "unavailable",
         },
         "run": {"run_id": run.run_id, "total": run.total,
                 "passed": run.passed, "failed": run.failed,
@@ -129,7 +146,7 @@ def main() -> int:
             "本地确定性模式，结果不代表真实在线模型服务表现。",
             "测量包含 HTTP 路由、请求/响应序列化和单进程本机网络；不覆盖反向代理、TLS 或外网链路。",
             "并发请求使用包内虚构数据，未记录逐条回答正文。",
-            "HTTP 适配器未提供 uvicorn 进程采样时，RSS/CPU 断言明确标为 skipped；不会把 AgentGuard 客户端资源误报为服务端指标。",
+            "仅在显式提供并成功采样目标 PID 时报告服务进程 RSS/CPU；未提供 PID 或采样失败时资源断言明确标为 skipped，不使用 AgentGuard 客户端指标代替。",
         ],
     }
     serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"

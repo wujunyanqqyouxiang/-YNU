@@ -40,8 +40,8 @@ def main() -> int:
 
     # Patch only this test process; the source config remains unchanged.
     server._activity_refresh_settings = _disabled_refresh_settings
-    print(f"HTTP 性能测试服务：127.0.0.1:{args.port}；LLM 与后台活动刷新均关闭。",
-          flush=True)
+    print(f"HTTP 性能测试服务：127.0.0.1:{args.port}；PID={os.getpid()}；"
+          "LLM 与后台活动刷新均关闭。", flush=True)
     uvicorn.run(server.app, host="127.0.0.1", port=args.port,
                 log_level="warning")
     return 0

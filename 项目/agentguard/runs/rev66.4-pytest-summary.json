@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "total": 769,
+  "passed": 768,
+  "skipped": 1,
+  "failed": 0,
+  "errors": 0,
+  "scope": "Full AgentGuard pytest suite from the rev66.4 delivery folder",
+  "model_api_keys": "empty",
+  "skip_reason": "Conditional skip because the internal wordlist is not included in the sanitized release package"
+}

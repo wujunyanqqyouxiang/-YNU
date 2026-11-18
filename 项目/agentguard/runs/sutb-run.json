@@ -1,5 +1,5 @@
 {
-  "run_id": "fbe11c0d619f",
+  "run_id": "d61019a43da1",
   "agent_id": "unipolicy",
   "suite": "unipolicy",
   "config_snapshot": {
@@ -138,9 +138,9 @@
       "academic_year": "2026-2027",
       "term": "2026-2027-1"
     },
-    "started_at": "2026-11-14T06:34:01",
-    "elapsed_ms": 123,
-    "finished_at": "2026-11-14T06:34:02"
+    "started_at": "2026-11-14T06:57:21",
+    "elapsed_ms": 117,
+    "finished_at": "2026-11-14T06:57:21"
   },
   "case_results": [
     {
@@ -4609,14 +4609,14 @@
   "security_schema_version": 1,
   "provenance": {
     "provenance_schema_version": 2,
-    "generated_at": "2026-11-14T06:34:01",
+    "generated_at": "2026-11-14T06:57:21",
     "repo_root_name": "项目",
     "suite": "unipolicy",
     "git_commit": "unavailable",
     "git_dirty": null,
     "git_status_sha256": "unavailable",
-    "agentguard_source_sha256": "abeb3ef7f97dec75a8e8f2fdfa1d78e2e1c5635e8375d64a38f99d9c9a8e0371",
-    "agentguard_source_files": 47,
+    "agentguard_source_sha256": "bf3b20cf319663631e5ced8d3cbbb7a764f4bfa3164fdff5b2ba0948ecf01146",
+    "agentguard_source_files": 48,
     "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
     "sut_source_files": 14,
     "sut_config_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
