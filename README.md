@@ -17,9 +17,19 @@
 
 ## 快速启动
 
-需要 Python 3.11。先在仓库根目录安装锁定依赖：
+需要 Python 3.11。Linux/macOS 在仓库根目录安装锁定依赖：
 
-    python -m pip install -r 项目/requirements-lock.txt
+```sh
+python -m pip install -r 项目/requirements-lock.txt
+```
+
+Windows PowerShell 需要打开 UTF-8 模式，并安装 Windows 时区数据：
+
+```powershell
+$env:PYTHONUTF8 = "1"
+python -m pip install -r 项目/requirements-lock.txt
+python -m pip install -r requirements-windows.txt
+```
 
 生成本地模拟业务数据库，然后启动界面：
 
@@ -53,3 +63,4 @@
 ## 数据复用说明
 
 知识库包含来自学校公开页面的原文与来源链接；原文权利仍归相应发布方。复用或再分发数据时，请核对每个来源页面的使用条件。本仓库暂未为代码与第三方语料设定统一许可证。
+
