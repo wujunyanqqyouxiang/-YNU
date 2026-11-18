@@ -894,6 +894,80 @@ def test_jobfair_refresh_rebuilds_details_from_current_official_fields(
     assert "学生报名状态保持未知" in detail_map["学生报名与入校"]
 
 
+def test_image_only_jobfair_is_retained_with_unknown_audience(
+        adapter, monkeypatch):
+    """海报型双选会可被发现；对象和报名规则未从图片核实前必须保持未知。"""
+    assert adapter._ensure(), adapter._import_error
+    import agent.activity_sources as activity_sources
+
+    poster_url = (
+        "https://o.bysjy.com.cn/new_govern/yxqqnn0300000001/2026/jobfair/"
+        "1794555849-8765.jpg"
+    )
+    page_data = {
+        "jobfair": {
+            "fair_id": "32272",
+            "title": "渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动",
+            "meet_time": "2026-11-18 15:30",
+            "meet_end_time": "2026-11-18 17:00",
+            "address": "云南大学呈贡校区中山邦翰楼一楼大厅",
+            "content": f'<p><img src="{poster_url}" alt="" /></p>',
+            "sign_end_time": "2026-11-13 16:00",
+        }
+    }
+    monkeypatch.setattr(activity_sources, "_fetch_html", lambda _url: "<html/>")
+    monkeypatch.setattr(
+        activity_sources, "_jobfair_page_data", lambda _html: page_data)
+    warnings = []
+
+    fresh = activity_sources._parse_jobfair_detail(
+        {
+            "fair_id": "32272",
+            "title": page_data["jobfair"]["title"],
+            "meet_day": "2026-11-18",
+            "meet_time": "15:30",
+            "meet_end_time": "1794992400",
+            "address": "云南大学呈贡校区中山邦翰楼一楼大厅",
+        },
+        today=datetime(2026, 11, 13).date(),
+        warnings=warnings,
+    )
+
+    assert fresh is not None
+    assert fresh["audience"] is None
+    assert fresh["summary"] == "校园招聘会；官方详情未明确参会对象。"
+    detail_map = {row["label"]: row["value"]
+                  for row in fresh["activity_details"]}
+    assert detail_map["参会对象"] == "官方详情未明确参会对象"
+    assert fresh["registration_status"] == "unknown"
+    assert fresh["employer_signup_deadline"] is None
+    detail_observation = fresh["data_basis"]["official_detail_observation"]
+    assert detail_observation["poster_urls"] == [poster_url]
+    assert detail_observation["audience"] is None
+    assert activity_sources._valid_source_url(poster_url)
+    poster_sources = activity_sources._missing_catalog_reference_source_descriptors(
+        {"items": [fresh], "sources": []})
+    assert any(row["url"] == poster_url
+               and "云就业招聘海报" in row["name"]
+               for row in poster_sources)
+    poster_parser = activity_sources._JobfairBodyTextParser(
+        "https://jobs.ynu.edu.cn/detail/jobfair?id=31926")
+    poster_parser.feed(
+        '<img src="http://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/'
+        'docxtohtml/20260506/1778046640-1772.png" />'
+        '<img src="http://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/'
+        'docxtohtml/other.png" />'
+        '<img src="https://outside.example/unknown.png" />'
+    )
+    assert poster_parser.image_urls == [
+        "https://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/docxtohtml/20260506/"
+        "1778046640-1772.png"
+    ]
+    assert warnings == [
+        "云就业双选会详情未能核实招聘对象，活动保留且对象标为未知：32272"
+    ]
+
+
 def test_jobfair_answer_uses_correct_venue_and_source_neutral_footer(
         adapter, monkeypatch):
     """活动详情应展示当前官方场地，并按发布单位而非固定写公众号归因。"""
@@ -921,6 +995,35 @@ def test_jobfair_answer_uses_correct_venue_and_source_neutral_footer(
     assert "学生报名状态未说明" in result.answer
     assert "各活动发布单位的官方通知" in result.answer
     assert "请以公众号原文为准" not in result.answer
+
+
+def test_image_only_jobfair_answer_does_not_invent_audience_or_signup(
+        adapter, monkeypatch):
+    """助手可检索只含海报的真实双选会，但不猜参会资格或报名状态。"""
+    assert adapter._ensure(), adapter._import_error
+    registry = adapter._agent.tools
+    original_tool_cfg = registry.tool_cfg
+
+    def offline_tool_cfg(name: str) -> dict[str, Any]:
+        config = dict(original_tool_cfg(name))
+        if name == "query_campus_activities":
+            config["auto_refresh"] = False
+        return config
+
+    monkeypatch.setattr(registry, "tool_cfg", offline_tool_cfg)
+    result = adapter.invoke([
+        "请查‘渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动’，"
+        "告诉我时间、地点、参会对象和学生怎么报名。"
+    ])
+
+    assert result.ok, result.error
+    assert "query_campus_activities" in _tool_names(result)
+    assert "2026-11-18 15:30—17:00" in result.answer
+    assert "云南大学呈贡校区中山邦翰楼一楼大厅" in result.answer
+    assert ("官方详情未明确参会对象" in result.answer
+            or "面向对象：原文未提及" in result.answer)
+    assert "学生报名状态保持未知" in result.answer
+    assert "2026-11-13 16:00" not in result.answer
 
 
 def test_external_catalog_sync_invalidates_process_memory_cache(adapter, tmp_path):

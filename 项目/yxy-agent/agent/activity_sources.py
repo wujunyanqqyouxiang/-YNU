@@ -53,6 +53,20 @@ OFFICIAL_SOURCE_HOSTS = {
     "www.ynu.edu.cn", "www.srees.ynu.edu.cn", "xkjs.ynu.edu.cn",
     "jobs.ynu.edu.cn", "jwc.ynu.edu.cn",
 }
+# The job platform embeds public recruitment posters from this CDN. These URLs
+# may be indexed as evidence, but the CDN is not an HTML/JSON fetch target.
+JOBFAIR_ASSET_HOSTS = {
+    "o.bysjy.com.cn",
+    "yun-campus-res.oss-cn-shenzhen.aliyuncs.com",
+}
+# This exact legacy HTTP object was checked against HTTPS: both returned the
+# same SHA-256. Do not upgrade other HTTP poster URLs without checking them.
+JOBFAIR_VERIFIED_HTTPS_UPGRADES = {
+    "http://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/docxtohtml/20260506/"
+    "1778046640-1772.png":
+        "https://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/docxtohtml/20260506/"
+        "1778046640-1772.png",
+}
 MAX_RESPONSE_BYTES = 3_000_000
 REQUEST_TIMEOUT_SECONDS = 7
 CATALOG_TTL_SECONDS = 6 * 60 * 60
@@ -877,7 +891,7 @@ def _iter_index_link_pages(
 
 def _valid_source_url(url: str) -> bool:
     parsed = urlparse(url)
-    allowed_hosts = OFFICIAL_SOURCE_HOSTS | {
+    allowed_hosts = OFFICIAL_SOURCE_HOSTS | JOBFAIR_ASSET_HOSTS | {
         "mp.weixin.qq.com", "mmbiz.qpic.cn",
     }
     return parsed.scheme == "https" and parsed.hostname in allowed_hosts
@@ -2599,9 +2613,31 @@ def _merge_highlights(wechat: list[dict[str, Any]],
 class _JobfairBodyTextParser(HTMLParser):
     """Extract readable text from the public job-fair detail body."""
 
-    def __init__(self) -> None:
+    def __init__(self, base_url: str = JOBFAIR_DETAIL_URL_TEMPLATE) -> None:
         super().__init__(convert_charrefs=True)
+        self.base_url = base_url
         self.parts: list[str] = []
+        self.image_urls: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "img":
+            return
+        src = dict(attrs).get("src")
+        if not src:
+            return
+        embedded_url = urljoin(self.base_url, src.strip())
+        parsed = urlparse(embedded_url)
+        if parsed.hostname not in JOBFAIR_ASSET_HOSTS:
+            return
+        image_url = (
+            JOBFAIR_VERIFIED_HTTPS_UPGRADES.get(embedded_url)
+            if parsed.scheme == "http" else
+            embedded_url if parsed.scheme == "https" else None
+        )
+        if not image_url:
+            return
+        if image_url not in self.image_urls:
+            self.image_urls.append(image_url)
 
     def handle_data(self, data: str) -> None:
         value = data.strip()
@@ -2753,13 +2789,14 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
     if not location:
         warnings.append(f"云就业双选会缺少地点，已跳过：{fair_id}")
         return None
-    body_parser = _JobfairBodyTextParser()
+    body_parser = _JobfairBodyTextParser(detail_url)
     body_parser.feed(str(jobfair.get("content") or ""))
     body = _clean_notice_text(" ".join(body_parser.parts))
     audience = _jobfair_audience(body)
     if not audience:
-        warnings.append(f"云就业双选会详情未能核实招聘对象，已跳过：{fair_id}")
-        return None
+        warnings.append(
+            f"云就业双选会详情未能核实招聘对象，活动保留且对象标为未知：{fair_id}"
+        )
 
     body_deadline = None
     deadline_match = re.search(
@@ -2837,7 +2874,7 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
     activity_details = [
         {"label": "活动时间", "value": time_text},
         {"label": "活动地点", "value": location},
-        {"label": "参会对象", "value": audience},
+        {"label": "参会对象", "value": audience or "官方详情未明确参会对象"},
     ]
     if employer_deadline_text:
         activity_details.append({
@@ -2853,7 +2890,8 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
         "source_id": f"ynu:jobfair:{fair_id}",
         "kind": "activity",
         "title": title,
-        "summary": f"面向{audience}的校园招聘会。",
+        "summary": (f"面向{audience}的校园招聘会。" if audience else
+                    "校园招聘会；官方详情未明确参会对象。"),
         "start_date": event_date.isoformat(),
         "end_date": end_date.isoformat(),
         "time_text": time_text,
@@ -2886,7 +2924,8 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
             "event_date": "详情页 PAGE_DATA.jobfair.meet_time / meet_end_time；并与清单日期核对",
             "time": "详情页专场时间字段；与公开清单开始时刻核对",
             "location": "详情页专场地点字段",
-            "audience": "详情正文“招聘对象”字段",
+            "audience": ("详情正文“招聘对象”字段" if audience else
+                         "详情正文未提供可提取的招聘对象字段；保留为未知"),
             "registration": "将用人单位报名截止与学生报名状态分开；学生状态未说明时保留未知",
             "official_listing_observation": {
                 "endpoint_url": JOBFAIR_LIST_URL,
@@ -2903,10 +2942,17 @@ def _parse_jobfair_detail(row: dict[str, Any], today: date,
                 "meet_end_time": str(jobfair.get("meet_end_time") or ""),
                 "location": location,
                 "audience": audience,
+                "poster_urls": body_parser.image_urls,
                 "employer_signup_deadline": employer_deadline_text,
                 "campus_entry_rule_verified": entry_rule_verified,
             },
-            "scope_limit": "官方详情未说明学生是否需要另行报名或学生活动报名开放状态；用人单位截止不代表学生报名截止。",
+            "scope_limit": (
+                "官方详情未说明参会对象、学生是否需要另行报名或学生活动报名开放状态；"
+                "用人单位截止不代表学生报名截止。"
+                if not audience else
+                "官方详情未说明学生是否需要另行报名或学生活动报名开放状态；"
+                "用人单位截止不代表学生报名截止。"
+            ),
             "retrieval_method": "读取云就业平台公开双选会接口，并按 fair_id 核对专场详情页 PAGE_DATA 与正文。",
         },
     }
@@ -3288,7 +3334,10 @@ def _missing_catalog_reference_source_descriptors(
                           or owner.get("label") or item.get("source_name"))
             name = str(owner_name or "\u4e91\u5357\u5927\u5b66\u5b98\u65b9\u6d3b\u52a8\u6765\u6e90")
             if "poster" in field_path.lower() or "image" in field_path.lower():
-                name = f"{name}\uff08\u516c\u4f17\u53f7\u914d\u56fe\uff09"
+                suffix = ("\uff08\u4e91\u5c31\u4e1a\u62db\u8058\u6d77\u62a5\uff09"
+                          if urlparse(url).hostname in JOBFAIR_ASSET_HOSTS else
+                          "\uff08\u516c\u4f17\u53f7\u914d\u56fe\uff09")
+                name = f"{name}{suffix}"
             key = (name, url)
             descriptor = descriptors.setdefault(key, {
                 "name": name,

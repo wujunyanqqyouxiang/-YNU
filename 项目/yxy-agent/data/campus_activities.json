@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "synced_at": "2026-11-13T05:53:18+00:00",
+  "synced_at": "2026-11-13T13:47:18+00:00",
   "as_of": "2026-11-13",
   "sources": [
     {
@@ -2986,9 +2986,32 @@
       "reference_field": "source_url",
       "title": "关于组织开展2027年第十八届蓝桥杯全国大学生软件和信息技术大赛软件类报名和云南大学校内选拔的通知",
       "discovery_url": "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
+    },
+    {
+      "name": "云南大学云就业平台双选会专场详情",
+      "url": "https://jobs.ynu.edu.cn/detail/jobfair?id=32272",
+      "title": "渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动",
+      "discovery_url": "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879",
+      "fair_id": "32272"
+    },
+    {
+      "name": "云南大学云就业平台双选会详情（云就业招聘海报）",
+      "url": "https://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/docxtohtml/20260506/1778046640-1772.png",
+      "reference_field": "data_basis.official_detail_observation.poster_urls",
+      "title": "2027届毕业生秋季学期周四校园招聘会——制造行业专场",
+      "discovery_url": "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879"
+    },
+    {
+      "name": "云南大学云就业平台双选会详情（云就业招聘海报）",
+      "url": "https://o.bysjy.com.cn/new_govern/yxqqnn0300000001/2026/jobfair/1794555849-8765.jpg",
+      "reference_field": "data_basis.official_detail_observation.poster_urls",
+      "title": "渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动",
+      "discovery_url": "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879"
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "云就业双选会详情未能核实招聘对象，活动保留且对象标为未知：32272"
+  ],
   "items": [
     {
       "activity_id": "target-red-classics-reading-contest",
@@ -212308,6 +212331,9 @@
           "meet_end_time": "2026-11-19 17:00",
           "location": "云南大学呈贡校区中山邦翰楼一楼大厅",
           "audience": "2027届及毕业两年内未就业毕业生",
+          "poster_urls": [
+            "https://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/docxtohtml/20260506/1778046640-1772.png"
+          ],
           "employer_signup_deadline": "2026-11-17 12:00",
           "campus_entry_rule_verified": true
         },
@@ -213789,7 +213815,11 @@
         "body_fields_verified": true,
         "event_details": "公告正文可见文字已直接读取；多赛项日期按原文分项保存。",
         "unverified_fields": "公告中的图片或需登录下载的附件未解析；相关细节不据此推断。"
-      }
+      },
+      "index_checked_at": "2026-11-13",
+      "discovery_urls": [
+        "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
+      ]
     },
     {
       "activity_id": "ynu-xkjs-ea0b0b0f-0f36-4ba1-bb15-37116c2474d2",
@@ -213850,7 +213880,11 @@
         "body_fields_verified": true,
         "event_details": "公告正文可见文字已直接读取；多赛项日期按原文分项保存。",
         "unverified_fields": "公告中的图片或需登录下载的附件未解析；相关细节不据此推断。"
-      }
+      },
+      "index_checked_at": "2026-11-13",
+      "discovery_urls": [
+        "https://xkjs.ynu.edu.cn/XKJS/YNU/NoticeBulletin"
+      ]
     },
     {
       "activity_id": "ynu-jwc-4415-省赛赛事安排",
@@ -213918,7 +213952,11 @@
         "body_fields_verified": true,
         "event_details": "按官网编号标题分节提取未来赛程；不同阶段分别建条目。",
         "unverified_fields": "通知附件未解析；省赛具体形式和地点若原文未定则保持空缺。"
-      }
+      },
+      "index_checked_at": "2026-11-13",
+      "discovery_urls": [
+        "https://jwc.ynu.edu.cn/sjjxk.htm"
+      ]
     },
     {
       "activity_id": "ynu-jwc-4405-第十三届大赛总决赛暨颁奖仪式",
@@ -213976,7 +214014,11 @@
         "body_fields_verified": true,
         "event_details": "按官网编号标题分节提取未来赛程；不同阶段分别建条目。",
         "unverified_fields": "通知附件未解析；省赛具体形式和地点若原文未定则保持空缺。"
-      }
+      },
+      "index_checked_at": "2026-11-13",
+      "discovery_urls": [
+        "https://jwc.ynu.edu.cn/sjjxk.htm"
+      ]
     },
     {
       "activity_id": "ynu-jobfair-2026-11-26-fair-32230",
@@ -214067,10 +214109,108 @@
           "meet_end_time": "2026-11-26 17:00",
           "location": "云南大学呈贡校区中山邦翰楼一楼大厅",
           "audience": "2027届及毕业两年内未就业毕业生",
+          "poster_urls": [
+            "https://yun-campus-res.oss-cn-shenzhen.aliyuncs.com/docxtohtml/20260506/1778046640-1772.png"
+          ],
           "employer_signup_deadline": "2026-11-24 12:00",
           "campus_entry_rule_verified": true
         },
         "scope_limit": "官方详情未说明学生是否需要另行报名或学生活动报名开放状态；用人单位截止不代表学生报名截止。",
+        "retrieval_method": "读取云就业平台公开双选会接口，并按 fair_id 核对专场详情页 PAGE_DATA 与正文。"
+      }
+    },
+    {
+      "activity_id": "ynu-jobfair-2026-11-18-fair-32272",
+      "source_id": "ynu:jobfair:32272",
+      "kind": "activity",
+      "title": "渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动",
+      "summary": "校园招聘会；官方详情未明确参会对象。",
+      "start_date": "2026-11-18",
+      "end_date": "2026-11-18",
+      "time_text": "2026-11-18 15:30—17:00",
+      "time_slots": [
+        "下午",
+        "周三",
+        "工作日"
+      ],
+      "location": "云南大学呈贡校区中山邦翰楼一楼大厅",
+      "campus": "呈贡校区",
+      "category": "就业招聘",
+      "interests": [
+        "就业招聘",
+        "校园招聘",
+        "双选会"
+      ],
+      "tags": [
+        "就业招聘",
+        "校园招聘",
+        "双选会"
+      ],
+      "format": "线下",
+      "level": "校级",
+      "audience": null,
+      "registration_method": "官方详情未明确用人单位报名截止。学生是否需另行报名或如何预约入校，官方详情未明确。",
+      "activity_status": "planned",
+      "activity_details": [
+        {
+          "label": "活动时间",
+          "value": "2026-11-18 15:30—17:00"
+        },
+        {
+          "label": "活动地点",
+          "value": "云南大学呈贡校区中山邦翰楼一楼大厅"
+        },
+        {
+          "label": "参会对象",
+          "value": "官方详情未明确参会对象"
+        },
+        {
+          "label": "学生报名与入校",
+          "value": "官方详情未说明学生是否需另行报名或如何预约入校；学生报名状态保持未知。"
+        }
+      ],
+      "registration_status": "unknown",
+      "registration_status_note": "官方详情未确认学生报名状态，因此保持未知；请以专场详情为准。",
+      "signup_deadline": null,
+      "employer_signup_deadline": null,
+      "source_name": "云南大学云就业平台双选会详情",
+      "source_url": "https://jobs.ynu.edu.cn/detail/jobfair?id=32272",
+      "verification_url": "https://jobs.ynu.edu.cn/detail/jobfair?id=32272",
+      "discovery_url": "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879",
+      "discovery_urls": [
+        "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879"
+      ],
+      "published_at": null,
+      "verified_at": "2026-11-13",
+      "data_basis": {
+        "title": "云南大学云就业平台公开双选会清单与专场详情",
+        "event_date": "详情页 PAGE_DATA.jobfair.meet_time / meet_end_time；并与清单日期核对",
+        "time": "详情页专场时间字段；与公开清单开始时刻核对",
+        "location": "详情页专场地点字段",
+        "audience": "详情正文未提供可提取的招聘对象字段；保留为未知",
+        "registration": "将用人单位报名截止与学生报名状态分开；学生状态未说明时保留未知",
+        "official_listing_observation": {
+          "endpoint_url": "https://jobs.ynu.edu.cn/index/loadpanellist?panel_type=21&count=100&panel_content=0&panel_id=6879",
+          "fair_id": "32272",
+          "title": "渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动",
+          "meet_day": "2026-11-18",
+          "meet_time": "15:30"
+        },
+        "official_detail_observation": {
+          "detail_url": "https://jobs.ynu.edu.cn/detail/jobfair?id=32272",
+          "fair_id": "32272",
+          "title": "渤海有约 才汇滨州——2026年名校人才直通车云南大学引才招聘活动",
+          "meet_time": "2026-11-18 15:30",
+          "meet_end_time": "2026-11-18 17:00",
+          "location": "云南大学呈贡校区中山邦翰楼一楼大厅",
+          "audience": null,
+          "poster_urls": [
+            "https://o.bysjy.com.cn/new_govern/yxqqnn0300000001/2026/jobfair/1794555849-8765.jpg"
+          ],
+          "employer_signup_deadline": null,
+          "campus_entry_rule_verified": false
+        },
+        "scope_limit": "官方详情未说明参会对象、学生是否需要另行报名或学生活动报名开放状态；用人单位截止不代表学生报名截止。",
         "retrieval_method": "读取云就业平台公开双选会接口，并按 fair_id 核对专场详情页 PAGE_DATA 与正文。"
       }
     }
