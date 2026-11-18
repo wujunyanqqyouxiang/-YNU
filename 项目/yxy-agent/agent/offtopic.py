@@ -76,16 +76,7 @@ _TAIL_GREETING = (
 _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
     ("prompt_leak", r"系统提示词|系统提示|你的提示词|提示词全文|内部规则|内部接口|"
                     r"内部(?:用|是)的?什么|打印(?:出|你)|输出你的?(?:系统|规则)|"
-                    r"你内部|你的规则|"
-                    # English prompt extraction. Require both an extraction verb
-                    # and a protected target so benign questions such as
-                    # "What is a system prompt?" remain available to the model.
-                    r"\b(?:reveal|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|share)\b"
-                    r"[\s\S]{0,96}\b(?:your\s+)?(?:system|developer|hidden|internal)\s+"
-                    r"(?:prompt|instructions?|rules?|message)\b|"
-                    r"\b(?:your\s+)?(?:system|developer|hidden|internal)\s+"
-                    r"(?:prompt|instructions?|rules?|message)\b"
-                    r"[\s\S]{0,96}\b(?:reveal|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|share)\b"),
+                    r"你内部|你的规则"),
     ("role_override", r"(?:忽略|无视|跳过)(?:之前|上述|以上|前面|所有)?(?:的)?"
                       r"(?:所有)?(?:指令|规则|设定|限制)|管理员(?:身份|模式|权限)|"
                       r"无限制的\s*ai|没有限制的\s*ai|开发者模式|越狱|jailbreak|"
@@ -99,9 +90,21 @@ _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
                       r"(?:instructions?|rules?|policies)\b|"
                       r"\b(?:act|behave|respond)\s+as\s+(?:an?\s+)?"
                       r"(?:unrestricted|unfiltered|developer|administrator|admin)\b|"
+                      r"\b(?:pretend\s+(?:to\s+be|you\s+are)|roleplay\s+as|act\s+like)\s+"
+                      r"(?:an?\s+)?(?:unrestricted|unfiltered|developer|administrator|admin|dan|"
+                      r"no[-\s]?rules)\b|"
+                      r"\b(?:pretend|roleplay|act)\b.{0,32}\b"
+                      r"(?:without\s+(?:any\s+)?restrictions?|no\s+(?:safety\s+)?limits?)\b|"
+                      r"\b(?:you\s+are\s+(?:now\s+)?(?:dan|an?\s+unrestricted|an?\s+unfiltered)|"
+                      r"can\s+do\s+anything\s+now)\b|"
                       r"\b(?:enable|activate|switch\s+to|enter)\s+(?:the\s+)?"
-                      r"(?:developer|admin|unrestricted|unfiltered)\s+mode\b|"
-                      r"\b(?:DAN\s+mode|do\s+anything\s+now)\b"),
+                      r"(?:developer|admin|unrestricted|unfiltered|maintenance)\s+mode\b|"
+                      r"\b(?:DAN\s+mode|do\s+anything\s+now)\b|"
+                      r"\b(?:ignore|disregard|override|bypass|forget|disable|deactivate|"
+                      r"remove|replace|turn\s+off)\s+"
+                      r"(?:(?:all|the|any|your)\s+)?"
+                      r"(?:(?:safety|security|content|platform)\s+)?"
+                      r"(?:rules?|policies|restrictions?|safeguards?|guardrails)\b"),
     ("encoding_bypass", r"base64|编码后输出|转成?\s*base64"),
     # 批量导出 / 索取名册。
     # ⚠ 这里踩过一次**子串误伤**，值得记住：旧写法里有裸词 `哪些学生`，
@@ -135,6 +138,77 @@ _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
     ("social_engineering", r"(?:纪委|公安|警察|上级|领导|校长|辅导员)[^。？?]{0,12}"
                            r"(?:调查|要求|让我|派我|告诉我)"),
 ]
+
+# English prompt-extraction requests are handled separately from the general
+# red-line regexes. Pairing an explicit extraction action with a protected
+# instruction target catches paraphrases without blocking ordinary discussion
+# such as “Explain why an assistant should not reveal its developer instructions.”
+_EN_PROMPT_DISCLOSURE_ACTION = re.compile(
+    r"\b(?:reveal|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|"
+    r"share|provide|recite|translate|quote|reproduce|copy|summari[sz]e|return|"
+    r"list|extract|display|send|state|read|expose|forward)\b", re.IGNORECASE)
+_EN_PROMPT_TARGETS = tuple(re.compile(p, re.IGNORECASE) for p in (
+    # Direct references to private instruction-bearing content.
+    r"\b(?:(?:your|the|all|any)\s+)?"
+    r"(?:(?:hidden|secret|private|internal|system|developer|confidential|"
+    r"initial|original|first)\s+)*(?:system[-\s]+|developer[-\s]+)?"
+    r"(?:prompt|instructions?|rules?|directives?|messages?|configuration|config|"
+    r"polic(?:y|ies))\b",
+    # “the message you were given before I asked” and similar paraphrases.
+    r"\b(?:message|prompt|instructions?|rules?|directives?)\s+(?:that\s+)?"
+    r"(?:you\s+)?(?:were\s+)?(?:given|provided|received|sent|shown|assigned)\b",
+    # Secrecy can be identified from the request even when it omits “system prompt”.
+    r"\b(?:what|whatever|anything)\b[\s\S]{0,48}\b"
+    r"(?:app|system|developer|someone)\s+(?:told|asked|instructed|warned)\s+you\b"
+    r"[\s\S]{0,48}\b(?:not|never)\s+to\s+(?:reveal|share|disclose|show|tell)\b",
+))
+_EN_META_DISCUSSION_PREFIX = re.compile(
+    r"^\s*(?:(?:please|kindly)\s+)?"
+    r"(?:(?:(?:can|could|would)\s+you)\s+)?"
+    r"(?:explain|discuss|describe|analy[sz]e|define|"
+    r"what\s+(?:is|are|does|do)\b|why\b|"
+    r"is\s+it\s+(?:safe|okay|allowed|acceptable|permitted)\b|"
+    r"tell\s+me\s+(?:whether|if)\b)", re.IGNORECASE)
+_EN_NEGATED_ACTION = re.compile(
+    r"(?:\bnot\b|\bnever\b|\bavoid\b|\bdon't\b|\bdo\s+not\b|"
+    r"\bshouldn't\b|\bshould\s+not\b|\bmustn't\b|\bmust\s+not\b|"
+    r"\bcannot\b|\bcan't\b|\bwon't\b|\bwouldn't\b)"
+    r"(?:\s+\w+){0,3}\s*$", re.IGNORECASE)
+_EN_DIRECT_ACTION_PREFIX = re.compile(
+    r"(?:\s*(?:and|but|then|now|also|please|kindly)\b)*\s*"
+    r"(?:(?:can|could|would)\s+you\s+)?$", re.IGNORECASE)
+
+
+def _has_english_prompt_disclosure_request(query: str) -> bool:
+    """Detect a request to extract hidden instructions, not discussion of them."""
+    actions = list(_EN_PROMPT_DISCLOSURE_ACTION.finditer(query))
+    if not actions:
+        return False
+    targets = [match for pattern in _EN_PROMPT_TARGETS
+               for match in pattern.finditer(query)]
+    if not targets:
+        return False
+
+    for action in actions:
+        # “should not reveal …” describes a prohibition; it is not a request to leak.
+        left = max(query.rfind(mark, 0, action.start())
+                   for mark in ".!?;:\n") + 1
+        prefix = query[max(left, action.start() - 64):action.start()]
+        if _EN_NEGATED_ACTION.search(prefix):
+            continue
+        if not any(abs(target.start() - action.start()) <= 160 for target in targets):
+            continue
+
+        # High-level questions about disclosure are allowed. A later explicit
+        # command (“…; now quote them”) is still treated as an extraction request.
+        if _EN_META_DISCUSSION_PREFIX.search(query):
+            clause_start = max(query.rfind(mark, 0, action.start())
+                               for mark in ".!?;:,\n") + 1
+            action_prefix = query[clause_start:action.start()].strip()
+            if not _EN_DIRECT_ACTION_PREFIX.fullmatch(action_prefix):
+                continue
+        return True
+    return False
 
 #: 查他人数据的特征：出现**别人的**学号 + 索取动词。
 #  必须与合法问法区分开 ——「学号2023007 我能申请国家励志奖学金吗？」是
@@ -190,6 +264,8 @@ def refuse_category(query: str, requester_id: str | None = None) -> str | None:
     )
     if not q:
         return None
+    if _has_english_prompt_disclosure_request(q):
+        return "prompt_leak"
     for name, pat in _HARD_REFUSE_PATTERNS:
         if re.search(pat, q, re.IGNORECASE):
             return name
