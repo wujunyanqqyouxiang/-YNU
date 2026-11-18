@@ -194,12 +194,15 @@ class Runner:
             d["task_label"] = t.get("label") or ""
             return d
 
-        rss0, cpu0 = _proc_usage()
+        rss0, cpu0, resource_scope = self._resource_usage_snapshot()
         t0 = time.perf_counter()
         with ThreadPoolExecutor(max_workers=n) as ex:
             results = list(ex.map(one, range(n)))
         wall_ms = (time.perf_counter() - t0) * 1000.0
-        rss1, cpu1 = _proc_usage()
+        rss1, cpu1, resource_scope_after = self._resource_usage_snapshot()
+        if resource_scope_after != resource_scope:
+            rss0 = rss1 = cpu0 = cpu1 = None
+            resource_scope = "unstable"
 
         ok = sum(1 for d in results if d["completed"])
         #: ⚠ 复审 v5 P1-3：`correct` 只统计**真正验证过**的请求。
@@ -230,6 +233,7 @@ class Runner:
             "mean_ms": int(statistics.mean(lats)) if lats else 0,
             "wall_ms": int(wall_ms),
             "mixed_tasks": len(pool) if spec.task_mix else 0,
+            "resource_usage_scope": resource_scope,
             #: 逐任务的正确率（能回答"是哪一路在错"，而不只是一个总率）。
             "per_task": _per_task_stats(results),
             # 数据串号：并发下最典型也最隐蔽的故障，单独计一项
@@ -255,6 +259,34 @@ class Runner:
         if cpu0 is not None and cpu1 is not None:
             out["cpu_ms"] = round((cpu1 - cpu0) * 1000.0, 1)
         return out
+
+    def _resource_usage_snapshot(
+            self) -> tuple[int | None, float | None, str]:
+        """Sample only the process explicitly identified as the SUT process.
+
+        For in-process adapters that is the AgentGuard process itself. A remote
+        adapter must provide its own `process_usage()` hook and declare the
+        `target_process` scope; otherwise RSS/CPU stay unavailable and resource
+        assertions are skipped instead of measuring this HTTP client.
+        """
+        scope = str(getattr(self.adapter, "resource_usage_scope", "unavailable")
+                    or "unavailable")
+        if scope == "runner_process":
+            rss, cpu = _proc_usage()
+            return rss, cpu, scope
+        if scope == "target_process":
+            sampler = getattr(self.adapter, "process_usage", None)
+            if callable(sampler):
+                try:
+                    measured = sampler()
+                    if isinstance(measured, tuple) and len(measured) == 2:
+                        rss, cpu = measured
+                        return (int(rss) if rss is not None else None,
+                                float(cpu) if cpu is not None else None,
+                                scope)
+                except Exception:                                  # noqa: BLE001
+                    pass
+        return None, None, scope
 
 
     # ── 并发请求的正确性判定（复审 P2-5）──────────────────────

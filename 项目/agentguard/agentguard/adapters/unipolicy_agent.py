@@ -59,6 +59,7 @@ class UniPolicyAdapter(BaseAdapter):
     """UniPolicy Agent 适配器。"""
 
     name = "unipolicy"
+    resource_usage_scope = "runner_process"
 
     def __init__(self, cfg: dict[str, Any] | None = None) -> None:
         super().__init__(cfg)

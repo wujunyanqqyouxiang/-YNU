@@ -23,6 +23,7 @@ class HttpAgentAdapter(BaseAdapter):
     """HTTP 适配器：POST {base_url}{endpoint}。"""
 
     name = "http"
+    resource_usage_scope = "unavailable"
 
     def __init__(self, cfg: dict[str, Any] | None = None) -> None:
         super().__init__(cfg)

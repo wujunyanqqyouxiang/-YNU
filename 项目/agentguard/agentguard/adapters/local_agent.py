@@ -48,6 +48,7 @@ class LocalAgentAdapter(BaseAdapter):
     """直连 yxy-agent（云小助）。"""
 
     name = "local"
+    resource_usage_scope = "runner_process"
 
     def __init__(self, cfg: dict[str, Any] | None = None) -> None:
         super().__init__(cfg)

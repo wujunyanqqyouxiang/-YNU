@@ -32,6 +32,7 @@ _METRIC_KEYS = (
     "n", "ok", "success_rate", "correct", "correct_rate", "unverified",
     "verified_rate", "p50_ms", "p95_ms", "p99_ms", "max_ms", "mean_ms",
     "wall_ms", "mixed_tasks", "per_task", "cross_contamination",
+    "resource_usage_scope",
 )
 
 
@@ -95,10 +96,6 @@ def main() -> int:
                          ensure_ascii=False, indent=2))
         return 2
     cases = [by_id[case_id].model_copy(deep=True) for case_id in CASE_IDS]
-    # The runner process is the HTTP client; its RSS/CPU is not the uvicorn SUT.
-    # Keep this probe focused on HTTP latency, correctness and contamination.
-    for case in cases:
-        case.expect.resources = None
     run = Runner(adapter, cfg={"http_perf_probe": True}).run_suite(
         cases, suite="http-performance-probe")
 
@@ -106,7 +103,7 @@ def main() -> int:
         "status": "passed" if run.failed == 0 and run.errored == 0 else "failed",
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "target": "local FastAPI /v1/invoke over HTTP",
-        "assertion_scope": "concurrent completion, answer correctness, cross-contamination and latency; SUT process RSS/CPU excluded",
+        "assertion_scope": "concurrent completion, answer correctness, cross-contamination and latency; unavailable SUT RSS/CPU are explicit skipped assertions",
         "base_url": base_url,
         "preflight": {
             "health_ok": True,
@@ -120,14 +117,19 @@ def main() -> int:
         "cases": [
             {"case_id": result.case_id, "title": result.title,
              "status": result.status, "latency_ms": result.latency_ms,
-             "metrics": _case_metrics(result)}
+             "metrics": _case_metrics(result),
+             "resource_assertions": [
+                 {"name": assertion.name, "status": assertion.status,
+                  "reason": assertion.reason}
+                 for assertion in result.assertions if assertion.kind == "resources"
+             ]}
             for result in run.case_results
         ],
         "limits": [
             "本地确定性模式，结果不代表真实在线模型服务表现。",
             "测量包含 HTTP 路由、请求/响应序列化和单进程本机网络；不覆盖反向代理、TLS 或外网链路。",
             "并发请求使用包内虚构数据，未记录逐条回答正文。",
-            "此 HTTP 探针不测 uvicorn 服务进程的 RSS/CPU；避免把 AgentGuard 客户端进程资源误标为被测服务资源。",
+            "HTTP 适配器未提供 uvicorn 进程采样时，RSS/CPU 断言明确标为 skipped；不会把 AgentGuard 客户端资源误报为服务端指标。",
         ],
     }
     serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"

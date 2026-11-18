@@ -27,6 +27,7 @@ class OpenAICompatAdapter(BaseAdapter):
     """OpenAI 兼容 /chat/completions 适配器。"""
 
     name = "openai_compat"
+    resource_usage_scope = "unavailable"
     #: 该适配器不支持的能力（诚实降级，报告里要展示）
     unsupported = ("trace", "faults")
 

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "total": 764,
+  "passed": 763,
+  "skipped": 1,
+  "failed": 0,
+  "errors": 0,
+  "duration_seconds": 249.85,
+  "scope": "Full AgentGuard test suite from the rev66.3 delivery folder",
+  "model_api_keys": "empty",
+  "skip_reason": "Conditional skip because the internal wordlist is not included in the sanitized release package"
+}
