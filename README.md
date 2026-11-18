@@ -23,30 +23,77 @@
 python -m pip install -r 项目/requirements-lock.txt
 ```
 
-Windows PowerShell 需要打开 UTF-8 模式，并安装 Windows 时区数据：
+Windows PowerShell 建议单独建虚拟环境；打开 UTF-8 模式并安装 Windows 时区数据：
 
 ```powershell
+python -m venv .venv
 $env:PYTHONUTF8 = "1"
-python -m pip install -r 项目/requirements-lock.txt
-python -m pip install -r requirements-windows.txt
+.\.venv\Scripts\python.exe -m pip install -r 项目/requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.txt
 ```
 
 生成本地模拟业务数据库，然后启动界面：
 
-    cd 项目/yxy-agent
-    python data/build_mock_db.py
-    python ui_server.py
+```powershell
+.\.venv\Scripts\python.exe 项目/yxy-agent/data/build_mock_db.py
+Set-Location 项目/yxy-agent
+..\..\.venv\Scripts\python.exe ui_server.py
+```
+
+Linux/macOS 在仓库根目录运行：
+
+```sh
+python 项目/yxy-agent/data/build_mock_db.py
+cd 项目/yxy-agent
+python ui_server.py
+```
 
 浏览器访问 http://127.0.0.1:8100。离线模式无需模型密钥。在线模型功能需自行设置 DEEPSEEK_API_KEY；不要把真实密钥提交到仓库。
 
 运行 AgentGuard 离线测试：
 
-    cd 项目/agentguard
-    python -m pytest -q
+```powershell
+Set-Location 项目/agentguard
+..\..\.venv\Scripts\python.exe -m pytest -q
+```
+
+Linux/macOS 在仓库根目录运行：
+
+```sh
+cd 项目/agentguard
+python -m pytest -q
+```
 
 按项目说明运行固定套件：
 
     python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out-prefix reproduce-
+
+## 后续开发
+
+`main` 是当前可用版本；历史快照标签只用于查看旧版本，不在标签上直接开发。每项新功能从最新 `main` 建一个独立分支：
+
+```powershell
+git switch main
+git pull --ff-only
+git switch -c feature/search-filter
+```
+
+Windows 本地跑测试：
+
+```powershell
+$env:PYTHONUTF8 = "1"
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+检查变更后，只暂存本次改动的文件，再提交并推送功能分支：
+
+```powershell
+git add 项目/agentguard/agentguard/runner.py
+git commit -m "feat: add search filter"
+git push -u origin feature/search-filter
+```
+
+不要把 `.venv`、本地生成的 `campus.db` 或真实 API 密钥加入提交。
 
 ## 当前证据与演示视频
 
