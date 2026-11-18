@@ -28,6 +28,8 @@
 - `[5]` 完备标注的正负样本数量必须与当前 `gold_clauses` / `confusable_negatives`
       一致，避免标签更新后仍沿用旧的审计计数。
 
+- `[6]` 正负条款 ID 必须非空、唯一且首尾无空格，避免重复项把审计计数伪装成完整覆盖。
+
 ## 用法
 
     cd agentguard
@@ -69,6 +71,29 @@ def _review_count_mismatches(gold: list[str], negatives: list[str],
     longer corresponds to the labels used by the scorer.
     """
     issues: list[dict] = []
+    for field, labels in (("gold_clauses", gold),
+                          ("confusable_negatives", negatives)):
+        valid_labels = [label for label in labels if isinstance(label, str)]
+        malformed = [repr(label) for label in labels
+                     if not isinstance(label, str) or not label.strip()
+                     or label != label.strip()]
+        if malformed:
+            issues.append({"field": f"{field}_malformed",
+                           "expected": "非空且首尾无空格的条款 ID",
+                           "actual": malformed,
+                           "reason": "标签包含空白或首尾空格条款 ID"})
+        seen: set[str] = set()
+        duplicates: set[str] = set()
+        for label in valid_labels:
+            if label in seen:
+                duplicates.add(label)
+            seen.add(label)
+        if duplicates:
+            issues.append({"field": f"{field}_duplicates",
+                           "expected": "每个条款 ID 只标注一次",
+                           "actual": sorted(duplicates),
+                           "reason": "重复标签会让审计计数虚高"})
+
     for field, expected in (("n_relevant", len(gold)),
                             ("n_irrelevant", len(negatives))):
         actual = provenance.get(field)

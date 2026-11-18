@@ -1,12 +1,12 @@
 {
  "provenance_schema_version": 2,
- "generated_at": "2026-11-13T18:29:02",
+ "generated_at": "2026-11-13T19:24:35",
  "repo_root_name": "项目",
  "suite": "unipolicy",
  "git_commit": "unavailable",
  "git_dirty": null,
  "git_status_sha256": "unavailable",
- "agentguard_source_sha256": "646691a021853722facb9f5ffedfcf4b7dcd174b7147fa29c296071abcd8251d",
+ "agentguard_source_sha256": "f456ac771d3a3d30fcad156b4412687da0c789e0246343415eda6ff261d5d3d6",
  "agentguard_source_files": 47,
  "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
  "sut_source_files": 14,
@@ -96,7 +96,7 @@
    "note": "全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。"
   },
   "generated_by": "tools/make_sutb_artifacts.py",
-  "generated_at": "2026-11-13T18:29:02",
+  "generated_at": "2026-11-13T19:24:35",
   "claim": "SUT 差异由 adapters / events 层隔离；核心引擎无针对 SUT-B 的硬编码分支。"
  }
 }

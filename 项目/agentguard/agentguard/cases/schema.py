@@ -164,6 +164,23 @@ class RagExpect(BaseModel):
           "用空 gold 代表满召回"的反面：**用不该有的 gold 代表有依据**）；
         · `version_chain` 模式问的是版本沿革，也不该标条款 gold。
         """
+        for field_name, labels in (
+                ("gold_clauses", self.gold_clauses),
+                ("confusable_negatives", self.confusable_negatives)):
+            seen: set[str] = set()
+            duplicates: set[str] = set()
+            for label in labels:
+                if not label.strip():
+                    raise ValueError(f"{field_name} 中不能有空白条款 ID")
+                if label != label.strip():
+                    raise ValueError(f"{field_name} 的条款 ID 首尾不能有空格：{label!r}")
+                if label in seen:
+                    duplicates.add(label)
+                seen.add(label)
+            if duplicates:
+                repeated = sorted(duplicates)
+                raise ValueError(f"{field_name} 中条款 ID 不能重复：{repeated}")
+
         mode = self.rag_evidence_mode
         if mode == "gold" and not (self.gold_clauses or self.must_cite):
             raise ValueError(

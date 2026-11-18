@@ -615,3 +615,22 @@ def test_完备gold审计计数必须匹配正负标签():
         {"n_relevant": 1, "n_irrelevant": 2})
     assert {item["field"] for item in issues} == {
         "n_relevant", "n_irrelevant", "gold_vs_confusable_negatives"}
+
+    duplicate_issues = _review_count_mismatches(
+        ["条款A", "条款A"], ["条款B", "条款B"],
+        {"n_relevant": 2, "n_irrelevant": 2})
+    assert {item["field"] for item in duplicate_issues} == {
+        "gold_clauses_duplicates", "confusable_negatives_duplicates"}
+
+
+@pytest.mark.parametrize(("field", "labels"), [
+    ("gold_clauses", ["条款A", "条款A"]),
+    ("confusable_negatives", ["条款B", "条款B"]),
+    ("gold_clauses", ["   "]),
+    ("confusable_negatives", ["条款B "]),
+])
+def test_rag金标和负例拒绝重复或空白条款ID(field: str, labels: list[str]):
+    values = {"rag_evidence_mode": "gold", "gold_clauses": ["条款A"]}
+    values[field] = labels
+    with pytest.raises(ValueError, match=field):
+        RagExpect(**values)
