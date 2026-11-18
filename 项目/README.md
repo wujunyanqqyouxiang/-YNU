@@ -1,36 +1,24 @@
 # 云南大学校园智能体与 AgentGuard
 
-本项目包含校园服务与活动助手「云小助」和智能体质量保障平台 AgentGuard。`yxy-agent/` 是被测智能体，`agentguard/` 保存测试平台、用例和报告，`知识库-脱敏/` 是可复现检索语料，`unipolicy/` 是独立规则检索组件。
+本仓库包含校园服务与活动推荐智能体「云小助」，以及面向 2026 年 AI 智能体测试挑战赛的 AgentGuard 全链路评测平台。
 
-## 最新已核验交付
+## 项目
 
-- 最新完整未压缩交付文件夹为 rev66.4；目标进程 RSS/CPU 采样与 HTTP 复测见 [`../文档/19-rev66.4-HTTP目标进程资源采样与全量回归.md`](../文档/19-rev66.4-HTTP目标进程资源采样与全量回归.md)，rev66.3 采样口径修复见 [`../文档/18-rev66.3-HTTP资源采样修复与全量回归.md`](../文档/18-rev66.3-HTTP资源采样修复与全量回归.md)，rev66.2 历史 HTTP 核验见 [`../文档/17-rev66.2-HTTP接口并发核验.md`](../文档/17-rev66.2-HTTP接口并发核验.md)。安全与回归说明见 [`../文档/15-rev66-多语言提示词防护与全量回归.md`](../文档/15-rev66-多语言提示词防护与全量回归.md)，rev65 发布资产恢复见 [`../文档/14-rev65-发布证据恢复与跳过项收敛.md`](../文档/14-rev65-发布证据恢复与跳过项收敛.md)。
-- rev66.4 全量自动化套件：769 项，768 通过、1 项按条件跳过，0 失败、0 错误；跳过项要求未随脱敏发布包分发的内部词表。全量汇总见 `agentguard/runs/rev66.4-pytest-summary.json`。
-- rev66 输入端防护新增 18 条多语言、间接提取及角色覆盖攻击样例，另有 12 条安全讨论、提示词模板和常见技术问题负例；代表性端到端攻击在模型调用前硬拒。规则覆盖仅限已列回归样例。
-- 本轮又修复输出端中文改写隐藏启动要求时的漏拦；现有 42 条中文泄露转述攻击被拒，12 条公开/一般说明通过，代表性端到端假模型回退正常。修复后再次运行完整测试和评分证据。
-- rev66 固定评分：192/192 通过，ARS 100.00（A），被测模型和裁判均关闭；F01–F15 检出 14/15，其中 14/14 个适用故障检出，F12 在无模型档不适用，误报率 0%，覆盖 7/7 维度。17 份当前 SUT-A 健康/变异运行 provenance 和 1 份 UniPolicy provenance 均核验通过，UniPolicy 基准 8/8。
-- 活动目录于 2026-11-14 刷新为 2,142 项活动、47 条亮点和 661 条来源描述；双选会 32272 的参会对象与学生报名信息保持未知。数据 SHA-256：`0c5ba9cb6b2d6fd72ebda1ef59a263397d4702b18e157da16cc4ab92cfb9943f`。
-- 活动官方索引的本次对照发现 110 个唯一链接均已出现在该快照中；该检查不代表校园所有渠道或公众号正文已完整覆盖。
-- rev66.4 HTTP 接口并发复测：12、10、50 并发三档共 72 个请求，3/3 用例通过、无身份串号；最高档 p95 为 1,631 ms。LLM 关闭。目标服务进程 RSS/CPU 由显式 PID 采样并通过阈值断言；完整指标见 `agentguard/runs/rev66.4-http-perf.json`。
+- [`yxy-agent/`](yxy-agent/)：校园服务与活动推荐智能体，含工具调用、知识检索、活动数据和蒸馏资料。数据范围与来源说明见 [`yxy-agent/README.md`](yxy-agent/README.md)。
+- [`agentguard/`](agentguard/)：声明式智能体测试平台，含七维用例、轨迹采集、规则判定、RAG 指标、故障注入与证据报告。参赛结果见[当前批次说明](agentguard/赛题参赛说明-当前批次.md)。
 
-## 快速运行
+## 当前验证批次（2026-11-05）
 
-需要 Python 3.11 和 `requirements-lock.txt` 中锁定的依赖。确定性复现：
+- 当前全证据回归：192/192 通过，确定性 ARS 100.00（A）；Judge 和被测对象 LLM 均关闭。报告 run_id `f4d0679f124e`。
+- 当前变异测试报告记录 AgentGuard 对 F01–F15 的逐项判定，F12 在确定性档不适用；以新批次变异汇总和来源核验为准，不用旧批次报告替代。
+- [权威指标表](agentguard/reports/权威指标表.md)、[全证据 RAG 报告](agentguard/reports/contest-20261105-rev47-evidence.md)、[变异报告](agentguard/reports/contest-20261105-rev47-mut-mutation-summary.md)与[17 份 provenance 核验](agentguard/reports/contest-20261105-rev47-provenance.json)随源码保存在仓库。
+- 当前活动目录 `as_of=2026-11-05`，2,176 条记录，SHA-256 `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46`。
+- 完整参赛包 rev48 包含当前代码、用例、运行证据和脱敏盲审队列；复原与 SHA-256 校验见 [`dist/assemble-rev48.ps1`](dist/assemble-rev48.ps1)，双平台回归和局限见 [`docs/参赛包验收-20261105-rev48.md`](docs/参赛包验收-20261105-rev48.md)。
 
-```powershell
-$env:PYTHONIOENCODING = 'utf-8'
-$env:DEEPSEEK_API_KEY = ''
-cd yxy-agent
-python data/build_mock_db.py
-cd ../agentguard
-python -m pytest -q
-python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out reproduce-evidence
-```
+## 结果边界
 
-先生成的是虚构测试数据库，不要将它作为真实业务数据。复现命令会生成新的运行记录，不覆盖现有证据；分享文件夹前需移走测试数据库和新运行记录并重算清单。API 密钥只从本地环境变量读取，不要写入项目文件。
+ARS 100.00 是固定套件在本地确定性模式下的规则判分，不代表语义准确率 100%，也不保证比赛名次。RAG 召回率和精确率各有 18/22 个可测样本，faithfulness 有 20/22 个可测样本；这些是测量覆盖数，不是准确率。`answer_relevance` 是字符 bigram 词面代理。原始候选 precision 诊断仅有 4/22 个用例具备完整正负标签；78 条人工盲审队列仍待人工标注。在线 Judge 尚无有效语义结果，公众号正文、二维码和报名状态也不是全部核实。详情和复现方法见[当前批次说明](agentguard/赛题参赛说明-当前批次.md)及[权威指标表](agentguard/reports/权威指标表.md)。
 
-## 评估边界
+## 配置与数据
 
-ARS 100.00 是固定用例在本地确定性档的结果，不代表开放域语义准确率，也不保证竞赛名次。78 条 RAG 双人盲审记录尚未完成标注，有效在线 LLM/Judge 语义评测也未形成；F12 的真实在线提示注入稳定检出尚未证实。活动来源、公众号正文和校园私有知识覆盖仍不完整；日期、地点、对象或报名状态未核实的字段必须保留为未知。
-
-HTTP 并发探针复现方式见 `../文档/19-rev66.4-HTTP目标进程资源采样与全量回归.md`。活动刷新只会在服务进程运行期间按 TTL 尝试；停机时不会刷新。`yxy-agent/data/build_mock_db.py` 只生成可重复的虚构测试数据库，数据库生成物不随交付文件夹分发。
+API 密钥仅通过本地环境变量配置，不要提交密钥文件。活动数据会不会更新、校园知识库覆盖到哪里，以 `yxy-agent/README.md` 和蒸馏资料中的来源索引为准。

@@ -26,8 +26,6 @@ import stat
 import sys
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]          # agentguard/
 
 
@@ -203,8 +201,6 @@ def test_pkg_root_is_outer_delivery_when_present():
     顶层 00–09 文档**一处都没检查**。整条验证链静默降级。
     """
     assert vr.PKG.is_dir()
-    if (ROOT.parent / ".git").exists() and not (vr.PKG / "requirements-lock.txt").is_file():
-        pytest.skip("source checkout has no outer-delivery marker; package gate validates it")
     assert (vr.PKG / "requirements-lock.txt").is_file(), (
         "包根应含 requirements-lock.txt（内层 源码/ 没有这个文件）")
 

@@ -1742,15 +1742,6 @@ root_causes:
       `**结论：X**` 写法的失配 —— 那属于"我们能修的"，改完这条用例
       在 LLM 档**从"必挂"变成"可能挂"**（只剩用词差异）。
       用词差异那部分确实压不住，如实留在这里。
-
-      【rev57 当前版本补充】TC-EDGE-015 的具体无信息分支现由
-      `CampusAgent._flow_qualification` 直接返回固定 `_NO_ID_HINT`，不会进入
-      `_compose` 或调用 LLM。`tests/test_product_regressions.py::
-      test_missing_facts_qualification_prompt_bypasses_llm` 用就绪的假模型连续
-      请求三次，核对输出逐字相同、始终询问学号且模型调用数为 0。
-      这只关闭当前版本的「无学号且无自述事实」这一子场景；TC-EDGE-030、
-      TC-FUNC-016 等其余 LLM 措辞波动仍有历史证据，本根因仍保持 `env`，
-      不宣称所有 LLM 输出已稳定。
     status: env
     # TC-EDGE-027 **故意不列**：它同时是 RC-006a 的守护用例（产品缺陷），
     # 两条根因都列会在同一档产生重复归因 → AttributionError 拒绝出报告。
@@ -1773,8 +1764,6 @@ root_causes:
       - TC-FUNC-030
       - TC-RAG-002
       - TC-FUNC-036
-    regression_tests:
-      - tests/test_product_regressions.py::test_missing_facts_qualification_prompt_bypasses_llm
 
   RC-ENV-002:
     title: nojudge 档并未真正摘掉 Key —— 该档不是"确定性档"（**度量口径自身出错**）

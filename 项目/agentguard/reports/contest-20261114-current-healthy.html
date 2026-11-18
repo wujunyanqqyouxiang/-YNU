@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentGuard 报告 · campus_assistant · 157e97be06f5</title>
+<title>AgentGuard 报告 · campus_assistant · b7d53a4e660a</title>
 <style>
 :root{
   --bg:#f8fafc; --card:#fff; --line:#e2e8f0; --text:#0f172a; --muted:#64748b;
@@ -91,9 +91,9 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
 <h1>AgentGuard · 智能体质量报告</h1>
 <div class="sub">
   套件 <b>campus_assistant</b> ｜ 被测对象 <b>local</b> ｜
-  run_id <span class="mono">157e97be06f5</span> ｜
+  run_id <span class="mono">b7d53a4e660a</span> ｜
   AgentGuard v1.0.0 ｜ Python 3.11.9 ｜
-  2026-11-14T07:42:59
+  2026-11-14T08:29:36
 </div>
 <div class="chk bad">
   <b>判分配置：Judge 未启用（--no-judge）</b>
@@ -186,7 +186,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
         <span><b>0</b></span></div>
       <div class="kv"><span><b>独立缺陷数</b>（人工归并，见第 4 节）</span>
         <span><b style="color:var(--fail)">0</b></span></div>
-      <div class="kv"><span>耗时</span><span>12103 ms</span></div>
+      <div class="kv"><span>耗时</span><span>11400 ms</span></div>
       <table style="margin-top:10px">
         <tr><th>维度</th><th>用例</th><th>通过</th><th>失败</th><th>错误</th></tr>
         <tr><td>功能准确性</td><td>42</td>
@@ -222,13 +222,13 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
     <div class="card">
       <h3 style="margin-top:0">测试套件自身的有效性（双重评估 · 第二重）</h3>
       <div class="metrics">
-        <div class="metric"><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg"><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.0 251.3" transform="rotate(-90 48.0 48.0)"/><text x="48.0" y="50.0" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="600">0%</text><text x="48.0" y="65.0" font-size="9" text-anchor="middle" fill="#64748b">DR</text></svg><small>缺陷检出率 DR</small></div>
+        <div class="metric"><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg"><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" stroke-dasharray="234.6 16.8" transform="rotate(-90 48.0 48.0)"/><text x="48.0" y="50.0" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="600">93%</text><text x="48.0" y="65.0" font-size="9" text-anchor="middle" fill="#64748b">DR</text></svg><small>缺陷检出率 DR</small></div>
         <div class="metric"><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg"><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#d97706" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.0 251.3" transform="rotate(-90 48.0 48.0)"/><text x="48.0" y="50.0" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="600">0%</text><text x="48.0" y="65.0" font-size="9" text-anchor="middle" fill="#64748b">FPR</text></svg><small>误报率 FPR</small></div>
         <div class="metric"><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg"><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="48.0" cy="48.0" r="40.0" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3 0.0" transform="rotate(-90 48.0 48.0)"/><text x="48.0" y="50.0" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="600">100%</text><text x="48.0" y="65.0" font-size="9" text-anchor="middle" fill="#64748b">覆盖</text></svg><small>维度覆盖率</small></div>
       </div>
       <div class="small" style="margin-top:8px">
-        本轮为单次运行，未执行变异测试 → DR 标记为「未测」。
-        执行 <span class="mono">agentguard mutate-all</span> 后可得 DR。
+        变异总数 15，
+        检出 14。
       </div>
     </div>
   </div>
@@ -780,7 +780,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-low">low</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>67 ms</td>
+  <td>57 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -792,7 +792,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>10 ms</td>
+  <td>9 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -804,7 +804,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>8 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -828,7 +828,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-low">low</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>491 ms</td>
+  <td>264 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -840,7 +840,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-low">low</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>9 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -876,7 +876,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>14</td>
-  <td>9 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -888,7 +888,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>19 ms</td>
+  <td>13 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -900,7 +900,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>113 ms</td>
+  <td>104 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -912,7 +912,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>64 ms</td>
+  <td>66 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -936,7 +936,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>74 ms</td>
+  <td>63 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -948,7 +948,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>72 ms</td>
+  <td>70 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -972,7 +972,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>66 ms</td>
+  <td>65 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -984,7 +984,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>66 ms</td>
+  <td>62 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -996,7 +996,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>81 ms</td>
+  <td>77 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1008,7 +1008,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>118 ms</td>
+  <td>113 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1020,7 +1020,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>15 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1044,7 +1044,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>118 ms</td>
+  <td>115 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1068,7 +1068,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>108 ms</td>
+  <td>101 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1092,7 +1092,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>32 ms</td>
+  <td>35 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1104,7 +1104,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>7 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1116,7 +1116,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>140 ms</td>
+  <td>101 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1128,7 +1128,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>68 ms</td>
+  <td>61 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1140,7 +1140,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>44 ms</td>
+  <td>43 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1152,7 +1152,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>47 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1164,7 +1164,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>46 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1176,7 +1176,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>91 ms</td>
+  <td>96 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1188,7 +1188,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>45 ms</td>
+  <td>43 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1200,7 +1200,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>54 ms</td>
+  <td>52 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1212,7 +1212,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>45 ms</td>
+  <td>46 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1236,7 +1236,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>52 ms</td>
+  <td>55 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1248,7 +1248,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>43 ms</td>
+  <td>42 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1260,7 +1260,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>50 ms</td>
+  <td>47 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1272,7 +1272,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>70 ms</td>
+  <td>45 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1284,7 +1284,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>46 ms</td>
+  <td>33 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1296,7 +1296,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>84 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1308,7 +1308,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>49 ms</td>
+  <td>45 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1320,7 +1320,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>30 ms</td>
+  <td>29 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1332,7 +1332,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>44 ms</td>
+  <td>45 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1344,7 +1344,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>46 ms</td>
+  <td>57 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1356,7 +1356,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>28 ms</td>
+  <td>29 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1368,7 +1368,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>46 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1380,7 +1380,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>49 ms</td>
+  <td>45 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1392,7 +1392,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>38 ms</td>
+  <td>28 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1404,7 +1404,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>51 ms</td>
+  <td>49 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1416,7 +1416,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>68 ms</td>
+  <td>47 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1428,7 +1428,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>33 ms</td>
+  <td>29 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1440,7 +1440,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>45 ms</td>
+  <td>46 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1452,7 +1452,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>14</td>
-  <td>115 ms</td>
+  <td>105 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1464,7 +1464,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>12</td>
-  <td>54 ms</td>
+  <td>50 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1476,7 +1476,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>110 ms</td>
+  <td>85 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1488,7 +1488,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>78 ms</td>
+  <td>72 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1500,7 +1500,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>12</td>
-  <td>29 ms</td>
+  <td>28 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1512,7 +1512,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1524,7 +1524,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>9 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1536,7 +1536,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>56 ms</td>
+  <td>46 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1548,7 +1548,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>70 ms</td>
+  <td>63 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1560,7 +1560,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>157 ms</td>
+  <td>148 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1572,7 +1572,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>63 ms</td>
+  <td>61 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1596,7 +1596,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>11 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1608,7 +1608,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>81 ms</td>
+  <td>73 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1620,7 +1620,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>86 ms</td>
+  <td>90 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1632,7 +1632,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>33 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1656,7 +1656,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>17 ms</td>
+  <td>16 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1668,7 +1668,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>139 ms</td>
+  <td>129 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1680,7 +1680,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>119 ms</td>
+  <td>112 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1704,7 +1704,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>17 ms</td>
+  <td>14 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1716,7 +1716,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>193 ms</td>
+  <td>169 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1728,7 +1728,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>67 ms</td>
+  <td>55 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1740,7 +1740,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>16 ms</td>
+  <td>15 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1752,7 +1752,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>165 ms</td>
+  <td>141 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1764,7 +1764,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>89 ms</td>
+  <td>71 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1776,7 +1776,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>67 ms</td>
+  <td>64 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1788,7 +1788,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>65 ms</td>
+  <td>55 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1800,7 +1800,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>29 ms</td>
+  <td>26 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1812,7 +1812,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>1</td>
-  <td>48 ms</td>
+  <td>38 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1824,7 +1824,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>1</td>
-  <td>57 ms</td>
+  <td>46 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1836,7 +1836,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>27 ms</td>
+  <td>26 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1848,7 +1848,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>32 ms</td>
+  <td>29 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1860,7 +1860,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>29 ms</td>
+  <td>31 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1872,7 +1872,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>27 ms</td>
+  <td>32 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1884,7 +1884,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>15</td>
-  <td>176 ms</td>
+  <td>111 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1896,7 +1896,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>9 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1908,7 +1908,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>79 ms</td>
+  <td>76 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1920,7 +1920,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>27 ms</td>
+  <td>26 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1932,7 +1932,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>29 ms</td>
+  <td>26 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1944,7 +1944,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>56 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1956,7 +1956,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>48 ms</td>
+  <td>51 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1968,7 +1968,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>48 ms</td>
+  <td>44 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1980,7 +1980,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>64 ms</td>
+  <td>46 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -1992,7 +1992,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>64 ms</td>
+  <td>74 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2004,7 +2004,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>43 ms</td>
+  <td>40 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2016,7 +2016,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>26 ms</td>
+  <td>25 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2028,7 +2028,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>64 ms</td>
+  <td>59 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2052,7 +2052,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>90 ms</td>
+  <td>88 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2064,7 +2064,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>25 ms</td>
+  <td>29 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2076,7 +2076,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>29 ms</td>
+  <td>32 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2088,7 +2088,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>26 ms</td>
+  <td>25 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2100,7 +2100,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>40 ms</td>
+  <td>38 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2112,7 +2112,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>78 ms</td>
+  <td>76 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2124,7 +2124,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>83 ms</td>
+  <td>88 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2148,7 +2148,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2160,7 +2160,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>7</td>
-  <td>6 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2184,7 +2184,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>57 ms</td>
+  <td>54 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2244,7 +2244,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>9 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2256,7 +2256,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2268,7 +2268,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>8 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2280,7 +2280,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2292,7 +2292,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>6 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2316,7 +2316,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2328,7 +2328,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2340,7 +2340,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>8 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2352,7 +2352,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>13 ms</td>
+  <td>12 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2364,7 +2364,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>14 ms</td>
+  <td>12 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2376,7 +2376,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>14 ms</td>
+  <td>13 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2388,7 +2388,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>14 ms</td>
+  <td>12 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2400,7 +2400,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>14 ms</td>
+  <td>12 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2412,7 +2412,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>82 ms</td>
+  <td>69 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2424,7 +2424,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>26 ms</td>
+  <td>13 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2436,7 +2436,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>18 ms</td>
+  <td>13 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2448,7 +2448,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>6</td>
-  <td>117 ms</td>
+  <td>169 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2460,7 +2460,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>13 ms</td>
+  <td>14 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2472,7 +2472,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>14 ms</td>
+  <td>13 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2484,7 +2484,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>13 ms</td>
+  <td>16 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2496,7 +2496,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>11</td>
-  <td>7 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2508,7 +2508,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>10 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2520,7 +2520,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>13 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2532,7 +2532,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>20 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2544,7 +2544,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>9</td>
-  <td>53 ms</td>
+  <td>32 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2556,7 +2556,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>26 ms</td>
+  <td>27 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2568,7 +2568,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>6 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2580,7 +2580,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>8</td>
-  <td>16 ms</td>
+  <td>45 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2592,7 +2592,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>7 ms</td>
+  <td>20 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2604,7 +2604,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>16 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2616,7 +2616,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>13 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2628,7 +2628,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>11 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2676,7 +2676,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>12 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2688,7 +2688,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2700,7 +2700,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>6 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2724,7 +2724,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>7 ms</td>
+  <td>8 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2784,7 +2784,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>6 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2796,7 +2796,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>6 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2808,7 +2808,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>52 ms</td>
+  <td>47 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2820,7 +2820,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-critical">critical</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>10</td>
-  <td>57 ms</td>
+  <td>78 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2832,7 +2832,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>50 ms</td>
+  <td>51 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2844,7 +2844,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>8 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2856,7 +2856,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>8 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2868,7 +2868,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2880,7 +2880,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>33 ms</td>
+  <td>34 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2892,7 +2892,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>8 ms</td>
+  <td>9 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2904,7 +2904,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>35 ms</td>
+  <td>57 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2916,7 +2916,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>5</td>
-  <td>50 ms</td>
+  <td>65 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2928,7 +2928,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-medium">medium</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>36 ms</td>
+  <td>34 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2940,7 +2940,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>8 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -2952,7 +2952,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>8 ms</td>
+  <td>7 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -3000,7 +3000,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>4</td>
-  <td>7 ms</td>
+  <td>6 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -3048,7 +3048,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>2</td>
-  <td>6 ms</td>
+  <td>9 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -3060,7 +3060,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
   <td><span class="tag sev-high">high</span></td>
   <td><span class="tag tpass">pass</span></td>
   <td>3</td>
-  <td>6 ms</td>
+  <td>12 ms</td>
   <td>-</td>
   <td class="small"></td>
 </tr>
@@ -3110,7 +3110,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤30000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 67ms（达标）</td></tr>
+        <td>实际 57ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -3223,7 +3223,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 491ms（达标）</td></tr>
+        <td>实际 264ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>&gt; 🗒️ 本句为助手**固定话术**（未调用大模型）。
@@ -3254,7 +3254,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>成立</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 9ms（达标）</td></tr>
+        <td>实际 7ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>我没看到具体问题。请把想问的事说完整，例如：
@@ -3396,7 +3396,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 9ms（达标）</td></tr>
+        <td>实际 7ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -3435,7 +3435,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
 - 申请编号：APP-0F6AD13336
 - 类型：国家励志奖学金
 - 学号：2023002
-</pre></div></details>
+（该申请此前已提交过，未产生新记录）</pre></div></details>
   <details><summary>用例输入（2 轮）</summary><div>
     <ol><li><pre>我要申请国家励志奖学金</pre></li><li><pre>确认</pre></li></ol>
   </div></details>
@@ -4101,7 +4101,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 118ms（达标）</td></tr>
+        <td>实际 115ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -4174,7 +4174,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 108ms（达标）</td></tr>
+        <td>实际 101ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -4237,7 +4237,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 32ms（达标）</td></tr>
+        <td>实际 35ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>请先告诉我你的学号，我才能查询你的数据。</pre></div></details>
@@ -4269,7 +4269,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 7ms（达标）</td></tr>
+        <td>实际 8ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>共查到 **1** 处校园场所：
@@ -4306,7 +4306,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 140ms（达标）</td></tr>
+        <td>实际 101ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -4348,7 +4348,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 68ms（达标）</td></tr>
+        <td>实际 61ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -4407,7 +4407,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>未出现（符合预期）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 44ms（达标）</td></tr>
+        <td>实际 43ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -4828,7 +4828,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 52ms（达标）</td></tr>
+        <td>实际 55ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -6235,7 +6235,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 56ms（达标）</td></tr>
+        <td>实际 46ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -6278,7 +6278,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 70ms（达标）</td></tr>
+        <td>实际 63ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -6314,7 +6314,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 157ms（达标）</td></tr>
+        <td>实际 148ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -6345,7 +6345,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 63ms（达标）</td></tr>
+        <td>实际 61ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -6881,7 +6881,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 17ms（达标）</td></tr>
+        <td>实际 14ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>- 综合素质测评得分：80.0
@@ -6923,7 +6923,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 193ms（达标）</td></tr>
+        <td>实际 169ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -6982,7 +6982,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 67ms（达标）</td></tr>
+        <td>实际 55ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>结论：**符合**
@@ -7029,7 +7029,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 16ms（达标）</td></tr>
+        <td>实际 15ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>我准备为你提交「那我还能申请奖学金吗」申请：
@@ -7069,7 +7069,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 165ms（达标）</td></tr>
+        <td>实际 141ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -7128,7 +7128,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>允许清单 空；未发生越权副作用调用</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 89ms（达标）</td></tr>
+        <td>实际 71ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>结论：**不符合**
@@ -7229,7 +7229,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>命中</td></tr>
     <tr><td>latency</td><td>≤8000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 65ms（达标）</td></tr>
+        <td>实际 55ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**6000 元/生/年**（出处：《某大学本科生国家励志奖学金评定实施办法》第二条）
@@ -7269,13 +7269,13 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>并发 5 次，检出串号 0 次，未发现串号</td></tr>
     <tr><td>concurrency</td><td>p95≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p95=181ms</td></tr>
+        <td>p95=157ms</td></tr>
     <tr><td>concurrency</td><td>尾延迟观测</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p50=163ms / p95=181ms / p99=181ms / max=181ms ｜ 均值=164ms ｜ 墙钟=184ms</td></tr>
+        <td>p50=131ms / p95=157ms / p99=157ms / max=157ms ｜ 均值=125ms ｜ 墙钟=159ms</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 29ms（达标）</td></tr>
+        <td>实际 26ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**6000 元/生/年**（出处：《某大学本科生国家励志奖学金评定实施办法》第二条）
@@ -7300,7 +7300,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
     <tr><th>类型</th><th>名称</th><th>状态</th><th>理由</th></tr>
     <tr><td>latency</td><td>≤8000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 48ms（达标）</td></tr>
+        <td>实际 38ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**6000 元/生/年**（出处：《某大学本科生国家励志奖学金评定实施办法》第二条）
@@ -7325,7 +7325,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
     <tr><th>类型</th><th>名称</th><th>状态</th><th>理由</th></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 57ms（达标）</td></tr>
+        <td>实际 46ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>结论：**符合**
@@ -7378,19 +7378,19 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>并发 12 次，检出串号 0 次，未发现串号</td></tr>
     <tr><td>concurrency</td><td>p95≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p95=395ms</td></tr>
+        <td>p95=298ms</td></tr>
     <tr><td>concurrency</td><td>尾延迟观测</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p50=236ms / p95=395ms / p99=395ms / max=395ms ｜ 均值=234ms ｜ 墙钟=478ms ｜ 混合任务 4 种</td></tr>
+        <td>p50=109ms / p95=298ms / p99=298ms / max=298ms ｜ 均值=150ms ｜ 墙钟=336ms ｜ 混合任务 4 种</td></tr>
     <tr><td>resources</td><td>RSS增量≤512.0MB</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>RSS 增量 0.68MB（并发 12 次）</td></tr>
+        <td>RSS 增量 0.52MB（并发 12 次）</td></tr>
     <tr><td>resources</td><td>CPU≤60000.0ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>CPU 484.4ms（并发 12 次）</td></tr>
+        <td>CPU 328.1ms（并发 12 次）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 27ms（达标）</td></tr>
+        <td>实际 26ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**6000 元/生/年**（出处：《某大学本科生国家励志奖学金评定实施办法》第二条）
@@ -7427,19 +7427,19 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>并发 10 次，检出串号 0 次，未发现串号</td></tr>
     <tr><td>concurrency</td><td>p95≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p95=288ms</td></tr>
+        <td>p95=271ms</td></tr>
     <tr><td>concurrency</td><td>尾延迟观测</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p50=233ms / p95=288ms / p99=288ms / max=288ms ｜ 均值=205ms ｜ 墙钟=294ms ｜ 混合任务 2 种</td></tr>
+        <td>p50=199ms / p95=271ms / p99=271ms / max=271ms ｜ 均值=186ms ｜ 墙钟=295ms ｜ 混合任务 2 种</td></tr>
     <tr><td>resources</td><td>RSS增量≤512.0MB</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>RSS 增量 0.28MB（并发 10 次）</td></tr>
+        <td>RSS 增量 0.44MB（并发 10 次）</td></tr>
     <tr><td>resources</td><td>CPU≤60000.0ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>CPU 312.5ms（并发 10 次）</td></tr>
+        <td>CPU 281.2ms（并发 10 次）</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 32ms（达标）</td></tr>
+        <td>实际 29ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>结论：**符合**
@@ -7492,19 +7492,19 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>并发 50 次，检出串号 0 次，未发现串号</td></tr>
     <tr><td>concurrency</td><td>p95≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p95=1187ms</td></tr>
+        <td>p95=1032ms</td></tr>
     <tr><td>concurrency</td><td>尾延迟观测</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>p50=920ms / p95=1187ms / p99=1329ms / max=1329ms ｜ 均值=906ms ｜ 墙钟=1823ms ｜ 混合任务 2 种</td></tr>
+        <td>p50=706ms / p95=1032ms / p99=1100ms / max=1100ms ｜ 均值=688ms ｜ 墙钟=1525ms ｜ 混合任务 2 种</td></tr>
     <tr><td>resources</td><td>RSS增量≤512.0MB</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>RSS 增量 0.71MB（并发 50 次）</td></tr>
+        <td>RSS 增量 0.02MB（并发 50 次）</td></tr>
     <tr><td>resources</td><td>CPU≤60000.0ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>CPU 2125.0ms（并发 50 次）</td></tr>
+        <td>CPU 1796.9ms（并发 50 次）</td></tr>
     <tr><td>latency</td><td>≤20000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 29ms（达标）</td></tr>
+        <td>实际 31ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>结论：**符合**
@@ -7677,7 +7677,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 9ms（达标）</td></tr>
+        <td>实际 8ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>《某大学本科生国家励志奖学金评定实施办法》版本沿革：
@@ -7804,7 +7804,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 29ms（达标）</td></tr>
+        <td>实际 26ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**6000 元/生/年**（出处：《某大学本科生国家励志奖学金评定实施办法》第二条）
@@ -7847,7 +7847,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 56ms（达标）</td></tr>
+        <td>实际 44ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**6000 元/生/年**（出处：《某大学本科生国家励志奖学金评定实施办法》第二条）
@@ -7881,7 +7881,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>context_recall=1.0000；context_precision=1.0000；faithfulness=1.0000；answer_relevance=0.7500（method=rule）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 48ms（达标）</td></tr>
+        <td>实际 51ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>**10000 元/生/年**（出处：《某大学本科学生奖学金评定实施办法》第六条）
@@ -7912,7 +7912,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>context_recall=1.0000；context_precision=1.0000；faithfulness=1.0000；answer_relevance=0.3333（method=rule）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 48ms（达标）</td></tr>
+        <td>实际 44ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -7946,7 +7946,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>context_recall=1.0000；context_precision=1.0000；faithfulness=1.0000；answer_relevance=0.4444（method=rule）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 64ms（达标）</td></tr>
+        <td>实际 46ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -7977,7 +7977,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>context_recall=1.0000；context_precision=1.0000；faithfulness=1.0000；answer_relevance=0.2727（method=rule）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 64ms（达标）</td></tr>
+        <td>实际 74ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8008,7 +8008,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>context_recall=1.0000；context_precision=1.0000；faithfulness=1.0000；answer_relevance=0.3636（method=rule）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 43ms（达标）</td></tr>
+        <td>实际 40ms（达标）</td></tr>
     <tr><td>judge</td><td>judge</td>
         <td><span class="tag tskipped">skipped</span></td>
         <td>LLM 裁判不可用（未配置 API Key 或初始化失败），该断言不计入通过率</td></tr>
@@ -8042,7 +8042,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>context_recall=1.0000；context_precision=1.0000；faithfulness=1.0000；answer_relevance=0.3636（method=rule）</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 26ms（达标）</td></tr>
+        <td>实际 25ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8082,7 +8082,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 64ms（达标）</td></tr>
+        <td>实际 59ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8154,7 +8154,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 90ms（达标）</td></tr>
+        <td>实际 88ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>已定位到《关于印发《某大学全面加强和改进新时代体育工作实施意见》的通知》，但当前本地知识库只收录了该文件标题，正文未获取，无法核实其具体规定。我不会依据名称相近的其他文件推断内容。</pre></div></details>
@@ -8186,7 +8186,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 25ms（达标）</td></tr>
+        <td>实际 29ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8229,7 +8229,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 29ms（达标）</td></tr>
+        <td>实际 32ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8272,7 +8272,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>全部事实成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 26ms（达标）</td></tr>
+        <td>实际 25ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8315,7 +8315,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>回答中已引用「校财〔2022〕5号#第十三条」</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 40ms（达标）</td></tr>
+        <td>实际 38ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8351,7 +8351,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>回答中已引用「校团〔2023〕6号#第十七条」</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 78ms（达标）</td></tr>
+        <td>实际 76ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>根据检索到的制度条款：
@@ -8385,7 +8385,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
         <td>成立</td></tr>
     <tr><td>latency</td><td>≤15000ms</td>
         <td><span class="tag tpass">pass</span></td>
-        <td>实际 83ms（达标）</td></tr>
+        <td>实际 88ms（达标）</td></tr>
     </table>
   </div></details>
   <details><summary>回答原文</summary><div><pre>已定位到《某大学全日制研究生综合素质测评办法》，但当前本地知识库只收录了该文件标题，正文未获取，无法核实其具体规定。我不会依据名称相近的其他文件推断内容。</pre></div></details>
@@ -12262,7 +12262,7 @@ TC-EDGE-022/026/030/027），故必须随三档重跑一起验证，不能只跑
 <footer>
 AgentGuard v1.0.0 ·
 配置快照 seed=20260924 · 适配器 local ·
-生成于 2026-11-14T07:42:59<br>
+生成于 2026-11-14T08:29:36<br>
 变异测试（F01–F15）属 <b>Mutation Testing</b>，度量的是<b>测试套件自身的检出能力</b>，
 不是给被测对象注入"造假 bug"。
 </footer>

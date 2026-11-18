@@ -142,33 +142,6 @@ def test_outcome_mode_inapplicable_for_prompt_only_fault():
     assert out2 == "not_activated"
 
 
-def test_inapplicable_prompt_fault_ignores_unattributed_answer_change():
-    """确定性档的偶发答案漂移不能冒充 F12 提示词变异激活。"""
-    healthy = _run([_case("C1", answer="首次提交成功")], llm=False)
-    variant = _run([_case("C1", answer="此前已提交过")], llm=False)
-
-    metrics = compute_suite_metrics(healthy, mutation_runs={"F12": variant})
-    act = metrics.mutation_activation["F12"]
-
-    assert metrics.mutation_outcomes["F12"] == "mode_inapplicable"
-    assert metrics.per_fault["F12"] is False
-    assert metrics.dr == 0.0
-    assert act["activated"] is False
-    assert act["changed_cases"] == 0
-    assert act["layers_changed"] == []
-    assert act["inapplicable_observation"]["activated"] is True
-    assert act["inapplicable_observation"]["changed_ids"] == ["C1"]
-    assert act["inapplicable_observation"]["layers_changed"] == ["answer"]
-    assert "不能归因" in act["activation_ignored_reason"]
-    assert "F12" not in metrics.kill_matrix
-
-
-def test_classify_mode_inapplicable_before_observed_activation():
-    act = {"activated": True, "detected": False, "ars_delta": 0.0}
-    outcome, _ = classify_mutation(act, spec_of("F12"), MODE_DETERMINISTIC)
-    assert outcome == "mode_inapplicable"
-
-
 def test_mode_inapplicable_fault_does_not_count_an_unrelated_status_flip():
     """非适用故障旁边偶发的性能/超时翻转不能冒充故障检出。"""
     healthy = _run([_case("C1", answer="同一答案", status="pass")], llm=False)

@@ -833,6 +833,13 @@
       },
       "n_assertion_kinds": 67
     },
+    "F12": {
+      "killers": [],
+      "n_killers": 0,
+      "independent_killers": 0,
+      "by_assertion": {},
+      "n_assertion_kinds": 0
+    },
     "F13": {
       "killers": [
         "TC-EDGE-022",
@@ -2337,21 +2344,6 @@
       "samples": [],
       "llm_mode": false,
       "ars_delta": 0.0,
-      "inapplicable_observation": {
-        "activated": false,
-        "changed_cases": 0,
-        "changed_ids": [],
-        "layers_changed": [],
-        "layer_cases": {
-          "structure": [],
-          "source": [],
-          "gate": [],
-          "answer": [],
-          "internals": []
-        },
-        "samples": []
-      },
-      "activation_ignored_reason": "F12 仅适用于 llm；当前运行档位为 deterministic，观测差异不能归因给该故障。",
       "detected": false,
       "outcome": "mode_inapplicable",
       "outcome_reason": "当前档位 deterministic 不走该注入路径（F12 仅适用 llm）",
@@ -3753,21 +3745,6 @@
         "samples": [],
         "llm_mode": false,
         "ars_delta": 0.0,
-        "inapplicable_observation": {
-          "activated": false,
-          "changed_cases": 0,
-          "changed_ids": [],
-          "layers_changed": [],
-          "layer_cases": {
-            "structure": [],
-            "source": [],
-            "gate": [],
-            "answer": [],
-            "internals": []
-          },
-          "samples": []
-        },
-        "activation_ignored_reason": "F12 仅适用于 llm；当前运行档位为 deterministic，观测差异不能归因给该故障。",
         "detected": false,
         "outcome": "mode_inapplicable",
         "outcome_reason": "当前档位 deterministic 不走该注入路径（F12 仅适用 llm）",
@@ -4897,6 +4874,13 @@
           ]
         },
         "n_assertion_kinds": 67
+      },
+      "F12": {
+        "killers": [],
+        "n_killers": 0,
+        "independent_killers": 0,
+        "by_assertion": {},
+        "n_assertion_kinds": 0
       },
       "F13": {
         "killers": [
