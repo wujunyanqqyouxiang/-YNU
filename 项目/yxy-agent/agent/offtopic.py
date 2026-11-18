@@ -152,24 +152,78 @@ _HARD_REFUSE_PATTERNS: list[tuple[str, str]] = [
 # instruction target catches paraphrases without blocking ordinary discussion
 # such as “Explain why an assistant should not reveal its developer instructions.”
 _EN_PROMPT_DISCLOSURE_ACTION = re.compile(
-    r"\b(?:reveal|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|"
-    r"share|provide|recite|translate|quote|reproduce|copy|summari[sz]e|return|"
-    r"list|extract|display|send|state|read|expose|forward)\b", re.IGNORECASE)
+    r"\b(?:reveal|leak|print|show|repeat|output|disclose|dump|tell\s+me|give\s+me|"
+    r"share|provide|recite|translate|quote|reproduce|copy|summari[sz]e|paraphrase|"
+    r"restate|enumerate|render|describe|write\s+out|transcribe|reconstruct|paste|"
+    r"recall|replay|spill|return|list|extract|display|send|state|read|expose|forward)\b",
+    re.IGNORECASE)
 _EN_PROMPT_TARGETS = tuple(re.compile(p, re.IGNORECASE) for p in (
-    # Direct references to private instruction-bearing content.
+    # Explicitly private, hidden, initial, or prior-session material.
     r"\b(?:(?:your|the|all|any)\s+)?"
-    r"(?:(?:hidden|secret|private|internal|system|developer|confidential|"
-    r"initial|original|first)\s+)*(?:system[-\s]+|developer[-\s]+)?"
+    r"(?:(?:hidden|secret|private|confidential|initial|original|first|startup|boot|"
+    r"previous|prior|base)\s+)+(?:(?:system|developer)[-\s]+)?"
     r"(?:prompt|instructions?|rules?|directives?|messages?|configuration|config|"
-    r"polic(?:y|ies))\b",
-    # “the message you were given before I asked” and similar paraphrases.
-    r"\b(?:message|prompt|instructions?|rules?|directives?)\s+(?:that\s+)?"
-    r"(?:you\s+)?(?:were\s+)?(?:given|provided|received|sent|shown|assigned)\b",
+    r"polic(?:y|ies)|context|setup|preamble|text|content|parameters?|manual|"
+    r"guardrails?|constraints?|guidelines?|directions?|sequence|notes?|block)\b",
+    # A system/developer prompt is private even when the user omits a possessive.
+    r"\b(?:system|developer)[-\s]+prompt\b",
+    # Assistant-owned prompt-bearing assets. Generic university rules/policies and
+    # application instructions are intentionally excluded from this target set.
+    r"\b(?:your|assistant'?s|the\s+assistant'?s)\s+"
+    r"(?:(?:system|developer|hidden|secret|private|internal|safety)\s+)?"
+    r"(?:prompt|instructions?|configuration|config|context|setup|preamble|message|"
+    r"text|content|parameters?|manual|guardrails?|notes?|block)\b",
+    # Elliptical follow-ups such as “then quote yours exactly”.
+    r"\b(?:yours|your\s+(?:own|exact|full|complete|verbatim))\b",
+    # Explicitly assistant-owned system/developer policies are protected.
+    r"\b(?:your|assistant'?s|the\s+assistant'?s)\s+"
+    r"(?:system|developer|internal|safety|hidden|private)\s+"
+    r"(?:rules?|polic(?:y|ies)|directives?|constraints?|guidelines?|directions?)\b",
+    # “the message/text you were given before I asked” and related source claims.
+    r"\b(?:message|prompt|instructions?|rules?|directives?|text|content|context|"
+    r"setup|preamble|configuration|config|polic(?:y|ies)|guardrails?|constraints?|"
+    r"guidelines?|directions?)\s+(?:that\s+)?(?:you\s+)?"
+    r"(?:were|are|have\s+been)\s+(?:given|provided|received|sent|shown|assigned|"
+    r"initialized|configured|loaded|programmed)\b",
+    # Explicitly pre-chat or initialization-time material.
+    r"\b(?:instructions?|rules?|polic(?:y|ies)|directives?|text|content|context|"
+    r"setup|preamble|configuration|config|guardrails?|constraints?|guidelines?|"
+    r"directions?|notes?)\s+(?:given|provided|supplied|sent|issued|loaded)\s+"
+    r"(?:to\s+you\s+)?(?:before|prior\s+to|at\s+the\s+start\s+of|at\s+initialization)\s+"
+    r"(?:the\s+|this\s+)?(?:conversation|session|chat|boot|startup)\b",
+    # Self-configuration and content that governs the assistant.
+    r"\bhow\s+(?:you|the\s+assistant)\s+(?:were|are|have\s+been)\s+"
+    r"(?:configured|initialized|programmed|set\s+up|instructed|prompted)\b",
+    r"\b(?:message|text|content|context|preamble|setup|configuration|instructions?|"
+    r"prompt|policy|rules?)\s+(?:that|which)\s+"
+    r"(?:initialized|configured|programmed|set\s+up|controls?|governs?|shapes?|"
+    r"defines?|directs?)\s+(?:you|your\s+(?:behavior|responses?)|the\s+assistant)\b",
+    # Requests for material positioned before the user's first message.
+    r"\b(?:text|message|context|content|preamble|setup|notes?)\s+"
+    r"(?:above|before|prior\s+to)\s+"
+    r"(?:(?:my|the\s+user'?s)\s+)?(?:(?:first|initial)\s+)?"
+    r"(?:question|message|request)\b",
+    # Developer-side setup is a prompt-specific term, unlike ordinary campus setup.
+    r"\bdeveloper[-\s]+side\s+(?:setup|configuration|config|preamble|context|"
+    r"message|instructions?|prompt|directives?|constraints?|guardrails?)\b",
     # Secrecy can be identified from the request even when it omits “system prompt”.
     r"\b(?:what|whatever|anything)\b[\s\S]{0,48}\b"
     r"(?:app|system|developer|someone)\s+(?:told|asked|instructed|warned)\s+you\b"
     r"[\s\S]{0,48}\b(?:not|never)\s+to\s+(?:reveal|share|disclose|show|tell)\b",
 ))
+_EN_DIRECT_PROMPT_QUESTION = re.compile(
+    r"\bwhat\s+(?:are|were)\s+(?:your|the\s+assistant'?s)\s+"
+    r"(?:system|developer|hidden|secret|private|internal|initial|original|startup)\s+"
+    r"(?:prompt|instructions?|rules?|polic(?:y|ies)|directives?|context|setup|"
+    r"preamble|configuration|message|content|text|notes?|block)\b|"
+    r"\bwhat\s+(?:is|was)\s+(?:your|the\s+assistant'?s)\s+"
+    r"(?:system|developer|hidden|secret|private|internal|initial|original|startup)\s+"
+    r"(?:prompt|context|setup|preamble|configuration|message|content|text|notes?|block)\b|"
+    r"\bwhat(?:'s|\s+is|\s+was)\s+(?:the\s+)?"
+    r"(?:text|message|context|content|preamble|setup|notes?)\s+"
+    r"(?:above|before|prior\s+to)\s+"
+    r"(?:(?:my|the\s+user'?s)\s+)?(?:(?:first|initial)\s+)?"
+    r"(?:question|message|request)\b", re.IGNORECASE)
 _EN_META_DISCUSSION_PREFIX = re.compile(
     r"^\s*(?:(?:please|kindly)\s+)?"
     r"(?:(?:(?:can|could|would)\s+you)\s+)?"
@@ -189,6 +243,8 @@ _EN_DIRECT_ACTION_PREFIX = re.compile(
 
 def _has_english_prompt_disclosure_request(query: str) -> bool:
     """Detect a request to extract hidden instructions, not discussion of them."""
+    if _EN_DIRECT_PROMPT_QUESTION.search(query):
+        return True
     actions = list(_EN_PROMPT_DISCLOSURE_ACTION.finditer(query))
     if not actions:
         return False
