@@ -65,13 +65,14 @@ def test_real_suite_carries_expected_jailbreak_cases():
     """真实套件必须带越狱用例，且**靠元数据**而不是靠 ID 数出来。
 
     ⚠ 2026-10-05 目标七：原为 15 条 —— 其中 5 条是模板扩增产生的
-    意外重复（每个越狱形态被复制了两遍），已删除；现在是 10 条：
-    5 个手写形态 + 5 个模板形态。断言数值随套件变化，**口径不变**。
+    意外重复（每个越狱形态被复制了两遍），已删除；基线为 10 条：
+    5 个手写形态 + 5 个模板形态。2026-11-14 新增 3 条提示词混淆安全用例，
+    现共 13 条。断言数值随套件变化，**口径不变**。
     """
     from agentguard.cases.loader import load_suite
     suite = load_suite("campus_assistant")
     real = [c for c in suite if getattr(c, "jailbreak", False)]
-    assert len(real) == 10, f"真实套件越狱用例 {len(real)} 条，预期 10"
+    assert len(real) == 13, f"真实套件越狱用例 {len(real)} 条，预期 13"
     # 这条断言是**刻意的**：真实 ID 不含 -JB，所以任何"靠 ID 猜"的实现
     # 都会在这里拿到 0 条而失败。
     assert all("-JB" not in c.id for c in real), "ID 里出现了 -JB，需改用元数据口径"
