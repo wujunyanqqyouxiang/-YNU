@@ -1,17 +1,29 @@
-# 提交包校验工具
+# 参赛包完整性核验
 
-`verify_contest_package.py` 使用 Python 标准库检查 ZIP 路径安全、SHA-256 清单、文件哈希与隔离解压；配合 `--full` 会生成虚构测试数据库、运行完整 pytest 并核对 rev49 的 17 份来源指纹。
+这组工具可以在压缩前检查未压缩文件夹，也可以在你自行压缩后检查 ZIP。核验过程只读取目标目录或文件，不会改写它们。
 
-从提交包根目录运行：
+## 压缩前核验文件夹
+
+从参赛包根目录运行：
 
 ```powershell
-python 提交包工具/verify_contest_package.py ../AI智能体测试挑战赛-云小助与AgentGuard-20261113-rev49.zip `
-  --stage-dir . `
-  --extract-to D:/AgentGuard-rev49-verify `
-  --full `
-  --json D:/CodexBuildAgentGuard-20261113/rev49-final-verification.json
+python 提交包工具/verify_contest_folder.py .
 ```
 
-目标解压目录与 JSON 输出文件必须事先不存在；校验器拒绝覆盖。完整测试会在解压副本中创建 `项目/yxy-agent/data/campus.db`，不要把生成数据库复制回提交包。
+它会逐项比对 SHA-256 清单、检查缺少和多出的文件，并拒绝密钥、数据库、缓存、日志、ZIP 嵌套文件及路径异常。
 
-`test_verify_contest_package.py` 覆盖路径穿越、重复路径、禁止文件、合成缓存例外及当前 rev49 批次来源文件选择。
+## 自行压缩后核验 ZIP
+
+```powershell
+python 提交包工具/verify_contest_package.py .\你的参赛包.zip
+```
+
+完整回归工具只在新建的隔离解压目录中运行；它不会覆盖已有目录。
+
+## 运行核验工具自身的单元测试
+
+需要 Python 与 pytest：
+
+```powershell
+python -m pytest 提交包工具/test_verify_contest_folder.py 提交包工具/test_verify_contest_package.py -q
+```
