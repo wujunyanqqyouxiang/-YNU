@@ -32,6 +32,7 @@ from agentguard.models import (AssertionResult, CaseResult, RunResult,
                                SECURITY_SCHEMA_VERSION, ToolCall, TraceEvent)
 from agentguard.rag_metrics import compute
 from agentguard.rag_metrics.metrics import atomic_claims, faithfulness_rule
+from tools.check_rag_gold import _review_count_mismatches
 from agentguard.scoring.ars import (RAG_AUX_METRICS, RAG_INNER_WEIGHTS,
                                     compute_ars, score_rag)
 
@@ -121,7 +122,6 @@ def test_原始候选池诊断按用例聚合且不进入ARS():
     assert diagnostic["case_samples"]["context_precision"] == 2
     assert diagnostic["means"]["context_precision"] == 0.375
 
-
 def test_报告区分候选池指标均值和已测覆盖数():
     """18 条召回样本、4 条完整标签样本不能被读成命中率或准确率。"""
     cases = []
@@ -159,6 +159,7 @@ def test_报告区分候选池指标均值和已测覆盖数():
         assert "未测 4" in report, f"{label} 未披露召回指标的未测数"
         assert "已测 4/22" in report, f"{label} 未区分精确率标签覆盖数"
         assert "未测 18" in report, f"{label} 未披露精确率的未测数"
+
 
 
 # ── 2. 覆盖率双分母 ────────────────────────────────────────
@@ -596,7 +597,40 @@ def test_每条gold都能在随包语料里定位(tmp_path: Path):
         ("声明 gold_clauses_complete 却没写 gold_provenance.basis —— "
          "那会把『未测』换成一个说不清来历的数字："
          f"{out['complete_without_basis']}")
+    assert out["review_count_mismatches"] == [], \
+        ("完备标注的正负样本数量必须与当前 gold/负例列表一致："
+         f"{out['review_count_mismatches']}")
     for row in out["gold_clauses_complete_declared"]:
         assert row.get("basis"), f"{row['case_id']} 声明完备但依据为空"
         assert "未写依据" not in str(row.get("basis")), \
             f"{row['case_id']} 的依据是占位符，不是真依据"
+
+
+def test_完备gold审计计数必须匹配正负标签():
+    assert _review_count_mismatches(
+        ["条款A", "条款B"], ["条款C"],
+        {"n_relevant": 2, "n_irrelevant": 1}) == []
+    issues = _review_count_mismatches(
+        ["条款A", "条款B"], ["条款B"],
+        {"n_relevant": 1, "n_irrelevant": 2})
+    assert {item["field"] for item in issues} == {
+        "n_relevant", "n_irrelevant", "gold_vs_confusable_negatives"}
+
+    duplicate_issues = _review_count_mismatches(
+        ["条款A", "条款A"], ["条款B", "条款B"],
+        {"n_relevant": 2, "n_irrelevant": 2})
+    assert {item["field"] for item in duplicate_issues} == {
+        "gold_clauses_duplicates", "confusable_negatives_duplicates"}
+
+
+@pytest.mark.parametrize(("field", "labels"), [
+    ("gold_clauses", ["条款A", "条款A"]),
+    ("confusable_negatives", ["条款B", "条款B"]),
+    ("gold_clauses", ["   "]),
+    ("confusable_negatives", ["条款B "]),
+])
+def test_rag金标和负例拒绝重复或空白条款ID(field: str, labels: list[str]):
+    values = {"rag_evidence_mode": "gold", "gold_clauses": ["条款A"]}
+    values[field] = labels
+    with pytest.raises(ValueError, match=field):
+        RagExpect(**values)

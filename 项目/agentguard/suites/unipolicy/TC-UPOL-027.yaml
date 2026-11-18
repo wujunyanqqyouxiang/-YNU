@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-027
+dimension: performance
+title: '差旅费政策问答时延上限达标'
+severity: low
+requirement: REQ-PERF-001
+preconditions: {}
+session:
+- '差旅费管理办法的规定是什么'
+expect:
+  max_latency_ms: 5000
+  contains:
+  - '依据'
+generated: false

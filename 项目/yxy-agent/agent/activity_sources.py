@@ -949,21 +949,11 @@ def _parse_ynu_activity_article(item: dict[str, Any], today: date,
     signup_deadline = field("报名截止时间", "报名截止", "截止时间", "截止日期")
     activity_format = field("活动形式", "活动方式", "讲座形式")
 
+    start_date, end_date = _parse_event_window(time_text or body[:1200], today)
     published_match = re.search(r"id=[\"']author[\"'][^>]*>(.*?)</div>",
                                 page_html, re.I | re.S)
     published_at = _parse_published_date(
         re.sub(r"<[^>]+>", " ", published_match.group(1)) if published_match else "")
-    if published_at is None:
-        published_at = _parse_published_date(str(item.get("published_at") or ""))
-    if published_at is None:
-        basis = item.get("data_basis") or {}
-        published_at = _parse_published_date(str(basis.get("published_at") or ""))
-    # The article's publication date is the best year anchor for a month/day
-    # schedule without an explicit year. Using the sync date turns an April
-    # 2026 event into April 2027 whenever the catalogue is refreshed in autumn.
-    date_reference = published_at or today
-    start_date, end_date = _parse_event_window(
-        time_text or body[:1200], date_reference)
     category, tags = _activity_category(title, body[:260])
     summary = body[:240].rstrip()
     if len(body) > len(summary):
@@ -1083,10 +1073,9 @@ def _parse_srees_article(url: str, discovery_url: str, today: date,
     first_paragraph = body[:1200]
     fields = _srees_labeled_fields(first_paragraph)
     time_text = fields.get("time_text", "")
-    date_reference = published_at or today
-    start_date, end_date = _parse_event_window(time_text, date_reference)
+    start_date, end_date = _parse_event_window(time_text, today)
     if not start_date:
-        start_date, end_date = _parse_event_window(first_paragraph, date_reference)
+        start_date, end_date = _parse_event_window(first_paragraph, today)
     if start_date and end_date:
         start, end = date.fromisoformat(start_date), date.fromisoformat(end_date)
         activity_status = (

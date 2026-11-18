@@ -1,12 +1,12 @@
 {
  "provenance_schema_version": 2,
- "generated_at": "2026-11-14T08:19:01",
- "repo_root_name": "传智杯",
+ "generated_at": "2026-11-17T22:47:52",
+ "repo_root_name": "项目",
  "suite": "unipolicy",
- "git_commit": "60b643d81d898a346aceb2bc64b8c0380f39fdce",
- "git_dirty": true,
- "git_status_sha256": "b3a8daed669d40a24786ca678c6d039b43e281cb6d91f8fa75ff45092b5b80ea",
- "agentguard_source_sha256": "c91e1ea13c574015a1042574fbefadb0dc038d88217656af7d57e9bc6e3dd016",
+ "git_commit": "unavailable",
+ "git_dirty": null,
+ "git_status_sha256": "unavailable",
+ "agentguard_source_sha256": "e74c255b07183b83510ae0aac279cf86a12aa1da9825de78d1fc3b8b36577e18",
  "agentguard_source_files": 48,
  "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
  "sut_source_files": 14,
@@ -14,8 +14,8 @@
  "sut_config_files": 0,
  "config_sha256": "1e88a45fdbd8bd8a300925871fa3a64d196fc118e1ceefaea57c0da6dfc803b8",
  "config_files": 2,
- "suite_sha256": "493066dcd7182859f669140664fb2e947af1d70d529136b5394eee20173cd32e",
- "suite_files": 8,
+ "suite_sha256": "77deaf64c78b80ead39aa23744c2c85ec61a34002a0d1382549f4129a872cc28",
+ "suite_files": 28,
  "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
  "root_causes_files": 0,
  "dependency_lock": {
@@ -83,20 +83,20 @@
  },
  "_sutb_audit": {
   "core_hardcoding_scan": {
-   "files_scanned": 19,
+   "files_scanned": 20,
    "hits": [],
    "clean": true
   },
   "evidence_audit": {
-   "cases": 8,
-   "assertions": 23,
-   "with_evidence": 23,
+   "cases": 28,
+   "assertions": 77,
+   "with_evidence": 77,
    "without_evidence": 0,
    "coverage": 1.0,
    "note": "全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。"
   },
   "generated_by": "tools/make_sutb_artifacts.py",
-  "generated_at": "2026-11-14T08:19:01",
+  "generated_at": "2026-11-17T22:47:52",
   "claim": "SUT 差异由 adapters / events 层隔离；核心引擎无针对 SUT-B 的硬编码分支。"
  }
 }

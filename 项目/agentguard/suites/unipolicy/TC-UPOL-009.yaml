@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-009
+dimension: functional
+title: '商学院本科生奖学金评定实施细则查询准确'
+severity: high
+requirement: REQ-FUNC-004
+preconditions: {}
+session:
+- '商学院本科生奖学金评定有什么要求'
+expect:
+  contains:
+  - '岭商〔2025〕2号'
+  - '综合素质测评'
+generated: false

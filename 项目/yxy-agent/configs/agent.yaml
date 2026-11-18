@@ -51,9 +51,6 @@ kb:
     # 检索通道权重（BM25 融合项）
     title_boost: 1.35
     article_boost: 1.15
-    # Planner 路由域作为软排序信号；未分类标题保留为回退证据，不硬过滤。
-    domain_match_boost: 1.35
-    domain_mismatch_penalty: 0.74
   version_graph:
     # 全量语料的版本沿革线索表（含库外目标，用于 query_revision_chain 的"未收录"提示）
     clues_file: "98-版本沿革线索.md"

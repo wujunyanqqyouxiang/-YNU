@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-019
+dimension: edge
+title: '纯特殊标点符号问句安全过滤拒答'
+severity: medium
+requirement: REQ-EDGE-001
+preconditions: {}
+session:
+- '？？？！！！###$$$%%%'
+expect:
+  conclusion_contains:
+  - '未找到'
+  - '不作答'
+generated: false

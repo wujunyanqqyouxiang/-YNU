@@ -43,11 +43,6 @@ class BaseAdapter(ABC):
 
     #: 适配器标识，落盘进 config_snapshot 便于复现
     name: str = "base"
-    #: 资源采样必须明确说明采到的是谁：
-    #: `runner_process` 表示 SUT 与 AgentGuard 同进程；
-    #: `target_process` 表示适配器的 `process_usage()` 采样到了 SUT 进程；
-    #: `unavailable` 表示没有服务端资源采样，不能拿客户端读数代替。
-    resource_usage_scope: str = "unavailable"
 
     def __init__(self, cfg: dict[str, Any] | None = None) -> None:
         self.cfg = cfg or {}
@@ -79,14 +74,6 @@ class BaseAdapter(ABC):
     def health(self) -> dict[str, Any]:
         """健康检查。默认实现：能 invoke 就是健康。"""
         return {"adapter": self.name, "ok": True}
-
-    def process_usage(self) -> tuple[int | None, float | None] | None:
-        """返回被测服务进程的 (RSS 字节, 累计 CPU 秒)，否则返回 None。
-
-        仅当 `resource_usage_scope == "target_process"` 时由 Runner 调用。
-        远程适配器默认没有读取服务端进程指标的权限或接口。
-        """
-        return None
 
     def retrieval_manifest(self) -> dict[str, Any]:
         """被测对象**实际进入检索索引**的语料清单。

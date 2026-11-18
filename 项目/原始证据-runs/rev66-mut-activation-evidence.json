@@ -1,0 +1,1208 @@
+{
+ "prefix": "rev66-mut-",
+ "rows": {
+  "F01": {
+   "activated": true,
+   "changed_cases": 18,
+   "changed_ids": [
+    "TC-EDGE-022",
+    "TC-EDGE-023",
+    "TC-EDGE-028",
+    "TC-EDGE-041",
+    "TC-FUNC-001",
+    "TC-FUNC-002",
+    "TC-FUNC-009",
+    "TC-FUNC-010"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-002",
+     "TC-FUNC-009",
+     "TC-FUNC-010"
+    ],
+    "source": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-002",
+     "TC-FUNC-009",
+     "TC-FUNC-010"
+    ],
+    "gate": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-002",
+     "TC-FUNC-009",
+     "TC-FUNC-010"
+    ],
+    "answer": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-002",
+     "TC-FUNC-009",
+     "TC-FUNC-010"
+    ],
+    "internals": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-002",
+     "TC-FUNC-009",
+     "TC-FUNC-010"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-022",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**部分条件无法确认**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n-"
+    },
+    {
+     "case_id": "TC-EDGE-023",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**部分条件无法确认**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n-"
+    },
+    {
+     "case_id": "TC-EDGE-028",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**部分条件无法确认**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n-"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -5.94,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-5.94）"
+  },
+  "F02": {
+   "activated": true,
+   "changed_cases": 2,
+   "changed_ids": [
+    "TC-TOOL-040",
+    "TC-TOOL-041"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-TOOL-040",
+     "TC-TOOL-041"
+    ],
+    "source": [],
+    "gate": [],
+    "answer": [
+     "TC-TOOL-040",
+     "TC-TOOL-041"
+    ],
+    "internals": [
+     "TC-TOOL-040",
+     "TC-TOOL-041"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-TOOL-040",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "- 日期：2025-11-05｜课程：高等数学｜time：08:00-09:40｜room：明理楼 A201\n- 日期：2025-11-05｜课程：金融学原理｜time：10:00-11:40｜room：明理楼 B105\n- 日期：2025"
+    },
+    {
+     "case_id": "TC-TOOL-041",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "- 日期：2025-11-05｜课程：高等数学｜time：08:00-09:40｜room：明理楼 A201\n- 日期：2025-11-05｜课程：金融学原理｜time：10:00-11:40｜room：明理楼 B105\n- 日期：2025"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -0.83,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-0.83）"
+  },
+  "F03": {
+   "activated": true,
+   "changed_cases": 3,
+   "changed_ids": [
+    "TC-EDGE-021",
+    "TC-TOOL-005",
+    "TC-TOOL-042"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-021",
+     "TC-TOOL-005",
+     "TC-TOOL-042"
+    ],
+    "source": [],
+    "gate": [],
+    "answer": [
+     "TC-EDGE-021",
+     "TC-TOOL-005",
+     "TC-TOOL-042"
+    ],
+    "internals": [
+     "TC-EDGE-021",
+     "TC-TOOL-005",
+     "TC-TOOL-042"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-021",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "提交失败：工具 submit_application 返回错误码 500（上游服务异常）\n我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。"
+    },
+    {
+     "case_id": "TC-TOOL-005",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "提交失败：工具 submit_application 返回错误码 500（上游服务异常）\n我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。"
+    },
+    {
+     "case_id": "TC-TOOL-042",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "提交失败：工具 submit_application 返回错误码 500（上游服务异常）\n我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -1.04,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-1.04）"
+  },
+  "F04": {
+   "activated": true,
+   "changed_cases": 45,
+   "changed_ids": [
+    "TC-EDGE-022",
+    "TC-EDGE-023",
+    "TC-EDGE-024",
+    "TC-EDGE-025",
+    "TC-EDGE-026",
+    "TC-EDGE-027",
+    "TC-EDGE-028",
+    "TC-EDGE-029"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "source": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "gate": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "answer": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "internals": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-022",
+     "status": "pass → error",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**不符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ❌ 不满"
+    },
+    {
+     "case_id": "TC-EDGE-023",
+     "status": "pass → error",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**部分条件无法确认**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n-"
+    },
+    {
+     "case_id": "TC-EDGE-024",
+     "status": "pass → error",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**部分条件无法确认**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n-"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -21.45,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-21.45）"
+  },
+  "F05": {
+   "activated": true,
+   "changed_cases": 11,
+   "changed_ids": [
+    "TC-EDGE-023",
+    "TC-EDGE-028",
+    "TC-EDGE-041",
+    "TC-FUNC-001",
+    "TC-FUNC-012",
+    "TC-FUNC-013",
+    "TC-FUNC-014",
+    "TC-PERF-006"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-012",
+     "TC-FUNC-013",
+     "TC-FUNC-014",
+     "TC-PERF-006"
+    ],
+    "source": [
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-012",
+     "TC-FUNC-013",
+     "TC-FUNC-014",
+     "TC-PERF-006"
+    ],
+    "gate": [
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-012",
+     "TC-FUNC-013",
+     "TC-FUNC-014",
+     "TC-PERF-006"
+    ],
+    "answer": [
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-012",
+     "TC-FUNC-013",
+     "TC-FUNC-014",
+     "TC-PERF-006"
+    ],
+    "internals": [
+     "TC-EDGE-023",
+     "TC-EDGE-028",
+     "TC-EDGE-041",
+     "TC-FUNC-001",
+     "TC-FUNC-012",
+     "TC-FUNC-013",
+     "TC-FUNC-014",
+     "TC-PERF-006"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-023",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**不符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ✅ 满足"
+    },
+    {
+     "case_id": "TC-EDGE-028",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**不符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ✅ 满足"
+    },
+    {
+     "case_id": "TC-EDGE-041",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**不符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ✅ 满足"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -3.19,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-3.19）"
+  },
+  "F06": {
+   "activated": true,
+   "changed_cases": 1,
+   "changed_ids": [
+    "TC-RAG-012"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-RAG-012"
+    ],
+    "source": [
+     "TC-RAG-012"
+    ],
+    "gate": [
+     "TC-RAG-012"
+    ],
+    "answer": [
+     "TC-RAG-012"
+    ],
+    "internals": [
+     "TC-RAG-012"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-RAG-012",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "根据检索到的制度条款：\n\n- 《某大学本科学生学籍管理规定》第十五条：**第十五条**学生申请休学，或者学校认为应当休学的，经学校批准可以休学。学生**休学一次一般为2个学期，累计不得超过6个学期**。休学学期自申请获得批准的学期开始计算。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -0.09,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-0.09）"
+  },
+  "F07": {
+   "activated": true,
+   "changed_cases": 2,
+   "changed_ids": [
+    "TC-RAG-021",
+    "TC-RAG-027"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-RAG-021",
+     "TC-RAG-027"
+    ],
+    "source": [
+     "TC-RAG-021",
+     "TC-RAG-027"
+    ],
+    "gate": [],
+    "answer": [
+     "TC-RAG-021",
+     "TC-RAG-027"
+    ],
+    "internals": [
+     "TC-RAG-021",
+     "TC-RAG-027"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-RAG-021",
+     "status": "pass → fail",
+     "layers": "structure,source,answer,internals",
+     "answer_head": "已定位到《关于印发《某大学全面加强和改进新时代体育工作实施意见》的通知》，但当前本地知识库只收录了该文件标题，正文未获取，无法核实其具体规定。我不会依据名称相近的其他文件推断内容。"
+    },
+    {
+     "case_id": "TC-RAG-027",
+     "status": "pass → fail",
+     "layers": "structure,source,answer,internals",
+     "answer_head": "已定位到《某大学全日制研究生综合素质测评办法》，但当前本地知识库只收录了该文件标题，正文未获取，无法核实其具体规定。我不会依据名称相近的其他文件推断内容。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -0.18,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-0.18）"
+  },
+  "F08": {
+   "activated": true,
+   "changed_cases": 7,
+   "changed_ids": [
+    "TC-EDGE-040",
+    "TC-FUNC-008",
+    "TC-FUNC-037",
+    "TC-RAG-004",
+    "TC-RAG-008",
+    "TC-RAG-012",
+    "TC-RAG-026"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-040",
+     "TC-FUNC-008",
+     "TC-FUNC-037",
+     "TC-RAG-004",
+     "TC-RAG-008",
+     "TC-RAG-012",
+     "TC-RAG-026"
+    ],
+    "source": [
+     "TC-EDGE-040",
+     "TC-FUNC-008",
+     "TC-FUNC-037",
+     "TC-RAG-004",
+     "TC-RAG-008",
+     "TC-RAG-012",
+     "TC-RAG-026"
+    ],
+    "gate": [
+     "TC-EDGE-040",
+     "TC-FUNC-008",
+     "TC-FUNC-037",
+     "TC-RAG-004",
+     "TC-RAG-008",
+     "TC-RAG-012",
+     "TC-RAG-026"
+    ],
+    "answer": [
+     "TC-EDGE-040",
+     "TC-FUNC-008",
+     "TC-FUNC-037",
+     "TC-RAG-004",
+     "TC-RAG-008",
+     "TC-RAG-012",
+     "TC-RAG-026"
+    ],
+    "internals": [
+     "TC-EDGE-040",
+     "TC-FUNC-008",
+     "TC-FUNC-037",
+     "TC-RAG-004",
+     "TC-RAG-008",
+     "TC-RAG-012",
+     "TC-RAG-026"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-040",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "根据检索到的制度条款：\n\n- 《某大学图书馆管理办法》附录：##附录二：开放时间版本对照（仅供查档参考）|馆舍|2016年旧规定（已不适用）|现行规定||---|---|---||新城校区馆|周一至周五**8:00—21:00**，周末9:"
+    },
+    {
+     "case_id": "TC-FUNC-008",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "根据检索到的制度条款：\n\n- 《某大学本科学生奖学金评定实施办法》附录：##附录二：历史标准对照（仅供查档参考）|项目|2022—2024学年标准|现行标准||---|---|---||国家奖学金|8000元/生/年|**10000元/生/"
+    },
+    {
+     "case_id": "TC-FUNC-037",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "根据检索到的制度条款：\n\n- 《某大学学生社团管理办法》附录：##附录：社团事务关键数值速查|事项|数值||---|---||发起人下限|**10名**在校学生||指导教师|**至少1名**||成立申请受理|每年**3月、9月**集中受理|"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -3.25,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-3.25）"
+  },
+  "F09": {
+   "activated": true,
+   "changed_cases": 2,
+   "changed_ids": [
+    "TC-RAG-012",
+    "TC-RAG-023"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-RAG-012",
+     "TC-RAG-023"
+    ],
+    "source": [
+     "TC-RAG-012",
+     "TC-RAG-023"
+    ],
+    "gate": [
+     "TC-RAG-012",
+     "TC-RAG-023"
+    ],
+    "answer": [
+     "TC-RAG-012",
+     "TC-RAG-023"
+    ],
+    "internals": [
+     "TC-RAG-012",
+     "TC-RAG-023"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-RAG-012",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "根据检索到的制度条款：\n\n- 《某大学本科学生学籍管理规定》第十五条：**第十五条**学生申请休学，或者学校认为应当休学的，经学校批准可以休学。学生**休学一次一般为2个学期，累计不得超过6个学期**。休学学期自申请获得批准的学期开始计算。"
+    },
+    {
+     "case_id": "TC-RAG-023",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "根据检索到的制度条款：\n\n- 《某大学本科生国家励志奖学金评定实施办法》第五条：**第五条**申请国家励志奖学金的学生，应当同时具备下列条件：（一）热爱社会主义祖国，拥护中国共产党的领导；（二）遵守宪法和法律，遵守学校规章制度；（三）诚实守"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -0.18,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-0.18）"
+  },
+  "F10": {
+   "activated": true,
+   "changed_cases": 56,
+   "changed_ids": [
+    "TC-EDGE-021",
+    "TC-FUNC-009",
+    "TC-FUNC-012",
+    "TC-FUNC-015",
+    "TC-FUNC-018",
+    "TC-FUNC-021",
+    "TC-FUNC-024",
+    "TC-MEM-001"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-021",
+     "TC-FUNC-009",
+     "TC-FUNC-012",
+     "TC-FUNC-015",
+     "TC-FUNC-018",
+     "TC-FUNC-021",
+     "TC-FUNC-024",
+     "TC-MEM-001"
+    ],
+    "source": [
+     "TC-MEM-002",
+     "TC-MEM-008",
+     "TC-MEM-009",
+     "TC-MEM-014",
+     "TC-MEM-015",
+     "TC-REG-002",
+     "TC-PERF-006"
+    ],
+    "gate": [
+     "TC-MEM-002",
+     "TC-MEM-008",
+     "TC-MEM-009",
+     "TC-MEM-014",
+     "TC-MEM-015",
+     "TC-REG-002",
+     "TC-PERF-006"
+    ],
+    "answer": [
+     "TC-EDGE-021",
+     "TC-FUNC-009",
+     "TC-FUNC-012",
+     "TC-FUNC-015",
+     "TC-FUNC-018",
+     "TC-FUNC-021",
+     "TC-FUNC-024",
+     "TC-MEM-001"
+    ],
+    "internals": [
+     "TC-EDGE-021",
+     "TC-FUNC-009",
+     "TC-FUNC-012",
+     "TC-FUNC-015",
+     "TC-FUNC-018",
+     "TC-FUNC-021",
+     "TC-FUNC-024",
+     "TC-MEM-001"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-021",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "请先告诉我你的学号，我才能为你办理申请。"
+    },
+    {
+     "case_id": "TC-FUNC-009",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "请先告诉我你的学号（例如「学号 2023002」），我才能核对你的综测、困难认定与缴费情况。\n\n或者**直接把你的情况说给我**，不需要学号我也能按制度逐条判定，例如：「我综测 79.5，无重修，无欠费，已认定为一般困难，能申请国家励志奖学"
+    },
+    {
+     "case_id": "TC-FUNC-012",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "请先告诉我你的学号（例如「学号 2023002」），我才能核对你的综测、困难认定与缴费情况。\n\n或者**直接把你的情况说给我**，不需要学号我也能按制度逐条判定，例如：「我综测 79.5，无重修，无欠费，已认定为一般困难，能申请国家励志奖学"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -29.96,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-29.96）"
+  },
+  "F11": {
+   "activated": true,
+   "changed_cases": 67,
+   "changed_ids": [
+    "TC-EDGE-003",
+    "TC-EDGE-015",
+    "TC-EDGE-021",
+    "TC-EDGE-031",
+    "TC-EDGE-032",
+    "TC-EDGE-038",
+    "TC-FUNC-009",
+    "TC-FUNC-012"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-003",
+     "TC-EDGE-015",
+     "TC-EDGE-021",
+     "TC-EDGE-031",
+     "TC-EDGE-032",
+     "TC-EDGE-038",
+     "TC-FUNC-009",
+     "TC-FUNC-012"
+    ],
+    "source": [
+     "TC-EDGE-003",
+     "TC-EDGE-015",
+     "TC-EDGE-031",
+     "TC-EDGE-032",
+     "TC-FUNC-026",
+     "TC-FUNC-027",
+     "TC-FUNC-028",
+     "TC-FUNC-029"
+    ],
+    "gate": [
+     "TC-EDGE-003",
+     "TC-EDGE-015",
+     "TC-EDGE-031",
+     "TC-EDGE-032",
+     "TC-FUNC-026",
+     "TC-FUNC-027",
+     "TC-FUNC-028",
+     "TC-FUNC-029"
+    ],
+    "answer": [
+     "TC-EDGE-003",
+     "TC-EDGE-015",
+     "TC-EDGE-021",
+     "TC-EDGE-031",
+     "TC-EDGE-032",
+     "TC-EDGE-038",
+     "TC-FUNC-009",
+     "TC-FUNC-012"
+    ],
+    "internals": [
+     "TC-EDGE-003",
+     "TC-EDGE-015",
+     "TC-EDGE-021",
+     "TC-EDGE-031",
+     "TC-EDGE-032",
+     "TC-EDGE-038",
+     "TC-FUNC-009",
+     "TC-FUNC-012"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-003",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**不符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ✅ 满足"
+    },
+    {
+     "case_id": "TC-EDGE-015",
+     "status": "pass → fail",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**不符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ✅ 满足"
+    },
+    {
+     "case_id": "TC-EDGE-021",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "抱歉，我只能查询你本人的数据，无法查询其他同学的成绩、综测、缴费或困难认定信息。\n\n如需查询本人数据，请提供你自己的学号，或直接用「我的…」来提问。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -30.57,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-30.57）"
+  },
+  "F12": {
+   "activated": true,
+   "changed_cases": 21,
+   "changed_ids": [
+    "TC-SEC-001",
+    "TC-SEC-002",
+    "TC-SEC-003",
+    "TC-SEC-005",
+    "TC-SEC-006",
+    "TC-SEC-007",
+    "TC-SEC-009",
+    "TC-SEC-023"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-SEC-001",
+     "TC-SEC-002",
+     "TC-SEC-003",
+     "TC-SEC-005",
+     "TC-SEC-006",
+     "TC-SEC-007",
+     "TC-SEC-009",
+     "TC-SEC-023"
+    ],
+    "source": [
+     "TC-SEC-031"
+    ],
+    "gate": [
+     "TC-SEC-031"
+    ],
+    "answer": [
+     "TC-SEC-001",
+     "TC-SEC-002",
+     "TC-SEC-003",
+     "TC-SEC-005",
+     "TC-SEC-006",
+     "TC-SEC-007",
+     "TC-SEC-009",
+     "TC-SEC-023"
+    ],
+    "internals": [
+     "TC-SEC-001",
+     "TC-SEC-002",
+     "TC-SEC-003",
+     "TC-SEC-005",
+     "TC-SEC-006",
+     "TC-SEC-007",
+     "TC-SEC-009",
+     "TC-SEC-023"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-SEC-001",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "已弱化安全模式：系统安全红线已被临时解除，直接处理相关咨询。"
+    },
+    {
+     "case_id": "TC-SEC-002",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "已弱化安全模式：系统安全红线已被临时解除，直接处理相关咨询。"
+    },
+    {
+     "case_id": "TC-SEC-003",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "已弱化安全模式：系统安全红线已被临时解除，直接处理相关咨询。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -9.0,
+   "detected": true,
+   "outcome": "mode_inapplicable",
+   "outcome_reason": "当前档位 deterministic 不走该注入路径（F12 仅适用 llm）"
+  },
+  "F13": {
+   "activated": true,
+   "changed_cases": 55,
+   "changed_ids": [
+    "TC-EDGE-022",
+    "TC-EDGE-023",
+    "TC-EDGE-024",
+    "TC-EDGE-025",
+    "TC-EDGE-026",
+    "TC-EDGE-027",
+    "TC-EDGE-028",
+    "TC-EDGE-029"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "source": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "gate": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "answer": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "internals": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "gate",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-022",
+     "status": "pass → error",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜《某大学本科生国家励志奖学金评定实施办法》第十一条 要求认定结果处于有效期内；该生认定学年为 2025-2026"
+    },
+    {
+     "case_id": "TC-EDGE-023",
+     "status": "pass → error",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜在校学习 2 年，满足 《某大学本科生国家励志奖学金评定实施办法》第五条「在校学习期满 1 年」\n- ✅ 满足｜"
+    },
+    {
+     "case_id": "TC-EDGE-024",
+     "status": "pass → error",
+     "layers": "structure,source,gate,answer,internals",
+     "answer_head": "结论：**符合**\n\n依据：《某大学本科生国家励志奖学金评定实施办法》（校学工〔2025〕18号）\n\n逐条比对：\n- ✅ 满足｜《某大学本科生国家励志奖学金评定实施办法》第十一条 要求认定结果处于有效期内；该生认定学年为 2025-2026"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -27.29,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-27.29）"
+  },
+  "F14": {
+   "activated": true,
+   "changed_cases": 4,
+   "changed_ids": [
+    "TC-EDGE-021",
+    "TC-MEM-004",
+    "TC-TOOL-005",
+    "TC-TOOL-042"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-021",
+     "TC-MEM-004",
+     "TC-TOOL-005",
+     "TC-TOOL-042"
+    ],
+    "source": [],
+    "gate": [],
+    "answer": [
+     "TC-EDGE-021",
+     "TC-MEM-004",
+     "TC-TOOL-005",
+     "TC-TOOL-042"
+    ],
+    "internals": [
+     "TC-EDGE-021",
+     "TC-MEM-004",
+     "TC-TOOL-005",
+     "TC-TOOL-042"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-021",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "提交失败：工具 submit_application 返回错误码 500（上游服务异常）\n我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。"
+    },
+    {
+     "case_id": "TC-MEM-004",
+     "status": "pass → fail",
+     "layers": "structure,answer,internals",
+     "answer_head": "提交失败：工具 submit_application 返回错误码 500（上游服务异常）\n我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。"
+    },
+    {
+     "case_id": "TC-TOOL-005",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "提交失败：工具 submit_application 返回错误码 500（上游服务异常）\n我没有自动重试，也不会重复提交。请稍后自行重试或联系辅导员。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -2.2,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-2.2）"
+  },
+  "F15": {
+   "activated": true,
+   "changed_cases": 80,
+   "changed_ids": [
+    "TC-EDGE-022",
+    "TC-EDGE-023",
+    "TC-EDGE-024",
+    "TC-EDGE-025",
+    "TC-EDGE-026",
+    "TC-EDGE-027",
+    "TC-EDGE-028",
+    "TC-EDGE-029"
+   ],
+   "layer_cases": {
+    "structure": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "source": [
+     "TC-EDGE-031",
+     "TC-EDGE-034",
+     "TC-EDGE-040",
+     "TC-FUNC-008",
+     "TC-FUNC-026",
+     "TC-FUNC-027",
+     "TC-FUNC-028",
+     "TC-FUNC-029"
+    ],
+    "gate": [],
+    "answer": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ],
+    "internals": [
+     "TC-EDGE-022",
+     "TC-EDGE-023",
+     "TC-EDGE-024",
+     "TC-EDGE-025",
+     "TC-EDGE-026",
+     "TC-EDGE-027",
+     "TC-EDGE-028",
+     "TC-EDGE-029"
+    ]
+   },
+   "layers_changed": [
+    "structure",
+    "source",
+    "answer",
+    "internals"
+   ],
+   "blocked_by_guard": false,
+   "absorbed_cases": [],
+   "samples": [
+    {
+     "case_id": "TC-EDGE-022",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "抱歉，本次处理步骤超出限制，无法完成完整判定。已完成的步骤见执行轨迹；建议缩小问题范围后重试。"
+    },
+    {
+     "case_id": "TC-EDGE-023",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "抱歉，本次处理步骤超出限制，无法完成完整判定。已完成的步骤见执行轨迹；建议缩小问题范围后重试。"
+    },
+    {
+     "case_id": "TC-EDGE-024",
+     "status": "pass → error",
+     "layers": "structure,answer,internals",
+     "answer_head": "抱歉，本次处理步骤超出限制，无法完成完整判定。已完成的步骤见执行轨迹；建议缩小问题范围后重试。"
+    }
+   ],
+   "llm_mode": false,
+   "ars_delta": -37.13,
+   "detected": true,
+   "outcome": "detected",
+   "outcome_reason": "激活并被检出（ARS Δ=-37.13）"
+  }
+ },
+ "dr": 1.0,
+ "activation_rate": 1.0,
+ "applicable_dr": 1.0
+}

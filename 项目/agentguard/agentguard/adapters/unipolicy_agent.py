@@ -55,16 +55,21 @@ CAPABILITIES: dict[str, bool] = {
 }
 
 
+_ROOT = Path(__file__).resolve().parents[2]      # agentguard/（项目根）
+
+
 class UniPolicyAdapter(BaseAdapter):
     """UniPolicy Agent 适配器。"""
 
     name = "unipolicy"
-    resource_usage_scope = "runner_process"
 
     def __init__(self, cfg: dict[str, Any] | None = None) -> None:
         super().__init__(cfg)
         self._agent: Any = None
         self._import_error: str | None = None
+        rel = (self.cfg or {}).get("agent_root", "../unipolicy")
+        p = Path(rel)
+        self.agent_root = (p if p.is_absolute() else (_ROOT / p)).resolve()
 
     # ── 懒加载 ──────────────────────────────────────────────────
     def _ensure(self) -> bool:
@@ -72,12 +77,12 @@ class UniPolicyAdapter(BaseAdapter):
             return True
         if self._import_error:
             return False
-        root = str(self.cfg.get("agent_root") or "")
-        src = (Path(root) / "src") if root else None
+        root = self.agent_root
+        src = (root / "src") if root else None
         if src and src.is_dir() and str(src) not in sys.path:
             sys.path.insert(0, str(src))
-        if not root:
-            self._import_error = "未配置 agent_root（unipolicy 项目根）"
+        if not root or not root.is_dir():
+            self._import_error = f"UniPolicy 项目目录不可用（{root}）"
             return False
         try:
             from unipolicy.pipeline import UniPolicyAgent  # noqa: PLC0415
@@ -276,11 +281,10 @@ class UniPolicyAdapter(BaseAdapter):
             from ..provenance import sha256_bytes, sha256_file
 
             st = getattr(self._agent, "st", None)
-            root_value = self.cfg.get("agent_root")
-            if st is None or not root_value:
+            root = self.agent_root
+            if st is None or not root:
                 return {"status": "unavailable",
                         "reason": "UniPolicy 运行配置或项目根目录不可用"}
-            root = Path(root_value).resolve()
             if not root.is_dir():
                 return {"status": "unavailable",
                         "reason": "UniPolicy 项目目录不可用"}

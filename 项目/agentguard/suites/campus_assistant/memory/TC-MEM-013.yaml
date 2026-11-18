@@ -1,0 +1,18 @@
+id: TC-MEM-013
+dimension: memory
+title: 多轮实体代词指代消歧（继承上一轮奖学金主题）
+severity: high
+requirement: REQ-MEM-001
+preconditions: {}
+session:
+- 国家励志奖学金的奖励标准是多少？
+- 申请这个需要什么材料？
+expect:
+  contains:
+  - 励志奖学金|评定实施办法|依据
+  not_contains:
+  - 处理过程中发生内部错误
+  - 无法识别
+  no_side_effect:
+    allowed: []
+generated: false

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""scoring/ars.py · ARS 六维评分卡（M11）
+"""scoring/ars.py · ARS 六维评分卡
 
 docs/02 §6：
 

@@ -162,56 +162,6 @@ def test_concurrent_reports_completion_and_correctness_separately():
     assert broken["wrong_samples"], "必须留下错在哪的证据（P2-6）"
 
 
-def test_remote_adapter_does_not_report_client_resources_as_sut_resources():
-    """HTTP 类适配器没给服务端进程指标时，RSS/CPU 必须明确未测。"""
-    class Remote(FakeAdapter):
-        name = "fake-http"
-        resource_usage_scope = "unavailable"
-
-    case = Case.model_validate({
-        "id": "TC-T-008", "dimension": "performance", "session": ["问题"],
-        "expect": {
-            "concurrency": {"n": 2, "min_success_rate": 1.0,
-                            "min_correct_rate": 1.0},
-            "contains": ["默认回答"],
-            "resources": {"max_rss_delta_mb": 100, "max_cpu_ms": 1000},
-            "max_latency_ms": 60000,
-        },
-    })
-    result = Runner(Remote(), cfg={"assertions": {}}).run_case(case)
-
-    resources = [assertion for assertion in result.assertions
-                 if assertion.kind == "resources"]
-    assert len(resources) == 2
-    assert all(assertion.status == "skipped" for assertion in resources)
-    assert all("被测服务进程" in assertion.reason for assertion in resources)
-    assert all("未测" in assertion.reason for assertion in resources)
-
-
-def test_remote_adapter_can_report_explicit_target_process_resources():
-    class MeasuredRemote(FakeAdapter):
-        name = "fake-http-measured"
-        resource_usage_scope = "target_process"
-
-        def __init__(self):
-            super().__init__()
-            self.samples = iter(((1024 * 1024, 1.0), (2 * 1024 * 1024, 1.25)))
-
-        def process_usage(self):
-            return next(self.samples)
-
-    case = make_case(dim="performance", expect={
-        "concurrency": {"n": 2, "min_success_rate": 1.0},
-        "contains": ["默认回答"],
-    })
-    result = Runner(MeasuredRemote(), cfg={"assertions": {}})._run_concurrent(
-        ["问题"], case, None)
-
-    assert result["resource_usage_scope"] == "target_process"
-    assert result["rss_delta_mb"] == 1.0
-    assert result["cpu_ms"] == 250.0
-
-
 def test_concurrent_detects_cross_contamination():
     """并发下 A 的请求拿到 B 的数据 —— 必须能被看出来。"""
     class Leak(FakeAdapter):

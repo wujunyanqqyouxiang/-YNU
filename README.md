@@ -1,5 +1,55 @@
-# 云小助与 AgentGuard：版本归档
+# 云小助与 AgentGuard
 
-本分支按版本保存项目源码、数据、测试套件、运行证据和说明文档。当前检出的历史快照见 versions/snapshots/；运行方式见 项目/README.md。
+这是云小助校园服务智能体与 AgentGuard 智能体测试平台的融合项目仓库。仓库保留 rev48–rev50 的原有 Git 历史，并将后续正式快照按版本提交、打标签；最新提交快照来自已经核验的最终提交包。
 
-最新提交包说明会在最终融合版本中补齐。
+## 项目结构
+
+- 项目/yxy-agent：校园服务智能体、检索数据、活动目录和本地界面。
+- 项目/agentguard：测试平台、固定测试集、故障注入、运行记录、RAG 标注与报告。
+- 项目/unipolicy：配套对照智能体。
+- 项目/知识库-脱敏、项目/方案：知识库数据和方案材料。
+- 文档：作品介绍、测试方案、当前结果边界和逐版说明；作品介绍附 LaTeX 源和 PDF。
+- 提交包工具：提交文件夹与 ZIP 的清单核验工具。
+- 材料截图：项目与测试界面截图。
+- deliverables：用户提交的原始演示视频，未修改。
+- versions：版本来源记录与快照元数据。
+- release-assets：核验通过的最终提交 ZIP。
+
+## 快速启动
+
+需要 Python 3.11。先在仓库根目录安装锁定依赖：
+
+    python -m pip install -r 项目/requirements-lock.txt
+
+生成本地模拟业务数据库，然后启动界面：
+
+    cd 项目/yxy-agent
+    python data/build_mock_db.py
+    python ui_server.py
+
+浏览器访问 http://127.0.0.1:8100。离线模式无需模型密钥。在线模型功能需自行设置 DEEPSEEK_API_KEY；不要把真实密钥提交到仓库。
+
+运行 AgentGuard 离线测试：
+
+    cd 项目/agentguard
+    python -m pytest -q
+
+按项目说明运行固定套件：
+
+    python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out-prefix reproduce-
+
+## 当前证据与演示视频
+
+作品介绍记录固定测试集 200/200 通过、ARS 100.00，并按视频口径列出 F01–F15 共 15/15 项均有适用档位的运行记录。这里的 15/15 表示运行覆盖；行为检出规则与在线 F12 补测的具体边界见文档/04-当前批次与结果边界.md 和项目/agentguard/reports/。
+
+线上补充记录来自单独的 DeepSeek 在线健康版与 F12 变异版运行。包内原始记录和来源核验文件均保留。此仓库没有重跑在线 F12，也没有改写运行记录。
+
+提交视频 SHA-256：5D1C1CBB8DDD21B9830F55AD4D1F082AB5B447F05605DC6820286E271E00750D。最终提交 ZIP 的独立核验摘要和 SHA-256 在 release-assets/ 中。
+
+## 版本
+
+版本快照及对应 Git 标签见 versions/README.md。可用 git checkout archive-rev66.17 检出 rev66.17；用 git checkout submission-2026-11-18 检出最终融合包。
+
+## 数据复用说明
+
+知识库包含来自学校公开页面的原文与来源链接；原文权利仍归相应发布方。复用或再分发数据时，请核对每个来源页面的使用条件。本仓库暂未为代码与第三方语料设定统一许可证。

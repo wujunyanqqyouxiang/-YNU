@@ -1,0 +1,17 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-015
+dimension: rag
+title: '商学院细则条款依据可追溯'
+severity: high
+requirement: REQ-RAG-001
+preconditions: {}
+session:
+- '商学院奖学金细则文件号是什么'
+expect:
+  contains:
+  - '岭商〔2025〕2号'
+  rag:
+    rag_evidence_mode: 'gold'
+    gold_clauses:
+    - '岭商〔2025〕2号'
+generated: false

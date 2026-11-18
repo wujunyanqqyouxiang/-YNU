@@ -1,0 +1,10 @@
+{
+  "version": "submission-2026-11-18",
+  "source_archive": "AI智能体测试挑战赛-云小助与AgentGuard.zip",
+  "source_archive_sha256": "38e74be0c6190fd0ba34dbf49433f6fbec2ad158556da90d895d3c7fdfe9c9e8",
+  "archive_verification": "manifest_ok; 2230 payload files; 0 forbidden; 0 duplicate paths",
+  "package_unpacked_bytes": 238557268,
+  "video_sha256": "5d1c1cbb8ddd21b9830f55ad4d1f082ab5b447f05605dc6820286e271e00750d",
+  "intro_pdf_sha256": "a9303e8017969d4e34cc81195f720d2e23b42731b7c74732e65e2e69991fef5c",
+  "notes": "Final fused submission snapshot extracted from the verified ZIP."
+}

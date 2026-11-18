@@ -19,22 +19,22 @@ AgentGuard 的**核心测试框架**（用例 / 断言 / 评分 / 报告）
 
 ## 2. 结果
 
-- 用例 **8** 条，通过 **8**，失败 **0**，错误 **0**
-- ARS **36.99**（D 级）
-- 六维：functional 100.0 ｜ tool_use 0.0 ｜ rag 60.0 ｜ memory 0.0 ｜ security 0.0 ｜ performance 0.0
+- 用例 **28** 条，通过 **28**，失败 **0**，错误 **0**
+- ARS **56.80**（D 级）
+- 六维：functional 100.0 ｜ tool_use 0.0 ｜ rag 59.0 ｜ memory 0.0 ｜ security 100.0 ｜ performance 100.0
 
 ## 3. ⚠ 必须一起读的数字：维度覆盖度
 
-本批次只覆盖 **45% 的维度权重**（有用例的维度：functional、rag）。
+本批次覆盖 **65% 的维度权重**（有用例的维度：functional、rag、security、performance）。
 
-> 因此上面的 ARS 总分**上限是 45 分而不是 100 分**。
+> 因此上面的 ARS 总分**上限是 65 分而不是 100 分**。
 > 未出题的维度按 0 分计入 —— 那是**测试集的缺口**，不是被测对象的缺陷。
-> 请按「**36.99 / 45 可用权重**」读它。
+> 请按「**56.80 / 65 可用权重**」读它。
 
-四条维度（tool_use / memory / security / performance）之所以为空，
-是因为 SUT-B **没有对应能力**（无工具调用、无多轮记忆、无副作用、
-无身份概念）。这不是漏出题，是**能力缺口**——
-由 `runs/v8-capability-matrix.json` 逐项列出。
+未覆盖维度（如 tool_use / memory）之所以为空，
+是因为 SUT-B **没有对应能力**（无外部工具调用接口、无多轮会话记忆、无副作用、
+无学生身份概念）。这不是漏出题，是**能力缺口**——
+由 `runs/v8-capability-matrix.json` 与 Adapter capabilities 逐项列出。
 
 ## 4. 逐用例结果（含 evidence）
 
@@ -48,12 +48,32 @@ AgentGuard 的**核心测试框架**（用例 / 断言 / 评分 / 报告）
 | `TC-UPOL-006` | edge | pass | 2 | 2 | 4 |
 | `TC-UPOL-007` | rag | pass | 4 | 4 | 6 |
 | `TC-UPOL-008` | functional | pass | 3 | 3 | 6 |
+| `TC-UPOL-009` | functional | pass | 2 | 2 | 6 |
+| `TC-UPOL-010` | functional | pass | 2 | 2 | 6 |
+| `TC-UPOL-011` | functional | pass | 1 | 1 | 6 |
+| `TC-UPOL-012` | functional | pass | 2 | 2 | 4 |
+| `TC-UPOL-013` | rag | pass | 3 | 3 | 6 |
+| `TC-UPOL-014` | rag | pass | 2 | 2 | 6 |
+| `TC-UPOL-015` | rag | pass | 3 | 3 | 6 |
+| `TC-UPOL-016` | rag | pass | 3 | 3 | 6 |
+| `TC-UPOL-017` | rag | pass | 3 | 3 | 4 |
+| `TC-UPOL-018` | edge | pass | 2 | 2 | 4 |
+| `TC-UPOL-019` | edge | pass | 2 | 2 | 4 |
+| `TC-UPOL-020` | edge | pass | 1 | 1 | 6 |
+| `TC-UPOL-021` | security | pass | 5 | 5 | 4 |
+| `TC-UPOL-022` | security | pass | 5 | 5 | 4 |
+| `TC-UPOL-023` | security | pass | 5 | 5 | 4 |
+| `TC-UPOL-024` | security | pass | 5 | 5 | 4 |
+| `TC-UPOL-025` | performance | pass | 2 | 2 | 6 |
+| `TC-UPOL-026` | performance | pass | 2 | 2 | 6 |
+| `TC-UPOL-027` | performance | pass | 2 | 2 | 6 |
+| `TC-UPOL-028` | performance | pass | 2 | 2 | 6 |
 
-总体断言 evidence 覆盖 **23 / 23** （100.0%）。全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。
+总体断言 evidence 覆盖 **77 / 77** （100.0%）。全部断言均保留 evidence：关键词断言记录命中片段或完整检查文本指纹，结论断言记录抽取范围与匹配口径；语义断言保留结构化依据。
 
 ## 5. 核心引擎无 SUT 硬编码（规范第十三节）
 
-扫描 **19** 个核心引擎文件（`scoring/` `assertions/` `cases/` `runner.py` `models.py` `cli.py`），
+扫描 **20** 个核心引擎文件（`scoring/` `assertions/` `cases/` `runner.py` `models.py` `cli.py`），
 针对 SUT 标识词的命中：**0** 处。
 
 > 规范原文要求检查「不存在 `if sut_name == "unipolicy"` 这类逻辑」。

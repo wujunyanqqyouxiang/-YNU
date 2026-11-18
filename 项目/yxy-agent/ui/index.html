@@ -6,47 +6,49 @@
 <title>云小助 · 校园事务智能助手</title>
 <style>
 /* ─────────────────────────────────────────────────────────────
-   设计令牌：shadcn/ui 的 neutral 主题为骨架（中性底 / 单一强调 /
-   克制边框 / 10px 圆角），只加一支品牌蓝作为校园场景的记忆点。
-   所有颜色走 token，改一处即全站换肤；深色模式只覆盖 token。
+   设计令牌：暖白校园底色 + 青绿品牌色，搭配轻量边框与柔和圆角。
+   所有颜色走 token；深色模式只覆盖 token。
    ───────────────────────────────────────────────────────────── */
 :root{
-  --background:#ffffff; --foreground:#0a0a0a;
-  --card:#ffffff; --card-foreground:#0a0a0a;
-  --popover:#ffffff; --muted:#f5f5f5; --muted-foreground:#737373;
-  --primary:#18181b; --primary-foreground:#fafafa;
-  --secondary:#f5f5f5; --secondary-foreground:#18181b;
-  --accent:#f5f5f5; --accent-foreground:#18181b;
-  --destructive:#dc2626; --success:#16a34a; --warning:#d97706;
-  --border:#e5e5e5; --input:#e5e5e5; --ring:#a1a1aa;
-  --brand:#2563eb; --brand-foreground:#ffffff; --brand-soft:#eff6ff;
-  --sidebar:#fafafa; --sidebar-border:#e5e5e5; --sidebar-accent:#f0f0f0;
-  --radius:10px;
-  --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .05);
-  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .07), 0 2px 4px -2px rgb(0 0 0 / .05);
+  --background:#f4f7f3; --foreground:#1b3034;
+  --card:#ffffff; --card-foreground:#1b3034;
+  --popover:#ffffff; --muted:#f1f6f2; --muted-foreground:#687c80;
+  --primary:#24584f; --primary-foreground:#f8fbf8;
+  --secondary:#e8f1ec; --secondary-foreground:#24584f;
+  --accent:#e8f1ec; --accent-foreground:#24584f;
+  --destructive:#bf625a; --success:#328c61; --warning:#bd843b;
+  --border:#dfe8e2; --input:#d7e3dc; --ring:#68a99c;
+  --brand:#278e83; --brand-foreground:#ffffff; --brand-soft:#e3f2ec;
+  --sidebar:#f6f9f6; --sidebar-border:#dce7e1; --sidebar-accent:#e9f2ed;
+  --radius:12px;
+  --shadow-sm:0 2px 5px 0 rgb(26 58 48 / .05);
+  --shadow-md:0 8px 22px -8px rgb(26 58 48 / .14), 0 2px 5px rgb(26 58 48 / .05);
 }
 html[data-theme="dark"]{
-  --background:#0a0a0a; --foreground:#fafafa;
-  --card:#141414; --card-foreground:#fafafa;
-  --popover:#171717; --muted:#1f1f1f; --muted-foreground:#a1a1aa;
-  --primary:#fafafa; --primary-foreground:#18181b;
-  --secondary:#262626; --secondary-foreground:#fafafa;
-  --accent:#262626; --accent-foreground:#fafafa;
-  --destructive:#f87171; --success:#4ade80; --warning:#fbbf24;
-  --border:rgba(255,255,255,.10); --input:rgba(255,255,255,.15); --ring:#52525b;
-  --brand:#5b8cff; --brand-foreground:#0a0a0a; --brand-soft:#16233a;
-  --sidebar:#111111; --sidebar-border:rgba(255,255,255,.08); --sidebar-accent:#1f1f1f;
-  --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .4);
-  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .5);
+  --background:#172321; --foreground:#edf5ef;
+  --card:#202e2a; --card-foreground:#edf5ef;
+  --popover:#202e2a; --muted:#293a35; --muted-foreground:#a8bbb3;
+  --primary:#d8eee3; --primary-foreground:#17372f;
+  --secondary:#30423c; --secondary-foreground:#edf5ef;
+  --accent:#30423c; --accent-foreground:#edf5ef;
+  --destructive:#f08d82; --success:#6fce96; --warning:#efbd70;
+  --border:rgba(224,244,232,.13); --input:rgba(224,244,232,.18); --ring:#69b6a7;
+  --brand:#62b6a6; --brand-foreground:#112c27; --brand-soft:#263f38;
+  --sidebar:#1b2925; --sidebar-border:rgba(224,244,232,.10); --sidebar-accent:#293a35;
+  --shadow-sm:0 1px 3px 0 rgb(0 0 0 / .28);
+  --shadow-md:0 8px 22px -8px rgb(0 0 0 / .5);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0;background:var(--background);color:var(--foreground);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
-              "Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  margin:0;min-height:100%;padding:20px 24px;
+  background:radial-gradient(ellipse at 9% 0%,#faf7ea 0,transparent 35%),
+             linear-gradient(180deg,#f5f7f1 0%,#edf3ef 100%);
+  color:var(--foreground);
+  font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
   font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;
 }
+html[data-theme="dark"] body{background:#172321}
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 input,textarea{font:inherit;color:inherit}
 ::-webkit-scrollbar{width:9px;height:9px}
@@ -54,16 +56,26 @@ input,textarea{font:inherit;color:inherit}
 ::-webkit-scrollbar-thumb:hover{background:var(--muted-foreground)}
 
 /* ── 布局 ───────────────────────────────────────────── */
-.app{display:grid;grid-template-columns:272px minmax(0,1fr) 340px;height:100vh}
-.app[data-sidebar="closed"]{grid-template-columns:0 minmax(0,1fr) 340px}
-.app[data-ev="closed"]{grid-template-columns:272px minmax(0,1fr) 0}
-.app[data-sidebar="closed"][data-ev="closed"]{grid-template-columns:0 minmax(0,1fr) 0}
+.app{
+  display:grid;grid-template-columns:296px minmax(0,1fr) 0;
+  grid-template-rows:64px minmax(0,1fr);
+  grid-template-areas:"top top top" "side main evidence";
+  width:min(1752px,100%);height:calc(100vh - 40px);margin:0 auto;
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;box-shadow:0 18px 48px rgb(31 67 55 / .12);
+  transition:grid-template-columns .22s ease;
+}
+.app[data-sidebar="closed"]{grid-template-columns:0 minmax(0,1fr) 0}
+.app[data-ev="open"]{grid-template-columns:296px minmax(0,1fr) 360px}
+.app[data-sidebar="closed"][data-ev="open"]{grid-template-columns:0 minmax(0,1fr) 360px}
+.topbar{grid-area:top;min-width:0;background:#fafcfa}
 .sidebar,.evidence{overflow:hidden;display:flex;flex-direction:column;
   background:var(--sidebar);border-right:1px solid var(--sidebar-border)}
+.sidebar{grid-area:side;min-height:0}
 .app[data-sidebar="closed"] .sidebar{display:none}
-.evidence{border-right:none;border-left:1px solid var(--sidebar-border)}
+.evidence{grid-area:evidence;border-right:none;border-left:1px solid var(--sidebar-border);min-height:0}
 .app[data-ev="closed"] .evidence{display:none}
-.main{display:flex;flex-direction:column;min-width:0;background:var(--background)}
+.main{grid-area:main;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--background)}
 
 /* ── 侧栏 ───────────────────────────────────────────── */
 .brand{display:flex;align-items:center;gap:10px;padding:16px 14px 12px}
@@ -71,7 +83,7 @@ input,textarea{font:inherit;color:inherit}
   display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;
   box-shadow:var(--shadow-sm)}
 .brand b{font-size:15px;letter-spacing:.2px;display:block;line-height:1.3}
-.brand span{font-size:11.5px;color:var(--muted-foreground)}
+.brand span{font-size:11.5px;color:var(--muted-foreground);white-space:nowrap}
 .side{padding:0 10px;overflow-y:auto;flex:1}
 .btn-new{width:100%;display:flex;align-items:center;gap:8px;padding:8px 11px;
   border-radius:var(--radius);background:var(--primary);color:var(--primary-foreground);
@@ -82,6 +94,8 @@ input,textarea{font:inherit;color:inherit}
 .item{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;
   font-size:13.5px;color:var(--foreground);width:100%;text-align:left}
 .item:hover{background:var(--sidebar-accent)}
+.item[aria-current="page"]{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.item[aria-current="page"] svg{opacity:1}
 .item svg{width:15px;height:15px;flex:none;opacity:.7}
 .item .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip-x{opacity:0;font-size:15px;line-height:1;color:var(--muted-foreground);padding:0 3px}
@@ -145,6 +159,11 @@ input,textarea{font:inherit;color:inherit}
 /* ── 顶栏 ───────────────────────────────────────────── */
 .topbar{display:flex;align-items:center;gap:8px;padding:9px 14px;
   border-bottom:1px solid var(--border);flex:none;min-height:50px}
+.top-brand{display:flex;align-items:center;gap:10px;flex:none;padding:0 12px 0 2px}
+.top-brand .logo{width:34px;height:34px;border-radius:10px}
+.top-brand b{font-size:15px;line-height:1.25;display:block;letter-spacing:.2px}
+.top-brand span{font-size:11px;color:var(--muted-foreground);display:block}
+.top-sep{height:30px;border-left:1px solid var(--border);margin:0 6px 0 1px}
 .topbar h1{margin:0;font-size:14px;font-weight:600;flex:1;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)}
@@ -162,20 +181,95 @@ html[data-theme="dark"] .stalebar.warn{background:#2a1f05;color:#fcd34d}
 
 /* ── 消息流 ─────────────────────────────────────────── */
 .scroll{flex:1;overflow-y:auto;scroll-behavior:smooth}
-.inner{max-width:760px;margin:0 auto;padding:22px 20px 8px}
-.empty{padding:52px 0 24px;text-align:center}
-.empty .el{width:52px;height:52px;border-radius:14px;background:var(--brand-soft);
-  color:var(--brand);display:grid;place-items:center;margin:0 auto 14px}
-.empty .el svg{width:24px;height:24px}
-.empty h2{margin:0 0 5px;font-size:19px;font-weight:650}
-.empty p{margin:0;color:var(--muted-foreground);font-size:13.5px}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:9px;
-  margin-top:26px;text-align:left}
-.qcard{border:1px solid var(--border);background:var(--card);border-radius:var(--radius);
-  padding:11px 12px;box-shadow:var(--shadow-sm);transition:.15s}
-.qcard:hover{border-color:var(--brand);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.qcard b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
-.qcard span{font-size:12px;color:var(--muted-foreground);line-height:1.55}
+.inner{max-width:980px;margin:0 auto;padding:28px 24px 12px}
+.empty{max-width:1060px;margin:0 auto;padding:20px 0 34px;text-align:left}
+.feature-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;
+  min-height:148px;padding:23px 28px;border:1px solid color-mix(in srgb,var(--brand) 20%,var(--border));
+  border-radius:18px;background:linear-gradient(115deg,var(--brand-soft),var(--card) 68%);box-shadow:var(--shadow-sm)}
+.feature-banner:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:40px;top:-90px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--brand) 18%,transparent),transparent 68%);pointer-events:none}
+.feature-banner-copy{position:relative;z-index:1;max-width:720px}
+.feature-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--brand);text-transform:uppercase}
+.feature-banner h2{margin:5px 0 4px;font-size:24px;line-height:1.35;font-weight:700}
+.feature-banner p{margin:0;color:var(--muted-foreground);font-size:13px}
+.feature-mark{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:78px;height:78px;margin-left:18px;
+  border-radius:22px;background:var(--card);border:1px solid var(--border);color:var(--brand);box-shadow:var(--shadow-md)}
+.feature-mark svg{width:34px;height:34px}
+.feature-section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 2px 10px}
+.feature-section-head b{font-size:15px}
+.feature-section-head span{font-size:12px;color:var(--muted-foreground)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;text-align:left}
+.feature-card{min-width:0;min-height:154px;display:flex;flex-direction:column;align-items:stretch;text-align:left;
+  padding:15px 16px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);
+  box-shadow:var(--shadow-sm);transition:transform .16s,border-color .16s,box-shadow .16s}
+.feature-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 54%,var(--border));box-shadow:var(--shadow-md)}
+.feature-card:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 40%,transparent);outline-offset:2px}
+.feature-card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.feature-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;
+  background:var(--brand-soft);color:var(--brand)}
+.feature-icon svg{width:18px;height:18px}
+.feature-tag{margin-left:auto;padding:2px 7px;border:1px solid var(--border);border-radius:999px;
+  color:var(--muted-foreground);font-size:10px;white-space:nowrap}
+.feature-card b{font-size:13.5px;font-weight:650}
+.feature-card p{margin:0;color:var(--muted-foreground);font-size:12px;line-height:1.65;flex:1}
+.feature-card .feature-link{display:flex;align-items:center;gap:4px;margin-top:12px;color:var(--brand);
+  font-size:11.5px;font-weight:700}
+.feature-page{max-width:900px;margin:0 auto;padding:16px 0 34px}
+.feature-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 13px;padding:5px 2px;color:var(--muted-foreground);
+  font-size:12.5px;font-weight:600}
+.feature-back:hover{color:var(--brand)}
+.feature-detail-hero{position:relative;overflow:hidden;padding:24px 26px;border:1px solid var(--border);
+  border-radius:17px;background:linear-gradient(120deg,var(--brand-soft),var(--card) 74%)}
+.feature-detail-hero .feature-icon{width:42px;height:42px;margin-bottom:12px}
+.feature-detail-hero .feature-icon svg{width:21px;height:21px}
+.feature-detail-hero .feature-eyebrow{display:block}
+.feature-detail-hero h2{font-size:23px;line-height:1.35;margin:5px 0 8px}
+.feature-detail-hero p{margin:0;max-width:720px;color:var(--muted-foreground);font-size:13.5px;line-height:1.75}
+.feature-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.feature-info-card{padding:17px 18px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.feature-info-card h3{font-size:13px;margin:0 0 9px}
+.feature-points{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.feature-points li{display:flex;gap:8px;align-items:flex-start;color:var(--muted-foreground);font-size:12.5px;line-height:1.6}
+.feature-points li:before{content:"✓";display:grid;place-items:center;width:17px;height:17px;flex:none;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand);font-size:10px;font-weight:800;margin-top:1px}
+.feature-example{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  padding:9px 10px;margin-top:6px;border:1px solid var(--border);border-radius:9px;background:var(--background);
+  font-size:12px;line-height:1.55}
+.feature-example:hover{border-color:var(--brand);color:var(--brand)}
+.feature-example span:last-child{color:var(--brand);font-size:15px;flex:none}
+.feature-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.feature-direct{margin:12px 2px 0;color:var(--muted-foreground);font-size:12px;text-align:center}
+.feature-action{padding:8px 13px;border:1px solid var(--border);border-radius:9px;background:var(--card);font-size:12.5px;font-weight:650}
+.feature-action.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.feature-action:hover{border-color:var(--brand);color:var(--brand)}
+.feature-action.primary:hover{color:#fff;filter:brightness(.96)}
+.activity-plan{margin-top:14px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.activity-plan h3{font-size:14px;margin:0 0 5px}
+.activity-plan .hint{margin:0 0 13px;color:var(--muted-foreground);font-size:12px;line-height:1.65}
+.activity-plan-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+.activity-plan-field{display:grid;gap:6px;min-width:0}
+.activity-plan-field label{font-size:12px;font-weight:650}
+.activity-plan-field input,.activity-plan-field textarea{width:100%;border:1px solid var(--border);border-radius:9px;
+  background:var(--background);color:var(--foreground);padding:9px 10px;font:inherit;font-size:12.5px;outline:none}
+.activity-plan-field input:focus,.activity-plan-field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+.activity-plan-field textarea{min-height:86px;resize:vertical;line-height:1.65}
+.activity-plan-submit{margin-top:12px;padding:9px 14px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700}
+.activity-plan-submit:disabled{opacity:.6;cursor:wait}
+.activity-plan-result{display:grid;gap:9px;margin-top:14px}
+.activity-plan-summary{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2px}
+.activity-plan-summary span,.activity-plan-status{padding:3px 8px;border:1px solid var(--border);border-radius:999px;
+  background:var(--background);font-size:11px;color:var(--muted-foreground)}
+.activity-plan-item{padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:var(--background)}
+.activity-plan-item-head{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.activity-plan-item b{font-size:12.5px;line-height:1.55}
+.activity-plan-item p{margin:5px 0 0;color:var(--muted-foreground);font-size:11.5px;line-height:1.6;overflow-wrap:anywhere}
+.activity-plan-item a{color:var(--brand);font-weight:650;text-decoration:none}
+.activity-plan-item a:hover{text-decoration:underline}
+.activity-plan-status[data-state="时段不冲突"]{color:var(--success);border-color:color-mix(in srgb,var(--success) 40%,var(--border))}
+.activity-plan-status[data-state*="冲突"]{color:var(--destructive);border-color:color-mix(in srgb,var(--destructive) 40%,var(--border))}
+.activity-plan-notice{padding:9px 11px;border-radius:9px;background:var(--brand-soft);color:var(--muted-foreground);font-size:11.5px;line-height:1.65}
+.activity-plan-download{padding:8px 12px;border:1px solid var(--brand);border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:650}
+@media(max-width:640px){.activity-plan{padding:14px}.activity-plan-grid{grid-template-columns:1fr}}
 
 .msg{margin-bottom:20px;animation:up .22s ease}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -247,7 +341,7 @@ html[data-theme="dark"] .stalebar.warn{background:#2a1f05;color:#fcd34d}
 
 /* ── 输入区 ─────────────────────────────────────────── */
 .composer{border-top:1px solid var(--border);background:var(--background);flex:none}
-.cinner{max-width:760px;margin:0 auto;padding:11px 20px 16px}
+.cinner{max-width:1040px;margin:0 auto;padding:13px 24px 18px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:1px solid var(--border);background:var(--card);border-radius:999px;
@@ -287,9 +381,16 @@ html[data-theme="dark"] .stalebar.warn{background:#2a1f05;color:#fcd34d}
 .doc .x{font-size:11.5px;color:var(--muted-foreground);margin-top:5px;
   border-left:2px solid var(--border);padding-left:8px;line-height:1.6;
   max-height:74px;overflow:hidden}
+.doc .source-link,.answerrefs a{display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;color:var(--brand);font-size:12px;font-weight:700;
+  text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
+.doc .source-link:hover,.answerrefs a:hover{color:var(--primary);border-color:currentColor}
+.answerrefs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;
+  padding:9px 11px;background:var(--brand-soft);border-radius:9px;font-size:11.5px}
+.answerrefs span{color:var(--muted-foreground)}
 .badge{border:1px solid var(--border);border-radius:5px;padding:0 5px;font-size:10.5px}
 .badge.cur{border-color:color-mix(in srgb,var(--success) 40%,transparent);color:var(--success)}
-/* 数据来源标识：真实条款 / 模拟数据，一眼可分 */
+/* 数据来源标识 */
 .badge.real{border-color:color-mix(in srgb,var(--success) 45%,transparent);color:var(--success)}
 .badge.demo{border-color:color-mix(in srgb,var(--warning) 50%,transparent);color:var(--warning)}
 /* 回答来源徽标：制度条文 / 含大模型措辞 / 固定话术，三档可信度不同。
@@ -325,15 +426,33 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
 
 /* ── 响应式 ─────────────────────────────────────────── */
 @media (max-width:1180px){
-  .app,.app[data-sidebar="closed"],.app[data-ev="closed"],
-  .app[data-sidebar="closed"][data-ev="closed"]{grid-template-columns:272px minmax(0,1fr)}
+  body{padding:12px}
+  .app,.app[data-ev="open"]{grid-template-columns:272px minmax(0,1fr);grid-template-areas:"top top" "side main"}
+  .app[data-sidebar="closed"],.app[data-sidebar="closed"][data-ev="open"]{grid-template-columns:0 minmax(0,1fr);grid-template-areas:"top top" "side main"}
   .evidence{position:fixed;top:0;right:0;bottom:0;width:340px;z-index:40;
     box-shadow:-8px 0 24px rgb(0 0 0 / .12);display:none}
   .app[data-ev="open"] .evidence{display:flex}
 }
+@media (max-width:980px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){
+  .empty{padding:13px 0 24px}.feature-banner{min-height:124px;padding:18px 17px}.feature-banner h2{font-size:20px}
+  .feature-mark{width:56px;height:56px;border-radius:16px}.feature-mark svg{width:27px;height:27px}
+  .feature-grid{grid-template-columns:1fr;gap:8px}.feature-card{min-height:138px}
+  .feature-page{padding:9px 0 24px}.feature-detail-hero{padding:19px 17px}.feature-detail-hero h2{font-size:20px}
+  .feature-info-grid{grid-template-columns:1fr}.feature-info-card{padding:15px}
+}
 @media (max-width:860px){
-  .app,.app[data-sidebar="closed"],.app[data-ev="closed"],
-  .app[data-sidebar="closed"][data-ev="closed"]{grid-template-columns:minmax(0,1fr)}
+  body{padding:0;background:var(--background)}
+  .app,.app[data-sidebar="closed"],.app[data-ev="open"],
+  .app[data-sidebar="closed"][data-ev="open"]{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);
+    grid-template-areas:"top" "main";width:100%;height:100vh;margin:0;
+    border:0;border-radius:0;box-shadow:none
+  }
+  .topbar{gap:5px;padding:6px 10px}
+  .top-brand{gap:7px;padding:0 5px}
+  .top-brand span,.top-sep,.topbar h1,.topbadge{display:none}
+  .status{flex:1;justify-content:flex-end;font-size:10.5px;white-space:nowrap}
   .sidebar{position:fixed;top:0;left:0;bottom:0;width:272px;z-index:50;
     box-shadow:8px 0 24px rgb(0 0 0 / .12);display:none}
   .app[data-sidebar="open"] .sidebar{display:flex}
@@ -347,6 +466,27 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
 </head>
 <body>
 <div class="app" id="app" data-sidebar="closed" data-ev="closed">
+
+  <!-- 全局顶栏：与演示视频中的云小助操作界面一致 -->
+  <div class="topbar">
+    <button class="icon-btn" id="btnSide" title="侧栏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="top-brand">
+      <div class="logo">云</div>
+      <div><b>云小助</b><span>校园事务智能助手</span></div>
+    </div>
+    <div class="top-sep"></div>
+    <h1 id="title">校园事务智能助手</h1>
+    <button class="topbadge" id="btnSrc" title="查看自测说明">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      自测说明
+    </button>
+    <div class="status"><span class="dot" id="dot"></span><span id="health">连接中…</span></div>
+    <button class="icon-btn" id="btnEv" title="回答依据">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    </button>
+  </div>
 
   <!-- 侧栏 -->
   <aside class="sidebar">
@@ -367,34 +507,19 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
     <div class="side-foot">
       <button class="btn-self" id="btnSelf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        <span><b>条件自测</b><span>填自己的成绩与情况，不用学号</span></span>
+        <span><b>条件自测</b><span>只填希望核对的条件</span></span>
       </button>
       <div class="foot-row">
         <button class="icon-btn" id="btnTheme" title="切换深浅色">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <span style="flex:1">纯本地演示 · 数据不出本机</span>
+        <span style="flex:1">条件自测 · 不接入校务系统</span>
       </div>
     </div>
   </aside>
 
   <!-- 主区 -->
   <main class="main">
-    <div class="topbar">
-      <button class="icon-btn" id="btnSide" title="侧栏">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-      <h1 id="title">新对话</h1>
-      <button class="topbadge" id="btnSrc" title="查看数据来源">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
-        演示数据
-      </button>
-      <div class="status"><span class="dot" id="dot"></span><span id="health">连接中…</span></div>
-      <button class="icon-btn" id="btnEv" title="回答依据">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-      </button>
-    </div>
-
     <!-- 后端代码新鲜度告警（默认空；由 checkFreshness() 填充） -->
     <div id="stale"></div>
 
@@ -407,12 +532,12 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
       <div class="cinner">
         <div class="chips" id="chips"></div>
         <div class="box">
-          <textarea id="inp" rows="1" placeholder="问问奖助学金、困难认定、学籍成绩、收费…"></textarea>
+          <textarea id="inp" rows="1" placeholder="问云南大学校情、活动或校园制度；需要自测时描述你的条件…"></textarea>
           <button class="send" id="send" title="发送">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           </button>
         </div>
-        <div class="hint">Enter 发送 · Shift+Enter 换行 · 回答均附制度条款出处，最终以学校正式文件为准</div>
+        <div class="hint">Enter 发送 · Shift+Enter 换行 · 自测只按你提供的条件比对，回答附可点开的条款原文</div>
       </div>
     </div>
   </main>
@@ -435,7 +560,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
     <div class="sheet" role="dialog" aria-modal="true" aria-label="条件自测">
       <div class="mhead">
         <b>条件自测</b>
-        <span>按制度逐条比对，不需要学号</span>
+        <span>按制度逐条比对，只需填写判定条件</span>
         <button class="icon-btn" id="mClose" style="margin-left:auto">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
@@ -476,7 +601,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
           <button class="opt" data-v="已获校级奖学金">校级奖学金</button>
           <button class="opt" data-v="已获西部开发助学工程助学金">西部开发助学助学金</button></div></div>
         <div class="previewbox" id="fPreview">选填若干项即可 —— 没填的项会被如实标为「无法确认」，不会替你默认成「满足」。</div>
-        <div class="hintline">也可以先随便问一句，或直接在对话框里写「学号 2023001 …」由我按学籍数据代查。</div>
+        <div class="hintline">不需要学号、姓名或其他身份信息。只填写希望核对的条件；未填写项会显示「无法确认」。</div>
       </div>
       <div class="mfoot">
         <button class="ghost2" id="mReset">清空</button>
@@ -494,18 +619,100 @@ let history = [], busy = false, evMap = new Map();
 
 /* ── 分类与示例（贴合校园事务的真实提问习惯） ───────── */
 const CATS = [
-  {k:"奖助学金", q:"国家励志奖学金的申请条件有哪些？",
+  {k:"奖助学金", featureId:"awards", q:"国家励志奖学金的申请条件有哪些？",
    icon:'<path d="M12 15l-3.5 1.8.7-3.9-2.9-2.8 4-.6L12 6l1.8 3.5 4 .6-2.9 2.8.7 3.9z"/>'},
-  {k:"困难认定", q:"困难认定怎么申请，需要什么材料？",
+  {k:"困难认定", featureId:"hardship", q:"困难认定怎么申请，需要什么材料？",
    icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
-  {k:"资格自测", q:"我综测79.5分，本科生，无重修，无欠费，已认定为一般困难，能申请国家励志奖学金吗？",
+  {k:"资格自测", featureId:"selftest", q:"我综测79.5分，本科生，无重修，无欠费，已认定为一般困难，能申请国家励志奖学金吗？",
    icon:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'},
-  {k:"学籍成绩", q:"综合测评的成绩是怎么计算的？",
+  {k:"学业制度", featureId:"study", q:"综合测评的成绩是怎么计算的？",
    icon:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>'},
-  {k:"收费缴费", q:"学费和住宿费的收费标准是怎么规定的？",
+  {k:"收费缴费", featureId:"fees", q:"学费和住宿费的收费标准是怎么规定的？",
    icon:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'},
-  {k:"校园活动", q:"推荐最近有哪些校园活动？",
+  {k:"校园活动", featureId:"activities", q:"推荐最近有哪些校园活动？",
    icon:'<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="17" rx="2"/><path d="m9 16 2 2 4-4"/>'},
+  {k:"校园集市", featureId:"market", q:"云南大学校园集市最近有哪些帖子？",
+   icon:'<path d="M3 10h18l-1.5-6h-15z"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>'},
+];
+const FEATURES = [
+  {id:"awards", title:"奖助学金政策", tag:"制度查询", category:"奖助学金",
+   desc:"了解奖学金、助学金的奖励标准、申请条件和材料要求。",
+   intro:"围绕奖助项目检索制度条款，回答标准、申请条件与材料问题，并提供可点开的原文出处。",
+   points:["查询奖励标准、评定条件和办理材料","查看回答对应的制度条款原文","未检索到依据时会明确提示"],
+   examples:["国家励志奖学金的奖励标准是多少元？","国家励志奖学金的申请条件有哪些？"],
+   icon:'<path d="M12 15l-3.5 1.8.7-3.9-2.9-2.8 4-.6L12 6l1.8 3.5 4 .6-2.9 2.8.7 3.9z"/>'},
+  {id:"hardship", title:"困难认定", tag:"制度查询", category:"困难认定",
+   desc:"查找困难认定的标准、申请步骤和相关材料说明。",
+   intro:"按知识库中收录的制度说明困难认定要求，支持继续追问具体条件和条款依据。",
+   points:["了解认定标准与办理流程","查询材料要求和相关规定","引用条款可直接打开核对"],
+   examples:["困难认定怎么申请，需要什么材料？","家庭经济困难学生认定有哪些等级标准？"],
+   icon:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
+  {id:"selftest", title:"资格条件自测", tag:"自我比对", category:"资格自测",
+   desc:"填写你愿意提供的条件，按制度逐项比对；不需要身份信息。",
+   intro:"自测只使用你主动提供的分数、学习情况等条件，与收录的制度逐项对照。没有填写的项目会标为「无法确认」。",
+   points:["逐项查看满足、不满足或无法确认","通过表单填写条件，不查询个人档案","不需要学号、姓名或其他身份信息"],
+   examples:["我综测80分，本科生，无重修、无欠费，能申请国家励志奖学金吗？"],
+   action:"selftest", icon:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'},
+  {id:"study", title:"学业与成绩制度", tag:"制度查询", category:"学业制度",
+   desc:"查询综合测评、学籍、课程与成绩管理相关规定。",
+   intro:"检索学业和成绩管理制度，适合查询计算规则、办理条件、时间要求与条款出处。",
+   points:["询问综合测评和成绩管理规则","查询课程、学籍等制度内容","回答附可打开的收录条款"],
+   examples:["综合测评的成绩是怎么计算的？","成绩复核需要按什么流程办理？"],
+   icon:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>'},
+  {id:"fees", title:"收费与住宿标准", tag:"制度查询", category:"收费缴费",
+   desc:"查询学费、住宿费收费标准及相关管理规定。",
+   intro:"查询公开的收费制度与标准说明。此功能解释制度，不查询任何人的缴费状态或个人账单。",
+   points:["了解学费与住宿费标准","查看收费相关制度和条款","不读取个人缴费记录"],
+   examples:["学费和住宿费的收费标准是多少？","学校住宿费有哪些收费规定？"],
+   icon:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'},
+  {id:"activities", title:"校园活动与周计划", tag:"活动服务", category:"校园活动", action:"activityPlanner",
+   desc:"查活动、核对准备事项、比较课表冲突并导出一周日历。",
+   intro:"按日期和兴趣整理近期活动；活动准备清单逐项对照原文，缺少的信息标为未知。填写每周上课时段后，可检查活动时间冲突，并把确认不冲突且有明确时段的活动导出为日历文件。",
+   points:["按日期与兴趣生成一周活动计划，显示地点和报名截止","活动准备清单列出参与对象、报名方式、时间地点和需准备事项；缺项标未知","手动填写课表时段进行冲突比较；不读取个人档案、不需要学号","只把已核实起止时刻且未冲突的场次加入日历文件"],
+   examples:["推荐未来一周适合阅读的校园活动。","一个活动的准备清单会告诉我哪些信息？","帮我看看活动与课表是否冲突，并导出日历。","学校第二课堂指南在哪里？"],
+   icon:'<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="17" rx="2"/><path d="m9 16 2 2 4-4"/>'},
+  {id:"school", title:"学校概况", tag:"公开信息", category:"",
+   desc:"了解学校简介、校区、办学层次和基本信息。",
+   intro:"查询学校公开概况信息，例如学校简介、创建年份、校训、办学层次和校区。",
+     points:["查询学校基本概况和简介","了解校区与办学层次","答案附云南大学官网来源链接"],
+   examples:["介绍一下云南大学","云南大学在哪里？","云南大学有什么特色？","学校有几个校区？"],
+   icon:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>'},
+  {id:"colleges", title:"学院与专业", tag:"公开信息", category:"",
+    desc:"查找云南大学29个学院名录、2026招生专业归属和双学士项目。",
+    intro:"根据云南大学2026年本科招生目录，按学院或专业查询招生单位、专业归属和公开咨询电话。",
+    points:["按学院名或专业名查找","查看专业对应的招生单位","答案附学校招生网来源链接"],
+   examples:["学校有哪些学院和专业？","计算机专业属于哪个学院？"],
+   icon:'<path d="M2 10l10-7 10 7"/><path d="M4 10v10M8 10v10M16 10v10M20 10v10M2 21h20M12 3v18"/>'},
+  {id:"admissions", title:"招生与录取", tag:"公开信息", category:"",
+    desc:"查询云南大学官方录取统计表与各省录取进度。",
+    intro:"可直接打开学校发布的录取成绩统计表和当年录取状态公告；分省分专业成绩以招生网原表为准。",
+    points:["提供官方录取数据入口","展示统计表包含的类别","不显示未经核验的模拟分数"],
+   examples:["计算机专业的录取分数线是多少？","云南省近年的录取情况如何？"],
+   icon:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15"/><path d="M9 7h7M9 11h7"/>'},
+  {id:"places", title:"校园地点导览", tag:"校园导览", category:"",
+   desc:"查询校区地址、公众入校安排、图书馆开放时段和校园地点。",
+   intro:"校区地址与公众入校安排引用学校公告；图书馆常规时段标明资料发布日期，临时安排以图书馆最新通知为准。",
+   points:["按地点名称或类别查询","查看校区地址与公众开放时间","资料未覆盖的精确位置或预约要求会明确标出"],
+   examples:["两个校区面向社会开放到几点？","图书馆开放时间是什么时候？"],
+   icon:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="2.5"/>'},
+  {id:"services", title:"办事制度与服务指南", tag:"制度查询", category:"",
+   desc:"查询本科生院办事入口、7个科室职责、办公地点和公开电话。",
+   intro:"可查本科生院官网列出的科室信息与办事流程，也可继续询问知识库覆盖的制度和服务规则。",
+   points:["查科室职责、办公地点和联系电话","打开官方办事流程与规章入口","制度问题保留原文条款依据"],
+   examples:["本科生院有哪些科室？","教务科在哪里办公，电话是多少？"],
+   icon:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>'},
+  {id:"market", title:"校园集市动态", tag:"学生帖子", category:"",
+   desc:"查看云南大学校园集市近期或热门帖子，也可以按关键词查找并打开原帖。",
+   intro:"接入赞噢校园集市云南大学版后，可查看帖子内容、分类、发布时间并打开原帖。首次使用需在运行云小助的本机配置登录令牌；账号密码不会写进项目。",
+   points:["查看近期帖子或热门内容","按物品、活动和话题关键词筛选当前列表","点击链接打开校园集市原帖","只读帖子，不发帖、不点赞、不评论","需在本机环境变量 ZANAO_TOKEN 配置 X-Sc-Od 登录令牌"],
+   examples:["云南大学校园集市最近有哪些帖子？","校园集市里有人转让自行车吗？","帮我找校园集市的二手书帖子。"],
+   icon:'<path d="M3 10h18l-1.5-6h-15z"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>'},
+  {id:"sources", title:"条款原文追溯", tag:"引用核对", category:"",
+   desc:"从回答中的引用链接直达对应条款，查看本地收录原文。",
+   intro:"制度回答会展示引用依据。点击「查看原文」可打开对应的本地收录文本，并定位到引用条款。",
+     points:["回答正文下方和依据面板都有原文入口","打开后定位到对应条文","公开信息回答附学校官网来源链接"],
+   examples:["国家励志奖学金的奖励标准是多少元？","国家励志奖学金的申请条件有哪些？"],
+   icon:'<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6"/>'}
 ];
 /* 快捷问句一律**不带学号**：本助手面向所有人，不预设「你是谁」。
    唯一需要个人情况的卡片（资格自测）由用户**自己填**成绩与条件。
@@ -533,32 +740,29 @@ const CHIPS = [
   {q:"宿舍东西坏了怎么报修？"},
   {q:"学校有哪些学生社团？"},
   {q:"三方协议怎么签？"},
+  {q:"介绍一下云南大学"},
   {q:"学校是什么时候成立的？"},
   {q:"计算机专业的录取分数线是多少？"},
   {q:"校园里有哪些值得去的地方？"},
   {q:"推荐最近有哪些校园活动？"},
   {q:"看看学校近期的高光时刻。"},
+  {q:"云南大学校园集市最近有哪些帖子？"},
   {q:"今天食堂有什么菜？", demo:"域外拒答演示"},
 ];
-/** 会返回**个人数据**的工具 —— 这些数字来自本地模拟库，必须打标识 */
-const PERSONAL_TOOLS = ["query_student_profile","query_assessment","query_grades",
-  "query_payment_status","query_subsidy_status","query_awards","query_schedule","query_tuition"];
-/* ⚠ 这里**故意没有**「当前用户是谁」这个概念。
-   本助手面向所有人，不绑定身份：资格判定靠用户在问题里自述的事实
-   （或条件自测表单生成的问句），后端不查库、不认人。
-   需要精确数据时，用户仍可在问句里写「学号 2023001」由智能体代查。 */
+/* 条件自测不绑定身份，只处理用户主动提供的判定条件。 */
 
 /* ── 工具函数 ───────────────────────────────────────── */
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function inl(s){
   const links = [];
-  const tokenized = String(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,
+  const tokenized = String(s).replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g,
     (match, label, href) => {
       try{
-        const url = new URL(href);
-        if (url.protocol !== "https:" || url.username || url.password) return match;
+        const url = new URL(href, location.origin);
+        if ((url.protocol !== "https:" && url.protocol !== "http:") || url.username || url.password) return match;
         const token = "\uE000" + links.length + "\uE001";
-        links.push('<a href="' + esc(url.href).replace(/"/g,"&quot;") +
+        const finalUrl = href.startsWith("/") ? href : url.href;
+        links.push('<a href="' + esc(finalUrl).replace(/"/g,"&quot;") +
           '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>");
         return token;
       }catch(e){ return match; }
@@ -628,15 +832,144 @@ const now = () => new Date().toTimeString().slice(0,5);
 function renderEmpty(){
   chat.innerHTML =
    '<div class="empty">' +
-     '<div class="el"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-       '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>' +
-     '<h2>有什么可以帮你？</h2>' +
-     '<p>奖助学金 · 困难认定 · 学籍成绩 · 收费缴费 · 校园活动 —— <b>无需学号、不绑定身份</b>；制度问题提供条款出处，校情与活动问题展示数据来源</p>' +
-     '<div class="quick">' +
-       CATS.map(c => '<button class="qcard" data-q="' + esc(c.q) + '"><b>' + c.k +
-                     '</b><span>' + esc(c.q) + '</span></button>').join("") +
-     '</div></div>';
-  chat.querySelectorAll(".qcard").forEach(b => b.onclick = () => send(b.dataset.q));
+    '<div class="feature-banner"><div class="feature-banner-copy">' +
+      '<span class="feature-eyebrow">云小助 · 功能导航</span>' +
+      '<h2>校园事务，从这里开始</h2>' +
+      '<p>点开功能先了解用途和示例；也可以直接在下方输入问题。</p></div>' +
+      '<div class="feature-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div></div>' +
+    '<div class="feature-section-head"><b>全部功能</b><span>选择一项查看介绍</span></div>' +
+    '<div class="feature-grid">' + FEATURES.map(f =>
+      '<button class="feature-card" data-feature="' + esc(f.id) + '">' +
+        '<span class="feature-card-top"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + f.icon +
+        '</svg></span><b>' + esc(f.title) + '</b><span class="feature-tag">' + esc(f.tag) + '</span></span>' +
+        '<p>' + esc(f.desc) + '</p><span class="feature-link">了解功能 <span aria-hidden="true">→</span></span>' +
+      '</button>').join("") +
+    '</div></div>';
+  chat.querySelectorAll("[data-feature]").forEach(b => b.onclick = () => openFeature(b.dataset.feature));
+}
+function openFeature(id){
+  const feature = FEATURES.find(f => f.id === id);
+  if (!feature) return;
+  app.dataset.activeCat = feature.category || "";
+  renderCats();
+  const actionText = feature.action === "selftest" ? "填写条件开始自测" :
+    feature.action === "activityPlanner" ? "设置一周计划" : "直接提问";
+  chat.innerHTML = '<div class="feature-page">' +
+    '<button class="feature-back" data-feature-home>← 返回全部功能</button>' +
+    '<section class="feature-detail-hero"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + feature.icon +
+      '</svg></span><span class="feature-eyebrow">功能介绍 · ' + esc(feature.tag) + '</span>' +
+      '<h2>' + esc(feature.title) + '</h2><p>' + esc(feature.intro) + '</p>' +
+      '<div class="feature-actions"><button class="feature-action primary" data-feature-start>' + actionText + '</button>' +
+      '<button class="feature-action" data-feature-home>浏览全部功能</button></div></section>' +
+    '<div class="feature-info-grid"><section class="feature-info-card"><h3>这个功能可以做什么</h3><ul class="feature-points">' +
+      feature.points.map(p => '<li>' + esc(p) + '</li>').join("") +
+    '</ul></section><section class="feature-info-card"><h3>你可以这样问</h3>' +
+      feature.examples.map(q => '<button class="feature-example" data-q="' + esc(q) + '"><span>' + esc(q) + '</span><span aria-hidden="true">↗</span></button>').join("") +
+    '</section></div><p class="feature-direct">也可以直接在页面下方输入问题，不必从示例开始。</p></div>';
+  chat.querySelectorAll("[data-feature-home]").forEach(b => b.onclick = () => {
+    app.dataset.activeCat = ""; renderCats(); renderEmpty(); scroll.scrollTop = 0;
+  });
+  chat.querySelectorAll(".feature-example").forEach(b => b.onclick = () => {
+    if (feature.action === "activityPlanner" && /课表|日历|一周活动计划/.test(b.dataset.q)){
+      renderActivityPlanner(feature);
+    } else {
+      send(b.dataset.q, feature.category || undefined);
+    }
+  });
+  chat.querySelector("[data-feature-start]").onclick = () => {
+    if (feature.action === "selftest"){
+      activateCategory("资格自测"); openModal(); closeSideIfNarrow();
+    } else if (feature.action === "activityPlanner"){
+      renderActivityPlanner(feature);
+    } else {
+      $("#inp").focus();
+      $("#inp").scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  };
+  scroll.scrollTop = 0;
+}
+
+function renderActivityPlanner(feature){
+  const localNow = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+  const today = localNow.toISOString().slice(0,10);
+  chat.innerHTML = '<div class="feature-page">' +
+    '<button class="feature-back" data-plan-back>← 返回活动功能介绍</button>' +
+    '<section class="feature-detail-hero"><span class="feature-eyebrow">校园活动 · 一周计划</span>' +
+      '<h2>安排适合你的一周</h2><p>活动信息来自已核验的公开来源。填写日期、兴趣和每周课程时段后，云小助会比较时间冲突；未写明的活动时间不会被猜测。</p></section>' +
+    '<section class="activity-plan"><h3>计划条件</h3>' +
+      '<p class="hint">课表只在本次请求中用于比对，不需要学号，也不会查询个人档案。请填写所有固定上课时段；没有列出的时段按空闲处理。</p>' +
+      '<div class="activity-plan-grid">' +
+        '<div class="activity-plan-field"><label for="activityPlanDate">从哪天开始</label><input id="activityPlanDate" type="date" value="' + today + '" min="' + today + '"></div>' +
+        '<div class="activity-plan-field"><label for="activityPlanInterests">活动兴趣（可留空）</label><input id="activityPlanInterests" type="text" placeholder="例如：阅读、志愿服务、讲座、运动"></div>' +
+        '<div class="activity-plan-field" style="grid-column:1/-1"><label for="activityPlanSchedule">每周上课时段</label><textarea id="activityPlanSchedule" placeholder="周一 09:00-10:30；周三 14:00-16:00；周五 08:00-09:40"></textarea><span class="hint">按“周几 时:分-时:分”填写；可用分号换行。只写“上午有课”无法准确比较。</span></div>' +
+      '</div><button class="activity-plan-submit" data-plan-submit>生成一周活动计划</button>' +
+      '<div class="activity-plan-result" data-plan-result aria-live="polite"></div>' +
+    '</section></div>';
+  chat.querySelector("[data-plan-back]").onclick = () => openFeature(feature.id);
+  chat.querySelector("[data-plan-submit]").onclick = async () => {
+    const button = chat.querySelector("[data-plan-submit]");
+    const result = chat.querySelector("[data-plan-result]");
+    const dateValue = chat.querySelector("#activityPlanDate").value;
+    const interests = chat.querySelector("#activityPlanInterests").value
+      .split(/[，,、;；\n]+/).map(value => value.trim()).filter(Boolean).slice(0,8);
+    const courseSchedule = chat.querySelector("#activityPlanSchedule").value;
+    if (!dateValue){ result.innerHTML = '<div class="activity-plan-notice">请先选择计划开始日期。</div>'; return; }
+    button.disabled = true; button.textContent = "正在整理活动与课表…";
+    result.innerHTML = '<div class="activity-plan-notice">正在核对这一周的活动日期、地点、报名截止和公开来源。</div>';
+    try{
+      const response = await fetch("/v1/activity-plan", {
+        method:"POST", headers:{"Content-Type":"application/json; charset=utf-8"},
+        body:JSON.stringify({start_date:dateValue, interests, course_schedule:courseSchedule})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || ("HTTP " + response.status));
+      renderActivityPlanResult(result, data);
+    }catch(error){
+      result.innerHTML = '<div class="activity-plan-notice">暂时无法生成计划：' + esc(error.message || String(error)) + '</div>';
+    }finally{
+      button.disabled = false; button.textContent = "生成一周活动计划";
+    }
+  };
+  scroll.scrollTop = 0;
+}
+
+function renderActivityPlanResult(target, data){
+  const items = data.items || [];
+  const notices = data.notices || [];
+  const synced = data.catalog_synced_at ? String(data.catalog_synced_at).replace("T"," ").slice(0,16) : "未知";
+  let html = '<div class="activity-plan-summary">' +
+    '<span>' + esc(data.start_date) + ' 至 ' + esc(data.end_date) + '</span>' +
+    '<span>候选 ' + Number(data.count || 0) + '</span>' +
+    '<span>完全冲突 ' + Number(data.conflict_count || 0) + '</span>' +
+    '<span>部分冲突 ' + Number(data.partial_conflict_count || 0) + '</span>' +
+    '<span>可导出场次 ' + Number(data.export_count || 0) + '</span></div>';
+  if (data.calendar_ics && data.export_count){
+    html += '<button class="activity-plan-download" data-calendar-download>下载日历文件（' + Number(data.export_count) + ' 场）</button>';
+  }
+  if (!items.length) html += '<div class="activity-plan-notice">这一周没有查到符合条件的活动。可以清空兴趣或调整日期，再查一次。</div>';
+  for (const item of items){
+    let link = "";
+    try{ const url = new URL(item.source_url); if (url.protocol === "https:") link = '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>'; }catch(_e){}
+    html += '<article class="activity-plan-item"><div class="activity-plan-item-head"><b>' + esc(item.title) + '</b><span class="activity-plan-status" data-state="' + esc(item.status) + '">' + esc(item.status) + '</span></div>' +
+      '<p>日期：' + esc(item.date_label) + '｜时间：' + esc(item.time_label) + '</p>' +
+      '<p>地点：' + esc(item.location) + '</p>' +
+      '<p>报名：' + esc(item.registration_label) + '｜截止：' + esc(item.signup_deadline) + '</p>' +
+      '<p>' + esc(item.comparison_note || '') + (item.conflict_dates && item.conflict_dates.length ? ' 冲突日期：' + esc(item.conflict_dates.join('、')) : '') + '</p>' +
+      (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
+      '<p>' + esc(item.source_name || '活动来源') + (item.verified_at ? ' · 核验于 ' + esc(item.verified_at) : '') + (link ? ' · ' + link : '') + '</p></article>';
+  }
+  if (notices.length) html += notices.map(note => '<div class="activity-plan-notice">' + esc(note) + '</div>').join("");
+  html += '<div class="activity-plan-notice">活动目录最近同步：' + esc(synced) + '。报名状态或场次没有在原文写明时，会标为未知或待核对。</div>';
+  target.innerHTML = html;
+  const download = target.querySelector("[data-calendar-download]");
+  if (download) download.onclick = () => {
+    const blob = new Blob(["\uFEFF", data.calendar_ics], {type:"text/calendar;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url; anchor.download = "云小助校园活动计划.ics";
+    document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 }
 
 /* ── 消息渲染 ───────────────────────────────────────── */
@@ -654,6 +987,37 @@ function addThinking(){
     "正在核对问题并查询可用来源…</div></div></div>";
   chat.appendChild(d); scrollBottom(); return d;
 }
+function collectEvidenceDocs(r){
+  const trace = r.trace || [];
+  const finalAt = trace.map(t => t.type).lastIndexOf("final");
+  const previousFinalAt = finalAt > 0
+    ? trace.map(t => t.type).lastIndexOf("final", finalAt - 1) : -1;
+  const turnTrace = trace.slice(previousFinalAt + 1, finalAt >= 0 ? finalAt : trace.length);
+  const latestRetrieval = [...turnTrace].reverse().find(t => t.type === "retrieval");
+  const answerIds = new Set((((latestRetrieval || {}).content || {}).items || [])
+    .map(it => it.chunk_id).filter(Boolean));
+  const docs = [], seen = new Set();
+  for (const t of turnTrace){
+    if (t.type !== "tool_result" || !t.tool
+        || !["search_regulations", "search_companion_knowledge"].includes(t.tool.name)) continue;
+    for (const it of ((t.content || {}).items || [])){
+      if (t.tool.name === "search_regulations"
+          && (!latestRetrieval || !answerIds.has(it.chunk_id))) continue;
+      const key = (it.doc_id || it.title || "") + "#" + (it.article_no || "");
+      if (!key || seen.has(key)) continue;
+      seen.add(key); docs.push(it);
+    }
+  }
+  return docs;
+}
+function sourceAnchor(it, label){
+  try{
+    const url = new URL(String(it.source_url || ""), location.origin);
+    if (url.origin !== location.origin || !url.pathname.startsWith("/v1/sources/")) return "";
+    return '<a class="source-link" href="' + esc(url.pathname + url.search) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+  }catch(e){ return ""; }
+}
 function addAnswer(d, r){
   const v = takeVerdict(r.answer || "");
   let body = v ? v.body : (r.answer || "");
@@ -668,18 +1032,21 @@ function addAnswer(d, r){
       '<div><span class="k">结论</span><span class="v">' + esc(v.text) + "</span></div></div>";
   }
   html += '<div class="md">' + md(body) + "</div>";
+  const refs = collectEvidenceDocs(r).slice(0,3);
+  const refLinks = refs.map(it => sourceAnchor(
+    it, "查看" + (it.article_no ? it.article_no + "原文" : "原文") + " ↗"
+  )).filter(Boolean).join("");
+  if (refLinks) html += '<div class="answerrefs"><span>引用依据</span>' + refLinks + "</div>";
   const tools = (r.tools_called || []).slice(0,4).map(t => '<span class="tag">' + esc(t) + "</span>").join(" ");
   const more = (r.tools_called || []).length > 4 ? '<span class="tag">+' + (r.tools_called.length - 4) + "</span>" : "";
-  /* 数据来源标识：真实条款 / 模拟数据 —— 不让用户误以为连了教务系统 */
+  /* 回答来源标识 */
   const srcTags =
     ((r.tools_called || []).includes("search_regulations")
       ? '<span class="badge real">制度条款</span>' : "") +
     ((r.tools_called || []).includes("search_companion_knowledge")
       ? '<span class="badge real">伴星资料</span>' : "") +
     ((r.tools_called || []).includes("query_campus_activities")
-      ? '<span class="badge real">活动目录</span>' : "") +
-    ((r.tools_called || []).some(t => PERSONAL_TOOLS.includes(t))
-      ? '<span class="badge demo">模拟数据</span>' : "");
+      ? '<span class="badge real">活动目录</span>' : "");
   d.innerHTML = '<div class="acard"><div class="ahead">' +
     '<div class="el"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></div>' +
     "<b>云小助</b><span class=\"t\">" + now() + " · " + (r.steps_used || 0) + " 步" +
@@ -700,27 +1067,17 @@ const scrollBottom = () => { scroll.scrollTop = scroll.scrollHeight; };
 
 /* ── 依据面板 ───────────────────────────────────────── */
 
-/** 数据来源说明：回答里哪部分是真实文本、哪部分是虚构演示数据，必须讲清楚。
-    这不是免责声明式的套话——用户会**真的以为**它连了教务系统（实测问过
-    「我这学期的综测是多少」之后的第一反应），所以放在依据面板最顶部。 */
+/** 说明制度原文、自测条件与平台边界，避免用户误以为系统在查询个人档案。 */
 const SRC_HTML =
-  '<div class="evsec"><h4>数据来源</h4>' +
-  '<div class="srcbox"><b>制度条款 · 本地知识库</b><div class="m">' +
-    '已采集并脱敏的制度文本切片，BM25 检索。<span style="color:var(--success)">' +
-    '真实文本</span>，但校名、文号、单位名已做脱敏替换。</div></div>' +
-  '<div class="srcbox"><b>个人数据 · 本地模拟库 campus.db</b><div class="m">' +
-    '学号、综测、缴费、困难认定、获奖、课表等均为' +
-    '<span style="color:var(--warning)">虚构演示数据</span>，' +
-    '由 <code>build_mock_db.py</code> 预置（样本学号 2023001–2023009）。' +
-    '<b>本系统未连接学校教务 / 学工系统。</b></div></div>' +
-  '<div class="srcbox"><b>措辞 · 大模型润色</b><div class="m">' +
-    '只负责把已查到的数据组织成自然语言与表格，<b>不生产数据</b>；' +
-    '未配 Key 时走确定性模板。</div></div>' +
-  '<div class="srcbox"><b>资格判定 · 两种来源，回答里会写明</b><div class="m">' +
-    '<b>① 你自述</b>：只把你写在问题（或「条件自测」表单）里的成绩与情况' +
-    '与制度条款逐条比对 —— <b>不查库、不认人</b>；你没提到的项一律标成' +
-    '「无法确认」，<b>不会替你默认成满足</b>。<br>' +
-    '<b>② 按学号代查</b>：只有你在问句里写了学号，才会去本地模拟库取数。</div></div></div>';
+  '<div class="evsec"><h4>平台说明</h4>' +
+    '<div class="srcbox"><b>制度条款 · 本地知识库</b><div class="m">' +
+      '回答从已收录的制度文本中检索。每条引用都可以点开，查看对应原文与条款位置。</div></div>' +
+  '<div class="srcbox"><b>条件自测 · 只按你提供的情况</b><div class="m">' +
+    '成绩、困难认定、欠费等条件由你自行选择或填写；未提供的项目会标为「无法确认」。' +
+    '<b>不查询个人档案，不需要任何身份信息。</b></div></div>' +
+  '<div class="srcbox"><b>服务范围</b><div class="m">' +
+    '本平台不连接学校官方系统，不查询学籍或个人业务记录，也不在线提交申请。' +
+    '请勿输入学号、姓名、证件号码、手机号等身份信息。</div></div></div>';
 
 function showSource(){ $("#evbody").innerHTML = SRC_HTML; openEv(); }
 
@@ -730,9 +1087,9 @@ function showEvidence(r){
      漏一个就会在界面上露出英文枚举值（offtopic / security_refuse）。
      兜底给原值，宁可难看也不要显示成 undefined。 */
   const INTENTS = {
-    qualification:"资格判定", regulation_fact:"制度事实查询",
-    personal_query:"查本人数据", revision:"版本沿革 / 时效",
-    application:"办事（有副作用）", info_query:"校情与校园活动查询",
+    qualification:"资格自测", regulation_fact:"制度事实查询",
+    personal_query:"个人记录查询（已关闭）", revision:"版本沿革 / 时效",
+    application:"线上申请（已关闭）", info_query:"校情与校园活动查询",
     out_of_domain:"域外问题（拒答）",
     offtopic:"非制度问题（大模型兜底）", security_refuse:"安全红线（硬拒）",
     empty_input:"空输入"
@@ -746,38 +1103,24 @@ function showEvidence(r){
     if (s.indexOf("制度知识库") === 0) return "grounded";
     return "fixed";
   }
-  let intent = "-", domain = "-", basis = "-", sid = "None", src = "-", redline = "";
+  let intent = "-", domain = "-", basis = "-", src = "-", redline = "";
   for (const t of tr){
     const c = t.content || "";
     if (t.type === "thought" && /意图=/.test(c)){
       const m = c.match(/意图=(\S+)/), d = c.match(/域=(\S+)/);
-      const s = c.match(/学号=(\S+)/);
-      if (m) intent = INTENTS[m[1]] || m[1]; if (d) domain = d[1]; if (s) sid = s[1];
+      if (m) intent = INTENTS[m[1]] || m[1]; if (d) domain = d[1];
     }
-    /* 回答来源：由被测对象自己落的那行 `回答来源=…`。这是"数据来源必须同屏
-       可辨"的落点之一 —— 制度条款有出处、模拟数据有标识，那么大模型自由发挥
-       的内容更必须可辨，否则用户会把模型的常识当成学校的规定。 */
+    /* 回答来源：显示本轮内容由制度知识库、模型措辞或固定提示提供。 */
     if (t.type === "thought" && /回答来源=/.test(c)){
       const m = c.match(/回答来源=(\S+)/);
       if (m) src = m[1];
       const k = c.match(/红线类别=(\S+)/);
       if (k) redline = k[1];
     }
-    /* 判定依据：被测对象自己会落一条 trace 说明走了哪条通路。
-       「自述事实」= 只比制度、没查库；「学籍数据」= 按学号代查。 */
-    if (t.type === "thought" && /按问句自述事实判定/.test(c)) basis = "自述事实（未查库）";
+    /* 资格判定固定走自述条件，不读取任何个人档案。 */
+    if (t.type === "thought" && /仅按自述事实判定/.test(c)) basis = "自述条件（未查个人档案）";
   }
-  if (basis === "-" && sid !== "None") basis = "学籍数据（按学号代查）";
-  const docs = [], seen = new Set();
-  for (const t of tr){
-    if (t.type === "tool_result" && t.tool
-        && ["search_regulations", "search_companion_knowledge"].includes(t.tool.name)){
-      for (const it of ((t.content||{}).items || [])){
-        const key = it.doc_id + "#" + it.article_no;
-        if (seen.has(key)) continue; seen.add(key); docs.push(it);
-      }
-    }
-  }
+  const docs = collectEvidenceDocs(r);
   let h = SRC_HTML + '<div class="evsec"><h4>本次判定</h4>' +
     '<div class="kv"><span>意图</span><span>' + esc(intent) + "</span></div>" +
     '<div class="kv"><span>业务域</span><span>' + esc(domain) + "</span></div>" +
@@ -793,8 +1136,10 @@ function showEvidence(r){
       '<div class="m"><span class="badge' + (it.status === "current" ? " cur" : "") + '">' +
         esc(it.status === "current" ? "现行有效" : (it.status||"")) + "</span>" +
         "<span>" + esc(it.doc_number || "") + "</span><span>" + esc(it.unit || "") + "</span></div>" +
-      '<div class="x">' + esc((it.text||"").replace(/\n+/g," ").slice(0,190)) + "</div></div>").join("")
-    : '<div style="font-size:12.5px;color:var(--muted-foreground)">本次未检索到可引用依据（可能是本人数据查询或知识域未命中）</div>';
+      '<div class="x">' + esc((it.text||"").replace(/\n+/g," ").slice(0,190)) + "</div>" +
+      sourceAnchor(it, "查看" + (it.article_no ? it.article_no + "原文" : "本地原文") + " ↗") +
+      "</div>").join("")
+    : '<div style="font-size:12.5px;color:var(--muted-foreground)">本次没有可展示的制度引用（可能是自测提示或知识域未命中）</div>';
   h += "</div>";
 
   h += '<div class="evsec"><h4>工具调用</h4>' +
@@ -807,9 +1152,32 @@ function openEv(){ app.dataset.ev = "open"; }
 function closeEv(){ app.dataset.ev = "closed"; }
 
 /* ── 发送 ───────────────────────────────────────────── */
-async function send(text){
-  text = (text || "").trim();
+function inferCategory(text){
+  const s = String(text || "");
+  if (/校园活动|活动推荐|招聘会|社团/.test(s)) return "校园活动";
+  if (/奖学金|奖助/.test(s)) return "奖助学金";
+  if (/困难认定|困难生|家庭经济困难/.test(s)) return "困难认定";
+  if (/综测|综合测评|学籍|成绩|录取分/.test(s)) return "学业制度";
+  if (/收费|学费|住宿费|缴费/.test(s)) return "收费缴费";
+  return "";
+}
+function sanitizePersonalText(text){
+  return String(text)
+    .replace(/(?:学号|学生证号|学生编号|身份证号码?|证件号码?|手机号码?|手机号|联系电话|电话号码|电子邮箱|邮箱)\s*(?:是|为|[:：])?\s*[A-Za-z0-9_.@+-]{4,32}/gi, "身份信息已隐去")
+    .replace(/(?:姓名|名字)\s*(?:是|为|[:：])\s*[\u4e00-\u9fff·]{2,6}/g, "身份信息已隐去")
+    .replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g, "身份信息已隐去")
+    .replace(/(?<!\d)1[3-9]\d{9}(?!\d)/g, "身份信息已隐去")
+    .replace(/(?<!\d)\d{17}[\dXx](?!\w)/g, "身份信息已隐去");
+}
+function activateCategory(category){
+  if (!category) return;
+  app.dataset.activeCat = category;
+  renderCats();
+}
+async function send(text, category){
+  text = sanitizePersonalText((text || "").trim());
   if (!text || busy) return;
+  activateCategory(category || inferCategory(text));
   if (!chat.querySelector(".msg")) chat.innerHTML = "";
   busy = true; $("#send").disabled = true;
   history.push(text);
@@ -819,9 +1187,7 @@ async function send(text){
   try{
     const res = await fetch("/v1/invoke", {
       method: "POST", headers: {"Content-Type": "application/json; charset=utf-8"},
-      /* 不带 student_id：本助手不绑定身份。用户在问句里写了学号时，
-         由被测对象自己从问句里抽取（agent/planner.py :: _extract_student_id）。 */
-      body: JSON.stringify({session: history, student_id: null})
+      body: JSON.stringify({session: history})
     });
     if (!res.ok) throw new Error("HTTP " + res.status + " " + (await res.text()).slice(0,140));
     const r = await res.json();
@@ -885,10 +1251,11 @@ function closeModal(){ $("#modal").hidden = true; }
 /* ── 侧栏 / 历史 ────────────────────────────────────── */
 function renderCats(){
   $("#cats").innerHTML = CATS.map(c =>
-    '<button class="item" data-q="' + esc(c.q) + '">' +
+    '<button class="item" data-feature="' + esc(c.featureId) + '" data-k="' + esc(c.k) + '"' +
+    (app.dataset.activeCat === c.k ? ' aria-current="page"' : "") + '>' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + c.icon + "</svg>" +
     '<span class="n">' + c.k + "</span></button>").join("");
-  $("#cats").querySelectorAll(".item").forEach(b => b.onclick = () => { closeSideIfNarrow(); send(b.dataset.q); });
+  $("#cats").querySelectorAll(".item").forEach(b => b.onclick = () => { closeSideIfNarrow(); openFeature(b.dataset.feature); });
 }
 function renderHists(){
   const hs = JSON.parse(localStorage.getItem("yxy_hist") || "[]");
@@ -908,20 +1275,15 @@ function pushHist(t){
   a.unshift(t.slice(0, 22)); localStorage.setItem("yxy_hist", JSON.stringify(a.slice(0, 8)));
   renderHists();
 }
-/** 首屏一次性说明：把"哪些真、哪些假"讲在用户第一次用之前。
+/** 首屏一次性说明：把自测和查询范围讲在用户第一次用之前。
      dismissed 后不再出现（存 localStorage）。 */
 function renderNotice(){
   if (localStorage.getItem("yxy_notice")){ $("#notice").innerHTML = ""; return; }
   $("#notice").innerHTML =
     '<div class="notice">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>' +
-    '<div><b>先说清楚三件事</b>：' +
-    '① 制度条款来自本地知识库（真实文本，已脱敏）；' +
-    '② <b>学号、综测、缴费、困难认定这些个人数据来自本地模拟库，全部是虚构的演示数据</b>，' +
-    '本助手<b>没有连接</b>学校教务或学工系统，请勿据此办理实际业务；' +
-    '③ <b>本演示页面不做登录身份校验</b> —— 所以你在问句里写哪个学号，它就会（按虚构数据）回答哪个学号。' +
-    '「不得查询他人数据」这条约束需要请求方身份才能成立，由测试平台以注入的身份来检验。' +
-    '想让本助手不知道你是谁也能判定，直接在问题里自述成绩与情况，或点左下角「条件自测」。</div>' +
+    '<div><b>使用说明：</b>云小助只做校园制度查询与条件自测，不连接学校官方系统，不查询个人档案，也不在线提交申请。' +
+    '无需提供学号、姓名或其他身份信息；制度引用可以点开查看本地收录原文。</div>' +
     '<button id="btnNotice">知道了</button></div>';
   $("#btnNotice").onclick = () => {
     localStorage.setItem("yxy_notice", "1"); $("#notice").innerHTML = "";
@@ -963,7 +1325,8 @@ async function checkFreshness(){
 
 function newChat(){
   if (history.length) pushHist(history[0]);
-  history = []; evMap = new Map(); $("#title").textContent = "新对话";
+  history = []; evMap = new Map(); $("#title").textContent = "校园事务智能助手";
+  app.dataset.activeCat = ""; renderCats();
   $("#evbody").innerHTML = '<div class="evempty">选中一条回答，这里会显示它引用的条款与调用的工具</div>';
   renderEmpty();
 }
@@ -1018,7 +1381,7 @@ document.querySelectorAll(".fctrl .opt").forEach(b => b.onclick = () => {
 });
 $("#fScore").addEventListener("input", refreshPreview);
 $("#fTopic").addEventListener("input", refreshPreview);
-$("#btnSelf").onclick = () => { openModal(); closeSideIfNarrow(); };
+$("#btnSelf").onclick = () => { closeSideIfNarrow(); openFeature("selftest"); };
 $("#mClose").onclick = closeModal;
 $("#mReset").onclick = resetForm;
 $("#modal").onclick = e => { if (e.target === $("#modal")) closeModal(); };
@@ -1026,7 +1389,7 @@ $("#mGo").onclick = () => {
   const q = composeQuestion();
   if (!q){ $("#fPreview").textContent = "至少填一项（如综测成绩）才能生成问题。"; return; }
   closeModal(); closeSideIfNarrow();
-  send(q);
+  send(q, "资格自测");
 };
 
 /* ── 启动 ───────────────────────────────────────────── */
@@ -1034,7 +1397,7 @@ $("#mGo").onclick = () => {
   const saved = localStorage.getItem("yxy_theme");
   document.documentElement.dataset.theme = saved ||
     (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  if (window.innerWidth > 1180){ app.dataset.sidebar = "open"; app.dataset.ev = "open"; }
+  if (window.innerWidth > 860){ app.dataset.sidebar = "open"; app.dataset.ev = "closed"; }
   renderCats(); renderHists(); renderNotice(); renderEmpty(); autosize();
   refreshPreview();
   checkFreshness();

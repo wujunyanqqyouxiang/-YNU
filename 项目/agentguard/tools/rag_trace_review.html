@@ -94,7 +94,7 @@
       <aside class="sidebar" aria-label="进度与工具">
         <section class="side-card"><h2>本份审阅进度</h2><div class="ratio"><strong id="progress-ratio">0 / 0</strong><span>已标相关或不相关</span></div><div class="track" role="progressbar" aria-label="已完成的相关性标注" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="progress-fill" class="fill"></div></div>
           <div class="stats"><div class="stat"><strong id="count-yes">0</strong><span>相关</span></div><div class="stat"><strong id="count-no">0</strong><span>不相关</span></div><div class="stat"><strong id="count-blank">0</strong><span>暂未判断</span></div><div class="stat"><strong id="count-note">0</strong><span>未知项缺少说明</span></div></div>
-          <label for="reviewer-id" class="identity-label">你的标注者代号</label><input id="reviewer-id" class="identity" type="text" maxlength="80" autocomplete="off" placeholder="例如 Reviewer-A"><p id="identity-help" class="help">请用整份 CSV 固定的代号；两位初审者必须使用不同代号。续填自己的导出文件时，先输入原代号再载入。</p>
+          <label for="reviewer-id" class="identity-label">你的标注者代号</label><input id="reviewer-id" class="identity" type="text" maxlength="80" autocomplete="off" placeholder="例如 Reviewer-A"><p id="identity-help" class="help">请用整份 CSV 固定的代号；两位初审者必须使用不同代号。</p>
         </section>
         <section class="side-card"><h2>定位候选</h2><div class="filters"><input id="search-input" class="search" type="search" placeholder="搜索问题、标题或正文" aria-label="搜索候选内容"><label class="toggle"><input id="pending-only" type="checkbox">只看待判断</label><div id="filter-result" class="filter-result">0 条候选</div></div></section>
         <section class="side-card guide-card"><h2>判断口径</h2><ul class="tips"><li><b>相关</b>：正文或明确标题能支持问题至少一个必要事实或步骤。</li><li><b>不相关</b>：只有关键词重合、主题相近或泛泛提及。</li><li><b>暂无法判断</b>：材料不足以可靠判断；保留空标签并写原因，不要猜。</li></ul></section>
@@ -262,20 +262,9 @@
         const parsed = parseQueue(await file.text());
         const ids = new Set(parsed.rows.map((row) => row.annotator_id.trim()).filter(Boolean));
         if (ids.size > 1) throw new Error("这份 CSV 中包含多个标注者代号，无法安全续填。请从原始队列或单一标注者的导出文件开始。");
-        const fileReviewerId = ids.values().next().value || "";
-        const enteredId = $("reviewer-id").value.trim();
-        const hasPriorWork = parsed.rows.some((row) =>
-          Boolean(String(row.annotator_id || "").trim()) || isReviewed(row) || Boolean(String(row.note || "").trim())
-        );
-        if (hasPriorWork && !fileReviewerId)
-          throw new Error("该文件包含已有标注或标注者信息，但缺少一致的身份代号。为保护盲法，无法续填；请从原始 review-queue.csv 开始。");
-        if (hasPriorWork && !enteredId)
-          throw new Error("这份文件包含此前的标注进度。请先在侧栏填写你自己的标注者代号，再重新载入；身份核对前不会显示标签。");
-        if (hasPriorWork && enteredId !== fileReviewerId)
-          throw new Error("续填文件的标注者代号与侧栏输入不一致，已拒绝载入以保护盲法。");
         state.headers = parsed.headers; state.rows = parsed.rows; state.fileName = file.name; state.index = 0;
         state.search = ""; state.pendingOnly = false;
-        state.reviewerId = enteredId || fileReviewerId; state.lockedId = Boolean(fileReviewerId); state.dirty = false;
+        state.reviewerId = ids.values().next().value || ""; state.lockedId = Boolean(state.reviewerId); state.dirty = false;
         state.unknowns = new Set(parsed.rows.filter((row) => !labelOf(row) && String(row.note || "").trim()).map((row) => row.review_key));
         $("search-input").value = ""; $("pending-only").checked = false;
         $("reviewer-id").value = state.reviewerId; $("reviewer-id").disabled = state.lockedId;
@@ -340,3 +329,4 @@
   </script>
 </body>
 </html>
+

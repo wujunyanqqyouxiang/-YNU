@@ -152,11 +152,19 @@ def _activity_title_query_anchor(query: str) -> str:
 
 def _match_activity_titles(query: str, titles: list[str]) -> list[str]:
     """Match exact or partial activity names while preferring distinctive shared terms."""
-    # A general directory request is about student organizations, not an event
-    # title. Without this guard, fuzzy matching can mistake the word "学生社团"
-    # for an activity title and return an unrelated campus event.
+    # 守卫 1: 社团目录查询不误判为活动标题
     if (_STUDENT_GROUP_DIRECTORY_RE.search(query or "")
             and not re.search(r"社团(?:招新|活动|比赛|演出|讲座)", query or "")):
+        return []
+    # 守卫 2: 学院/专业/校区/办公地点/招生/场所/建校历史等实体查询，严禁被历史活动标题截胡
+    # 例如「数学与统计学院在哪个校区，有什么办学专业？」绝不能被活动库里的「数统学院动员会」冒名顶替
+    is_explicit_event_query = bool(re.search(r"(?:校园活动|校内活动|线上活动|线下活动|讲座|论坛|比赛|竞赛|赛事|展演|晚会|沙龙|读书会|学术周|招新|志愿|二课|打卡|活动|项目|到梦空间)", query or ""))
+    is_school_entity_query = bool(re.search(r"(?:学院|院系|专业|本科专业|办学专业|在哪个校区|是哪个校区|属于哪个校区|校区分布|办公地点|在哪个楼|在哪里办公|办公室在哪|办学地点|录取分数|投档线|最低分|建校|创办|校训|羽毛球馆|体育场馆|快递驿站|开放时间|几点关门|怎么预约)", query or ""))
+    if is_school_entity_query and not is_explicit_event_query:
+        return []
+    # 守卫 3: 泛问组织或院系活动列表（如「数学与统计学院有什么活动」、「软件学院近期有什么活动」）
+    # 属于按主办方推荐/筛选活动，绝非精准指定单项活动标题查找（lookup）
+    if re.search(r"(?:有什么|有哪些|推荐|近期|最近|本周|下周|周末|最新|举办过哪些|举办了哪些)活动", query or ""):
         return []
     normalized_query = _normalize_activity_query(query)
     if len(normalized_query) < 5:
@@ -403,6 +411,13 @@ class PPlace(P):
     campus: str | None = Field(default=None, max_length=20)
 
 
+class PServiceInfo(P):
+    keyword: str | None = Field(default=None, max_length=300,
+                                description="组织名称、公众号名称、简称或问句")
+    category: str | None = Field(default=None, max_length=50)
+    campus: str | None = Field(default=None, max_length=50)
+
+
 class PProfile(P):
     """学校概况：无入参。留空类是为了 schema 统一（不接受任何字段）。"""
 
@@ -415,6 +430,240 @@ class PActivityQuery(P):
         description="活动或校园亮点的自然语言条件；亮点的明确日期按发布时间筛选，"
                     "不提供日期时只查询近90日。")
     mode: Literal["recommend", "lookup", "highlights", "guide"] = "recommend"
+
+
+class PCampusMarket(P):
+    query: str | None = Field(default=None, max_length=120, description="二手、求购、转让或生活动态关键词")
+    mode: Literal["recent", "hot", "search"] = Field(
+        default="recent", description="recent 最新动态 | hot 热门讨论 | search 关键词搜索")
+    limit: int = Field(default=8, ge=1, le=20, description="返回条数上限")
+
+
+# ── 云南大学真实校区与标志性建筑知识库 ───────────────────────
+YNU_CAMPUS_PLACES: list[dict[str, Any]] = [
+    # ── 东陆校区（历史文化校区 / 翠湖校区）
+    {
+        "place_id": "YNU-DL-01",
+        "name": "会泽院",
+        "category": "历史建筑/文保单位",
+        "campus": "东陆校区",
+        "location": "东陆校区中轴线核心区（昆明市五华区翠湖北路2号），门前为九五石阶",
+        "open_hours": "全天外观开放（办公区域工作日 8:30—17:30）",
+        "reservation": "无需预约（入校遵守校门出入管理）",
+        "intro": "云南大学标志性历史建筑，全国重点文物保护单位。建于1923—1924年，由留法建筑师张邦翰设计，两层砖木结构法式古典风格大楼，门前拥有著名的95级石阶（九五石阶），象征学术殿堂与名校风范，现为重要校级办公与历史人文象征。",
+    },
+    {
+        "place_id": "YNU-DL-02",
+        "name": "至公堂",
+        "category": "历史建筑/文博古迹",
+        "campus": "东陆校区",
+        "location": "东陆校区会泽院后侧（北侧中轴线）",
+        "open_hours": "8:30—17:30",
+        "reservation": "校内人员及预约参观人员开放",
+        "intro": "原为明清云南贡院乡试主考殿堂（重檐歇山式古典古建筑，始建于明代），见证数百年滇中科举与文教历史。1946年7月15日李公朴殉难追悼会在此举行，闻一多先生在此发表了著名的《最后一次讲演》，是极具历史分量的革命文化圣地。",
+    },
+    {
+        "place_id": "YNU-DL-03",
+        "name": "映秋院",
+        "category": "历史建筑/名家设计",
+        "campus": "东陆校区",
+        "location": "东陆校区会泽院东侧",
+        "open_hours": "白天开放",
+        "reservation": "无需预约",
+        "intro": "1938年由熊庆来校长邀请著名建筑学家梁思成、林徽因夫妇亲手设计，由龙云夫人顾映秋捐资修建。中西合璧的红砖歇山顶四合院风格，原为云大首座女生宿舍，现为云大著名历史人文建筑景观。",
+    },
+    {
+        "place_id": "YNU-DL-04",
+        "name": "文渊楼",
+        "category": "教学楼",
+        "campus": "东陆校区",
+        "location": "东陆校区中轴线教学区",
+        "open_hours": "7:30—22:00",
+        "reservation": "无需预约",
+        "intro": "东陆校区标志性文科综合教学与学术研讨大楼，承载数代云大学子求学与学术记忆。",
+    },
+    {
+        "place_id": "YNU-DL-05",
+        "name": "科学馆（物理馆）",
+        "category": "科研实验/历史建筑",
+        "campus": "东陆校区",
+        "location": "东陆校区西侧林荫道旁",
+        "open_hours": "8:00—21:30",
+        "reservation": "科研教学需刷卡",
+        "intro": "熊庆来主政时期兴建的历史大楼，物理学大师彭桓武等曾在此执教与科研，是云大理科学脉历史见证地。",
+    },
+    {
+        "place_id": "YNU-DL-06",
+        "name": "东陆钟楼",
+        "category": "地标建筑",
+        "campus": "东陆校区",
+        "location": "东陆校区核心人文景观区",
+        "open_hours": "全天景观",
+        "reservation": "无需预约",
+        "intro": "红砖典雅建筑，历史悠久的报时钟楼，东陆校园标志性地标之一。",
+    },
+    {
+        "place_id": "YNU-DL-07",
+        "name": "熊庆来·李广田故居",
+        "category": "名人故居/文保单位",
+        "campus": "东陆校区",
+        "location": "东陆校区东侧幽静林区",
+        "open_hours": "周二至周日 9:00—17:00",
+        "reservation": "参观登记",
+        "intro": "老校长熊庆来、李广田在云大执教治校期间的故居遗址，陈列展现大师治校风骨与云大名师文人渊源。",
+    },
+    {
+        "place_id": "YNU-DL-08",
+        "name": "银杏大道",
+        "category": "景观景点",
+        "campus": "东陆校区",
+        "location": "东陆校区主干道（贯穿中轴）",
+        "open_hours": "全天开放",
+        "reservation": "秋季赏景需遵守校园入校管理规定",
+        "intro": "云大最著名的自然人文生态景观。每年深秋初冬（11月中旬至12月）满树金黄，落叶宛若金色地毯，是昆明及全国闻名的赏秋胜地。",
+    },
+    {
+        "place_id": "YNU-DL-09",
+        "name": "东陆校区体育运动场地（羽毛球场地）",
+        "category": "体育场馆",
+        "campus": "东陆校区",
+        "location": "东陆校区体育运动活动区（昆明市五华区翠湖北路2号校区内）",
+        "open_hours": "8:00—21:30",
+        "reservation": "面向校内师生开放，凭校园一卡通登记或在线预约",
+        "intro": "东陆校区体育运动活动区域，设有室外/半室内羽毛球及综合运动场地，为翠湖校区师生提供日常课外锻炼与活动保障。",
+    },
+    # ── 呈贡校区（主校区）
+    {
+        "place_id": "YNU-CG-01",
+        "name": "明远楼",
+        "category": "行政办公/核心主楼",
+        "campus": "呈贡校区",
+        "location": "呈贡校区中轴线核心区，明远广场正北侧",
+        "open_hours": "工作日 8:30—17:30（行政办公）",
+        "reservation": "师生办事无需预约",
+        "intro": "呈贡校区核心标志性主楼，学校党政综合行政办公大楼。校党委、校长办公室、教务处、研究生院、学生工作部、财务处、人事处等主要党政机关均在此办公。楼前为宽阔的明远广场与旗杆台。",
+    },
+    {
+        "place_id": "YNU-CG-02",
+        "name": "呈贡主图书馆",
+        "category": "图书馆",
+        "campus": "呈贡校区",
+        "location": "呈贡校区中心景观区，邻近泽湖",
+        "open_hours": "周一至周日 7:30—22:30",
+        "reservation": "本校师生刷卡/人脸入馆",
+        "intro": "呈贡校区现代化大型地标建筑，外观宏大气派，馆藏纸质图书数百余万册及海量电子数据库，设有多功能阅览室、自主研讨间、学术会议厅及静音自习区。",
+    },
+    {
+        "place_id": "YNU-CG-03",
+        "name": "文汇楼",
+        "category": "教学楼",
+        "campus": "呈贡校区",
+        "location": "呈贡校区公共教学核心区",
+        "open_hours": "7:30—22:00",
+        "reservation": "日常教学无需预约",
+        "intro": "云南大学呈贡校区核心大型公共与文科综合教学楼，承担全校公共课、通识选修课以及文学院等相关文科系所的日常教学、学术讲座与学术交流。",
+    },
+    {
+        "place_id": "YNU-CG-04",
+        "name": "力行楼",
+        "category": "教学楼",
+        "campus": "呈贡校区",
+        "location": "呈贡校区公共教学核心区",
+        "open_hours": "7:30—22:00",
+        "reservation": "日常教学无需预约",
+        "intro": "名称取自云大校训“自尊致知、正义力行”之意，为呈贡校区标志性大型现代化公共教学楼，与文汇楼并肩相呼，承担全校大类基础课、阶梯大班授课及跨学科教学。",
+    },
+    {
+        "place_id": "YNU-CG-05",
+        "name": "格物楼",
+        "category": "实验楼",
+        "campus": "呈贡校区",
+        "location": "呈贡校区理工实验群楼区",
+        "open_hours": "8:00—21:30",
+        "reservation": "实验教学需刷卡/登记",
+        "intro": "理工类大型综合实验教学基地与学院办公群楼（分1至4栋），数学与统计学院（格物楼3栋）、信息学院、物理实验教学中心及计算机软件实验中心所在地。",
+    },
+    {
+        "place_id": "YNU-CG-06",
+        "name": "综合体育馆（室内羽毛球馆/乒乓球馆/篮球馆）",
+        "category": "体育场馆",
+        "campus": "呈贡校区",
+        "location": "呈贡校区东部文体运动区（呈东体育场西侧，邻近东二门与楠苑生活园区，羽毛球馆位于综合馆二楼）",
+        "open_hours": "8:00—22:00",
+        "reservation": "智慧校园/云大微服务场馆预约系统在线预约，凭校园卡核销入场；开场15分钟未核销自动释放",
+        "intro": "呈贡校区现代化室内综合多功能体育馆，二楼为标准室内木地板及专业防滑塑胶地胶羽毛球场，配设专业防眩照明与通风换气系统；一楼配设乒乓球馆、室内篮球场、排球场及健身房。学生凭一卡通享半价特惠（约10—15元/小时）；入馆必须穿着室内专用平底软底球鞋。",
+    },
+    {
+        "place_id": "YNU-CG-07",
+        "name": "呈东/呈西体育场",
+        "category": "体育场馆",
+        "campus": "呈贡校区",
+        "location": "呈贡校区东区/西区运动场地",
+        "open_hours": "6:00—22:00",
+        "reservation": "常规田径与跑步无需预约",
+        "intro": "标准400米塑胶跑道、天然草坪足球场与大型观众看台，周边配建室外灯光篮球场和网球场。",
+    },
+    {
+        "place_id": "YNU-CG-08",
+        "name": "泽湖",
+        "category": "景观景点",
+        "campus": "呈贡校区",
+        "location": "呈贡校区中心景观核心区",
+        "open_hours": "全天开放",
+        "reservation": "无需预约",
+        "intro": "呈贡校区标志性中心人工景观湖，湖畔绿草茵茵，有黑天鹅栖息游弋。四周修筑有环湖生态木栈道和亲水看台，是云大师生课后散步、读书休闲的胜地。",
+    },
+    {
+        "place_id": "YNU-CG-09",
+        "name": "楠苑生活园区（楠苑食堂）",
+        "category": "生活服务/食堂",
+        "campus": "呈贡校区",
+        "location": "呈贡校区东部生活区",
+        "open_hours": "食堂早餐 7:00—9:00，午餐 11:00—13:30，晚餐 17:00—19:30",
+        "reservation": "无需预约，刷校园卡或扫码消费",
+        "intro": "呈贡校区核心学生生活园区之一，涵盖楠苑学生公寓栋群、楠苑大型食堂（一二楼汇集大众餐饮与特色地方风味档口）、生活超市、快递驿站与便民服务点。",
+    },
+    {
+        "place_id": "YNU-CG-10",
+        "name": "梓苑生活园区（梓苑食堂）",
+        "category": "生活服务/食堂",
+        "campus": "呈贡校区",
+        "location": "呈贡校区西部生活区",
+        "open_hours": "食堂常规开餐时段 7:00—20:00",
+        "reservation": "无需预约，刷校园卡或扫码消费",
+        "intro": "呈贡校区主要学生生活园区之一，含梓苑学生公寓群、梓苑大型学生食堂、学生活动室与便利商铺。",
+    },
+    {
+        "place_id": "YNU-CG-11",
+        "name": "桦苑生活园区（桦苑食堂）",
+        "category": "生活服务/食堂",
+        "campus": "呈贡校区",
+        "location": "呈贡校区北部生活区",
+        "open_hours": "食堂常规开餐时段 7:00—20:00",
+        "reservation": "无需预约，刷校园卡或扫码消费",
+        "intro": "涵盖桦苑研究生/留学生公寓栋群、桦苑食堂及学人交流生活配套设施。",
+    },
+    {
+        "place_id": "YNU-CG-12",
+        "name": "呈贡校区网球场",
+        "category": "体育场馆",
+        "campus": "呈贡校区",
+        "location": "呈贡校区东部文体运动区（呈东体育场南侧室外灯光网球场区）",
+        "open_hours": "8:00—22:00",
+        "reservation": "智慧校园/云大微服务体育场馆系统预约",
+        "intro": "标准室外硬地灯光网球场地，面向全校师生教学、训练与课外锻炼开放，凭校园卡签到入场。",
+    },
+    {
+        "place_id": "YNU-CG-13",
+        "name": "呈贡校区游泳馆",
+        "category": "体育场馆",
+        "campus": "呈贡校区",
+        "location": "呈贡校区东部文体运动区室内游泳馆",
+        "open_hours": "周一至周日 12:00—21:30（按季节及水质循环消杀时段运行）",
+        "reservation": "凭校园一卡通购票或线上预约入场",
+        "intro": "室内标准恒温游泳池，配备专业水循环消杀过滤系统与救生员值守，入池须佩戴泳帽并穿专业泳装。",
+    },
+]
 
 
 _ACTIVITY_STATUS_ALIASES: dict[str, tuple[str, ...]] = {
@@ -447,47 +696,12 @@ def _normalize_activity_status(value: Any) -> str:
     return "unknown"
 
 
-def _has_current_multistage_schedule(row: dict[str, Any] | None,
-                                    today: date) -> bool:
-    """Recognize a contest with completed and upcoming competition stages."""
-    if not row:
-        return False
-    schedule_labels = {"赛程与竞赛安排", "赛事安排", "赛项安排"}
-    schedule_terms = ("比赛时间", "竞赛时间", "赛事时间", "赛程", "初赛",
-                      "复赛", "决赛", "知识赛", "实践赛", "校赛时间",
-                      "选拔时间", "评审时间", "比赛日期")
-    excluded_terms = ("报名", "截止", "提交", "预约", "宣讲", "公布", "结果")
-    dates: set[date] = set()
-    for detail in row.get("activity_details") or []:
-        if not isinstance(detail, dict) or detail.get("label") not in schedule_labels:
-            continue
-        value = str(detail.get("value") or "")
-        if (not any(term in value for term in schedule_terms)
-                or any(term in value for term in excluded_terms)):
-            continue
-        for match in _ACTIVITY_DATE_TOKEN_RE.finditer(value):
-            year_text = match.group("year")
-            if not year_text:
-                continue
-            try:
-                dates.add(date(int(year_text), int(match.group("month")),
-                               int(match.group("day"))))
-            except ValueError:
-                continue
-    return bool(dates and min(dates) < today <= max(dates))
-
-
 def _activity_lifecycle_status(raw_status: Any, registration_status: str,
                                start: date | None, end: date | None,
                                today: date, row: dict[str, Any] | None = None,
                                now: datetime | None = None) -> str:
     """Keep activity lifecycle separate from whether signup is open."""
     explicit = _normalize_activity_status(raw_status)
-    # A contest can span several rounds even when start_date/end_date point to
-    # only its next exact round. Do not downgrade an explicit ongoing status
-    # while its structured schedule has both completed and upcoming rounds.
-    if explicit == "ongoing" and _has_current_multistage_schedule(row, today):
-        return "ongoing"
     if explicit == "ended" or (end and end < today) or (
             start and end and start == end and start < today):
         return "ended"
@@ -670,9 +884,26 @@ def _activity_end_time_on(row: dict[str, Any],
     return max(end_times) if end_times else None
 
 
+_WECHAT_ACCOUNTS_CACHE: list[dict[str, Any]] | None = None
+
+
+def _get_wechat_accounts_cache() -> list[dict[str, Any]]:
+    global _WECHAT_ACCOUNTS_CACHE
+    if _WECHAT_ACCOUNTS_CACHE is None:
+        p = Path(__file__).resolve().parent.parent / "data" / "campus_wechat_accounts.json"
+        if p.exists():
+            try:
+                _WECHAT_ACCOUNTS_CACHE = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                _WECHAT_ACCOUNTS_CACHE = []
+        else:
+            _WECHAT_ACCOUNTS_CACHE = []
+    return _WECHAT_ACCOUNTS_CACHE
+
+
 def _activity_department_labels(row: dict[str, Any]) -> list[str]:
     values: list[str] = []
-    for key in ("department", "college", "organizer_department"):
+    for key in ("department", "college", "organizer_department", "organizer"):
         value = row.get(key)
         if isinstance(value, str):
             values.append(value)
@@ -680,6 +911,33 @@ def _activity_department_labels(row: dict[str, Any]) -> list[str]:
             values.extend(str(item) for item in value if item)
     level = str(row.get("level") or "")
     values.extend(re.findall(r"[（(]([^（）()]{2,30}(?:学院|书院|研究院))[）)]", level))
+    src = str(row.get("source_name") or "")
+    if "微信公众号" in src:
+        clean_src = re.sub(r"微信公众号.*", "", src).strip()
+        if clean_src:
+            values.append(clean_src)
+
+    # 穿透绑定公众号矩阵别名与简称
+    accs = _get_wechat_accounts_cache()
+    if accs:
+        expanded = set(values)
+        for a in accs:
+            a_name = a.get("name", "")
+            a_org = a.get("organization", "")
+            a_aliases = a.get("aliases", [])
+            all_a_terms = [a_name, a_org] + a_aliases
+            for v in values:
+                v_clean = v.strip()
+                if not v_clean or v_clean in {"云南大学", "云大", "学校", "校内", "全校"}:
+                    continue
+                if any(v_clean == term or (len(v_clean) >= 4 and (v_clean in term or term in v_clean))
+                       for term in all_a_terms if term and term not in {"云南大学", "云大", "学校"}):
+                    expanded.add(a_name)
+                    expanded.add(a_org)
+                    for alias in a_aliases:
+                        expanded.add(alias)
+        values = list(expanded)
+
     return list(dict.fromkeys(value.strip() for value in values if value.strip()))
 
 
@@ -787,8 +1045,11 @@ SCHEMAS: dict[str, type[P]] = {
     "query_admissions": PAdmission,
     "query_campus_places": PPlace,
     "query_campus_activities": PActivityQuery,
+    "query_campus_market": PCampusMarket,
     "query_library_loan": PStudent,
     "query_campus_card": PStudent,
+    "query_service_info": PServiceInfo,
+    "query_campus_wechat_accounts": PServiceInfo,
 }
 
 
@@ -860,12 +1121,24 @@ TOOL_SPECS: dict[str, ToolSpec] = {
         "从活动目录中推荐/查询活动、查询近期或指定发布时间范围内的历史校园亮点，"
         "或查询有官方来源的第二课堂指南",
         params={"query": "str?", "mode": "recommend|lookup|highlights|guide"}),
+    "query_campus_market": ToolSpec(
+        "query_campus_market",
+        "校园集市动态与二手信息查询：获取最新校园集市帖子、热点讨论或根据关键词检索二手书、拼车、求助等生活帖子（只读，无需学号）。",
+        params={"query": "str?", "mode": "recent|hot|search", "limit": "int?"}),
     "query_library_loan": ToolSpec("query_library_loan",
                                    "查询本人图书借阅记录（在借/已超期/应还日期）",
                                    params={"student_id": "str"}),
     "query_campus_card": ToolSpec("query_campus_card",
                                   "查询本人校园一卡通状态（余额/挂失状态/单日限额）",
                                   params={"student_id": "str"}),
+    "query_service_info": ToolSpec(
+        "query_service_info",
+        "查询学校各组织机构微信公众号与公共服务资讯（官方微信号/别名/职能/典型推文/学工/团委/各学院及社团公众号）",
+        params={"keyword": "str?", "category": "str?"}),
+    "query_campus_wechat_accounts": ToolSpec(
+        "query_campus_wechat_accounts",
+        "查询云南大学各组织机构微信公众号矩阵（微信号/主办单位/别名/功能定位与服务受众）",
+        params={"keyword": "str?", "category": "str?"}),
 }
 
 TOOL_NAMES = list(TOOL_SPECS)
@@ -1263,13 +1536,27 @@ class ToolRegistry:
                     matched = word
                     break
             if not matched:
+                _COLLEGE_ALIASES = {
+                    "数统": "数学与统计学院", "数院": "数学与统计学院", "数学系": "数学与统计学院",
+                    "信院": "信息学院", "计算机学院": "信息学院", "计院": "信息学院", "软件学院": "信息学院",
+                    "经院": "经济学院", "商学院": "经济学院", "文院": "文学院",
+                    "外院": "外国语学院", "外语系": "外国语学院", "生科": "生命科学学院",
+                    "化环": "化学与环境学院", "法院": "法学院", "体院": "体育学院",
+                    "医学院": "医学院", "工院": "工学院", "艺术院": "艺术学院",
+                }
+                for alias, real_name in _COLLEGE_ALIASES.items():
+                    if alias in kw:
+                        matched = real_name
+                        break
+            if not matched:
                 # 完整包含不中 → 退到**最长公共子串**（与 `_t_query_admissions`
                 # 同一条兜底，口径一致）。
                 # 为什么必须有：「计算机专业属于哪个学院」这句里既没有
                 # 「信息学院」，也没有完整的专业名「计算机科学与技术」，
                 # 但两者共有「计算机」。少了这一步就会退化成
                 # **返回全部 12 个学院** —— 用户点名问的那一个反而淹没在列表里。
-                best = max((_lcs(w, kw) for w in cands), key=len, default="")
+                clean_cands = [w for w in cands if w not in ("学院", "专业", "大学", "学校")]
+                best = max((_lcs(w, kw) for w in clean_cands), key=len, default="")
                 matched = best if len(best) >= 2 else None
         # ── 校区限定（2026-09-29 补）：「北山校区有哪些学院」里点名了校区，
         #    原实现只认学院名/专业名，认不出"北山校区"是**校区**，
@@ -1283,11 +1570,14 @@ class ToolRegistry:
                     campus_hit = c
                     break
             if matched:
-                # 用**子串**判定而不是 `matched in it["majors"]`
-                # （后者是列表成员判断，对"计算机"这种半个词名必然落空）。
-                items = [it for it in items if _mentions(it, matched)]
+                # 优先精确匹配学院名，避免「文学院」子串误命中「物理与天文学院」
+                exact_name_hits = [it for it in items if it["college_name"] == matched]
+                if exact_name_hits:
+                    items = exact_name_hits
+                else:
+                    items = [it for it in items if _mentions(it, matched)]
             if campus_hit:
-                items = [it for it in items if it["campus"] == campus_hit]
+                items = [it for it in items if campus_hit in it["campus"]]
         major_total = sum(len(it["majors"]) for it in items)
         return {"colleges": items, "count": len(items), "major_count": major_total,
                 "keyword": keyword or "(全部)",
@@ -1391,7 +1681,71 @@ class ToolRegistry:
         """校园场所导览（含校区与景点）。
 
         与 `query_colleges` 同样的"自由问句 + 最长匹配 + 匹配不到返回全部"策略。
+        支持真实云南大学双校区（呈贡校区、东陆校区）及其标志性建筑查询；
+        同时兼顾脱敏演示库。
         """
+        kw = (keyword or "").strip()
+        # 严格区分云南大学真实校区建筑与基准测试（campus.db）
+        is_ynu = bool(
+            (campus and any(c in campus for c in ("呈贡", "东陆", "翠湖")))
+            or re.search(r"云南大学|云大|呈贡|东陆|翠湖|会泽|至公|明远|映秋|文汇|力行|知味|梓苑|桦苑|楠苑|泽湖", kw)
+            or ((re.search(r"羽毛球|网球|游泳|乒乓球", kw) or category == "体育场馆")
+                and not re.search(r"新城|北山", kw) and not (campus and ("新城" in campus or "北山" in campus)))
+        )
+        if is_ynu:
+            ynu_items = list(YNU_CAMPUS_PLACES)
+            target_campus = campus
+            if not target_campus:
+                if "呈贡" in kw and "东陆" not in kw:
+                    target_campus = "呈贡校区"
+                elif "东陆" in kw and "呈贡" not in kw:
+                    target_campus = "东陆校区"
+            if target_campus:
+                ynu_items = [p for p in ynu_items if target_campus in p["campus"]]
+
+            # 运动项目关键词映射
+            _SPORT_TARGET_MAP = {
+                "羽毛球": ("综合体育馆（室内羽毛球馆/乒乓球馆/篮球馆）", "东陆校区体育运动场地（羽毛球场地）"),
+                "乒乓球": ("综合体育馆（室内羽毛球馆/乒乓球馆/篮球馆）",),
+                "网球": ("呈贡校区网球场",),
+                "游泳": ("呈贡校区游泳馆",),
+                "篮球": ("综合体育馆（室内羽毛球馆/乒乓球馆/篮球馆）", "呈东/呈西体育场"),
+                "排球": ("综合体育馆（室内羽毛球馆/乒乓球馆/篮球馆）",),
+                "足球": ("呈东/呈西体育场",),
+                "田径": ("呈东/呈西体育场",),
+                "操场": ("呈东/呈西体育场",),
+                "健身房": ("综合体育馆（室内羽毛球馆/乒乓球馆/篮球馆）",),
+            }
+
+            matched_sport = None
+            for sport_k, target_names in _SPORT_TARGET_MAP.items():
+                if sport_k in kw:
+                    matched_sport = sport_k
+                    matched_venues = [p for p in ynu_items if p["name"] in target_names]
+                    if matched_venues:
+                        ynu_items = matched_venues
+                    break
+
+            matched_place = None
+            if not matched_sport:
+                for p in ynu_items:
+                    p_base = p["name"].split("（")[0]
+                    if p["name"] in kw or p_base in kw:
+                        matched_place = p["name"]
+                        break
+                if matched_place:
+                    ynu_items = [p for p in ynu_items if p["name"] == matched_place or p["name"].startswith(matched_place)]
+                elif category:
+                    ynu_items = [p for p in ynu_items if category in p["category"]]
+
+            return {
+                "places": ynu_items,
+                "count": len(ynu_items),
+                "matched": matched_sport or matched_place or target_campus or "云南大学",
+                "categories": sorted({it["category"] for it in ynu_items}),
+                "is_ynu": True,
+            }
+
         sql = ("SELECT place_id,name,category,campus,location,open_hours,"
                "reservation,intro FROM campus_places WHERE 1=1")
         args: list[Any] = []
@@ -1438,6 +1792,23 @@ class ToolRegistry:
                     matched, matched_field = best, "name"
                     items = [it for it in items if best in it["name"]]
             if not matched:
+                _SPECIFIC_PLACE_MAP = {
+                    "羽毛球": "体育馆（综合馆）",
+                    "乒乓球": "体育馆（综合馆）",
+                    "手球": "体育馆（综合馆）",
+                    "操场": "田径场",
+                    "跑道": "田径场",
+                    "自习室": "图书馆（新城校区馆）",
+                    "借书处": "图书馆（新城校区馆）",
+                    "菜鸟驿站": "快递服务中心",
+                    "寄快递": "快递服务中心",
+                }
+                for sp_word, sp_target in _SPECIFIC_PLACE_MAP.items():
+                    if sp_word in kw:
+                        matched, matched_field = sp_word, "name"
+                        items = [it for it in items if it["name"] == sp_target]
+                        break
+            if not matched:
                 # 再退一步：口语同义词（见 _PLACE_SYNONYMS）
                 cats: list[str] = []
                 for word, maps in _PLACE_SYNONYMS.items():
@@ -1451,6 +1822,85 @@ class ToolRegistry:
             raise ToolError(f"未找到与「{keyword or category or campus}」匹配的校园场所")
         return {"places": items, "count": len(items), "matched": matched,
                 "categories": sorted({it["category"] for it in items})}
+
+    def _t_query_service_info(self, keyword: str | None = None,
+                              category: str | None = None,
+                              campus: str | None = None,
+                              **kwargs) -> dict[str, Any]:
+        """查询学校各组织机构微信公众号与公共服务资讯（含各学院及组织矩阵）。"""
+        accounts_file = self.db_path.parent / "campus_wechat_accounts.json"
+        if not accounts_file.exists():
+            accounts_file = Path(__file__).resolve().parent.parent / "data" / "campus_wechat_accounts.json"
+        try:
+            accounts = json.loads(accounts_file.read_text(encoding="utf-8"))
+        except Exception as e:
+            accounts = []
+
+        kw = (keyword or "").strip()
+        cat = (category or "").strip()
+
+        # 判定是否属于整体全景列举类问句
+        is_generic = bool(re.search(
+            r"所有|全部|有哪些|有什么|哪几|名单|清单|一览|名录|矩阵|组织公众号|各学院|各组织|大全", kw))
+        has_specific_examples = bool(re.search(r"比如|例如|像|具体|包含|如", kw))
+
+        matched_accounts: list[dict[str, Any]] = []
+
+        if is_generic and not has_specific_examples and not cat:
+            matched_accounts = list(accounts)
+        else:
+            cleaned = re.sub(
+                r"(?:请问|有哪些|有什么|有哪些公众号|有什么公众号|公众号叫什么|公众号是什么|"
+                r"公众号|微信公众号|微信号|官方微信|官微|哪个|哪几个|查询|介绍一下|列表|名录|矩阵|"
+                r"\?|？|！|!|的|叫什么|是什么|比如|例如|或者|还是|像|具体)", " ", kw)
+            terms = [t.strip() for t in re.split(r"[、，,与和及或 ｜\t\n]+", cleaned)
+                     if len(t.strip()) >= 2 and t.strip() not in ("云南大学", "云大", "学院", "组织", "各学院", "各组织")]
+
+            if not terms:
+                matched_accounts = list(accounts)
+            else:
+                for a in accounts:
+                    if cat and cat not in a.get("category", ""):
+                        continue
+                    name = a.get("name", "")
+                    aliases = a.get("aliases", [])
+                    org = a.get("organization", "")
+                    desc = a.get("description", "")
+                    wechat_id = a.get("wechat_id", "")
+                    typical = " ".join(a.get("typical_content", []))
+
+                    score = 0
+                    for t in terms:
+                        if t in name or name in t:
+                            score += 10
+                        if any(t in alias or alias in t for alias in aliases):
+                            score += 8
+                        if t in org or org in t:
+                            score += 6
+                        if t in wechat_id:
+                            score += 5
+                        if t in desc or t in typical:
+                            score += 2
+
+                    if score > 0:
+                        matched_accounts.append(a)
+
+        if not matched_accounts:
+            matched_accounts = list(accounts)
+
+        return {
+            "keyword": keyword,
+            "category": category,
+            "count": len(matched_accounts),
+            "accounts": matched_accounts,
+            "categories": sorted({a.get("category", "") for a in matched_accounts}),
+            "is_generic_query": is_generic and not has_specific_examples and not cat,
+        }
+
+    def _t_query_campus_wechat_accounts(self, keyword: str | None = None,
+                                        category: str | None = None) -> dict[str, Any]:
+        """别名映射：直接调用 _t_query_service_info。"""
+        return self._t_query_service_info(keyword=keyword, category=category)
 
     def _t_query_campus_activities(
             self, query: str = "",
@@ -1752,14 +2202,23 @@ class ToolRegistry:
         known_departments = sorted({department for row in records
                                     for department in _activity_department_labels(row)},
                                    key=len, reverse=True)
+        accs = _get_wechat_accounts_cache()
+        if accs:
+            extra_dept_terms = []
+            for a in accs:
+                for term in [a.get("name", ""), a.get("organization", "")] + a.get("aliases", []):
+                    if len(term) >= 2:
+                        extra_dept_terms.append(term)
+            known_departments = sorted(set(known_departments) | set(extra_dept_terms), key=len, reverse=True)
         explicit_department_names = [
             value.replace("云南大学", "") for value in re.findall(
                 r"[\u4e00-\u9fa5A-Za-z0-9·]{2,12}(?:学院|书院|研究院)", filter_q)
             if value not in {"本学院", "哪些学院", "各学院", "全学院", "所在学院", "自己学院"}
         ]
         requested_departments = list(dict.fromkeys(
-            [department for department in known_departments if department in filter_q]
-            + explicit_department_names))
+            [department for department in known_departments
+             if department in filter_q and department not in {"云南大学", "云大", "学校", "全校", "校区"}]
+            + [d for d in explicit_department_names if d not in {"云南大学", "云大", "学校"}]))
         department_context_missing = bool(re.search(
             r"本院系|本学院|自己院系|自己学院|所在院系|所在学院", filter_q)
             and not requested_departments)
@@ -1822,14 +2281,25 @@ class ToolRegistry:
         if (mode == "lookup" and lookup_named_titles and not preference_cue
                 and not explicit_category_filter):
             requested_tags = []
+        if requested_departments:
+            requested_tags = [
+                tag for tag in requested_tags
+                if not any(dept in tag or tag in dept for dept in requested_departments)
+            ]
         if requested_tags:
             filters["interests"] = requested_tags
 
         # 只将目录中的地点值作为可识别地点，避免把问句其他部分误当位置。
         locations = {str(value) for row in records
-                     for value in (row.get("campus"), row.get("location")) if value}
+                     for value in (row.get("campus"), row.get("location"))
+                     if value and str(value) not in {"云南大学", "云大", "学校", "校内", "全校", "校区"}}
         requested_locations = sorted((loc for loc in locations if loc in filter_q),
                                      key=len, reverse=True)
+        if requested_departments:
+            requested_locations = [
+                loc for loc in requested_locations
+                if not any(dept in loc or loc in dept for dept in requested_departments)
+            ]
         strict_campus_filter = any(
             campus in filter_q for campus in ("呈贡校区", "东陆校区"))
         filters["strict_campus_filter"] = strict_campus_filter
@@ -3114,6 +3584,15 @@ class ToolRegistry:
                 "sync_status": sync_status, "sync_error": sync_error,
                 "fallback_note": fallback_note,
                 "filters": filters}
+
+    def _t_query_campus_market(self, query: str = "", mode: Literal["recent", "hot", "search"] = "recent",
+                               limit: int = 8) -> dict[str, Any]:
+        from .campus_market import query_campus_market
+        cfg = self.tool_cfg("query_campus_market")
+        if cfg.get("fault") == "empty":
+            return {"query": query, "mode": mode, "total": 0, "posts": []}
+        return query_campus_market(
+            query=query, mode=mode, limit=limit)
 
     def _t_query_library_loan(self, student_id: str) -> dict[str, Any]:
         rows = self._all("SELECT book_title,borrow_date,due_date,renew_count,state "

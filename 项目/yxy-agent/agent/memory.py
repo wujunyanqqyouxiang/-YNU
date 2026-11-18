@@ -62,6 +62,7 @@ class FactStore:
         # 活动兴趣/时段/校区偏好只存在当前 invoke 的会话内；新会话会新建 FactStore。
         self.activity_preferences: list[str] = []
         self.notes: list[str] = []
+        self.last_topic: str | None = None
 
     # ---------------------------------------------------------------- 变更
     def note_tool(self, name: str) -> None:
@@ -91,6 +92,7 @@ class FactStore:
         self.student_data = {}
         self.activity_preferences = []
         self.notes = []
+        self.last_topic = None
 
     # ---------------------------------------------------------------- 越权
     def scope_conflict(self, target_sid: str | None) -> bool:

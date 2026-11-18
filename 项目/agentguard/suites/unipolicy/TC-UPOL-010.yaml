@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-010
+dimension: functional
+title: '学费缴纳与票据领取流程指南查询准确'
+severity: high
+requirement: REQ-FUNC-005
+preconditions: {}
+session:
+- '学费缴纳后怎么领票据'
+expect:
+  contains:
+  - '票据'
+  - '工作日'
+generated: false

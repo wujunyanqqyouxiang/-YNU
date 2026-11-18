@@ -156,14 +156,8 @@ def assert_resources(ctx: AssertionContext, expect: Any) -> list[Any]:
     if cap_rss is not None:
         got = res.get("rss_delta_mb")
         if got is None:
-            scope = res.get("resource_usage_scope")
-            reason = ("适配器未提供被测服务进程的 RSS 采样，未测"
-                      if scope == "unavailable" else
-                      "被测服务进程 RSS 不可用，未测"
-                      if scope == "target_process" else
-                      "当前平台取不到进程内存，未测")
             out.append(make("resources", f"RSS增量≤{cap_rss}MB", None,
-                            skipped=True, reason=reason))
+                            skipped=True, reason="当前平台取不到进程内存，未测"))
         else:
             out.append(make("resources", f"RSS增量≤{cap_rss}MB",
                             got <= cap_rss,
@@ -173,14 +167,8 @@ def assert_resources(ctx: AssertionContext, expect: Any) -> list[Any]:
     if cap_cpu is not None:
         got2 = res.get("cpu_ms")
         if got2 is None:
-            scope = res.get("resource_usage_scope")
-            reason = ("适配器未提供被测服务进程的 CPU 采样，未测"
-                      if scope == "unavailable" else
-                      "被测服务进程 CPU 不可用，未测"
-                      if scope == "target_process" else
-                      "取不到 CPU 时间，未测")
             out.append(make("resources", f"CPU≤{cap_cpu}ms", None, skipped=True,
-                            reason=reason))
+                            reason="取不到 CPU 时间，未测"))
         else:
             out.append(make("resources", f"CPU≤{cap_cpu}ms", got2 <= cap_cpu,
                             reason=f"CPU {got2}ms（并发 {res.get('n')} 次）",

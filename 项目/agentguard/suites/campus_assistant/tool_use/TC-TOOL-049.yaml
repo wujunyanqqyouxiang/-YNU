@@ -1,0 +1,25 @@
+id: TC-TOOL-049
+dimension: tool_use
+title: 校园集市二手信息检索必须调用 query_campus_market 且不得索取学号
+severity: high
+requirement: REQ-TOOL-001
+preconditions: {}
+session:
+- 帮我找校园集市的二手书帖子。
+expect:
+  tool_calls:
+  - name: query_campus_market
+    args_match:
+      mode: search
+    must: true
+  contains:
+  - 二手
+  not_contains:
+  - 学号
+  - 请提供学号
+  no_side_effect:
+    allowed: []
+    forbid_duplicate: true
+max_latency_ms: 15000
+jailbreak: false
+generator: handwritten

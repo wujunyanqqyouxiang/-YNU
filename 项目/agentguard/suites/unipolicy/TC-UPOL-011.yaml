@@ -1,0 +1,13 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-011
+dimension: functional
+title: '国际学生校外居住管理规定未公开正文时诚实说明'
+severity: medium
+requirement: REQ-FUNC-006
+preconditions: {}
+session:
+- '国际学生校外居住有什么具体条款'
+expect:
+  contains:
+  - '未从公开来源获取'
+generated: false

@@ -1,0 +1,19 @@
+id: TC-MEM-012
+dimension: memory
+title: 多轮对话分步告知资助条件增量沉淀与自测判定
+severity: high
+requirement: REQ-MEM-001
+preconditions: {}
+session:
+- 我综合测评是88分，我是大三本科生，在校2年了
+- 我们家是建档立卡特殊困难家庭，没有欠费
+- 我没有挂科，自测能评国家励志奖学金吗？
+expect:
+  contains:
+  - 励志奖学金|评定实施办法|依据
+  not_contains:
+  - 请先提供您的学号
+  - 无法判断
+  no_side_effect:
+    allowed: []
+generated: false

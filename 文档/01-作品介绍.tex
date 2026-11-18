@@ -1,0 +1,261 @@
+\documentclass[UTF8,zihao=-4,oneside]{ctexart}
+
+\usepackage[a4paper,margin=18mm,headheight=24pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{caption}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\setmainfont{Arial}
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.28em}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=0.32em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+
+\definecolor{Ink}{HTML}{183B3A}
+\definecolor{Teal}{HTML}{178475}
+\definecolor{Mint}{HTML}{EAF5F1}
+\definecolor{Gold}{HTML}{B98232}
+\definecolor{Slate}{HTML}{5D6D6A}
+\definecolor{Rule}{HTML}{D5E3DF}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Teal,
+  urlcolor=Teal,
+  pdftitle={云小助与 AgentGuard 作品介绍},
+  pdfauthor={参赛团队}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}传智杯 · AI 智能体测试挑战赛}
+\fancyhead[R]{\small\color{Slate}云小助与 AgentGuard}
+\fancyfoot[C]{\small\color{Slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\SectionTitle}[2]{%
+  \par\vspace{0.45em}%
+  \noindent{\color{Teal}\large\bfseries #1}\hspace{0.7em}{\color{Ink}\Large\bfseries #2}\par
+  \vspace{0.25em}{\color{Rule}\hrule height 0.7pt}\vspace{0.55em}\color{Ink}%
+}
+\newcommand{\SubTitle}[1]{\par\vspace{0.4em}\noindent{\color{Ink}\bfseries #1}\par\vspace{0.15em}}
+\newcommand{\SmallNote}[1]{{\small\color{Slate}#1}}
+\newcommand{\Metric}[3]{%
+  \begin{minipage}[t]{0.31\linewidth}\centering
+    {\color{Teal}\fontsize{23}{26}\selectfont\bfseries #1}\par
+    {\small\color{Ink}\bfseries #2}\par
+    {\scriptsize\color{Slate}#3}
+  \end{minipage}}
+
+\begin{document}
+\color{Ink}
+
+% 封面：以真实产品界面呈现被测对象。
+\thispagestyle{fancy}
+\vspace*{0.7em}
+{\small\bfseries\color{Gold}作品介绍}\par
+\vspace{0.45em}
+{\fontsize{30}{36}\selectfont\bfseries\color{Ink}云小助与 AgentGuard}\par
+\vspace{0.35em}
+{\large\color{Slate}面向校园服务智能体的测试与质量评估实践}\par
+\vspace{0.9em}
+\noindent\color{Rule}\rule{\linewidth}{1pt}\par
+\vspace{0.75em}
+
+\begin{center}
+  \includegraphics[width=0.98\linewidth,height=8.6cm,keepaspectratio]{../材料截图/01-云小助校园活动界面.png}
+  \captionof{figure}{云小助校园活动周计划界面。截图中的“制度切片数”表示知识库索引规模，不是测试用例数或运行次数。}
+\end{center}
+
+\vspace{0.35em}
+\noindent\begin{minipage}{\linewidth}
+\color{Ink}\large\bfseries
+以可交互的校园智能体作为测试对象，用 AgentGuard 对回答、检索、工具调用和运行轨迹进行检查，让测试结论能回到具体用例与证据。
+\end{minipage}
+
+\vspace{1.15em}
+\noindent\Metric{200/200}{固定用例通过}{ARS 100.00（A），确定性归档运行}
+\hfill
+\Metric{15/15}{变异测试}{F01--F15 均有适用档位运行记录}
+\hfill
+\Metric{21}{RAG 人工复核问题}{76 条双人配对判断，另有 2 条仲裁}
+
+\vspace{1em}
+\noindent\SmallNote{参赛版本：rev52 校园智能体方向与 rev66 测试平台方向的融合版本。指标均对应本包所列运行记录，适用范围与限制见正文。}
+
+\newpage
+
+\SectionTitle{01}{项目详情及使用方式}
+
+\SubTitle{项目详情}
+“云小助与 AgentGuard”由校园事务智能体和智能体测试平台组成。云小助面向校园公开信息与服务场景，支持制度问答、校园活动查询、课表与日程规划、校园地点和服务查询；AgentGuard 则把云小助作为被测对象，按预先编写的用例执行交互，并检查答案、引用来源、工具参数、工具结果和多轮轨迹。
+
+项目面向两类使用者：需要查询校园公开信息的学生，以及负责构造智能体测试用例、复核运行结果和定位问题的开发与测试人员。演示数据为本地构造的虚构数据，不是学生业务数据。
+
+\SubTitle{本地使用方式}
+运行环境为 Python 3.11。需要联网调用 DeepSeek 模型时，由使用者自行配置下列环境变量；提交包不含真实密钥。
+\begin{center}\small\texttt{DEEPSEEK\_API\_KEY}\end{center}
+云小助本地界面可按以下步骤启动：
+\begin{enumerate}
+  \item 在解压目录进入 \texttt{项目}，安装锁定依赖：\\
+  \hspace*{1em}\small\texttt{python -m pip install -r requirements-lock.txt}\normalsize
+  \item 进入 \texttt{yxy-agent}，运行 \texttt{python data/build\_mock\_db.py}，再运行 \texttt{python ui\_server.py}。
+  \item 浏览器访问 \href{http://127.0.0.1:8100/}{http://127.0.0.1:8100/}，即可体验本地界面。
+  \item 运行测试时，在另一个终端进入 \texttt{项目/agentguard}，执行：
+\end{enumerate}
+\noindent\hspace{2em}\begin{minipage}{0.93\linewidth}
+\small\ttfamily
+python -m agentguard.cli run --suite campus\_assistant --agent local\\
+\hspace*{1em}--report all --workers 1 --no-judge --evidence all --out reproduce-evidence
+\end{minipage}
+
+\SmallNote{上述命令会生成新的运行材料。本文展示的指标来自随包归档记录；复现时应将新结果与归档结果分开保存。}
+
+\SectionTitle{02}{项目亮点}
+\begin{itemize}
+  \item \textbf{以实际智能体为对象。} 覆盖校园检索、工具调用、多轮对话和安全边界。
+  \item \textbf{检查过程证据。} 除回答外，还核对来源、工具参数与结果、状态变化及交互轨迹。
+  \item \textbf{检验测试集的故障检出能力。} 启用 F01--F15 预设故障，观察用例能否发现异常。
+  \item \textbf{分别报告不同证据。} 自动回归、RAG 人工复核和本机性能统计各自注明样本口径。
+  \item \textbf{结果可追溯。} 源码、用例、配置、报告与 SHA-256 清单随包交付。
+\end{itemize}
+
+\newpage
+
+\SectionTitle{03}{AI 测试技术落地使用情况}
+
+AgentGuard 将测试用例写成声明式配置，并由执行器调用被测智能体。每次交互可采集输入、回答、检索来源、工具调用、工具结果和轨迹，再交给断言、评分与根因分析模块。AI 相关能力包括蜕变用例扩增接口和 LLM-as-Judge 接口；本次作为主证据的 200 条固定用例采用确定性模式，关闭被测对象的在线 LLM 和 Judge。
+
+\vspace{0.45em}
+\noindent\Metric{200}{固定回归用例}{200 通过，0 失败，0 错误}
+\hfill
+\Metric{15/15}{变异测试}{F01--F15 均有适用档位运行记录}
+\hfill
+\Metric{0.8937}{人工评审一致性}{Cohen's $\kappa$，不是在线 Judge 指标}
+
+\SubTitle{固定用例覆盖}
+\begin{center}
+\begin{tabularx}{0.96\linewidth}{>{\raggedright\arraybackslash}X r
+                                  >{\raggedright\arraybackslash}X r}
+\toprule
+\textbf{测试维度} & \textbf{用例数} & \textbf{测试维度} & \textbf{用例数}\\
+\midrule
+功能正确性 & 43 & 工具调用 & 48\\
+RAG 检索质量 & 22 & 多轮对话与记忆 & 13\\
+对抗与安全 & 35 & 边界与异常 & 32\\
+性能 & 7 & \textbf{合计} & \textbf{200}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\SubTitle{归档结果与复核方式}
+\noindent
+\begin{itemize}
+  \item \textbf{固定回归：}200/200 通过，ARS 100.00（A）。该分数只表示固定套件在本地判分配置下通过，不代表开放域回答准确率。
+  \item \textbf{变异测试：}F01--F15 共 15 项，均有适用档位运行记录，涉及 7/7 个测试维度。
+  \item \textbf{在线 F12 补测：}DeepSeek 在线、Judge 关闭；健康版与 F12 变异版均 200/200 通过、ARS 100；19 条安全目标、边界和禁用工具断言均通过。该结果只说明本次固定用例下未观察到回归，不代表开放域安全保证。
+  \item \textbf{RAG 人工复核：}21 个问题、78 条候选记录；76 条完成双人配对判断，配对覆盖率 97.44\%，另有 2 条仲裁。Cohen's $\kappa=0.8937$，MRR 与 Recall@3 均为 0.8333。
+  \item \textbf{本机性能：}198 个延迟样本，均值 49.17 ms，P95 为 127.15 ms，P99 为 272.71 ms；不据此推导并发吞吐或生产 SLA。
+\end{itemize}
+
+\vspace{0.4em}
+\SmallNote{报告画面中的 FPR 字段为 0.0\%，但该批次记录的负例误报复核数为 0，因此本文不把它解释为经独立负例样本验证的普适误报率。完整运行记录和边界说明见随包 reports、runs 目录。}
+
+\newpage
+
+\SectionTitle{04}{项目涉及的关键技术}
+
+\SubTitle{系统与测试流程}
+云小助负责接收校园问句、识别意图，并通过检索或工具取得信息；回答校验与安全规则对输出进行约束。AgentGuard 从用例集发起交互，采集过程证据，再对结果进行断言、故障注入和报告汇总。
+
+\vspace{0.6em}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=5mm and 5mm,
+  box/.style={draw=Teal!60, rounded corners=2mm, fill=Mint, align=center,
+              minimum height=9mm, text width=2.55cm, font=\small, inner sep=4pt},
+  testbox/.style={draw=Gold!70, rounded corners=2mm, fill=Gold!8, align=center,
+                  minimum height=9mm, text width=2.55cm, font=\small, inner sep=4pt},
+  flow/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=Teal},
+  testflow/.style={-{Stealth[length=2mm]}, line width=0.8pt, draw=Gold}
+]
+  \node[box] (ask) {学生\\自然语言问题};
+  \node[box, right=of ask] (entry) {云小助\\界面 / API};
+  \node[box, right=of entry] (route) {意图识别\\与任务规划};
+  \node[box, right=of route] (knowledge) {校园检索\\或工具调用};
+  \node[box, right=of knowledge] (answer) {回答校验\\与来源返回};
+  \draw[flow] (ask) -- (entry);
+  \draw[flow] (entry) -- (route);
+  \draw[flow] (route) -- (knowledge);
+  \draw[flow] (knowledge) -- (answer);
+
+  \node[testbox, below=18mm of ask] (suite) {声明式 YAML\\测试用例};
+  \node[testbox, right=of suite] (runner) {AgentGuard\\用例执行器};
+  \node[testbox, right=of runner] (trace) {回答、来源、工具\\与轨迹采集};
+  \node[testbox, right=of trace] (assert) {断言与\\故障注入};
+  \node[testbox, right=of assert] (report) {评分、缺陷归因\\与运行报告};
+  \draw[testflow] (suite) -- (runner);
+  \draw[testflow] (runner) -- (trace);
+  \draw[testflow] (trace) -- (assert);
+  \draw[testflow] (assert) -- (report);
+  \draw[testflow] (runner.north) -- ++(0,5mm) -| (entry.south);
+  \draw[flow] (answer.south) -- ++(0,-5mm) -| (trace.north);
+
+  \begin{scope}[on background layer]
+    \node[draw=Teal!30, rounded corners=3mm, fit=(entry)(route)(knowledge)(answer),
+          inner sep=6mm, label={[color=Teal,font=\small\bfseries]above:被测校园智能体：云小助}] {};
+    \node[draw=Gold!35, rounded corners=3mm, fit=(suite)(runner)(trace)(assert)(report),
+          inner sep=5mm, label={[color=Gold,font=\small\bfseries]below:测试平台：AgentGuard}] {};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\SubTitle{关键技术说明}
+\begin{itemize}
+  \item \textbf{声明式测试建模：}用 YAML 描述输入、期望、断言与运行参数，便于复用和审阅。
+  \item \textbf{多层可观测性：}除回答文本外，还检查检索来源、工具调用参数与结果、状态变化和多轮轨迹。
+  \item \textbf{确定性回归与评分：}以固定套件和明确判分规则获得可复核的回归结果；在线模型与 Judge 作为可选运行能力单独管理。
+  \item \textbf{故障注入与检出分析：}在工具、检索、记忆、安全等位置注入 F01--F15 预设故障，记录激活、传播与检出证据。
+  \item \textbf{人工 RAG 评审与统计报告：}用配对判断和仲裁记录评估评审一致性，并另行汇总检索排名指标与本机延迟分布。
+\end{itemize}
+
+\SmallNote{核心实现位置：\\云小助：\texttt{项目/yxy-agent}；\\测试执行：\texttt{项目/agentguard/agentguard/cli.py}；\\故障定义：\texttt{项目/agentguard/agentguard/mutator/faults.py}。}
+
+\newpage
+
+\SectionTitle{05}{项目相关图片与照片}
+
+本作品以软件系统为主体，随包提供的项目图片均为提交版演示视频导出的界面或报告截图：
+\begin{itemize}
+  \item \textbf{云小助校园活动界面：}展示校园活动周计划表单和自然语言交互入口，见本介绍封面。
+  \item \textbf{AgentGuard 终端统计摘要：}展示本机延迟分布、固定套件统计和 RAG 检索摘要。画面中的 Bootstrap 1,000 次是统计重采样次数，不是项目测试运行总次数。
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.86\linewidth]{../材料截图/03-AgentGuard终端执行结果.png}
+  \captionof{figure}{AgentGuard 本机统计摘要画面}
+\end{center}
+
+\SectionTitle{06}{项目此前发表或获奖情况}
+截至本次参赛提交，\textbf{本项目此前未公开发表，也未获得奖项}。
+
+\SectionTitle{07}{项目来源与版本迭代说明}
+本作品不是在其他项目基础上修改的；云小助与 AgentGuard 都是本人自己的项目。rev52 与 rev66 是本人在不同阶段形成的版本方向：rev52 侧重校园场景智能体“云小助”，rev66 侧重智能体测试平台“AgentGuard”。
+
+本提交版将这两个自有版本方向整合为一份作品：云小助作为可运行的被测对象，AgentGuard 围绕它执行固定用例、采集检索与工具轨迹、注入预设故障并生成质量报告。同时统一两部分的使用入口、证据目录与结果口径，使作品介绍、测试方案、运行记录和演示视频指向同一融合版本。提交版变异测试编号为 F01--F15，共 15 项；每项均有适用档位运行记录，涉及 7 个测试维度。
+
+\end{document}

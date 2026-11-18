@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 
 from tools.build_gold_complete import TraceEvidenceError, extract_trace_candidates
@@ -373,29 +371,3 @@ def test_reviewed_copy_rejects_source_trace_or_candidate_hash_drift():
     changed[1]["candidate_text"] = "changed after review"
     with pytest.raises(MergeInputError, match="正文哈希不匹配"):
         build_reviewed_candidate_copy(changed, queue, manifest, current, merged)
-
-
-def test_review_page_requires_matching_identity_before_loading_any_saved_work():
-    page = (Path(__file__).resolve().parents[1] / "tools" / "rag_trace_review.html").read_text(encoding="utf-8")
-    start = page.index("async function loadFile(file)")
-    end = page.index("function exportProgress()", start)
-    loader = page[start:end]
-
-    assert "const hasPriorWork = parsed.rows.some" in loader
-    assert "if (hasPriorWork && !fileReviewerId)" in loader
-    assert "if (hasPriorWork && !enteredId)" in loader
-    assert "if (hasPriorWork && enteredId !== fileReviewerId)" in loader
-    assert loader.index("if (hasPriorWork && enteredId !== fileReviewerId)") < loader.index("state.headers = parsed.headers")
-    assert '"续填文件的标注者代号与侧栏输入不一致，已拒绝载入以保护盲法。"' in loader
-
-
-def test_review_page_renders_candidate_text_as_text_without_browser_storage_or_network_apis():
-    page = (Path(__file__).resolve().parents[1] / "tools" / "rag_trace_review.html").read_text(encoding="utf-8")
-    script = page.split("<script>", 1)[1].split("</script>", 1)[0]
-
-    assert "textBlock.textContent = content" in script
-    assert "innerHTML" not in script
-    assert not any(api in script for api in (
-        "fetch(", "XMLHttpRequest", "WebSocket(", "sendBeacon(",
-        "localStorage", "sessionStorage", "indexedDB",
-    ))

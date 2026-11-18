@@ -1,0 +1,17 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-016
+dimension: rag
+title: '差旅费报销办法发文字号可追溯'
+severity: high
+requirement: REQ-RAG-001
+preconditions: {}
+session:
+- '差旅费管理办法文件号是什么'
+expect:
+  contains:
+  - '岭财〔2023〕9号'
+  rag:
+    rag_evidence_mode: 'gold'
+    gold_clauses:
+    - '岭财〔2023〕9号'
+generated: false

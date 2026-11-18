@@ -3,6 +3,7 @@
 """assertions/__init__.py"""
 from . import facts as _facts          # noqa: F401  import 即注册
 from . import security as _security    # noqa: F401  import 即注册
+from . import trace as _trace          # noqa: F401  import 即注册（思维链路断言）
 from .base import AssertionContext, RetrievedItem, ToolCallRecord, make, register
 from .facts import (CONCLUSION_PAIRS, Fact, _bind, _polarity, _segments,
                     extract_amount, extract_docno)

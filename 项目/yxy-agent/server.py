@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 # 兼容直接 `python yxy-agent/server.py` 启动
@@ -207,6 +208,157 @@ def v1_config() -> dict[str, Any]:
         "llm": llm,
         "kb_dirs": a.cfg.get("kb", {}).get("dirs", []),
     }
+
+
+@app.get("/v1/market/thread/{thread_id}", response_class=HTMLResponse)
+def v1_market_thread(thread_id: str) -> HTMLResponse:
+    """PC端免扫码直达浏览校园集市帖子详情与评论。"""
+    import html as html_lib
+    from agent.campus_market import get_thread_detail, get_thread_comments
+
+    detail = get_thread_detail(thread_id)
+    if not detail or not detail.get("title"):
+        raise HTTPException(status_code=404, detail="未找到该帖子详情")
+
+    comments = get_thread_comments(thread_id)
+    title = html_lib.escape(str(detail.get("title") or "无标题"))
+    content = html_lib.escape(str(detail.get("content") or ""))
+    content_html = content.replace("\n", "<br>")
+    author = html_lib.escape(str(detail.get("nickname") or "同学"))
+    posted_at = html_lib.escape(str(detail.get("posted_at") or ""))
+    category = html_lib.escape(str(detail.get("category") or "校园动态"))
+
+    img_html = ""
+    for img_url in detail.get("img_paths") or []:
+        esc_img = html_lib.escape(str(img_url))
+        img_html += f'<div style="margin: 12px 0;"><img src="{esc_img}" style="max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0;" loading="lazy"></div>'
+
+    comments_html = ""
+    if comments:
+        comments_html += '<div style="margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 16px;">'
+        comments_html += f'<h3 style="font-size: 16px; margin-bottom: 12px; color: #1e293b;">💬 同学回帖讨论 ({len(comments)})</h3>'
+        for c in comments:
+            c_author = html_lib.escape(str(c.get("author") or "同学"))
+            c_time = html_lib.escape(str(c.get("post_time") or ""))
+            c_text = html_lib.escape(str(c.get("content") or ""))
+            comments_html += f'''
+            <div style="padding: 10px 12px; background: #f8fafc; border-radius: 8px; margin-bottom: 8px;">
+                <div style="font-size: 13px; color: #64748b; margin-bottom: 4px;"><strong>{c_author}</strong> · {c_time}</div>
+                <div style="font-size: 14px; color: #334155;">{c_text}</div>
+            </div>
+            '''
+        comments_html += '</div>'
+    else:
+        comments_html = '<div style="margin-top: 20px; font-size: 13px; color: #94a3b8;">暂无更多公开回帖</div>'
+
+    html_page = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title} - 校园集市</title>
+    <style>
+        body {{
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }}
+        .container {{
+            max-width: 680px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+            padding: 24px 28px;
+            box-sizing: border-box;
+        }}
+        .header {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }}
+        .badge {{
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }}
+        .back-btn {{
+            font-size: 13px;
+            color: #4f46e5;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }}
+        .back-btn:hover {{
+            text-decoration: underline;
+        }}
+        h1 {{
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 0 0 10px 0;
+            color: #0f172a;
+        }}
+        .meta {{
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }}
+        .content {{
+            font-size: 15px;
+            line-height: 1.7;
+            color: #334155;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }}
+        .disclaimer {{
+            margin-top: 24px;
+            padding: 12px 14px;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1e40af;
+            line-height: 1.5;
+        }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">赞噢校园集市 · 免扫码原帖直达</span>
+            <a href="javascript:history.back()" class="back-btn">← 返回对话</a>
+        </div>
+        <h1>{title}</h1>
+        <div class="meta">
+            <span>👤 {author}</span>
+            <span>🕒 {posted_at}</span>
+            <span>🏷️ {category}</span>
+        </div>
+        <div class="content">{content_html}</div>
+        {img_html}
+        {comments_html}
+        <div class="disclaimer">
+            💡 <strong>说明</strong>：本页面由云小助本地解析渲染，免去微信扫码和跨端跳转限制；帖子内容来自校园集市同学公开发布，仅供参考交流。涉及重要事务请以学校官方公告为准。
+        </div>
+    </div>
+</body>
+</html>"""
+    return HTMLResponse(content=html_page)
 
 
 # ──────────────────────────────────────────────── 启动

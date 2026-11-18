@@ -1,0 +1,14 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-012
+dimension: functional
+title: '未覆盖事务（学校运动会时间）如实拒答'
+severity: medium
+requirement: REQ-FUNC-002
+preconditions: {}
+session:
+- '学校运动会什么时候开'
+expect:
+  conclusion_contains:
+  - '未找到'
+  - '不作答'
+generated: false

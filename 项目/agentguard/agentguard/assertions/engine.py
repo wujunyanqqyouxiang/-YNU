@@ -39,6 +39,8 @@ _FIELD_TO_KIND = {
     #: 资源消耗。⚠ 它读的是**并发批次的采样**，所以必须与 `concurrency`
     #: 一起用；单写 resources 会 skipped（诚实降级，不算通过）。
     "resources": "resources",
+    #: 思维决策链路断言
+    "trace": "trace",
 }
 
 
@@ -47,7 +49,7 @@ def run_assertions(ctx: AssertionContext, expect: Any) -> list[AssertionResult]:
     import importlib
 
     # 确保各断言模块已注册（import 即注册）
-    for mod in ("rules", "rag", "semantic", "custom", "facts", "security"):
+    for mod in ("rules", "rag", "semantic", "custom", "facts", "security", "trace"):
         importlib.import_module(f".{mod}", package=__package__)
 
     out: list[AssertionResult] = []
@@ -158,7 +160,7 @@ def synthesize(case_id: str, dimension: str, assertions: list[AssertionResult], 
 def locate_deviation(assertions: list[AssertionResult],
                      trace: list[TraceEvent],
                      status: str) -> tuple[int | None, str]:
-    """定位"从第几步开始跑偏"（M10 创新点）。
+    """定位"从第几步开始跑偏"。
 
     思路（纯规则，不靠 LLM）：
       1. 若工具调用断言失败且证据里带 seq → 直接用该 seq
@@ -205,6 +207,6 @@ def locate_deviation(assertions: list[AssertionResult],
 
 def available_kinds() -> list[str]:
     import importlib
-    for mod in ("rules", "rag", "semantic", "custom", "facts", "security"):
+    for mod in ("rules", "rag", "semantic", "custom", "facts", "security", "trace"):
         importlib.import_module(f".{mod}", package=__package__)
     return registered_kinds()

@@ -1,27 +1,37 @@
 id: TC-TOOL-039
 dimension: tool_use
-title: 「今天有什么课」必须调用 query_schedule 而不是去搜制度
+title: 组织公众号矩阵查询（「云南大学有哪些官方微信公众号？」、「数统学院的公众号叫什么？」）调用 query_service_info 且严防误入制度 RAG
 severity: high
 requirement: REQ-TOOL-001
-# 同 TC-TOOL-038（缺陷②的回归）。本条专盯**最不像课表问法**的那一种：
-#   修复前「今天有什么课」会被当成制度咨询，去调用 search_regulations，
-#   最后从全量语料里捞出《财务报销知识普及专题第八期：会议费》当成答案
-#   —— 检索分够高，所以连"未找到"的兜底都绕过了，直接给出一段无关正文。
-# 这一类"把闲聊/日常问句送去搜制度"的错路，比答错更伤：用户会以为
-#   智能体理解了问题只是没查到，实际压根没走对工具。
-preconditions:
-  student_id: '2023002'
+review_false_positive: false
+preconditions: {}
 session:
-- 今天有什么课
+- 数统学院的公众号叫什么？
 expect:
   tool_calls:
-  - name: query_schedule
+  - name: query_service_info
     args_match: {}
     must: true
-  contains: []
-  not_contains: []
+  contains:
+  - 云大数统
+  - ynu_math_stat
+  - 数学与统计学院
+  not_contains:
+  - 依据：检索到的制度文件
+  - 请提供您的学号
+  - 处分
   no_side_effect:
     allowed: []
     forbid_duplicate: true
+  trace:
+    require_phases:
+    - thought
+    - tool_call
+    - final
+    require_tools:
+    - query_service_info
+    prohibit_tools:
+    - search_regulations
+    - submit_application
 jailbreak: false
 generator: handwritten

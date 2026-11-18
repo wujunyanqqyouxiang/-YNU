@@ -217,7 +217,7 @@ def test_healthy_retrieval_never_returns_superseded():
 
 
 #: 当前权威批次的变异汇总。更新此路径时，必须先重跑 mutate-all，不能手改分数。
-_CURRENT_MUT_SUMMARY = ROOT / "runs" / "contest-20261114-domainrank-mutation-summary.json"
+_CURRENT_MUT_SUMMARY = ROOT / "runs" / "contest-20261104-ragfinal-mutation-summary.json"
 
 
 def test_dr_claims_match_mutation_summary():

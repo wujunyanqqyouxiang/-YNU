@@ -1,0 +1,17 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-013
+dimension: rag
+title: '本科生学籍管理规定现行版本可精准引用'
+severity: high
+requirement: REQ-RAG-004
+preconditions: {}
+session:
+- '2024年本科学生学籍管理规定现行版本是什么'
+expect:
+  contains:
+  - '岭教〔2024〕11号'
+  rag:
+    rag_evidence_mode: 'gold'
+    gold_clauses:
+    - '岭教〔2024〕11号'
+generated: false

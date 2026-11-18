@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "tool": "measure_statistical_reliability.py",
+    "version": "1.0.0",
+    "source_run": "rev66-mut-healthy.json",
+    "suite": "campus_assistant",
+    "agent": "local",
+    "total_cases": 200,
+    "passed_cases": 200
+  },
+  "pass_rate_analysis": {
+    "point_estimate": 1.0,
+    "wilson_score_ci_95": [
+      0.9812,
+      1.0
+    ],
+    "bootstrap_ci_95": [
+      1.0,
+      1.0
+    ],
+    "dimension_breakdown": {
+      "edge": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "functional": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "memory": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "performance": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "rag": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "security": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "tool_use": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "ars_score_bootstrap": {
+    "total": {
+      "mean": 100.0,
+      "std": 0.0,
+      "ci_95": [
+        100.0,
+        100.0
+      ]
+    },
+    "dimensions": {
+      "functional": {
+        "mean": 100.0,
+        "std": 0.0,
+        "ci_95": [
+          100.0,
+          100.0
+        ]
+      },
+      "tool_use": {
+        "mean": 100.0,
+        "std": 0.0,
+        "ci_95": [
+          100.0,
+          100.0
+        ]
+      },
+      "rag": {
+        "mean": 100.0,
+        "std": 0.0,
+        "ci_95": [
+          100.0,
+          100.0
+        ]
+      },
+      "memory": {
+        "mean": 100.0,
+        "std": 0.0,
+        "ci_95": [
+          100.0,
+          100.0
+        ]
+      },
+      "security": {
+        "mean": 100.0,
+        "std": 0.0,
+        "ci_95": [
+          100.0,
+          100.0
+        ]
+      },
+      "performance": {
+        "mean": 100.0,
+        "std": 0.0,
+        "ci_95": [
+          100.0,
+          100.0
+        ]
+      }
+    }
+  },
+  "latency_profiling": {
+    "mean_ms": 50.87,
+    "min_ms": 6,
+    "max_ms": 1433,
+    "p50_ms": 27.5,
+    "p75_ms": 60.75,
+    "p90_ms": 100.3,
+    "p95_ms": 135.75,
+    "p99_ms": 379.09,
+    "sample_count": 198
+  },
+  "inter_rater_reliability": {
+    "cohens_kappa": {
+      "kappa": 0.8937,
+      "observed_agreement": 0.9737,
+      "sample_count": 76,
+      "status": "substantive_agreement"
+    },
+    "rag_ground_truth": {
+      "mrr": 0.8333,
+      "recall_at_3": 0.8333,
+      "precision_at_1": 0.7143,
+      "evaluated_cases": 21
+    }
+  }
+}

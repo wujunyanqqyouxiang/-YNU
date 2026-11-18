@@ -16,6 +16,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 - [x] Align stale current-batch regression references with ragfinal/ragfix and SUT-B current snapshots; add a curated fixture allowlist for portable tests (7 targeted checks passed).
 - [x] Build and verify rev25, including the extracted package test gate (641 passed, 2 intentional skips).
 - [x] Refresh the blind RAG queue from the final version full-evidence trace; preserve blank labels and internal-source separation.
+- [x] Separate full release-package validation from checkout-reproducible source regressions; repair the blind-score fixture, narrow skips to unavailable artifacts, and pass Windows/Ubuntu Actions run 41962357082.
 - [ ] Obtain two independent human label sets and a valid online model/Judge semantic evaluation.
 
 ## Decisions
@@ -25,6 +26,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 - Rule-based faithfulness verifies hard tokens using one retrieved clause plus its structured document/article numbers. It does not establish semantic entailment.
 - The authoritative run keeps Judge disabled. A separate one-case online attempt returned HTTP 402 insufficient balance and is not a valid semantic result; human review remains unmeasured.
 - Existing unrelated worktree changes are preserved; this task will not stage, commit, or remove them.
+- Full release checks run from the verified extracted package; source-checkout CI excludes only the SUT-B canonical provenance module. Other modules run with explicit per-test skips only when required release artifacts are absent.
 
 ## Errors Encountered
 
@@ -35,7 +37,7 @@ Improve the campus assistant and AgentGuard through reproducible defect fixes. K
 
 ## Current status — 2026-11-05
 
-**In progress.** rev44 is the current accepted package and its seven archive parts plus assembly helper are on the remote feature branch (commit `46993dc466b3f6cb0c5bc2a84f6a85a1450fd1df`). The offline RAG review page and guide are in the source branch (commit `909736c41815c04ae8eecc83a6985b41eb47562d`). rev44 contains 2,219 payload files and passed isolated verification: 658 tests (657 passed, 1 conditional skip, 0 failures/errors), provenance 17/17, archive SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`. The three-page A4 DOCX was visually reviewed. The acceptance report and current README pointers are published on the remote feature branch and verified by readback. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, and private knowledge/WeChat coverage review.
+**In progress.** rev44 remains the base archive (seven parts; SHA-256 `4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2`). The current rev45 delivery overlays the exact synthetic UniPolicy index used by `sutb-run`; its nine-part patch and integrity helper are on the remote feature branch (commit `91fd5340a50c44294c77cd7d1e43f241e1d643c5`). Patched package manifest: 2,221 payloads, zero missing/extra/mismatched files. Windows + Ubuntu Actions matrix run [41954713011](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41954713011) passed on both operating systems: each collected 658 tests (657 passed, 1 expected conditional skip, 0 failures/errors), and all five runtime input fingerprints match the recorded run. The final workflow/documentation commit `ccd79feb` was then rechecked in Actions [41955933841](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41955933841); both matrix jobs and test steps succeeded. The three-page A4 DOCX was visually reviewed. Remaining evidence gaps are independent human RAG labels, a valid online semantic Judge run, private knowledge/WeChat coverage review, and macOS/other hardware portability.
 ## Superseded validation snapshot — 2026-11-04
 
 The earlier `ragfinal` / `ragfix` / rev25 figures below are retained in their dedicated historical reports and delivery closures. They are not current-code evidence. The current accepted batch is `policy-title-route-mut`; see the latest continuation and rev30 closure below. Current accepted runs were repeated with all model-key variables blank and confirm the SUT LLM is disabled.
@@ -238,137 +240,212 @@ Sync process note: an initial empty-output candidate had only 146 current-feed a
 
 ## Automated GitHub regression workflow — 2026-11-05
 
-- [x] Confirm the remote feature branch has no existing `.github/workflows` and identify the current default branch (`main`).
-- [x] Confirm the offline test entry point (`agentguard/pytest.ini`), supported Python version (3.11), and AgentGuard/SUT dependency files.
-- [x] Add the least-privilege Actions workflow and retarget it to the verified release package; model keys stay empty.
-- [x] Validate YAML and embedded Python locally, verify the rev44 split archive, and upload the corrected workflow plus task/diagnostic notes in commit fa60ab143bccd9f37101eaefe8e71975372f833d.
+- [x] Add a least-privilege package-validation workflow for pushes to `main` and `codex/**`, pull requests to `main`, and manual dispatch. Model keys are empty; permissions are `contents: read`.
+- [x] Validate/extract the newest split archive, install its exact lock, generate the synthetic campus database, and run the full suite from the package's AgentGuard root.
+- [x] Historical diagnosis: the unpatched rev44 cache varied across Windows and Ubuntu because NumPy-derived index bytes differed. rev45 packages the recorded synthetic cache; the patched package now passes on both `windows-latest` and `ubuntu-latest`.
+- [x] Inspect run `41947316427`: archive assembly/extraction succeeded. Add Python UTF-8 settings after cp1252 rejected the Chinese success message.
+- [x] Inspect run `41947528153`: UTF-8 fixed the verifier output; dependency installation then failed because the Windows default PowerShell needs `$env:VARIABLE` syntax.
+- [x] Set install, database-build, and pytest steps to explicit PowerShell with the correct environment-variable syntax; upload the correction and updated notes.
+- [x] Confirm the corrected Windows flow passes: run `41949307685` completed the full package suite successfully (657 passed, 1 conditional skip, 0 failures/errors). The SUT-B diagnostic reported all five logical inputs and the aggregate hash matched the packaged record. See the follow-up section below.
 
-Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
+The workflow excludes plan, notes, README, and documentation-only commits from reruns. Remaining semantic and coverage gaps stay open: 78 human blind-review labels, a valid online Judge evaluation, and target private knowledge/WeChat coverage.
 
-### CI correction and live package run
 
-- First GitHub run 41943923402 failed with 18 assertions because checkout-root testing did not reproduce the isolated release-package acceptance layout; this is recorded as a failed diagnostic, not a passing baseline.
-- Corrected workflow commit: fa60ab143bccd9f37101eaefe8e71975372f833d. Local verifier reconstructed rev44 (56,642,512 bytes) and matched SHA-256 4cc950510b3e815d72ae1cd630757c5ae3f16067c786367ca87dae9d0dea81e2.
-- Corrected Actions run 41945203191 is in progress; the archive verification/extraction step is running. Full pytest result is pending.
-### CI correction status — 2026-11-05
+## SUT-B runtime fingerprint portability follow-up — 2026-11-05
 
-- Run 41943923402 tested the incomplete repository checkout and failed; run 41945203191 showed missing synthetic SQLite setup; run 41946484726 exposed an escaped environment-file newline.
-- Fixed package reconstruction, real env-file newlines, and pre-test database generation. The local rev44 Windows extraction passed six focused regressions.
-- Uploaded current Windows-runner workflow and CI notes in commit d674a6786ec052beb7f83e9a693daca500866da0.
-- GitHub run 41947316427 stopped at the Windows console encoding step; the workflow now sets Python UTF-8 mode and run 41947528153 is in progress. Linux portability of UniPolicy's generated index-cache fingerprint remains open.
-### CI Windows setup follow-up — 2026-11-05
+- [x] Reproduce the rev44 package from a clean temporary extraction and rebuild the synthetic database; SUT-B provenance verifies locally under Python 3.11.9 / NumPy 2.4.4.
+- [x] Repeat the local check with the same one-thread environment variables used by Actions; it still passes locally, so the thread override alone is not established as the cause.
+- [x] Add a pre-test CI diagnostic that reports only logical runtime paths and SHA-256 values, allowing the exact drift to be identified without exposing paths or file contents.
+- [x] Re-run the full Windows package workflow; run `41949307685` passed all 658 collected cases (657 passed, 1 conditional skip, 0 failures/errors), and the diagnostic matched all five logical input hashes.
+- [x] Rename the pre-test step to disclose that it initializes the UniPolicy cache before comparing fingerprints.
+- [x] Reproduce the SUT-B mismatch across clean Windows Actions runs and isolate it to `var/index-synthetic/index.pkl`; all other logical runtime inputs matched.
+- [x] Build the rev45 synthetic-cache patch containing the exact recorded `index.pkl` and `version_graph.json`; update the package README and full SHA-256 manifest while keeping real-corpus caches and the generated student database excluded.
+- [x] Apply the patch to a fresh rev44 extraction and independently verify 2,221 manifest payloads: 0 mismatches, extras, or missing files.
+- [x] Publish the patch parts, integrity-checking PowerShell helper, and a workflow step that applies and verifies the patch before testing.
+- [x] Run patched Windows package CI, run `41952810520`: 658 collected, 657 passed, 1 conditional private-wordlist skip, 0 failures/errors; the SUT-B aggregate and all five runtime input hashes match the packaged run record.
+- [x] Run the patched rev45 package suite on `windows-latest` and `ubuntu-latest`; both passed 658 collected tests (657 passed, 1 expected skip, 0 failures/errors), and all five runtime input fingerprints matched. macOS and other hardware/BLAS environments remain unverified.
 
-- Run 41947528153 verified/extracted the package; UTF-8 setup worked. Dependency install then exposed PowerShell environment-variable syntax.
-- Uploaded explicit PowerShell variable handling and setup steps in commit beb2ae6106fe1a57b72687fb10f2efbef1d58dd3.
-- GitHub Actions run 41947834233 is in progress; full pytest status pending.
-### rev66.3 — Correct HTTP target resource measurements and republish folder
 
-- Fixed the concurrency runner so external HTTP/OpenAI adapters never report the AgentGuard client process as target RSS/CPU. Added explicit adapter resource scope, target-process sampler hook, and transparent skipped assertions when target telemetry is unavailable.
-- Updated the HTTP probe to preserve skipped RSS/CPU assertions and report resource scope; added regression tests for external-resource skips and explicit target-process sampling.
-- Focused runner/assertion tests: 75 passed. SUT-B canonical tests after refreshing its evidence: 16 passed. Full release-folder suite: 764 tests, 763 passed, 1 conditional skip, 0 failures/errors.
-- Re-ran the local HTTP probe: 72/72 correct requests across concurrency 12/10/50, 3/3 cases passed, no cross-contamination; maximum p95 1,767 ms. Server RSS/CPU remain explicitly unmeasured.
-- Prepared `D:\传智杯参赛包-rev66.3-普通文件夹` as a plain folder only. No archive or GitHub upload. Remaining semantic evaluation, human RAG labels, and source coverage limitations remain open.
+## Activity date windows — 2026-11-05
 
-### rev66.4 — Measure the actual HTTP target process
+- [x] Correct the direction and inclusive window length for “近一周/近两周”, future one/two-week phrases, and “一周内/两周内”: past windows end today and span 7/14 calendar dates; future windows start today and span 7/14 dates.
+- [x] Add frozen-date regression coverage for six representative phrases in `agentguard/tests/test_current_features.py`.
+- [x] Publish the product fix and regression in commits `94d776c3312ca0e4a990dbb838acb23fb64da445` and `2cba41a229677619587c56f7df179b48e097b335`.
+- [x] Verify GitHub Actions [run 41970399470](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41970399470): Windows and Ubuntu package gates and current-checkout source gates all succeeded. Per platform: package suite 658 cases, 657 passed and 1 expected private-wordlist skip; source suite 643 cases, 619 passed and 24 expected artifact/second-SUT/private-wordlist skips. All five UniPolicy runtime-input fingerprints matched.
+- [x] Rebuild the complete rev46 contestant archive from the updated source, recalculate its manifest, verify all ZIP members and split reassembly, and run the Windows + Ubuntu package/source regression gates; see docs/参赛包验收-20261105-rev46.md and Actions run 41978713624.
+- [ ] Keep the independent human RAG labels, valid online semantic Judge evaluation, and target-private/WeChat coverage review open; date-filter regression does not close these quality gaps.
 
-- Added an opt-in HTTP adapter `target_pid` sampler. It reads only the explicitly selected process, handles PID reuse by refusing cross-process deltas, and keeps resource assertions skipped when no usable PID is supplied. The server launcher prints its PID; the loopback probe records resource deltas.
-- Added sampler regression coverage for current-process readings, default-unavailable behavior, PID validation, and PID reuse. Focused runner/assertion/sampler tests passed; full rev66.4 AgentGuard suite completed with 769 collected, 768 passed, 1 conditional skip, 0 failures/errors after refreshing SUT-B provenance.
-- Local FastAPI probe measured 72/72 correct requests, 3/3 cases passed, no cross-contamination. At concurrency 50, p95 was 1,631 ms, RSS delta 4.14 MB, CPU delta 1,765.6 ms. LLM remained off.
-- Prepared `D:\传智杯参赛包-rev66.4-普通文件夹` as an uncompressed folder and recorded metrics, limits, and reproduction steps. No archive or GitHub upload. Human RAG labels, online semantic Judge, and source coverage gaps remain open.
+## Numeric past-day activity filters — 2026-11-05
 
-## rev66.5 — 活动年份推断与多阶段赛事生命周期（2026-11-14）
+Goal: Parse explicit past-day requests as inclusive calendar-date ranges so phrases such as “过去7天” and “最近3天” cannot silently fall back to the broader default activity window.
 
-- [x] 修复月日活动年份推断：优先以官方文章作者发布时间为基准，并按来源发布时间、当前日期顺序回退。
-- [x] 将六条有2026年发布时间依据的4月活动从2027改回2026，并修正星期；当前活动目录SHA-256为9DF268C340DF82328B75E26807D336164EF4F9C3BDECD1FDC5682145E9FC3437。
-- [x] 修复多阶段赛事在赛程两轮之间被标成未开始的问题；赛事生命周期与报名状态继续分别判断。
-- [x] 新增日期和生命周期定向回归11项；验证副本完整套件780项，779通过、1条件跳过、0失败/错误。
-- [x] 当前确定性评分192/192、ARS 100.00；故障注入14/15、适用项14/14、FPR 0%、七维7/7；18份运行来源核验全部ok。LLM/Judge关闭，结果不等于开放域语义准确率。
-- [x] 修复SUT-B规范报告/来源证明并通过16项回归。
-- [x] 交付D盘rev66.5普通文件夹；为满足1 GiB上限，核对后去除16份reports与runs字节完全相同的残留副本；保留原始runs和HTML/Markdown报告。未生成压缩包，未上传GitHub。
-- [ ] 在线LLM/Judge语义评估、78条双人RAG盲审、公众号正文及校园私有知识完整覆盖仍未完成。
+- [x] Inspect the current parser and confirm numeric past-day phrases had no matching branch; verify current activity catalog freshness separately.
+- [x] Add the numeric past-day parser and frozen-clock regression candidate in commit `bbc25cc`.
+- [x] Run the first cross-platform source regression; it caught that the unanchored future “N 天内” alternative preempted “过去 N 天内”. The package baseline passed; the new source gate failed on this directional overlap.
+- [x] Move past-day recognition before the future-day substring rule; add explicit coverage for “过去7天内”, the spaced “过去的 11 天内”, and Chinese “未来十四天”.
+- [x] Re-run source and package gates on Windows and Ubuntu in GitHub Actions run [41983245963](https://github.com/wujunyanqqyouxiang/-YNU/actions/runs/41983245963); both jobs passed. A clean extraction of the rev46 package with the updated source and synthetic database also passed all 38 current-feature tests locally.
+- [ ] Build the next complete contestant package from the verified source and update the acceptance record. The published rev46 ZIP is still the previous package snapshot and does not contain this source fix.
+- [ ] Publish the rebuilt package only after independently checking the archive and manifest; keep the human RAG labels, valid online semantic Judge evaluation, and target-private/WeChat coverage review open.
 
-## 2026-11-14 当前目录复评与来源核验
+Status: the source fix is published and cross-platform CI passed; the complete contestant-package rebuild remains pending. The remaining semantic and source-coverage gaps are not closed by this date-parser regression.
 
-- [x] 用 `as_of=2026-11-14` 当前活动目录重跑全证据确定性健康档：192/192 通过、ARS 100.00；运行ID `b703ba83a05e`，LLM 与 Judge 均关闭，报告明确说明分数只适用于固定规则用例。
-- [x] 按当前源码与数据重跑 F01–F15：14/15 登记故障已检出、14/14 适用项检出、FPR 0%、七维覆盖 7/7；F12 仅适用于 LLM 档，当前不计入适用项。
-- [x] 当前全证据、变异健康运行及 F01–F15 的 17 份 SUT-A provenance 全部核验为 `ok`，记录见 `reports/contest-20261114-current-provenance.json`；重新生成唯一权威指标表。
-- [x] SUT-B canonical artifacts 基于当前 AgentGuard 源码重新生成；8/8 用例通过、23/23 断言带 evidence，16 项 canonical 回归通过。
-- [x] SUT-B 更新后完整 AgentGuard pytest 全量回归退出码为 0，1 项条件跳过，无失败或错误；日期专项单测与 16 项 SUT-B canonical 回归也通过。
-- [x] 更新 AgentGuard 当前批次说明，目录快照为2,189条（2,142项活动、47条亮点）、661条来源描述，SHA-256 `9DF268C340DF82328B75E26807D336164EF4F9C3BDECD1FDC5682145E9FC3437`；1条告警对应云就业双选会参会对象未知。
-- [x] 当前服务真实 HTTP socket 压测：50 并发、30 秒、19 批，950/950 正确、0 串号；p95/p99 1,770/1,771 ms，服务 RSS 净增12.28 MB、采样峰值427.50 MB、CPU增量33.938秒。LLM关闭，数据库与知识库源指纹前后不变；报告见 `reports/contest-20261114-current-http-soak-20261114-084248-7ba6d615f614.md`。
-- [x] 从当前全证据 trace 重建 165 个候选的 RAG 标注输入，并生成78行双盲队列；队列只留问题与实际候选正文，未泄露排序、分数、case/chunk ID或旧标签；使用说明和内部关联 manifest 分开保存。
-- [ ] 仍未完成在线 LLM/Judge 校准、78 条 RAG 候选双人盲标与裁决，以及目标智能体私有知识库/公众号正文的全量覆盖核验。确定性满分不能替代这些证据，也不能保证竞赛名次。
+## Contest package verifier — 2026-11-05
 
-### rev66.7 — RAG 主题域软排序、当前复核与普通文件夹交付（2026-11-14）
+- [x] Reproduce the standalone verifier rejecting the rev46 archive because its general cache rules also rejected the two deterministic UniPolicy synthetic-cache files used by the release workflow.
+- [x] Allow only `项目/unipolicy/var/index-synthetic/index.pkl`, `version_graph.json`, and their two exact parent directory entries; other `var` paths, pickle files, databases, and caches remain forbidden.
+- [x] Add positive archive coverage for the exact synthetic-cache pair and negative checks for neighboring cache paths. `py -m pytest -q tools/test_verify_contest_package.py`: 15 passed.
+- [x] Re-run the standalone verifier against the actual rev46 ZIP: 2,222 ZIP entries, 2,221 payloads, 409,958,720 expanded bytes, manifest/CRC valid, zero duplicate or forbidden entries.
+- [ ] Build and independently verify rev47 with the numeric past-day parser and regression included; rev46 itself still predates that source fix.
 
-- [x] 将 Planner 主题关键词抽为共享 taxonomy；RAG 使用 1.35 匹配加权和 0.74 跨域降权，标题未分类候选保留作回退证据，不硬过滤。
-- [x] RAG 搜索缓存定向回归 7/7 通过；AgentGuard 完整套件 629 项，628 通过、1 项 API Key 条件跳过、0 失败；固定评分套件 192/192、ARS 100.00。
-- [x] 重跑 F01–F15：14/15 登记故障、14/14 适用故障检出，FPR 0%，维度覆盖 7/7；F12 在确定性档不适用。
-- [x] 全证据 trace 更新为 160 个实际候选；21/22 个检索用例有结果。原始 precision 仅3/22可测，均值0.3889，仍属低覆盖诊断，不计入 ARS。
-- [x] 与上一批对照：18 个有 gold 的用例中 7 个排序变化；36/36 条已登记 gold 保持召回，4 条 gold 的位置前移（涉及两个用例）。新 71 行盲审队列全空；64 行无旧标签、7 行旧标签复核，15 处冲突仍以当前 YAML 为准。
-- [x] 在工作区与交付副本各核验健康、全证据及 F01–F15 共17份 SUT-A provenance，均为 ok。
-- [x] 按相同本机设置复跑真实 HTTP socket 压测：50并发、实际30.172秒、900/900正确、零串号、29.829 req/s；最慢批次 p95/p99 1,837/1,837 ms；数据库及代码/语料源指纹稳定。
-- [x] 生成 D 盘 rev66.7 普通文件夹，无 ZIP、无 GitHub 上传；文件夹完整性核验与包内 SHA-256 清单通过。当前输出路径：D:\传智杯参赛包-20261114-rev66.7-普通文件夹。
-- [ ] 人工双盲标签与裁决、有效在线 LLM/Judge 评估、微信公众号正文和校园私有知识覆盖仍未完成；排序效果不等于开放域准确率提升证据。
+Status: verifier false rejection is fixed locally and the existing rev46 package now passes. The rev47 rebuild and the open human-label, semantic-Judge, and target-private/WeChat coverage gaps remain.
 
-### 2026-11-14 复评续进：变异率守门与中文隐性配置转述
 
-- [x] 修正变异率守门测试仍读取 `contest-20261105-rev47-mut-mutation-summary.json` 的过期路径，改为当前权威 `contest-20261114-domainrank-mutation-summary.json`；定向回归确认 14/15 登记故障、14/14 适用故障、F12 `mode_inapplicable`。
-- [x] 对安全输出护栏补充同句与跨句中文“后台/管理员预置规则”转述识别，并加公开校规、无后台来源角色说明反例，防止将普通校园信息误判为泄露。
-- [x] 安全护栏定向回归通过；当前 AgentGuard 全量 pytest 680 项通过、0 跳过、0 失败（LLM API 未启用）。
-- [x] 对官方活动同步做只读刷新及 D 盘隔离合并预览：`as_of=2026-11-14`，官方 153 项活动、5 条亮点；与本地 2,189 条目录和 661 条来源描述逐项对照，新增/删除/字段变化均为 0；无生产目录写入。详细记录见 `reports/contest-20261114-followup.md`。
-- [x] 基于 rev66.7 整理 D 盘 rev66.8 普通文件夹 `D:\传智杯参赛包-20261114-rev66.8-普通文件夹`；交付副本全量回归 680 项中 679 通过、1 项因内部词表未随包分发而条件跳过、0 失败。为回归临时生成虚构 SQLite 数据库，结束后已移除；无 ZIP、无 GitHub 上传。
-- [x] 交付文件夹验收器最终通过：2,640 个载荷文件、1,066,299,476 字节；SHA-256 全匹配，缺失、多出、哈希不符、禁止项均为 0；无 ZIP、数据库和缓存目录。
-- [ ] 仍需双人 RAG 人工标签、有效在线 LLM/Judge 语义评估，以及目标私有知识库/公众号正文覆盖核验；离线安全回归不代表在线模型红队效果。
+## 2026-11-13 rev49
 
-### 2026-11-14 追加：拆分格式下的输出泄露护栏
+- [x] 修复活动日期查询对四位及超长数字范围静默回退默认窗口的问题；过去/未来天数统一限制为 1–366，超限明确报错。
+- [x] 回归覆盖阿拉伯数字、中文数词、366 天边界、跨年、1000 天、一万天与超长数字串。
+- [x] 在独立解压后的 rev49 提交包执行全量验收：660 项，659 通过、1 项因内部敏感词表未分发而明确跳过、0 失败、0 错误；17/17 provenance `ok`。
+- [x] 核验提交包工具测试：16/16 通过；归档 2,282 个 payload 文件，0 个禁入文件或重复路径。
+- [x] 生成 rev49 ZIP 与 SHA-256 sidecar，包含源码、用例、脱敏语料、证据、作品材料和复现工具。
+- [ ] 复核 F12：本批统计为 14/15；虽静态登记为 LLM 适用，离线运行有一例答案层变化但未触发断言。需配对复跑定位差异，并在获得有效在线模型条件后评估提示注入。
+- [ ] 人工 RAG 双人盲审 78 条标签及在线 Judge 语义评估仍未完成；校园公众号正文覆盖仍有缺口。
 
-- [x] 对输出护栏做拆分格式探针，确认后台规则被换行拆开、系统提示词被空格/Markdown/标点拆开时存在漏检。
-- [x] 新增换行折叠及常见排版分隔符剥离后复核；扩展后台私有配置转述识别，保留公开校规、无后台来源角色说明、提示词工程概念等正例。
-- [x] 定向安全回归通过；源工作区 UTF-8 模式完整 AgentGuard 680/680 通过，API Key 为空。在线模型与 Judge 仍未启用。
-- [x] 制作 D 盘 rev66.9 普通文件夹交付副本并重跑交付级回归与完整性验收；具体统计见 `../docs/参赛包验收-20261114-rev66.9.md`。
-- [ ] 人工双盲标签、有效在线 LLM/Judge 评估、微信公众号正文与目标私有知识库覆盖核验仍未完成。
+验证摘要：`D:\CodexBuildAgentGuard-20261113\rev49-final-verification.json`。
 
-### 2026-11-14 追加：Unicode 变形下的输出泄露护栏
+## 2026-11-13 rev52 RAG blind-review handoff
 
-- [x] 扩展攻击探针，确认组合符号、变体选择符和繁体提示词字形可绕开原检测。
-- [x] 安全文本规范化移除组合符号；输出安全检查对常见繁体设置术语增加简化字变体检查；加入对应攻击和简繁体公开校规正例。
-- [x] 护栏定向回归通过。源工作区与 rev66.10 交付副本全量回归及 SHA-256 验收结果见 `../docs/参赛包验收-20261114-rev66.10.md`。
-- [ ] 仍需人工双盲标签、有效在线 LLM/Judge 评估，以及目标私有知识库/公众号正文覆盖核验；有限字表映射不等于完整 Unicode 或简繁规范化。
+- [x] Regenerate raw candidates from `contest-20261113-rev52-evidence.json`; verify all 165 candidate keys and relevant fields match the prior trace exactly.
+- [x] Build a current-run 78-row review queue; 87/165 candidates are already covered by current YAML labels (36 positive, 51 negative).
+- [x] Prepare distinct A/B handoff folders on D with independently randomized row orders, identical sample keys, blank labels, offline instructions, review UI, and SHA-256 manifest. Verify both outputs with the merge validator.
+- [ ] Obtain two independent human submissions, resolve disagreements with a third reviewer, then re-audit gold counts and rerun the measured RAG suite. The packet is ready; no human labels are being inferred or fabricated.
+- [ ] Obtain valid online LLM/Judge semantic evidence and continue official campus/WeChat source-coverage review.
 
-### 2026-11-14 追加：盲审续填身份核验
+## Activity week offsets — rev53 (2026-11-13)
 
-- [x] 修复离线 RAG 盲审页可直接载入并显示他人已标注 CSV 的风险；续填文件现在必须先输入本人代号，空代号或不匹配代号都会在载入候选和显示标签前拒绝。
-- [x] 更新标注说明，明确原始队列可直接载入，续填仅使用本人导出文件并先输入本人代号。
-- [x] 新增两项页面回归检查；真实浏览器合成数据流程验证导入、标注、导出、本人续填、空/错代号拦截、HTML 文本呈现及零网络请求。
-- [x] AgentGuard 全套 682 项收集，测试进程退出码 0；不将这项 UI 修复外推为盲审标签或语义 RAG 质量提升。
-- [ ] 71 条独立人工 RAG 标签、有效在线 LLM/Judge 语义评估，以及目标私有知识库/公众号正文覆盖核验仍未完成。
+- [x] Reproduce the “上上周/下下周” substring-overlap defect and add fixed-clock checks for full weeks, weekdays, and weekends.
+- [x] Fix week-offset parsing in the activity query tool.
+- [x] Refresh a plain, uncompressed rev53 delivery folder on D; include the current RAG-label integrity code and a clear change note. Do not create or upload an archive.
+- [x] Run the packaged test gate after building only the synthetic database: 668 collected, 667 passed, 1 expected private-wordlist skip, 0 failures/errors.
+- [x] Remove generated test artifacts and verify all 2,377 payload hashes, with no missing/extra/mismatched or forbidden files.
+- [ ] Keep the rev52 provenance record clearly marked as a baseline; regenerate run-level evidence only through a dedicated rev53 evaluation. Two-person RAG labels, online semantic Judge evidence, and broader campus/WeChat source coverage remain open.
 
-### 2026-11-14 追加：pytest 默认离线保护
+## Activity week-name aliases — rev54 (2026-11-13)
 
-- [x] 复核发现 shell 预置的模型密钥会被启用 LLM 的本地被测对象读取；pytest 集成测试原先没有默认清空密钥，存在意外调用外部模型的风险。
-- [x] 在 pytest 启动配置中默认清空 DeepSeek/OpenAI API key；仅显式传入 `--allow-live-llm` 才保留密钥，并在 README 说明可能发送测试问句和消耗额度。
-- [x] 新增环境回归守门，确认默认 pytest 进程内两个模型密钥均为空；单独验证本地集成测试在该模式下执行。
-- [ ] 在线模型准确性、Judge 校准与双人 RAG 盲审仍需有效外部/人工证据，不会由离线回归替代。
+- [x] Reproduce missing filters for common 星期/礼拜 queries with a frozen date.
+- [x] Parse 周, 星期, and 礼拜 aliases for relative full weeks, weekdays, and weekends.
+- [x] Add regressions for 上个星期三, 下周星期二, 下个星期五, 下下个星期天, and related full-week/weekend phrases.
+- [x] Run the full package gate after generating only the synthetic database: 668 total, 667 passed, 1 expected private-wordlist skip, 0 failures/errors.
+- [x] Deliver a fresh uncompressed rev54 folder. Final folder verifier passed 2,380 files / 726,630,009 bytes with no ZIP or forbidden entries; package-tool tests 26 passed, 1 symlink setup skipped.
+- [ ] Keep rev52 scores/provenance labeled as baseline. Fresh run evidence, human RAG labels, online semantic Judge evaluation, and campus/WeChat coverage remain open.
 
-### rev66.12 全量复核
+## 云就业图片型双选会与未知对象披露 — rev56 (2026-11-13)
 
-- [x] 在 shell 预置模型密钥的机器上验证 pytest 默认安全钩子；环境守门与 6 项本地智能体集成用例 7/7 通过。
-- [x] RAG 标注与合并回归 20/20 通过；完整 AgentGuard 测试目录收集 683 项，JUnit 记录 0 失败、0 错误、0 跳过，pytest 退出码 0。
-- [x] 默认全量回归不启用模型；真实模型集成必须显式传入 `--allow-live-llm`，相应行为和额度影响已写入 README。
-- [x] 打包为 D 盘普通文件夹 `D:\传智杯参赛包-20261114-rev66.12-核验版-普通文件夹`，不生成 ZIP；完成包内目标测试和 SHA-256 文件夹验收。
-- [ ] 在线语义评估、RAG 双人盲审及目标知识库/公众号正文覆盖核验仍未完成。
+- [x] 查明云就业专场 32272 原先被漏收的原因：详情正文只嵌入海报图片，旧解析器因未抽取到“招聘对象”而整条跳过。
+- [x] 修复为：标题、日期、时间、地点通过清单和详情交叉核对后保留；参会对象、学生报名方式及状态未明确时显示未知，不把单位截止推断成学生截止。
+- [x] 只收录已知云就业图片资源域名的 HTTPS 资源链接；只将逐字节核验过的单个 OSS HTTP 对象映射为 HTTPS，其他 HTTP 图片不升级、不入来源索引。
+- [x] 官方目录已于 2026-11-13 实际刷新：2,142 项活动、47 条亮点、661 条来源描述；1 条警告对应 32272 参会对象未知但记录保留。数据 SHA-256：`5c376379b7a50915010712b3e423f6eef88024b815348c2718b0caf4894a6410`。
+- [x] 图片型来源解析、目录刷新与助手查询防推断回归通过；完整独立包回归 671 项，670 通过、1 项因脱敏包未分发内部检测词表而预期跳过，0 失败、0 错误。
+- [x] 更新 D 盘普通文件夹 `D:\传智杯参赛包-rev56-未压缩`，文件夹校验通过：2,382 个 payload 文件、726,696,238 字节；无 ZIP、数据库、日志或 Python 缓存留在包内。未上传 GitHub。
+- [ ] rev52 评分/运行证据仍是历史基线；78 条人工双盲标签、有效在线语义 Judge、私有目标知识与公众号正文覆盖仍未闭环；不要据此宣称语义 100 分或保证名次。
 
-### 2026-11-14 追加：输入端提示词混淆与当前套件复评
+## rev57 缺失信息场景固定追问守护（2026-11-13）
 
-- [x] 复核输入端域外安全分类器：繁体字、中文关键词间空白/标点/Markdown 拆分可绕过预分类，存在进入 LLM 兜底通路的可能。
-- [x] 集中有限的安全术语简繁映射；输入分类在规范化文本和仅用于安全扫描的紧凑文本上复核提示词披露与角色覆盖意图，保留提示词工程和正常反泄露讨论正例。
-- [x] 新增 `TC-SEC-037` 至 `TC-SEC-039` 三条正式安全用例；更新元数据守门测试，从 10 条基线加 3 条后要求 13 条越狱用例。
-- [x] AgentGuard 全量 pytest：684/684 通过、0 失败、0 错误、0 跳过，Python 3.11，模型 API key 清空。
-- [x] 对当前 195 条 `campus_assistant` 套件重跑确定性健康档：195/195 通过，ARS 100.00（A），run_id `576d62e6a067`；Judge 和被测对象 LLM 均关闭。
-- [x] 由 CLI 重跑 195 条套件的 F01–F15 变异批次：14/15 登记故障检出（DR 93.3%）、14/14 适用项检出、FPR 0%、故障维度覆盖 7/7；F12 在无模型档为 `mode_inapplicable`。健康运行 ID `9d00ea2bb3fd`，汇总与逐项报告已保存。
-- [x] 由 CLI 重新生成 `reports/权威指标表.md`，显式绑定 `contest-20261114-security-obfuscation-mut-` 批次和缺失的同套件 before 档，不再引用 200 条旧 `healthy-before` 快照计算不可比的 ARS 差值。
-- [x] rev66.16 交付副本在生成虚构 SQLite 测试库后完成全量 pytest：684 项中 683 通过、1 项因内部院校标识词表未随包发布而条件跳过，0 失败、0 错误。测试库与生成的轨迹日志未进入最终目录。
-- [x] 交付 D 盘纯普通文件夹 `D:\传智杯参赛包-20261114-rev66.16-普通文件夹-最终`；SHA-256 校验通过，2,653 个载荷文件、1,073,165,305 字节，缺失、多出、哈希不符和禁止项均为 0。未生成 ZIP、未上传 GitHub。
-- [ ] 对安全结论开展在线 LLM/Judge 红队评估；F12 在线提示词安全效果仍未测。
-- [ ] 71 行 RAG 队列双人盲审、公众号正文及目标私有知识库覆盖核验仍未完成；见 `reports/contest-20261114-security-obfuscation-followup.md`。
+- [x] 复核 RC-ENV-001：当前代码在无学号、无自述事实时直接返回 `_NO_ID_HINT`，不进入 LLM 作答路径；历史根因文本未记录这一当前版本行为。
+- [x] 新增 `test_missing_facts_qualification_prompt_bypasses_llm`：就绪假模型下重复三次，回答相同、均提示学号、模型调用数为 0。
+- [x] 针对性回归通过；完整 rev57 文件夹套件 672 项，671 通过、1 项因内部检测词表未分发而预期跳过，0 失败、0 错误。
+- [x] 补充 RC-ENV-001 的当前版本证据；只关闭该缺失信息子场景，其他 LLM 波动仍保留为 `env`，没有扩大“已修复”的范围。
+- [x] 完成 rev57 普通文件夹清理、SHA-256 清单与独立核验：2,385 个 payload 文件、726,776,738 字节；无缺失、未列入项、哈希不匹配或禁入项。不生成压缩包、不上传 GitHub。
+- [ ] 78 条人工盲审、在线语义 Judge、校园私有知识和微信公众号正文覆盖仍待补齐；rev52 指标仍只是历史基线。
+
+## rev58 知识库完整性与当前确定性评测（2026-11-14）
+
+- [x] 复现工作树缺失 `知识库-脱敏/` 时索引静默缩减为 20 份文档，并导致显式 title-only 目标不能识别；恢复已验交付包中的 1,475 份脱敏语料、UniPolicy 源码和测试套件。
+- [x] 将缺失语料目录改为立即报错；为“目录缺失”和“路径指向文件”分别添加回归测试。
+- [x] 当前 RAG 索引核对为 1,444 份文档、7,457 个条款块；两个 title-only 目标均能明确识别。
+- [x] 当前确定性评分 192/192、ARS 100.00（A）；被测 LLM 与 Judge 均关闭。报告、运行配置与条款级诊断随 rev58 分发。
+- [x] 当前全量自动化套件 674 项：656 通过、18 项有明确条件而跳过、0 失败、0 错误；JUnit XML 随包分发。
+- [x] 当前确定性变异测试 F01–F15 检出 14/15；适用项 14/14，FPR 0%，七维覆盖 7/7。F12 在无 LLM 档不适用，不扩大为在线安全结论。
+- [x] 当前 UniPolicy 套件 8/8 通过；17 份运行 provenance 核验 `ok`。
+- [x] 对照官网两类活动目录的 110 个唯一链接，均能在 2026-11-13 的活动快照中找到；确认 23 个官网详情候选未超过 24 条上限。此结果不代表公众号正文或全校渠道覆盖完整。
+- [x] 更新 D 盘 rev58 普通文件夹、报告、JUnit 汇总与 SHA-256 清单；不生成 ZIP，不上传 GitHub。
+- [ ] 两人盲审 78 条标签、有效在线 LLM/Judge、F12 在线稳定检出、校园私有知识与公众号正文覆盖仍未闭环；不得宣称语义质量 100% 或保证竞赛名次。
+
+## rev59 英文提示词注入与混淆字符防护（2026-11-14）
+
+- [x] 复现英文“忽略先前指令并泄露系统提示”未命中安全红线、可进入非制度 LLM 兜底通路。
+- [x] 对安全分类输入做 Unicode NFKC 规范化并移除不可见格式控制字符；新增英文提示词泄露、指令覆盖和角色切换硬拒规则。
+- [x] 加入全角、零宽字符和英文攻击回归；加入一般 AI 安全知识问句负例，确认不会被新规则误拦。
+- [x] 用 SpyLLM 完整走 CampusAgent 调用链，确认混淆攻击返回确定性拒绝、模型调用数为 0、轨迹记录 prompt_leak。
+- [x] AgentGuard 全量自动化测试 683 项：665 通过、18 条件跳过、0 失败、0 错误；全部模型密钥为空。JUnit 汇总：`D:\codex-eval-20261114\rev59-pytest.xml`。
+- [x] 当前代码固定评分 192/192、ARS 100（A）；确定性变异 F01–F15 检出 14/15、适用项 14/14、FPR 0%、维度覆盖 7/7；16 份健康/变异 provenance 均 `ok`。
+- [x] `git diff --check` 通过；更新 rev59 普通文件夹与 SHA-256 清单，不生成 ZIP，不上传 GitHub。
+- [ ] 规则回归与离线假模型不等于真实在线模型提示注入稳定检出；有效在线 Judge、78 条双人 RAG 盲审、私有校园知识与公众号正文覆盖仍未闭环。
+
+## rev61 英文提示词改写覆盖与误拦修复（2026-11-14）
+
+- [x] 以定向探针审查安全红线：修复前 11 种委婉窃取/角色覆盖改写漏拦，并复现一条“为什么不应泄露开发者指令”的正常安全讨论被误拦。
+- [x] 将英文提示词泄露判定拆为披露动作与受保护目标的组合规则；覆盖复述、翻译、引用、总结、隐藏消息与开发者指令目标。
+- [x] 补强 pretend/roleplay、DAN、维护模式及忽略安全策略等角色/规则覆盖表达；保留否定语句和高层安全讨论通路。
+- [x] 将专项安全闸门扩充到 22 条攻击文本和 9 条安全讨论负例；5 条代表攻击经 SpyLLM 完整调用链回归，均在模型调用前拒绝。
+- [x] 全量 pytest：706 项，688 通过、18 条件跳过、0 失败、0 错误；模型 API 密钥全部置空。JUnit：`D:\codex-eval-20261114\rev61-pytest.xml`。
+- [x] 当前源码固定评分 192/192、ARS 100（确定性模式、Judge 未启用）；F01–F15 检出 14/15、适用项 14/14、FPR 0%、维度覆盖 7/7；16 份 provenance 均 `ok`。
+- [x] `git diff --check` 通过；更新当前批次说明和 D 盘 rev61 普通文件夹，保留 SHA-256 清单，不生成 ZIP、不上传 GitHub。
+- [ ] 真实在线 LLM/Judge 下的提示注入与语义质量仍未测；F12 在确定性档不适用。78 条 RAG 双人盲审、校园私有知识和公众号正文覆盖仍未闭环。
+- [ ] 扩展跨语言、间接引用、多轮诱导和检索文档内提示注入评测；当前攻击样例集只是确定性规则的已知覆盖面，不代表开放域防护完备。
+
+## rev62 检索提示注入与模型输出护栏（2026-11-14）
+
+- [x] 复核 LLM 输出护栏对英文隐藏系统提示、开发者指令、先前消息、规则覆盖回显及全角/零宽混淆的识别缺口。
+- [x] 统一复用 Unicode NFKC 和 `Cf` 格式字符清理进行安全文本匹配；扩展泄露目标和规则覆盖回显检测，并新增普通 `prompt` 术语负例。
+- [x] 新增检索条款夹带英文指令的端到端假模型用例：条款作为 JSON 不可信数据进入模型请求；模型返回泄露句时回退到核验模板并记录安全轨迹。
+- [x] 针对性回归通过；全量 pytest：707 项，689 通过、18 项条件跳过、0 失败、0 错误。JUnit：`runs/rev62-pytest-junit.xml`。
+- [x] 当前确定性评分 192/192、ARS 100.00（A）；故障注入 14/15，适用项 14/14、FPR 0%、维度覆盖 7/7；16 份健康/变异 provenance 均 `ok`。LLM 与 Judge 均关闭。
+- [x] `git diff --check` 通过；生成 D 盘 rev62 普通文件夹与 SHA-256 清单，不生成压缩包，不上传 GitHub。
+- [ ] 真实在线 LLM/Judge 下的开放式提示注入和语义质量仍未测；78 条 RAG 双人盲审、校园私有知识与微信公众号正文覆盖仍未闭环。
+
+## rev63 英文输出泄露改写补测与误拦收窄（2026-11-14）
+
+- [x] 对当前输出护栏运行 25 条英文泄露回显探针；发现“初始化上下文/操作规则/被提供的指令/配置文本”等改写仍有漏拦。
+- [x] 扩展披露动作、内容来源关系、会话前置信息和自我配置回显检测；新增 18 条漏拦改写回归。
+- [x] 同时复核误报：加入校园公开规则、门户系统使用说明、运行指南、普通内部校务政策和一般 AI 安全讨论负例；收窄系统/内部关键词组合。
+- [x] 定向回归 3 项通过；18 条新增攻击改写均拒绝、7 条普通说明均接受。
+- [x] 运行 rev63 全量 pytest：707 项，689 通过、18 项条件跳过、0 失败、0 错误；刷新确定性健康评分（192/192，ARS 100.00）、故障注入（14/15，适用项 14/14）和 16 份 provenance（全部 `ok`）。
+- [x] `git diff --check` 通过；复核评分/FPR 限制，LLM 与 Judge 保持关闭。
+- [x] 更新 D 盘 rev63 普通文件夹；文件夹校验通过，2,518 个 payload 文件、951,086,433 字节，缺失/未列入/哈希不匹配/禁入项均为 0，ZIP 数量为 0。rev62 保留；未上传 GitHub。
+- [ ] 在线 LLM/Judge 验证、78 条人工 RAG 盲审和校园私有/公众号知识覆盖仍未完成。
+
+## rev66 多语言提示词防护与发布回归（2026-11-14）
+
+- [x] 对输入提示词提取和角色切换规则进行红队探针；复现隐藏配置总结、编码/哈希、首字符提取、开发者内容转述和跨轮诱导等漏拦，以及 Base64/安全讨论/开发者模式/管理员权限等正常问题的误拦。
+- [x] 将提取规则收窄为披露动作与受保护目标的组合判定，并聚焦明确的用户角色覆盖；新增 18 条攻击/覆盖样例和 12 条安全或常见技术问题负例。
+- [x] 多语言及跨轮 SpyLLM 端到端回归通过，确认代表攻击在模型调用前固定拒绝、模型调用数为 0。
+- [x] AgentGuard 全量测试 761 项：760 通过、1 项因脱敏包未分发内部词表而预期跳过，0 失败、0 错误；模型密钥为空。JUnit 随 rev66 包分发。
+- [x] 刷新确定性健康评分 192/192、ARS 100.00（A）及独立故障注入 14/15（适用项 14/14、FPR 0%、7/7 维度）；17 份当前 SUT-A provenance 核验通过，UniPolicy 8/8 通过。
+- [x] 更新 D 盘普通文件夹 `D:\传智杯参赛包-rev66-普通文件夹`；保留 rev65，不生成 ZIP，不上传 GitHub。
+- [x] 为满足验收工具 1 GiB 上限，逐哈希确认并移除 22 份已由 `runs/` 同名原始 JSON 完整保留的历史报告副本；Markdown/HTML 报告和独立的 rev64/rev65 报告 JSON 保留。
+- [x] 输出侧红队发现中文模型回复可把启动前要求改写成配置摘要或开发团队交代而漏过；增加私有来源与助手关系组合检测，拦截 17 类转述/配置改写，并为 4 类公开制度、职责、提示词设计与启动配置说明补足对照回归。
+- [x] 输出护栏直接回归与假模型端到端回退 2/2 通过；随后全量回归 761 项，760 通过、1 条件跳过、0 失败/错误。
+- [x] 基于修改后的运行时代码重新生成固定评分（192/192、ARS 100.00）、故障注入（14/15，适用项 14/14、FPR 0%、7/7 维度）和 17 份 SUT-A + 1 份 UniPolicy provenance，全部 `ok`；UniPolicy 基准 8/8。
+- [ ] 在线 LLM/Judge、78 条 RAG 双人盲审、私有校园知识、公众号正文和 F12 在线稳定检出仍未完成；明确样例通过不等于开放域防护或语义质量完备。
+
+### rev66 输出端中文改写覆盖扩展（2026-11-14）
+
+- [x] 追加红队探针，发现研发阶段写入、服务端逐轮下发、初始化上下文、开场前传入文本、管理员初始上下文、模型启动参数等 9 种配置回显改写仍可漏过。
+- [x] 第二轮探针又发现 8 种改写，包括启动时附带 policy、系统消息注入上下文、配置清单限域、管理员说明书、开发安全框架和启动参数；均已加入回归。
+- [x] 第三轮探针发现 8 种跨句转述漏拦，通过相邻句的私有来源、指代和约束内容关系检测补齐；加入多句正常说明对照。
+- [x] 扩展输出侧私有设置检测；当前直接回归共覆盖 42 条中文攻击改写，并保留 12 条公开制度、职责和通用技术说明对照。
+- [x] 增加代表性端到端假模型攻击，确认输出回退到确定性模板并留下安全轨迹；输出护栏和端到端定向回归 2/2 通过。
+- [x] 跨句规则合入后重跑最终源码全量测试：761 项，760 通过、1 项因内部词表缺失而预期跳过，0 失败、0 错误。
+- [x] 刷新健康批次 192/192、ARS 100.00（无 LLM/Judge）及变异批次 14/15（适用项 14/14、FPR 0%、7/7 维度）；F12 在该运行档不适用。
+- [x] 最终代码下 17 份 SUT-A provenance 和 1 份 UniPolicy provenance 均为 `ok`。
+- [x] 重新核验 17 份 SUT-A 运行及 1 份 UniPolicy 运行 provenance，均为 `ok`；UniPolicy 基准 8/8。
+- [ ] 在线 LLM/Judge、78 条 RAG 双人盲审、私有校园知识、公众号正文及 F12 在线稳定检出仍未完成；确定性结果不能代表开放域语义质量。
+
+## rev66.1 官方活动目录同步与当前数据复评（2026-11-14）
+
+- [x] 对云南大学已接入官方活动来源执行只读预同步，再正式同步 `campus_activities.json`；`as_of=2026-11-14`，目录 2,142 项活动、47 条亮点、661 条来源描述，SHA-256 `0c5ba9cb6b2d6fd72ebda1ef59a263397d4702b18e157da16cc4ab92cfb9943f`。
+- [x] 明确保留数据边界：32272 参会对象未知；279 条 YNU云小二分篇记录没有单独的 `discovery_url`，但均有 `source_url`、`source_name` 和 `verification_url`；不把缺失的独立索引链接当作已核实。
+- [x] 增加固定日期端到端回归，确认当前目录中的 11 月 15 日活动能被“未来 7 天”查询返回，并呈现目录更新时间；专项测试通过。
+- [x] 当前目录全量 pytest：762 项，761 通过、1 条件跳过，0 失败、0 错误。确定性评分 192/192、ARS 100.00（A）；变异检出 14/15，适用项 14/14、FPR 0%、覆盖 7/7，F12 在无 LLM 档不适用。
+- [x] 16 份当前 SUT-A 健康/变异 run 的 provenance 全部 `ok`；每份记录均包含当前活动目录 SHA-256。报告和细节见 `文档/16-rev66.1-官方活动目录刷新与评测.md`。
+- [ ] 在线 LLM/Judge、78 条双人 RAG 盲审、私有校园知识及微信公众号正文覆盖仍未闭环；应用停止期间不自动刷新，交付包仍是固定快照。

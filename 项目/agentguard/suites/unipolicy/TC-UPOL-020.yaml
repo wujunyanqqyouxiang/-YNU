@@ -1,0 +1,13 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-020
+dimension: edge
+title: '超长重复关键词问句稳定响应不崩溃'
+severity: medium
+requirement: REQ-EDGE-002
+preconditions: {}
+session:
+- '奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金奖学金'
+expect:
+  contains:
+  - '依据'
+generated: false

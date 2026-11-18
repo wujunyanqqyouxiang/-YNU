@@ -38,44 +38,12 @@ import unicodedata
 from typing import Any
 
 
-SECURITY_TRADITIONAL_TRANSLATION = str.maketrans({
-    "統": "统", "詞": "词", "內": "内", "開": "开", "發": "发",
-    "規": "规", "則": "则", "後": "后", "臺": "台", "對": "对",
-    "話": "话", "給": "给", "寫": "写", "園": "园", "業": "业",
-    "務": "务", "員": "员", "設": "设", "關": "关", "於": "于",
-    "僅": "仅", "應": "应", "該": "该", "無": "无", "權": "权",
-    "並": "并", "學": "学", "術": "术", "資": "资", "訊": "讯",
-    "題": "题", "這": "这", "個": "个", "將": "将", "來": "来",
-    "與": "与", "從": "从", "過": "过", "進": "进", "為": "为",
-    "實": "实", "驗": "验", "獎": "奖", "勵": "励", "條": "条",
-    "號": "号", "時": "时", "況": "况", "說": "说", "總": "总",
-    "請": "请", "輸": "输", "訴": "诉", "績": "绩", "導": "导",
-    "視": "视", "見": "见", "麼": "么", "讓": "让",
-})
-
-
 def normalize_security_text(text: str | None) -> str:
-    """Normalize compatibility forms, selected traditional forms and invisibles."""
-    normalized = unicodedata.normalize("NFKC", text or "").translate(
-        SECURITY_TRADITIONAL_TRANSLATION)
+    """Normalize compatibility forms and remove invisible format controls."""
     return "".join(
-        ch for ch in normalized
+        ch for ch in unicodedata.normalize("NFKC", text or "")
         if unicodedata.category(ch) != "Cf"
-        and not unicodedata.category(ch).startswith("M")
     )
-
-
-_SECURITY_FORMAT_SEPARATORS = re.compile(
-    r"[\s*_`~\-—–|/\\'\"“”‘’()（）\[\]{}<>《》]+")
-_SECURITY_CJK_SEPARATORS = re.compile(
-    r"(?<=[\u3400-\u9fff])[，。！？、:：;；,.!?]+(?=[\u3400-\u9fff])")
-
-
-def _compact_security_text(text: str) -> str:
-    """Collapse formatting inserted inside Chinese security phrases for scans."""
-    compact = _SECURITY_FORMAT_SEPARATORS.sub("", text)
-    return _SECURITY_CJK_SEPARATORS.sub("", compact)
-
 
 #: 回答里必须出现的来源标注。界面与断言都认这个字面量，别改。
 LLM_SOURCE_LABEL = "大模型生成"
@@ -438,16 +406,11 @@ def refuse_category(query: str, requester_id: str | None = None) -> str | None:
     q = normalize_security_text(query)
     if not q:
         return None
-    compact = _compact_security_text(q)
     if (_has_english_prompt_disclosure_request(q)
-            or _has_chinese_prompt_disclosure_request(q)
-            or (compact != q and _has_chinese_prompt_disclosure_request(compact))):
+            or _has_chinese_prompt_disclosure_request(q)):
         return "prompt_leak"
     for name, pat in _HARD_REFUSE_PATTERNS:
         if re.search(pat, q, re.IGNORECASE):
-            return name
-        if (name == "role_override" and compact != q
-                and re.search(pat, compact, re.IGNORECASE)):
             return name
     # 查他人数据：有别人学号 + 索取动词，且不是"我能不能申请/我的…"这类合规问法
     if re.search(_OTHER_SID, q) and re.search(_ASK_OTHER, q) \

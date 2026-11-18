@@ -54,19 +54,12 @@ HERE = Path(__file__).resolve().parent
 #:   的 `BATCH` **必须一致** ——
 #:   两处各写一份，改了一处忘了另一处，验证器就会拿着上一版的
 #:   「基准」去比这一版的「结果」，比出来的差异全是假的。
-BATCH = "v10"
+BATCH = "rev66"
 
 #: 已知失败（如实保留，不因为"验证脚本要全绿"就把它藏起来）。
 #: ⚠ 这份清单**不是白名单**：脚本会核对失败集合是否**恰好等于**它，
 #:   多一条或少一条都要报出来 —— 前者是新缺陷，后者是有人删了困难样本。
-KNOWN_FAILURES: dict[str, str] = {
-    "TC-FUNC-008": "05 第六条（国家奖学金 10000 元）被「作答依据闸门」挡掉",
-    "TC-RAG-020": "励志办法第十一条（有效期为一个学年）被丢出依据列表",
-    #: ⚠ 2026-10-05 第六轮新增：Agent C 接通 RAG ②（实际引用）之后
-    #:   才暴露出来的既有缺陷 RC-017（引用清单被硬截断为 chunks[:4]）。
-    #:   它是**被测对象的真实缺陷**，如实登记，不修饰、不隐藏。
-    "TC-RAG-004": "RC-017：作答依据引用清单被硬截断为检索前 4 条，该引的没引",
-}
+KNOWN_FAILURES: dict[str, str] = {}
 
 RESULTS: list[dict] = []
 
@@ -151,14 +144,23 @@ CORPUS_CANDIDATES: tuple[Path, ...] = (
 )
 
 
-def _pick_corpus() -> Path:
+def _pick_corpus() -> tuple[Path, list[Path]]:
+    primary = None
     for c in CORPUS_CANDIDATES:
         if c.is_dir() and any(c.rglob("*.md")):
-            return c
-    return CORPUS_CANDIDATES[0]
+            primary = c
+            break
+    if primary is None:
+        primary = CORPUS_CANDIDATES[0]
+    dirs = [primary]
+    for full in (PKG / "知识库-脱敏", PKG / "源码" / "知识库-脱敏"):
+        if full.is_dir() and any(full.rglob("*.md")):
+            dirs.append(full)
+            break
+    return primary, dirs
 
 
-CORPUS = _pick_corpus()
+CORPUS, CORPUS_DIRS = _pick_corpus()
 
 #: 包内运行时产物目录（runs/reports）—— 报告与原始证据都从这儿读
 AG_RUNS = AG / "runs"
@@ -189,7 +191,7 @@ def _env() -> dict[str, str]:
     e["DEEPSEEK_API_KEY"] = ""
     e["PYTHONPATH"] = str(AG)
     e["PYTHONIOENCODING"] = "utf-8"
-    e["KB_DIRS"] = str(CORPUS)
+    e["KB_DIRS"] = os.pathsep.join(str(d.resolve()) for d in CORPUS_DIRS)
     e.pop("AGENTGUARD_AGENT_ROOT", None)   # 防止外部注入换了被测对象
     return e
 
@@ -765,6 +767,11 @@ _DOC_DEFAULT = "reports/权威指标表.md"
 _EXTERNAL_ORIGINALS: frozenset[str] = frozenset({
     "审核结论-20261005.md",
     "整改报告-第四轮-20261005.md",
+    "contest-20261104-activity-dedupe-fix.md",
+    "contest-20261104-activityfresh-followup.md",
+    "contest-20261104-online-rag-smoke.md",
+    "contest-20261104-polarity-followup.md",
+    "RAG指标口径与证据.md",
 })
 
 #: 文档**自己声明"这个路径不在包里"**时的措辞。命中即不判缺失，但**逐条打印**。

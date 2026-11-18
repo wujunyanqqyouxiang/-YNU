@@ -1,24 +1,52 @@
 # 云南大学校园智能体与 AgentGuard
 
-本仓库包含校园服务与活动推荐智能体「云小助」，以及面向 2026 年 AI 智能体测试挑战赛的 AgentGuard 全链路评测平台。
+本项目由校园服务与活动助手云小助、智能体质量保障平台 AgentGuard 及其脱敏语料和测试证据组成。云小助是被测对象；AgentGuard 负责测试用例执行、轨迹与证据采集、断言、故障注入和报告生成。
 
-## 项目
+## 当前提交主说明
 
-- [`yxy-agent/`](yxy-agent/)：校园服务与活动推荐智能体，含工具调用、知识检索、活动数据和蒸馏资料。数据范围与来源说明见 [`yxy-agent/README.md`](yxy-agent/README.md)。
-- [`agentguard/`](agentguard/)：声明式智能体测试平台，含七维用例、轨迹采集、规则判定、RAG 指标、故障注入与证据报告。参赛结果见[当前批次说明](agentguard/赛题参赛说明-当前批次.md)。
+参赛要求对应表见 ../文档/03-参赛提交清单与视频口径.md；正式作品介绍见 ../文档/01-作品介绍.pdf，可编辑 LaTeX 源见 ../文档/01-作品介绍.tex；Markdown 文本稿用于检索。测试方案和当前运行口径见 ../文档/02-测试方案与执行说明.md、../文档/04-当前批次与结果边界.md。
 
-## 当前验证批次（2026-11-05）
+当前归档主运行记录为 AgentGuard 的 rev66-mut 批次：
 
-- 当前全证据回归：192/192 通过，确定性 ARS 100.00（A）；Judge 和被测对象 LLM 均关闭。报告 run_id `f4d0679f124e`。
-- 当前变异测试报告记录 AgentGuard 对 F01–F15 的逐项判定，F12 在确定性档不适用；以新批次变异汇总和来源核验为准，不用旧批次报告替代。
-- [权威指标表](agentguard/reports/权威指标表.md)、[全证据 RAG 报告](agentguard/reports/contest-20261105-rev47-evidence.md)、[变异报告](agentguard/reports/contest-20261105-rev47-mut-mutation-summary.md)与[17 份 provenance 核验](agentguard/reports/contest-20261105-rev47-provenance.json)随源码保存在仓库。
-- 当前活动目录 `as_of=2026-11-05`，2,176 条记录，SHA-256 `908d787365a5aa5bf8016d5328185fbc6828b20bd4f2bdd3347915dec862be46`。
-- 完整参赛包 rev48 包含当前代码、用例、运行证据和脱敏盲审队列；复原与 SHA-256 校验见 [`dist/assemble-rev48.ps1`](dist/assemble-rev48.ps1)，双平台回归和局限见 [`docs/参赛包验收-20261105-rev48.md`](docs/参赛包验收-20261105-rev48.md)。
+- 固定回归 200/200 通过，0 失败、0 错误，ARS 100.00（A）；Judge 未启用。
+- 故障注入 F01–F15 共 15 项，14/15 检出（93.3%）；F12 在确定性档不适用，其余 14 项均检出，覆盖 7/7 维度。
+- 独立在线补测：健康版与 F12 变异版均 200/200、ARS 100；F12 已激活，但没有产生 ARS 降幅或断言翻转，按行为检出规则为未检出。这说明固定套件下未观察到该变异造成回归，不代表开放场景保证。
+- F01–F15 均在适用档位执行；离线批次检出 14 项，在线 F12 在该套件中存活。当前行为检出为 14/15，不报告为 15/15。
+- RAG 人工复核为 21 个问题、78 条候选池记录、76 条双人配对判断；Cohen’s κ=0.8937。
+- 健康记录与 F01–F15 共 16 份均通过当前源码、配置、用例、语料和运行数据指纹核验；汇总见 agentguard/runs/rev66-mut-provenance-verification.json。
+- 当前校园活动数据快照为 2026-11-16，2,238 条记录、764 条来源；SHA-256 为 `e09af33d70d4537e3edfd485e03b195fbafd25846fbcf51b4be90e95e5560cac`。
 
-## 结果边界
+来源文件分别为 agentguard/reports/rev66-mut-healthy.md、agentguard/reports/rev66-mut-mutation-summary.md、agentguard/runs/rag-ground-truth-benchmark.json 和 agentguard/runs/rev66-mut-provenance-verification.json。更早批次的说明和报告保留用于迭代追溯，不替代当前主运行记录。
 
-ARS 100.00 是固定套件在本地确定性模式下的规则判分，不代表语义准确率 100%，也不保证比赛名次。RAG 召回率和精确率各有 18/22 个可测样本，faithfulness 有 20/22 个可测样本；这些是测量覆盖数，不是准确率。`answer_relevance` 是字符 bigram 词面代理。原始候选 precision 诊断仅有 3/22 个用例具备完整正负标签，均值 0.3889；71 条人工盲审队列仍待人工标注。在线 Judge 尚无有效语义结果，公众号正文、二维码和报名状态也不是全部核实。详情和复现方法见[当前批次说明](agentguard/赛题参赛说明-当前批次.md)及[权威指标表](agentguard/reports/权威指标表.md)。
+## 本地运行
 
-## 配置与数据
+需要 Python 3.11；从本目录安装锁定依赖：
 
-API 密钥仅通过本地环境变量配置，不要提交密钥文件。活动数据会不会更新、校园知识库覆盖到哪里，以 `yxy-agent/README.md` 和蒸馏资料中的来源索引为准。
+    python -m pip install -r requirements-lock.txt
+
+启动云小助界面：
+
+    cd yxy-agent
+    python data/build_mock_db.py
+    python ui_server.py
+
+浏览器打开 http://127.0.0.1:8100/。构造的数据库是虚构测试数据。在线 DeepSeek 调用需另行设置 DEEPSEEK_API_KEY；本包不含真实 API 密钥。
+
+在另一个终端进入 agentguard，可运行测试平台：
+
+    python -m pytest -q
+    python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out reproduce-evidence
+
+第二条命令创建新的运行输出目录。不要覆盖随包归档的运行记录。
+
+## 目录说明
+
+- yxy-agent：被测智能体、Web 界面、配置和虚构数据生成器。
+- agentguard：测试执行器、断言、套件、运行快照和报告。
+- unipolicy：独立规则检索组件和跨被测对象对照材料。
+- 方案、知识库-脱敏：项目方案与脱敏检索语料。
+- ../文档：竞赛提交说明与版本迭代记录。
+
+## 评估边界
+
+ARS 满分只表示固定用例按本地规则评分配置通过，不是开放域语义准确率。故障注入结论仅适用于本批次登记项。RAG 人工复核不代表全量校园知识覆盖；延迟数据不代表并发容量或生产 SLA。旧批次报告的数值有各自适用范围，请以 ../文档/04-当前批次与结果边界.md 指定的文件为准。

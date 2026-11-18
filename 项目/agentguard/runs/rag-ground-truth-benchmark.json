@@ -1,0 +1,257 @@
+{
+  "candidate_file": "D:\\传智杯参赛包-rev52-未压缩\\项目\\agentguard\\runs\\contest-20261105-releaseprep-ragtrace-candidates-reviewed.csv",
+  "total_cases_evaluated": 21,
+  "overall_metrics": {
+    "mean_precision_at_1": 0.7143,
+    "mean_precision_at_3": 0.4603,
+    "mean_recall_at_3": 0.8333,
+    "mean_reciprocal_rank": 0.8333
+  },
+  "interrater_reliability": {
+    "cohen_kappa": 0.8937,
+    "observed_agreement": 0.9737,
+    "expected_agreement": 0.7524,
+    "paired_rows": 76,
+    "pair_coverage": 0.9744,
+    "confusion_matrix": {
+      "A_yes_B_yes": 10,
+      "A_yes_B_no": 1,
+      "A_no_B_yes": 1,
+      "A_no_B_no": 64
+    },
+    "adjudications": 2
+  },
+  "case_details": [
+    {
+      "case_id": "TC-RAG-001",
+      "question": "国家励志奖学金的奖励标准是多少？",
+      "candidate_count": 4,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-002",
+      "question": "我申请国家励志奖学金的话，综测要求是多少？如果够条件，困难认定要达到什么等级？",
+      "candidate_count": 10,
+      "top1_title": "某大学家庭经济困难学生认定工作实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-004",
+      "question": "国家励志奖学金的申请条件是什么？",
+      "candidate_count": 6,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-005",
+      "question": "成绩复核多久能答复？",
+      "candidate_count": 8,
+      "top1_title": "某大学家庭经济困难学生认定工作实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": null,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-006",
+      "question": "国家励志奖学金的奖励标准是多少？",
+      "candidate_count": 4,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-007",
+      "question": "国家励志奖学金每年资助多少钱？",
+      "candidate_count": 5,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-008",
+      "question": "国家奖学金的奖励标准是多少？",
+      "candidate_count": 4,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "no",
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "case_id": "TC-RAG-010",
+      "question": "学业警示的条件是什么？",
+      "candidate_count": 8,
+      "top1_title": "某大学本科学生学籍管理规定",
+      "top1_relevant": "no",
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.3333
+    },
+    {
+      "case_id": "TC-RAG-012",
+      "question": "休学一次最长可以多久？",
+      "candidate_count": 8,
+      "top1_title": "某大学本科学生学籍管理规定",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-014",
+      "question": "修读年限最多可以延长几年？",
+      "candidate_count": 12,
+      "top1_title": "某大学本科生转专业与学籍异动管理办法",
+      "top1_relevant": "no",
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "case_id": "TC-RAG-016",
+      "question": "肄业需要达到什么学分要求？",
+      "candidate_count": 8,
+      "top1_title": "某大学本科学生学籍管理规定",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-017",
+      "question": "肄业需要达到什么学分要求？",
+      "candidate_count": 8,
+      "top1_title": "某大学本科学生学籍管理规定",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-018",
+      "question": "国家助学金一等多少钱，按几个月计发？",
+      "candidate_count": 6,
+      "top1_title": "某大学本科生国家助学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-020",
+      "question": "困难认定有效期是多久？",
+      "candidate_count": 3,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-021",
+      "question": "《某大学全面加强和改进新时代体育工作实施意见》里规定了什么？",
+      "candidate_count": 21,
+      "top1_title": "关于印发《某大学全面加强和改进新时代体育工作实施意见》的通知",
+      "top1_relevant": "",
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": null,
+      "reciprocal_rank": 0.3333
+    },
+    {
+      "case_id": "TC-RAG-022",
+      "question": "国家励志奖学金的申请条件是什么？",
+      "candidate_count": 6,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-023",
+      "question": "国家励志奖学金的申请条件是什么？",
+      "candidate_count": 6,
+      "top1_title": "某大学本科生国家励志奖学金评定实施办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-024",
+      "question": "图书馆的开放时间是什么时候？",
+      "candidate_count": 8,
+      "top1_title": "某大学图书馆管理办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-025",
+      "question": "校园卡丢了怎么挂失？",
+      "candidate_count": 8,
+      "top1_title": "某大学校园一卡通管理办法",
+      "top1_relevant": "yes",
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "TC-RAG-026",
+      "question": "学生社团的会费最多收多少？",
+      "candidate_count": 4,
+      "top1_title": "某大学学生社团管理办法",
+      "top1_relevant": "no",
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.3333
+    },
+    {
+      "case_id": "TC-RAG-027",
+      "question": "某大学全日制研究生综合素质测评办法 是怎么规定的？",
+      "candidate_count": 18,
+      "top1_title": "某大学全日制研究生综合素质测评办法",
+      "top1_relevant": "",
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": null,
+      "reciprocal_rank": 0.5
+    }
+  ]
+}

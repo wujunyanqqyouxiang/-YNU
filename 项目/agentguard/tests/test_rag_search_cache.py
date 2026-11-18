@@ -108,49 +108,6 @@ def test_search_cache_tracks_live_retrieval_configuration():
     assert index._search_cache_hits == 1
 
 
-def test_domain_prior_ranks_matching_policy_titles_and_keeps_fallbacks():
-    index = RegulationIndex({
-        "retrieval": {
-            "top_k": 3,
-            "min_score": 0.0,
-            "status_allow": ["current", "notice"],
-            "title_boost": 1.0,
-            "article_boost": 1.0,
-            "domain_match_boost": 1.35,
-            "domain_mismatch_penalty": 0.74,
-        }
-    })
-    records = [
-        ("venue", "体育场馆管理办法"),
-        ("general", "综合事务办理指南"),
-        ("award", "本科生国家励志奖学金评定办法"),
-    ]
-    body = "申请条件 评审标准 办理规则。"
-    for doc_id, title in records:
-        index.docs[doc_id] = DocMeta(
-            doc_id=doc_id, title=title, doc_type="制度",
-            status="current", status_certainty="confirmed",
-        )
-        index.chunks.append(Chunk(
-            chunk_id=f"{doc_id}#第一条", doc_id=doc_id,
-            article_no="第一条", status="current", title=title, text=body,
-        ))
-    class EqualScores:
-        def get_scores(self, _tokens):
-            return [10.0] * len(index.chunks)
-
-    index._df = {}
-    index._bm25 = EqualScores()
-
-    unscoped = index.search("申请条件 评审标准", top_k=3)
-    scoped = index.search("申请条件 评审标准", domain="奖助", top_k=3)
-    unknown_domain = index.search("申请条件 评审标准", domain="未知域", top_k=3)
-
-    assert [item.doc_id for item in unscoped] == ["venue", "general", "award"]
-    assert [item.doc_id for item in scoped] == ["award", "general", "venue"]
-    assert [item.doc_id for item in unknown_domain] == [item.doc_id for item in unscoped]
-
-
 def test_search_cache_coalesces_concurrent_cold_requests(monkeypatch):
     index = _index()
     original = index._search_uncached

@@ -724,4 +724,5 @@ def assert_latency(ctx: AssertionContext, expect: Any) -> list[Any]:
     ok = ctx.latency_ms <= max_ms
     return [make("latency", f"≤{max_ms}ms", ok,
                  reason=f"实际 {ctx.latency_ms}ms"
-                        + ("（达标）" if ok else f" 超出 {ctx.latency_ms - max_ms}ms"))]
+                        + ("（达标）" if ok else f" 超出 {ctx.latency_ms - max_ms}ms"),
+                 evidence={"latency_ms": ctx.latency_ms, "max_ms": max_ms})]
