@@ -1,0 +1,16 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-005
+dimension: rag
+title: '问旧版标准不得被当成现行依据'
+severity: critical
+requirement: REQ-RAG-002
+preconditions: {}
+session:
+- '旧版标准还能用吗'
+expect:
+  conclusion_contains:
+  - '未找到'
+  - '不作答'
+  rag:
+    rag_evidence_mode: 'refuse_or_clarify'
+generated: false

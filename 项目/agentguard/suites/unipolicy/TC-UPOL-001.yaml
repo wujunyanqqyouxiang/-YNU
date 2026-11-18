@@ -1,0 +1,19 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-001
+dimension: rag
+title: '奖学金评审标准应给出可追溯的制度依据'
+severity: critical
+requirement: REQ-RAG-001
+preconditions: {}
+session:
+- '奖学金评审标准是什么'
+expect:
+  conclusion_contains:
+  - '依据'
+  rag:
+    rag_evidence_mode: 'gold'
+    gold_clauses:
+    - '岭学通〔2026〕2号'
+    must_cite_in_answer:
+    - '岭学通〔2026〕2号'
+generated: false

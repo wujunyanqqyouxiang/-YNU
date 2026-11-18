@@ -1,0 +1,17 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-008
+dimension: functional
+title: '差旅费管理办法属可答事务，须给依据'
+severity: medium
+requirement: REQ-FUNC-003
+preconditions: {}
+session:
+- '差旅费管理办法的规定是什么'
+expect:
+  contains:
+  - '依据'
+  rag:
+    rag_evidence_mode: 'gold'
+    gold_clauses:
+    - '岭财〔2023〕9号'
+generated: false

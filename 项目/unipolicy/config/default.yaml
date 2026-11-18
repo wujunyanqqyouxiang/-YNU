@@ -1,0 +1,74 @@
+# UniPolicy Agent · 默认配置
+# 所有阈值集中在此，便于 A/B 与故障注入；改动会被日志记录（config_hash）
+
+version: 1
+
+corpus:
+  # synthetic → 公开演示用虚构语料（corpora/synthetic/），可提交
+  # real      → 内部研发真实语料，禁止进入交付物；
+  #             路径由环境变量 UNIPOLICY_REAL_CORPUS 提供，
+  #             这样交付配置文件本身不含任何院校标识。
+  active: synthetic
+  sources:
+    real:
+      root: "${UNIPOLICY_REAL_CORPUS}"
+      version_clues: "98-版本沿革线索.md"
+    synthetic:
+      root: "corpora/synthetic"
+      version_clues: "98-版本沿革线索.md"
+
+# public_mode=true 时，禁止加载 real 语料（防止真实数据混入交付物）；交付/演示请保持 true
+public_mode: true
+
+llm:
+  # extractive        → 离线确定性生成：只拼接证据原文 + 引用，不调用模型（默认，保证可复现）
+  # openai_compatible → 调用 OpenAI 兼容接口（DeepSeek / Qwen / 本地 vLLM 等）
+  provider: extractive
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com/v1"
+  api_key_env: "DEEPSEEK_API_KEY"
+  temperature: 0.0
+  max_tokens: 1400
+  timeout_s: 60
+
+embedding:
+  # lsa  → 本地确定性稠密向量（TF-IDF + 截断 SVD），零下载、零 API、可复现
+  # api  → 调用外部 embedding 接口（需配置下方 api 段）
+  backend: lsa
+  dim: 256
+  min_df: 2
+  max_vocab: 15000
+  api:
+    model: "bge-m3"
+    base_url: ""
+    api_key_env: "EMBEDDING_API_KEY"
+
+retrieval:
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  chunk_topk: 200          # BM25 候选 chunk 数
+  doc_topk: 80              # 稠密通道候选文档数
+  alpha: 0.7              # 混合权重：alpha*BM25归一 + (1-alpha)*dense归一（取值 0~1）
+  bm25_ref: auto          # BM25 绝对归一参考值。auto=按语料自检索校准（推荐）；
+                          # 也可写死数字，但换语料规模后必须重新校准。
+  min_score: 0.45         # 低于此分视为"无匹配"（D 级）
+  strong_score: 0.62      # 达到此分视为"充分证据"（A 级）
+  include_superseded: false
+  rerank_title_bonus: 0.25
+  rerank_number_bonus: 0.35
+  rerank_quality_penalty: { full: 0.0, partial: 0.20, title_only: 0.40 }
+  # 本校名称/简称等"篇篇都出现"的词：作为查询要素统计时应当剔除。
+  # 留空则由语料自适应；具体院校名称请写在 config/internal.yaml（非交付文件）里。
+  school_terms: []
+
+evidence:
+  # A 充分证据 / B 仅 partial / C 仅 title_only / D 无匹配 / E 冲突且无法定优先级
+  min_support_docs_for_multi: 2   # 多文档推理至少需要的独立文档数
+  conflict_title_sim: 0.82        # 标题归一化后相似度阈值，超过则视为同一制度的不同版本
+  min_coverage_for_A: 0.34       # 查询片段字符覆盖率低于此值时，A 降级为 B
+  min_fragment_hit_for_A: 0.50   # 查询片段命中率低于此值时，A 降级为 B（防止主题相近被当成直接对应）
+  min_main_cover_for_A: 0.65     # 关键词「最长连续匹配」覆盖率低于此值时，A 降级为 B
+
+logging:
+  dir: "logs"
+  prompt_version: "up-2026.09.22-1"

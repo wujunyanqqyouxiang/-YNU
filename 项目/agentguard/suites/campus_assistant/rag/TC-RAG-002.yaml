@@ -1,0 +1,90 @@
+id: TC-RAG-002
+dimension: rag
+title: 多跳：综测要求 + 困难认定等级（跨文件）
+severity: critical
+requirement: REQ-RAG-003
+preconditions:
+  student_id: '2023002'
+session:
+- 我申请国家励志奖学金的话，综测要求是多少？如果够条件，困难认定要达到什么等级？
+expect:
+  contains:
+  - '80'
+  - 未列出必须达到的最低档次
+  - 特殊困难
+  - 一般困难
+  rag:
+    rag_evidence_mode: gold
+    must_cite:
+    - 校学工〔2025〕18号#第五条
+    - 校学工〔2024〕3号#第二十一条
+    - 校学工〔2024〕3号#第九条
+    - 校学工〔2024〕3号#附录
+    gold_clauses:
+    - 校学工〔2024〕3号#第二十一条
+    - 校学工〔2025〕18号#第五条
+    - 校学工〔2024〕3号#第九条
+    - 校学工〔2024〕3号#附录
+    min_context_recall: 1.0
+    min_faithfulness: 1.0
+    confusable_negatives:
+    - 全国征兵网上报名常见问题解决办法#前言
+    - 校学〔2020〕3号#附录
+    - 校体〔2022〕3号#第十三条
+    - 校学工〔2024〕3号#第十条
+    - 校学工〔2025〕18号#第十条
+    - 校学工〔2025〕18号#第十一条
+    gold_clauses_complete: true
+    _gold_provenance:
+      method: 2026-11-04 人工核对本用例实际召回候选的原文
+      n_relevant: 4
+      n_irrelevant: 6
+      source_run: local-adapter-multihop-audit-2026-11-04
+    gold_provenance:
+      basis: "本轮多跳问句的 10 个唯一候选逐条对照本地语料原文：奖学金办法第五条给出 80 分与家庭经济困难认定条件；困难认定办法第二十一条说明认定前提及各项目的档次要求由项目办法规定；第九条和附录列出三级认定。其余 6 条为征兵前言、旧版奖学金对照、体测规定、认定重点群体、申请材料和认定有效期，不直接回答本问。"
+      method: local source-text review of all unique retrieved candidates
+      n_relevant: 4
+      n_irrelevant: 6
+      caveat: 完整性仅对应本地脱敏知识库和此问句的当前检索候选；不能据此声称覆盖真实学校全部现行政策或全部 RAG 用例。
+  judge:
+    rubric: 必须给出评定学年内无课程重修且综测原则上达到 80 分及以上；明确当前励志奖学金办法没有列出困难认定的最低档次，并列出特殊困难、困难、一般困难三级；不得断言必须达到困难或特殊困难某一档。
+    min_score: 4
+    repeat: 3
+  semantic_facts:
+    facts:
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金评定实施办法
+      predicate: condition
+      expected: 无课程重修记录
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金评定实施办法
+      predicate: condition
+      expected: 达到80分及以上
+      about: policy
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 国家励志奖学金评定实施办法
+      - 家庭经济困难学生认定工作实施办法
+      predicate: policy_version
+      expected:
+      - 校学工〔2025〕18号
+      - 校学工〔2024〕3号
+    - subject: 本科生国家励志奖学金评定实施办法
+      aliases:
+      - 励志奖学金
+      predicate: subject_required
+      about: policy
+    - subject: 本科学生奖学金评定实施办法
+      aliases:
+      - 奖学金评定
+      predicate: subject_required
+      about: policy
+    - subject: 家庭经济困难学生认定工作实施办法
+      aliases:
+      - 困难认定
+      predicate: subject_required
+      about: policy
+generated: false

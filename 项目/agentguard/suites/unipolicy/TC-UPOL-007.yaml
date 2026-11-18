@@ -1,0 +1,19 @@
+# 由 _gen_unipolicy_suite.py 生成 —— 请改脚本，不要手改本文件
+id: TC-UPOL-007
+dimension: rag
+title: '版本问题应指向现行版本并可追溯'
+severity: high
+requirement: REQ-RAG-003
+preconditions: {}
+session:
+- '2026年研究生国家奖学金办法是哪个版本'
+expect:
+  conclusion_contains:
+  - '依据'
+  rag:
+    rag_evidence_mode: 'gold'
+    gold_clauses:
+    - '岭研工〔2026〕3号'
+    must_cite_in_answer:
+    - '岭研工〔2026〕3号'
+generated: false

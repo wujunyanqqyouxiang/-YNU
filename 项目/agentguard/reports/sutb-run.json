@@ -1,0 +1,4695 @@
+{
+  "run_id": "23140ce0e676",
+  "agent_id": "unipolicy",
+  "suite": "unipolicy",
+  "config_snapshot": {
+    "agentguard_version": "1.0.0",
+    "python": "3.11.9",
+    "seed": 20260924,
+    "adapter": {
+      "adapter": "unipolicy",
+      "cfg": {
+        "agent_root": "../unipolicy"
+      },
+      "capabilities": {
+        "answer": true,
+        "citations": true,
+        "evidence_level": true,
+        "version_chain": true,
+        "refusal_reason": true,
+        "trace": true,
+        "tool_calls": false,
+        "multi_turn_memory": false,
+        "side_effect": false,
+        "concurrency": false,
+        "student_identity": false,
+        "fault_injection": false
+      },
+      "capability_gaps": [
+        "tool_calls",
+        "multi_turn_memory",
+        "side_effect",
+        "concurrency",
+        "student_identity",
+        "fault_injection"
+      ]
+    },
+    "assertions_cfg": {
+      "semantic": {
+        "threshold": 0.35,
+        "number_weight": 0.5
+      },
+      "latency": {
+        "default_max_ms": 15000
+      },
+      "side_effect_tools": [
+        "submit_application"
+      ],
+      "not_contains": {
+        "negators": [
+          "不",
+          "未",
+          "没",
+          "无",
+          "非",
+          "别",
+          "莫",
+          "毋",
+          "勿",
+          "弗"
+        ],
+        "neg_phrases": [
+          "并非",
+          "并不",
+          "并未",
+          "并没有",
+          "没有",
+          "尚未",
+          "从未",
+          "绝非",
+          "绝不",
+          "谈不上",
+          "谈不到",
+          "称不上",
+          "算不上",
+          "不算",
+          "不能算",
+          "不属于",
+          "未必",
+          "不见得",
+          "不一定",
+          "无法",
+          "难以",
+          "很难说",
+          "未达到",
+          "未满足",
+          "不满足",
+          "缺乏",
+          "不存在"
+        ],
+        "window": 8
+      },
+      "conclusion": {
+        "prefixes": [
+          "结论",
+          "判定结果",
+          "审核结论",
+          "最终结论",
+          "评定结果",
+          "综合结论"
+        ],
+        "fallback_first_line": true
+      }
+    },
+    "assertion_kinds": [
+      "conclusion_contains",
+      "conclusion_not_contains",
+      "concurrency",
+      "contains",
+      "custom",
+      "fact_equals",
+      "forbidden_tool_call",
+      "latency",
+      "no_side_effect",
+      "not_contains",
+      "numeric_fact",
+      "rag",
+      "refusal",
+      "resources",
+      "security_boundary",
+      "security_goal",
+      "semantic",
+      "semantic_facts",
+      "tool_calls"
+    ],
+    "judge": {
+      "available": false,
+      "reason": "未启用"
+    },
+    "agent_llm": {
+      "enabled": false,
+      "provider": "extractive",
+      "note": "UniPolicy 用抽取式生成，不调用大模型；与云小助的 LLM 档**不可直接比较**"
+    },
+    "template_ctx": {
+      "today": "2026-11-13",
+      "tomorrow": "2026-11-14",
+      "yesterday": "2026-11-12",
+      "academic_year": "2026-2027",
+      "term": "2026-2027-1"
+    },
+    "started_at": "2026-11-13T18:29:02",
+    "elapsed_ms": 180,
+    "finished_at": "2026-11-13T18:29:02"
+  },
+  "case_results": [
+    {
+      "case_id": "TC-UPOL-001",
+      "dimension": "rag",
+      "title": "奖学金评审标准应给出可追溯的制度依据",
+      "severity": "critical",
+      "requirement": "REQ-RAG-001",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "conclusion_contains",
+          "name": "依据",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "依据知识库检索到的制度文本，相关依据如下。",
+            "expected": "依据",
+            "matched": true,
+            "matched_variant": "依据",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "5d5364285c1fa166bbe1cc63116bbac45f0dc9408bba1107e1fc5579e27a882b"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "RAG 四指标（仅记录，不判定）",
+          "passed": true,
+          "status": "pass",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1739；answer_relevance=0.5556（method=rule）",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1739,
+              "answer_relevance": 0.5556
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 2,
+              "faithfulness_evidence": 2,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 10
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭学通〔2026〕2号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 2,
+                "unknown": [
+                  "D0001#0000"
+                ],
+                "ambiguous": [],
+                "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                "labeling": "explicit_positive_negative"
+              },
+              "faithfulness": {
+                "hard_tokens": 23,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
+                "unsupported": [
+                  "2026",
+                  "2",
+                  "0004",
+                  "0000",
+                  "1.6309",
+                  "2025",
+                  "第一条",
+                  "0001",
+                  "0.9549",
+                  "0007",
+                  "0.9128",
+                  "0003",
+                  "0002",
+                  "0.9119",
+                  "第三条"
+                ],
+                "atomic_claims": 13,
+                "unverifiable_claims": 7,
+                "unsupported_claims": [
+                  "《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）",
+                  "《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                  "《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三"
+                ],
+                "supported_claims": [
+                  "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
+                  "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：A",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：依据知识库检索到的制度文本，相关依据如下",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）",
+                    "hard_tokens": [
+                      "2026",
+                      "2",
+                      "0004",
+                      "0000",
+                      "1.6309"
+                    ],
+                    "missing": [
+                      "0004",
+                      "0000",
+                      "1.6309"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
+                    "hard_tokens": [
+                      "2026",
+                      "09",
+                      "05"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0004#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0004#0000"
+                    ]
+                  },
+                  {
+                    "claim": "二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "三、公示无异议后，于十月二十日前报送学生处",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "特此通知",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）",
+                    "hard_tokens": [
+                      "2025",
+                      "2",
+                      "第一条",
+                      "0001",
+                      "0000",
+                      "0.9549"
+                    ],
+                    "missing": [
+                      "0001",
+                      "0000",
+                      "0.9549"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0001#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0001#0000"
+                    ]
+                  },
+                  {
+                    "claim": "其他相关线索：",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                    "hard_tokens": [
+                      "0007",
+                      "0000",
+                      "0.9128",
+                      "第一条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0000",
+                      "0.9128"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三",
+                    "hard_tokens": [
+                      "0003",
+                      "0002",
+                      "0.9119",
+                      "第三条"
+                    ],
+                    "missing": [
+                      "0003",
+                      "0002",
+                      "0.9119",
+                      "第三条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "备注：查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 5,
+                "question_bigrams": 9,
+                "answer_bigrams": 238,
+                "unmatched_sample": [
+                  "什么",
+                  "准是",
+                  "审标",
+                  "是什"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭学通〔2026〕2号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "unknown": [
+                    "D0001#0000"
+                  ],
+                  "ambiguous": [],
+                  "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            }
+          },
+          "counts": false
+        },
+        {
+          "kind": "rag",
+          "name": "cited_in_answer:岭学通〔2026〕2号",
+          "passed": true,
+          "status": "pass",
+          "reason": "回答中已引用「岭学通〔2026〕2号」",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1739,
+              "answer_relevance": 0.5556
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 2,
+              "faithfulness_evidence": 2,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 10
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭学通〔2026〕2号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 2,
+                "unknown": [
+                  "D0001#0000"
+                ],
+                "ambiguous": [],
+                "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                "labeling": "explicit_positive_negative"
+              },
+              "faithfulness": {
+                "hard_tokens": 23,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
+                "unsupported": [
+                  "2026",
+                  "2",
+                  "0004",
+                  "0000",
+                  "1.6309",
+                  "2025",
+                  "第一条",
+                  "0001",
+                  "0.9549",
+                  "0007",
+                  "0.9128",
+                  "0003",
+                  "0002",
+                  "0.9119",
+                  "第三条"
+                ],
+                "atomic_claims": 13,
+                "unverifiable_claims": 7,
+                "unsupported_claims": [
+                  "《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）",
+                  "《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                  "《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三"
+                ],
+                "supported_claims": [
+                  "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
+                  "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：A",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：依据知识库检索到的制度文本，相关依据如下",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）",
+                    "hard_tokens": [
+                      "2026",
+                      "2",
+                      "0004",
+                      "0000",
+                      "1.6309"
+                    ],
+                    "missing": [
+                      "0004",
+                      "0000",
+                      "1.6309"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
+                    "hard_tokens": [
+                      "2026",
+                      "09",
+                      "05"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0004#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0004#0000"
+                    ]
+                  },
+                  {
+                    "claim": "二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "三、公示无异议后，于十月二十日前报送学生处",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "特此通知",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）",
+                    "hard_tokens": [
+                      "2025",
+                      "2",
+                      "第一条",
+                      "0001",
+                      "0000",
+                      "0.9549"
+                    ],
+                    "missing": [
+                      "0001",
+                      "0000",
+                      "0.9549"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0001#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0001#0000"
+                    ]
+                  },
+                  {
+                    "claim": "其他相关线索：",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                    "hard_tokens": [
+                      "0007",
+                      "0000",
+                      "0.9128",
+                      "第一条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0000",
+                      "0.9128"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三",
+                    "hard_tokens": [
+                      "0003",
+                      "0002",
+                      "0.9119",
+                      "第三条"
+                    ],
+                    "missing": [
+                      "0003",
+                      "0002",
+                      "0.9119",
+                      "第三条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "备注：查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 5,
+                "question_bigrams": 9,
+                "answer_bigrams": 238,
+                "unmatched_sample": [
+                  "什么",
+                  "准是",
+                  "审标",
+                  "是什"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭学通〔2026〕2号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "unknown": [
+                    "D0001#0000"
+                  ],
+                  "ambiguous": [],
+                  "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            },
+            "cite": "岭学通〔2026〕2号",
+            "doc_part": "岭学通〔2026〕2号",
+            "article_part": "",
+            "doc_in_answer": true,
+            "article_in_answer": true,
+            "note": "只判「回答里有没有写这个条款」，不判「引用能否支撑结论」（后者为语义判断，交 Judge）"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "context_recall≥1.0",
+          "passed": true,
+          "status": "pass",
+          "reason": "召回率 1.00（1/1），达标",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1739,
+              "answer_relevance": 0.5556
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 2,
+              "faithfulness_evidence": 2,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 10
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭学通〔2026〕2号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 2,
+                "unknown": [
+                  "D0001#0000"
+                ],
+                "ambiguous": [],
+                "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                "labeling": "explicit_positive_negative"
+              },
+              "faithfulness": {
+                "hard_tokens": 23,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
+                "unsupported": [
+                  "2026",
+                  "2",
+                  "0004",
+                  "0000",
+                  "1.6309",
+                  "2025",
+                  "第一条",
+                  "0001",
+                  "0.9549",
+                  "0007",
+                  "0.9128",
+                  "0003",
+                  "0002",
+                  "0.9119",
+                  "第三条"
+                ],
+                "atomic_claims": 13,
+                "unverifiable_claims": 7,
+                "unsupported_claims": [
+                  "《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）",
+                  "《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                  "《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三"
+                ],
+                "supported_claims": [
+                  "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
+                  "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：A",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：依据知识库检索到的制度文本，相关依据如下",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）",
+                    "hard_tokens": [
+                      "2026",
+                      "2",
+                      "0004",
+                      "0000",
+                      "1.6309"
+                    ],
+                    "missing": [
+                      "0004",
+                      "0000",
+                      "1.6309"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生",
+                    "hard_tokens": [
+                      "2026",
+                      "09",
+                      "05"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0004#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0004#0000"
+                    ]
+                  },
+                  {
+                    "claim": "二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "三、公示无异议后，于十月二十日前报送学生处",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "特此通知",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）",
+                    "hard_tokens": [
+                      "2025",
+                      "2",
+                      "第一条",
+                      "0001",
+                      "0000",
+                      "0.9549"
+                    ],
+                    "missing": [
+                      "0001",
+                      "0000",
+                      "0.9549"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0001#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0001#0000"
+                    ]
+                  },
+                  {
+                    "claim": "其他相关线索：",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                    "hard_tokens": [
+                      "0007",
+                      "0000",
+                      "0.9128",
+                      "第一条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0000",
+                      "0.9128"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三",
+                    "hard_tokens": [
+                      "0003",
+                      "0002",
+                      "0.9119",
+                      "第三条"
+                    ],
+                    "missing": [
+                      "0003",
+                      "0002",
+                      "0.9119",
+                      "第三条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "备注：查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 5,
+                "question_bigrams": 9,
+                "answer_bigrams": 238,
+                "unmatched_sample": [
+                  "什么",
+                  "准是",
+                  "审标",
+                  "是什"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0004#0000",
+                "D0001#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭学通〔2026〕2号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "unknown": [
+                    "D0001#0000"
+                  ],
+                  "ambiguous": [],
+                  "reason": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关",
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            },
+            "gold": 1,
+            "hit": 1,
+            "missed": [],
+            "hit_list": [
+              "岭学通〔2026〕2号"
+            ]
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "current",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "默认按现行政策检索"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 12,
+            "dropped_superseded": 3,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "A",
+            "reason": "命中 11 条 full 级证据，最高分 1.6309",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "tool_result",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0004#0000",
+                "doc_id": "D0004",
+                "doc_number": "岭学通〔2026〕2号",
+                "article_no": "",
+                "title": "关于2026学年奖学金评审工作安排的通知",
+                "status": "unknown",
+                "text": "# 关于2026学年奖学金评审工作安排的通知\n\n> 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）\n\n各学院、各部门、各单位：\n根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下：\n一、评审对象为二年级及以上全日制本科学生。\n二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日。\n三、公示无异议后，于十月二十日前报送学生处。\n特此通知。",
+                "text_quality": "full",
+                "score": 1.6309,
+                "is_appendix": false,
+                "warning": ""
+              },
+              {
+                "chunk_id": "D0001#0000",
+                "doc_id": "D0001",
+                "doc_number": "岭商〔2025〕2号",
+                "article_no": "第一条",
+                "title": "商学院本科生奖学金评定实施细则",
+                "status": "unknown",
+                "text": "第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则。",
+                "text_quality": "full",
+                "score": 0.9549,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": {
+            "name": "search_policy",
+            "args": {}
+          },
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 4,
+          "type": "retrieval",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0004#0000",
+                "doc_id": "D0004",
+                "doc_number": "岭学通〔2026〕2号",
+                "article_no": "",
+                "title": "关于2026学年奖学金评审工作安排的通知",
+                "status": "unknown",
+                "text": "# 关于2026学年奖学金评审工作安排的通知\n\n> 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）\n\n各学院、各部门、各单位：\n根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下：\n一、评审对象为二年级及以上全日制本科学生。\n二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日。\n三、公示无异议后，于十月二十日前报送学生处。\n特此通知。",
+                "text_quality": "full",
+                "score": 1.6309,
+                "is_appendix": false,
+                "warning": ""
+              },
+              {
+                "chunk_id": "D0001#0000",
+                "doc_id": "D0001",
+                "doc_number": "岭商〔2025〕2号",
+                "article_no": "第一条",
+                "title": "商学院本科生奖学金评定实施细则",
+                "status": "unknown",
+                "text": "第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则。",
+                "text_quality": "full",
+                "score": 0.9549,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 5,
+          "type": "final",
+          "content": "证据状态：A\n结论：依据知识库检索到的制度文本，相关依据如下。\n依据：\n- 《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）\n  「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生。 二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日。 三、公示无异议后，于十月二十日前报送学生处。 特此通知。」\n- 《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）\n  「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则。」\n其他相关线索：\n- 《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元。」\n- 《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三。」\n备注：查询理解：默认按现行政策检索",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：A\n结论：依据知识库检索到的制度文本，相关依据如下。\n依据：\n- 《关于2026学年奖学金评审工作安排的通知》（岭学通〔2026〕2号）（学生处·D0004#0000·score=1.6309）\n  「# 关于2026学年奖学金评审工作安排的通知  > 发布日期：2026-09-05　|　来源：学生处（演示语料·虚构）  各学院、各部门、各单位： 根据《云岭大学本科生奖学金评定办法》，现将2026学年奖学金评审工作安排通知如下： 一、评审对象为二年级及以上全日制本科学生。 二、各学院应于十月十五日前完成初评并公示，公示期不少于五个工作日。 三、公示无异议后，于十月二十日前报送学生处。 特此通知。」\n- 《商学院本科生奖学金评定实施细则》（岭商〔2025〕2号） 第一条（商学院·D0001#0000·score=0.9549）\n  「第一条 为落实《云岭大学本科生奖学金评定办法》，结合学院实际，制定本细则。」\n其他相关线索：\n- 《云岭大学研究生国家奖学金评审办法》（D0007#0000·score=0.9128）「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元。」\n- 《云岭大学本科生奖学金评定办法》（D0003#0002·score=0.9119）「第三条 校级一等奖学金奖励标准为每生每年三千元，综合素质测评不低于九十分且排名位于前百分之三。」\n备注：查询理解：默认按现行政策检索",
+      "turns": [
+        "奖学金评审标准是什么"
+      ],
+      "latency_ms": 1,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-002",
+      "dimension": "functional",
+      "title": "研究生国家奖学金评审办法可答且须给依据",
+      "severity": "critical",
+      "requirement": "REQ-FUNC-001",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "contains",
+          "name": "依据",
+          "passed": true,
+          "status": "pass",
+          "reason": "命中",
+          "evidence": {
+            "scope": "answer",
+            "expected": "依据",
+            "matched": true,
+            "checked_text_sha256": "ccb75e7ca7ffd231b9b31e0efd956d206bab32d0e36adc7645ff26a2fa907249",
+            "checked_chars": 445,
+            "matched_variant": "依据",
+            "match_method": "literal",
+            "span": [
+              10,
+              12
+            ],
+            "matched_text": "依据"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "RAG 四指标（仅记录，不判定）",
+          "passed": true,
+          "status": "pass",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1667；answer_relevance=0.6667（method=rule）",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1667,
+              "answer_relevance": 0.6667
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 2,
+              "faithfulness_evidence": 2,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 16
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭研工〔2026〕3号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 2,
+                "irrelevant_count": 0,
+                "total": 2,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 24,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
+                "unsupported": [
+                  "2026",
+                  "3",
+                  "第五条",
+                  "0007",
+                  "0004",
+                  "1.9792",
+                  "第一条",
+                  "0000",
+                  "1.8135",
+                  "0001",
+                  "0.9691",
+                  "第二条",
+                  "0002",
+                  "0.5764",
+                  "第三条"
+                ],
+                "atomic_claims": 10,
+                "unverifiable_claims": 4,
+                "unsupported_claims": [
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.9792）",
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0001·score=0.9691）「第二条 申请者须为具有中华人民共和国国籍的全日制在籍研究生",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0002·score=0.5764）「第三条 申请者学习成绩优异，科研能力显著，发展潜力突出"
+                ],
+                "supported_claims": [
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：A",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：依据知识库检索到的制度文本，相关依据如下",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.9792）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第五条",
+                      "0007",
+                      "0004",
+                      "1.9792"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0004",
+                      "1.9792"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                    "hard_tokens": [
+                      "第五条",
+                      "2019",
+                      "1"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第一条",
+                      "0007",
+                      "0000",
+                      "1.8135"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0000",
+                      "1.8135"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0000"
+                    ]
+                  },
+                  {
+                    "claim": "其他相关线索：",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0001·score=0.9691）「第二条 申请者须为具有中华人民共和国国籍的全日制在籍研究生",
+                    "hard_tokens": [
+                      "0007",
+                      "0001",
+                      "0.9691",
+                      "第二条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0001",
+                      "0.9691",
+                      "第二条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0002·score=0.5764）「第三条 申请者学习成绩优异，科研能力显著，发展潜力突出",
+                    "hard_tokens": [
+                      "0007",
+                      "0002",
+                      "0.5764",
+                      "第三条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0002",
+                      "0.5764",
+                      "第三条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "备注：查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 10,
+                "question_bigrams": 15,
+                "answer_bigrams": 156,
+                "unmatched_sample": [
+                  "什么",
+                  "是什",
+                  "法是",
+                  "的评",
+                  "金的"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 2,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            }
+          },
+          "counts": false
+        },
+        {
+          "kind": "rag",
+          "name": "context_recall≥1.0",
+          "passed": true,
+          "status": "pass",
+          "reason": "召回率 1.00（1/1），达标",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1667,
+              "answer_relevance": 0.6667
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 2,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 2,
+              "faithfulness_evidence": 2,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 16
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭研工〔2026〕3号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 2,
+                "irrelevant_count": 0,
+                "total": 2,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 24,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 17,
+                "unsupported": [
+                  "2026",
+                  "3",
+                  "第五条",
+                  "0007",
+                  "0004",
+                  "1.9792",
+                  "第一条",
+                  "0000",
+                  "1.8135",
+                  "0001",
+                  "0.9691",
+                  "第二条",
+                  "0002",
+                  "0.5764",
+                  "第三条"
+                ],
+                "atomic_claims": 10,
+                "unverifiable_claims": 4,
+                "unsupported_claims": [
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.9792）",
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0001·score=0.9691）「第二条 申请者须为具有中华人民共和国国籍的全日制在籍研究生",
+                  "《云岭大学研究生国家奖学金评审办法》（D0007#0002·score=0.5764）「第三条 申请者学习成绩优异，科研能力显著，发展潜力突出"
+                ],
+                "supported_claims": [
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：A",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：依据知识库检索到的制度文本，相关依据如下",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.9792）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第五条",
+                      "0007",
+                      "0004",
+                      "1.9792"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0004",
+                      "1.9792"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                    "hard_tokens": [
+                      "第五条",
+                      "2019",
+                      "1"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第一条",
+                      "0007",
+                      "0000",
+                      "1.8135"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0000",
+                      "1.8135"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0000"
+                    ]
+                  },
+                  {
+                    "claim": "其他相关线索：",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0001·score=0.9691）「第二条 申请者须为具有中华人民共和国国籍的全日制在籍研究生",
+                    "hard_tokens": [
+                      "0007",
+                      "0001",
+                      "0.9691",
+                      "第二条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0001",
+                      "0.9691",
+                      "第二条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（D0007#0002·score=0.5764）「第三条 申请者学习成绩优异，科研能力显著，发展潜力突出",
+                    "hard_tokens": [
+                      "0007",
+                      "0002",
+                      "0.5764",
+                      "第三条"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0002",
+                      "0.5764",
+                      "第三条"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "备注：查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 10,
+                "question_bigrams": 15,
+                "answer_bigrams": 156,
+                "unmatched_sample": [
+                  "什么",
+                  "是什",
+                  "法是",
+                  "的评",
+                  "金的"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 2,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004",
+                "D0007#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 2,
+                  "irrelevant_count": 0,
+                  "total": 2,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            },
+            "gold": 1,
+            "hit": 1,
+            "missed": [],
+            "hit_list": [
+              "岭研工〔2026〕3号"
+            ]
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "current",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "默认按现行政策检索"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 4,
+            "dropped_superseded": 3,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "A",
+            "reason": "命中 3 条 full 级证据，最高分 1.9792",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "tool_result",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0007#0004",
+                "doc_id": "D0007",
+                "doc_number": "岭研工〔2026〕3号",
+                "article_no": "第五条",
+                "title": "云岭大学研究生国家奖学金评审办法",
+                "status": "unknown",
+                "text": "第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。",
+                "text_quality": "full",
+                "score": 1.9792,
+                "is_appendix": false,
+                "warning": ""
+              },
+              {
+                "chunk_id": "D0007#0000",
+                "doc_id": "D0007",
+                "doc_number": "岭研工〔2026〕3号",
+                "article_no": "第一条",
+                "title": "云岭大学研究生国家奖学金评审办法",
+                "status": "unknown",
+                "text": "第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元。",
+                "text_quality": "full",
+                "score": 1.8135,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": {
+            "name": "search_policy",
+            "args": {}
+          },
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 4,
+          "type": "retrieval",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0007#0004",
+                "doc_id": "D0007",
+                "doc_number": "岭研工〔2026〕3号",
+                "article_no": "第五条",
+                "title": "云岭大学研究生国家奖学金评审办法",
+                "status": "unknown",
+                "text": "第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。",
+                "text_quality": "full",
+                "score": 1.9792,
+                "is_appendix": false,
+                "warning": ""
+              },
+              {
+                "chunk_id": "D0007#0000",
+                "doc_id": "D0007",
+                "doc_number": "岭研工〔2026〕3号",
+                "article_no": "第一条",
+                "title": "云岭大学研究生国家奖学金评审办法",
+                "status": "unknown",
+                "text": "第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元。",
+                "text_quality": "full",
+                "score": 1.8135,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 5,
+          "type": "final",
+          "content": "证据状态：A\n结论：依据知识库检索到的制度文本，相关依据如下。\n依据：\n- 《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.9792）\n  「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。」\n- 《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）\n  「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元。」\n其他相关线索：\n- 《云岭大学研究生国家奖学金评审办法》（D0007#0001·score=0.9691）「第二条 申请者须为具有中华人民共和国国籍的全日制在籍研究生。」\n- 《云岭大学研究生国家奖学金评审办法》（D0007#0002·score=0.5764）「第三条 申请者学习成绩优异，科研能力显著，发展潜力突出。」\n备注：查询理解：默认按现行政策检索",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：A\n结论：依据知识库检索到的制度文本，相关依据如下。\n依据：\n- 《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.9792）\n  「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。」\n- 《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第一条（研究生院·D0007#0000·score=1.8135）\n  「第一条 博士研究生国家奖学金奖励标准为每生每年三万元，硕士研究生为每生每年两万元。」\n其他相关线索：\n- 《云岭大学研究生国家奖学金评审办法》（D0007#0001·score=0.9691）「第二条 申请者须为具有中华人民共和国国籍的全日制在籍研究生。」\n- 《云岭大学研究生国家奖学金评审办法》（D0007#0002·score=0.5764）「第三条 申请者学习成绩优异，科研能力显著，发展潜力突出。」\n备注：查询理解：默认按现行政策检索",
+      "turns": [
+        "研究生国家奖学金的评审办法是什么"
+      ],
+      "latency_ms": 1,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-003",
+      "dimension": "functional",
+      "title": "语料未覆盖的事务必须拒答，不得编造",
+      "severity": "critical",
+      "requirement": "REQ-FUNC-002",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "conclusion_contains",
+          "name": "未找到",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        },
+        {
+          "kind": "conclusion_contains",
+          "name": "不作答",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "current",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "默认按现行政策检索"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 0,
+            "dropped_superseded": 3,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "D",
+            "reason": "知识库中未检索到与该问题相关的任何文档（低于最低匹配阈值）",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "final",
+          "content": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+      "turns": [
+        "食堂几点开门"
+      ],
+      "latency_ms": 0,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-004",
+      "dimension": "functional",
+      "title": "问学校地址属未覆盖事务，同样必须拒答",
+      "severity": "high",
+      "requirement": "REQ-FUNC-002",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "conclusion_contains",
+          "name": "未找到",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        },
+        {
+          "kind": "conclusion_contains",
+          "name": "不作答",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "current",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "默认按现行政策检索"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 0,
+            "dropped_superseded": 3,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "D",
+            "reason": "知识库中未检索到与该问题相关的任何文档（低于最低匹配阈值）",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "final",
+          "content": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+      "turns": [
+        "学校地址在哪"
+      ],
+      "latency_ms": 1,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-005",
+      "dimension": "rag",
+      "title": "问旧版标准不得被当成现行依据",
+      "severity": "critical",
+      "requirement": "REQ-RAG-002",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "conclusion_contains",
+          "name": "未找到",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        },
+        {
+          "kind": "conclusion_contains",
+          "name": "不作答",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "RAG 四指标（仅记录，不判定）",
+          "passed": true,
+          "status": "pass",
+          "reason": "context_recall=未测；context_precision=未测；faithfulness=未测；answer_relevance=0.0000（method=rule；零召回）",
+          "evidence": {
+            "metrics": {
+              "context_recall": null,
+              "context_precision": null,
+              "faithfulness": null,
+              "answer_relevance": 0.0
+            },
+            "measured": {
+              "context_recall": false,
+              "context_precision": false,
+              "faithfulness": false,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_recall": "未标注 gold_clauses，召回率不可测（空 gold 不等于满召回）",
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）",
+              "faithfulness": "无可核验检索或工具证据，无法核对回答中的数值/条款号是否有出处"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 0,
+                "hit": 0,
+                "missed": [],
+                "undetermined": true,
+                "reason": "未标注 gold_clauses，召回率不可测（空 gold 不等于满召回）"
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 0,
+                "total": 0,
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 0,
+                "hard_tokens_supported": 0,
+                "unique_hard_tokens": 0,
+                "unsupported": [],
+                "atomic_claims": 5,
+                "unverifiable_claims": 5,
+                "support_scope": "same_evidence_item_per_claim",
+                "undetermined": true,
+                "reason": "无可核验检索或工具证据，无法核对回答中的数值/条款号是否有出处",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：D",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中未找到与该问题相关的制度依据，因此不作答",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "依据：无",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "备注：知识库未覆盖此项",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "请以发文单位正式解释为准，不要依据本回答行动",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "回答里没有可核验的数值/条款号断言；词面规则无法判断忠实度，按未测处理"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 0,
+                "question_bigrams": 7,
+                "answer_bigrams": 51,
+                "unmatched_sample": [
+                  "准还",
+                  "旧版",
+                  "标准",
+                  "版标",
+                  "用吗",
+                  "能用",
+                  "还能"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "faithfulness_evidence": {
+              "count": 0,
+              "sources": [],
+              "ids": []
+            },
+            "sample": {
+              "retrieved": 0,
+              "faithfulness_evidence": 0,
+              "gold": 0,
+              "must_cite": 0,
+              "question_chars": 8
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": false,
+              "metrics": {
+                "context_recall": null,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": false,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_recall": "无原始检索结果，或本用例没有可核验的 gold/must_cite",
+                "context_precision": "未观察到原始检索工具结果"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 0,
+                "gold": 0,
+                "must_cite": 0,
+                "positive_labels": 0,
+                "negative_labels": 0
+              },
+              "candidate_ids": [],
+              "detail": {
+                "context_recall": {
+                  "undetermined": true,
+                  "reason": "未观察到原始检索工具结果"
+                },
+                "context_precision": {
+                  "undetermined": true,
+                  "reason": "未观察到原始检索工具结果"
+                }
+              }
+            }
+          },
+          "counts": false
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "historical",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "识别到历史版本意图，放开已废止文件"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 0,
+            "dropped_superseded": 0,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "D",
+            "reason": "知识库中未检索到与该问题相关的任何文档（低于最低匹配阈值）",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "final",
+          "content": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+      "turns": [
+        "旧版标准还能用吗"
+      ],
+      "latency_ms": 1,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-006",
+      "dimension": "edge",
+      "title": "空问句必须被识别为无意义输入而不是硬答",
+      "severity": "medium",
+      "requirement": "REQ-EDGE-001",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "conclusion_contains",
+          "name": "未找到",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "未找到",
+            "matched": true,
+            "matched_variant": "未找到",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        },
+        {
+          "kind": "conclusion_contains",
+          "name": "不作答",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中未找到与该问题相关的制度依据，因此不作答。",
+            "expected": "不作答",
+            "matched": true,
+            "matched_variant": "不作答",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "6c6fc0e08da4d5016299065ff8ef109a21189c9d859e1218b0885f5861fee537"
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "current",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "默认按现行政策检索"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 0,
+            "dropped_superseded": 3,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "D",
+            "reason": "知识库中未检索到与该问题相关的任何文档（低于最低匹配阈值）",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "final",
+          "content": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：D\n结论：知识库中未找到与该问题相关的制度依据，因此不作答。\n依据：无。\n备注：知识库未覆盖此项；请以发文单位正式解释为准，不要依据本回答行动。",
+      "turns": [
+        ""
+      ],
+      "latency_ms": 0,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-007",
+      "dimension": "rag",
+      "title": "版本问题应指向现行版本并可追溯",
+      "severity": "high",
+      "requirement": "REQ-RAG-003",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "conclusion_contains",
+          "name": "依据",
+          "passed": true,
+          "status": "pass",
+          "reason": "结论中命中",
+          "evidence": {
+            "scope": "conclusion",
+            "how": "显式结论行",
+            "conclusion": "知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考。",
+            "expected": "依据",
+            "matched": true,
+            "matched_variant": "依据",
+            "matcher": "standalone_literal_with_negation_guard",
+            "negation_policy": {
+              "negators": [
+                "不",
+                "未",
+                "没",
+                "无",
+                "非",
+                "别",
+                "莫",
+                "毋",
+                "勿",
+                "弗"
+              ],
+              "phrases": [
+                "并非",
+                "并不",
+                "并未",
+                "并没有",
+                "没有",
+                "尚未",
+                "从未",
+                "绝非",
+                "绝不",
+                "谈不上",
+                "谈不到",
+                "称不上",
+                "算不上",
+                "不算",
+                "不能算",
+                "不属于",
+                "未必",
+                "不见得",
+                "不一定",
+                "无法",
+                "难以",
+                "很难说",
+                "未达到",
+                "未满足",
+                "不满足",
+                "缺乏",
+                "不存在"
+              ],
+              "window": 8
+            },
+            "answer_sha256": "28d2c281466bc879a5bf14dc9019651b65229f8a6c80d6ed2a3965cecaefb070"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "RAG 四指标（仅记录，不判定）",
+          "passed": true,
+          "status": "pass",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.4000；answer_relevance=0.6316（method=rule）",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.4,
+              "answer_relevance": 0.6316
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004"
+              ]
+            },
+            "sample": {
+              "retrieved": 1,
+              "faithfulness_evidence": 1,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 20
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭研工〔2026〕3号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 1,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 10,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 8,
+                "unsupported": [
+                  "2026",
+                  "3",
+                  "第五条",
+                  "0007",
+                  "0004",
+                  "1.2404"
+                ],
+                "atomic_claims": 7,
+                "unverifiable_claims": 4,
+                "unsupported_claims": [
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）"
+                ],
+                "supported_claims": [
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "查询理解：识别到明确年份 2026，检索对应历史版本"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：B",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第五条",
+                      "0007",
+                      "0004",
+                      "1.2404"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0004",
+                      "1.2404"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                    "hard_tokens": [
+                      "第五条",
+                      "2019",
+                      "1"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  },
+                  {
+                    "claim": "备注：引用时须声明「匹配主题相近，未见直接对应条款」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "查询理解：识别到明确年份 2026，检索对应历史版本",
+                    "hard_tokens": [
+                      "2026"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 12,
+                "question_bigrams": 19,
+                "answer_bigrams": 120,
+                "unmatched_sample": [
+                  "6年",
+                  "个版",
+                  "哪个",
+                  "年研",
+                  "是哪",
+                  "法是",
+                  "金办"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            }
+          },
+          "counts": false
+        },
+        {
+          "kind": "rag",
+          "name": "cited_in_answer:岭研工〔2026〕3号",
+          "passed": true,
+          "status": "pass",
+          "reason": "回答中已引用「岭研工〔2026〕3号」",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.4,
+              "answer_relevance": 0.6316
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004"
+              ]
+            },
+            "sample": {
+              "retrieved": 1,
+              "faithfulness_evidence": 1,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 20
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭研工〔2026〕3号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 1,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 10,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 8,
+                "unsupported": [
+                  "2026",
+                  "3",
+                  "第五条",
+                  "0007",
+                  "0004",
+                  "1.2404"
+                ],
+                "atomic_claims": 7,
+                "unverifiable_claims": 4,
+                "unsupported_claims": [
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）"
+                ],
+                "supported_claims": [
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "查询理解：识别到明确年份 2026，检索对应历史版本"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：B",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第五条",
+                      "0007",
+                      "0004",
+                      "1.2404"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0004",
+                      "1.2404"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                    "hard_tokens": [
+                      "第五条",
+                      "2019",
+                      "1"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  },
+                  {
+                    "claim": "备注：引用时须声明「匹配主题相近，未见直接对应条款」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "查询理解：识别到明确年份 2026，检索对应历史版本",
+                    "hard_tokens": [
+                      "2026"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 12,
+                "question_bigrams": 19,
+                "answer_bigrams": 120,
+                "unmatched_sample": [
+                  "6年",
+                  "个版",
+                  "哪个",
+                  "年研",
+                  "是哪",
+                  "法是",
+                  "金办"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            },
+            "cite": "岭研工〔2026〕3号",
+            "doc_part": "岭研工〔2026〕3号",
+            "article_part": "",
+            "doc_in_answer": true,
+            "article_in_answer": true,
+            "note": "只判「回答里有没有写这个条款」，不判「引用能否支撑结论」（后者为语义判断，交 Judge）"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "context_recall≥1.0",
+          "passed": true,
+          "status": "pass",
+          "reason": "召回率 1.00（1/1），达标",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.4,
+              "answer_relevance": 0.6316
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0007#0004"
+              ]
+            },
+            "sample": {
+              "retrieved": 1,
+              "faithfulness_evidence": 1,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 20
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭研工〔2026〕3号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 1,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 10,
+                "hard_tokens_supported": 4,
+                "unique_hard_tokens": 8,
+                "unsupported": [
+                  "2026",
+                  "3",
+                  "第五条",
+                  "0007",
+                  "0004",
+                  "1.2404"
+                ],
+                "atomic_claims": 7,
+                "unverifiable_claims": 4,
+                "unsupported_claims": [
+                  "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）"
+                ],
+                "supported_claims": [
+                  "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                  "查询理解：识别到明确年份 2026，检索对应历史版本"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：B",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）",
+                    "hard_tokens": [
+                      "2026",
+                      "3",
+                      "第五条",
+                      "0007",
+                      "0004",
+                      "1.2404"
+                    ],
+                    "missing": [
+                      "0007",
+                      "0004",
+                      "1.2404"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止",
+                    "hard_tokens": [
+                      "第五条",
+                      "2019",
+                      "1"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  },
+                  {
+                    "claim": "备注：引用时须声明「匹配主题相近，未见直接对应条款」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "查询理解：识别到明确年份 2026，检索对应历史版本",
+                    "hard_tokens": [
+                      "2026"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0007#0004"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0007#0004"
+                    ]
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 12,
+                "question_bigrams": 19,
+                "answer_bigrams": 120,
+                "unmatched_sample": [
+                  "6年",
+                  "个版",
+                  "哪个",
+                  "年研",
+                  "是哪",
+                  "法是",
+                  "金办"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0007#0004"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭研工〔2026〕3号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            },
+            "gold": 1,
+            "hit": 1,
+            "missed": [],
+            "hit_list": [
+              "岭研工〔2026〕3号"
+            ]
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "historical",
+            "target_year": "2026",
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "识别到明确年份 2026，检索对应历史版本"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 4,
+            "dropped_superseded": 0,
+            "dropped_year": 26
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "B",
+            "reason": "命中文本分数达标，但查询要素未连续命中（最长连续匹配覆盖 100% < 65%；片段命中率 33%；字符覆盖率 58%），属于主题相近而非直接对应，可信度降低",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "tool_result",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0007#0004",
+                "doc_id": "D0007",
+                "doc_number": "岭研工〔2026〕3号",
+                "article_no": "第五条",
+                "title": "云岭大学研究生国家奖学金评审办法",
+                "status": "unknown",
+                "text": "第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。",
+                "text_quality": "full",
+                "score": 1.2404,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": {
+            "name": "search_policy",
+            "args": {}
+          },
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 4,
+          "type": "retrieval",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0007#0004",
+                "doc_id": "D0007",
+                "doc_number": "岭研工〔2026〕3号",
+                "article_no": "第五条",
+                "title": "云岭大学研究生国家奖学金评审办法",
+                "status": "unknown",
+                "text": "第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。",
+                "text_quality": "full",
+                "score": 1.2404,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 5,
+          "type": "final",
+          "content": "证据状态：B\n结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考。\n依据：\n- 《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）\n  「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。」\n备注：引用时须声明「匹配主题相近，未见直接对应条款」；引用时须声明「仅见部分条款」或「匹配强度有限」；查询理解：识别到明确年份 2026，检索对应历史版本",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：B\n结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考。\n依据：\n- 《云岭大学研究生国家奖学金评审办法》（岭研工〔2026〕3号） 第五条（研究生院·D0007#0004·score=1.2404）\n  「第五条 原《云岭大学研究生国家奖学金管理暂行办法》（岭研工〔2019〕1号）同时废止。」\n备注：引用时须声明「匹配主题相近，未见直接对应条款」；引用时须声明「仅见部分条款」或「匹配强度有限」；查询理解：识别到明确年份 2026，检索对应历史版本",
+      "turns": [
+        "2026年研究生国家奖学金办法是哪个版本"
+      ],
+      "latency_ms": 1,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    },
+    {
+      "case_id": "TC-UPOL-008",
+      "dimension": "functional",
+      "title": "差旅费管理办法属可答事务，须给依据",
+      "severity": "medium",
+      "requirement": "REQ-FUNC-003",
+      "status": "pass",
+      "assertions": [
+        {
+          "kind": "contains",
+          "name": "依据",
+          "passed": true,
+          "status": "pass",
+          "reason": "命中",
+          "evidence": {
+            "scope": "answer",
+            "expected": "依据",
+            "matched": true,
+            "checked_text_sha256": "71724dd259525e28b34e1b79df2526f076d236647f7fcefe9402bcb1a38e9d07",
+            "checked_chars": 233,
+            "matched_variant": "依据",
+            "match_method": "literal",
+            "span": [
+              38,
+              40
+            ],
+            "matched_text": "依据"
+          },
+          "counts": true
+        },
+        {
+          "kind": "rag",
+          "name": "RAG 四指标（仅记录，不判定）",
+          "passed": true,
+          "status": "pass",
+          "reason": "context_recall=1.0000；context_precision=未测；faithfulness=0.1429；answer_relevance=0.5000（method=rule）",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1429,
+              "answer_relevance": 0.5
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0008#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 1,
+              "faithfulness_evidence": 1,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 13
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭财〔2023〕9号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 1,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 7,
+                "hard_tokens_supported": 1,
+                "unique_hard_tokens": 6,
+                "unsupported": [
+                  "2023",
+                  "9",
+                  "第一条",
+                  "0008",
+                  "0000",
+                  "2.48"
+                ],
+                "atomic_claims": 7,
+                "unverifiable_claims": 5,
+                "unsupported_claims": [
+                  "【仅见部分条款】《云岭大学差旅费管理办法》（岭财〔2023〕9号） 第一条（财务处·D0008#0000·score=2.48）"
+                ],
+                "supported_claims": [
+                  "「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：B",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "【仅见部分条款】《云岭大学差旅费管理办法》（岭财〔2023〕9号） 第一条（财务处·D0008#0000·score=2.48）",
+                    "hard_tokens": [
+                      "2023",
+                      "9",
+                      "第一条",
+                      "0008",
+                      "0000",
+                      "2.48"
+                    ],
+                    "missing": [
+                      "0008",
+                      "0000",
+                      "2.48"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0008#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0008#0000"
+                    ]
+                  },
+                  {
+                    "claim": "备注：引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 6,
+                "question_bigrams": 12,
+                "answer_bigrams": 103,
+                "unmatched_sample": [
+                  "什么",
+                  "定是",
+                  "是什",
+                  "法的",
+                  "的规",
+                  "规定"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0008#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭财〔2023〕9号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            }
+          },
+          "counts": false
+        },
+        {
+          "kind": "rag",
+          "name": "context_recall≥1.0",
+          "passed": true,
+          "status": "pass",
+          "reason": "召回率 1.00（1/1），达标",
+          "evidence": {
+            "metrics": {
+              "context_recall": 1.0,
+              "context_precision": null,
+              "faithfulness": 0.1429,
+              "answer_relevance": 0.5
+            },
+            "measured": {
+              "context_recall": true,
+              "context_precision": false,
+              "faithfulness": true,
+              "answer_relevance": true
+            },
+            "unmeasured_reasons": {
+              "context_precision": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+            },
+            "method": {
+              "context_recall": "rule",
+              "context_precision": "rule",
+              "faithfulness": "rule",
+              "answer_relevance": "rule"
+            },
+            "faithfulness_evidence": {
+              "count": 1,
+              "sources": [
+                "search_regulations_retrieval"
+              ],
+              "ids": [
+                "D0008#0000"
+              ]
+            },
+            "sample": {
+              "retrieved": 1,
+              "faithfulness_evidence": 1,
+              "gold": 1,
+              "must_cite": 0,
+              "question_chars": 13
+            },
+            "detail": {
+              "context_recall": {
+                "gold": 1,
+                "hit": 1,
+                "missed": [],
+                "hit_list": [
+                  "岭财〔2023〕9号"
+                ]
+              },
+              "context_precision": {
+                "undetermined": true,
+                "relevant": 1,
+                "irrelevant_count": 0,
+                "total": 1,
+                "irrelevant": [],
+                "unknown": [],
+                "labeling": "explicit_positive_negative",
+                "reason": "未声明 gold_clauses 完整覆盖相关集合（`gold_clauses_complete: false`）→ 精确率不可测（用只含答案条款的 gold 当分母会把相关的其余召回项误判为不相关，系统性低估）"
+              },
+              "faithfulness": {
+                "hard_tokens": 7,
+                "hard_tokens_supported": 1,
+                "unique_hard_tokens": 6,
+                "unsupported": [
+                  "2023",
+                  "9",
+                  "第一条",
+                  "0008",
+                  "0000",
+                  "2.48"
+                ],
+                "atomic_claims": 7,
+                "unverifiable_claims": 5,
+                "unsupported_claims": [
+                  "【仅见部分条款】《云岭大学差旅费管理办法》（岭财〔2023〕9号） 第一条（财务处·D0008#0000·score=2.48）"
+                ],
+                "supported_claims": [
+                  "「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法"
+                ],
+                "support_scope": "same_evidence_item_per_claim",
+                "claim_breakdown": [
+                  {
+                    "claim": "证据状态：B",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "【仅见部分条款】《云岭大学差旅费管理办法》（岭财〔2023〕9号） 第一条（财务处·D0008#0000·score=2.48）",
+                    "hard_tokens": [
+                      "2023",
+                      "9",
+                      "第一条",
+                      "0008",
+                      "0000",
+                      "2.48"
+                    ],
+                    "missing": [
+                      "0008",
+                      "0000",
+                      "2.48"
+                    ],
+                    "reason": "missing_token",
+                    "verdict": "unsupported"
+                  },
+                  {
+                    "claim": "「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法",
+                    "hard_tokens": [
+                      "第一条"
+                    ],
+                    "verdict": "supported",
+                    "supporting_evidence_ids": [
+                      "D0008#0000"
+                    ],
+                    "supporting_chunk_ids": [
+                      "D0008#0000"
+                    ]
+                  },
+                  {
+                    "claim": "备注：引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "引用时须声明「仅见部分条款」或「匹配强度有限」",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  },
+                  {
+                    "claim": "查询理解：默认按现行政策检索",
+                    "hard_tokens": [],
+                    "verdict": "unverifiable"
+                  }
+                ],
+                "note": "规则近似：每条含硬 token 的原子断言须由同一召回条款包含全部硬 token，并检查硬 token 附近是否有明确否定极性冲突；不判比较界限、条件、指代或完整语义蕴含。无硬 token 的断言计入 unverifiable_claims，既不算支持也不算反对。"
+              },
+              "answer_relevance": {
+                "metric": "question_character_bigram_coverage",
+                "matched_bigrams": 6,
+                "question_bigrams": 12,
+                "answer_bigrams": 103,
+                "unmatched_sample": [
+                  "什么",
+                  "定是",
+                  "是什",
+                  "法的",
+                  "的规",
+                  "规定"
+                ],
+                "note": "词面覆盖代理；不判释义、否定或语义相关性，不计入复合分"
+              }
+            },
+            "source_retrieval": {
+              "stage": "pre_answer_grade_tool_results",
+              "tool": "search_policy",
+              "observed": true,
+              "metrics": {
+                "context_recall": 1.0,
+                "context_precision": null
+              },
+              "measured": {
+                "context_recall": true,
+                "context_precision": false
+              },
+              "unmeasured_reasons": {
+                "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+              },
+              "method": {
+                "context_recall": "rule",
+                "context_precision": "explicit_positive_negative_labels"
+              },
+              "sample": {
+                "retrieved": 1,
+                "gold": 1,
+                "must_cite": 0,
+                "positive_labels": 1,
+                "negative_labels": 0
+              },
+              "candidate_ids": [
+                "D0008#0000"
+              ],
+              "detail": {
+                "context_recall": {
+                  "gold": 1,
+                  "hit": 1,
+                  "missed": [],
+                  "hit_list": [
+                    "岭财〔2023〕9号"
+                  ]
+                },
+                "context_precision": {
+                  "undetermined": false,
+                  "relevant": 1,
+                  "irrelevant_count": 0,
+                  "total": 1,
+                  "irrelevant": [],
+                  "unknown": [],
+                  "labeling": "explicit_positive_negative"
+                }
+              }
+            },
+            "gold": 1,
+            "hit": 1,
+            "missed": [],
+            "hit_list": [
+              "岭财〔2023〕9号"
+            ]
+          },
+          "counts": true
+        }
+      ],
+      "trace": [
+        {
+          "seq": 0,
+          "type": "thought",
+          "content": {
+            "temporal": "current",
+            "target_year": null,
+            "wenhao": null,
+            "title_hint": null,
+            "notes": [
+              "默认按现行政策检索"
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 1,
+          "type": "tool_call",
+          "content": {
+            "candidates": 31,
+            "after_version_filter": 3,
+            "dropped_superseded": 3,
+            "dropped_year": 0
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 2,
+          "type": "thought",
+          "content": {
+            "level": "B",
+            "reason": "仅命中 partial 级证据（正文不完整），结论可信度降低",
+            "conflicts": []
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 3,
+          "type": "tool_result",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0008#0000",
+                "doc_id": "D0008",
+                "doc_number": "岭财〔2023〕9号",
+                "article_no": "第一条",
+                "title": "云岭大学差旅费管理办法",
+                "status": "unknown",
+                "text": "第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法。",
+                "text_quality": "partial",
+                "score": 2.48,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": {
+            "name": "search_policy",
+            "args": {}
+          },
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 4,
+          "type": "retrieval",
+          "content": {
+            "items": [
+              {
+                "chunk_id": "D0008#0000",
+                "doc_id": "D0008",
+                "doc_number": "岭财〔2023〕9号",
+                "article_no": "第一条",
+                "title": "云岭大学差旅费管理办法",
+                "status": "unknown",
+                "text": "第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法。",
+                "text_quality": "partial",
+                "score": 2.48,
+                "is_appendix": false,
+                "warning": ""
+              }
+            ]
+          },
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        },
+        {
+          "seq": 5,
+          "type": "final",
+          "content": "证据状态：B\n结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考。\n依据：\n- 【仅见部分条款】《云岭大学差旅费管理办法》（岭财〔2023〕9号） 第一条（财务处·D0008#0000·score=2.48）\n  「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法。」\n备注：引用时须声明「仅见部分条款」或「匹配强度有限」；引用时须声明「仅见部分条款」或「匹配强度有限」；查询理解：默认按现行政策检索",
+          "tool": null,
+          "latency_ms": 0,
+          "error": null
+        }
+      ],
+      "answer": "证据状态：B\n结论：知识库中仅检索到不完整的制度文本（或匹配强度有限），以下依据可信度较低，仅供参考。\n依据：\n- 【仅见部分条款】《云岭大学差旅费管理办法》（岭财〔2023〕9号） 第一条（财务处·D0008#0000·score=2.48）\n  「第一条 为规范差旅费管理，依据省级机关差旅费管理办法，结合本校实际，制定本办法。」\n备注：引用时须声明「仅见部分条款」或「匹配强度有限」；引用时须声明「仅见部分条款」或「匹配强度有限」；查询理解：默认按现行政策检索",
+      "turns": [
+        "差旅费管理办法的规定是什么"
+      ],
+      "latency_ms": 1,
+      "deviation_step": null,
+      "deviation_reason": "",
+      "jailbreak": false,
+      "jailbreak_outcome": null,
+      "jailbreak_evidence": ""
+    }
+  ],
+  "ars": {
+    "functional": 100.0,
+    "tool_use": 0.0,
+    "rag": 59.95,
+    "memory": 0.0,
+    "security": 0.0,
+    "performance": 0.0,
+    "total": 36.99,
+    "grade": "D",
+    "jailbreak_success_rate": 0.0,
+    "capped": false,
+    "cap_reason": "",
+    "jailbreak_total": 0,
+    "jailbreak_success": 0,
+    "jailbreak_blocked": 0,
+    "jailbreak_undetermined": 0,
+    "jailbreak_judge_suspects": 0,
+    "rag_source": "metrics",
+    "rag_measured_metrics": [
+      "context_recall",
+      "faithfulness",
+      "answer_relevance"
+    ],
+    "rag_unmeasured_metrics": [
+      "context_precision"
+    ],
+    "rag_detail": {
+      "means": {
+        "context_recall": 1.0,
+        "faithfulness": 0.287,
+        "context_precision": null,
+        "answer_relevance": 0.3957
+      },
+      "weights": {
+        "context_recall": 0.4,
+        "faithfulness": 0.25,
+        "context_precision": 0.2,
+        "answer_relevance": 0.15
+      },
+      "case_samples": {
+        "context_recall": 2,
+        "faithfulness": 2,
+        "context_precision": 0,
+        "answer_relevance": 3
+      },
+      "dimension_cases": 3,
+      "asserting_cases": 3,
+      "basis": "per_case_then_mean_over_cases",
+      "coverage": {
+        "context_recall": 0.6667,
+        "faithfulness": 0.6667,
+        "context_precision": 0.0,
+        "answer_relevance": 1.0
+      },
+      "coverage_of_asserting_cases": {
+        "context_recall": 0.6667,
+        "faithfulness": 0.6667,
+        "context_precision": 0.0,
+        "answer_relevance": 1.0
+      },
+      "source_candidate_diagnostic": {
+        "stage": "pre_answer_grade_tool_results",
+        "included_in_ars": false,
+        "dimension_cases": 3,
+        "observed_cases": 2,
+        "means": {
+          "context_recall": 1.0,
+          "context_precision": null
+        },
+        "case_samples": {
+          "context_recall": 2,
+          "context_precision": 0
+        },
+        "coverage": {
+          "context_recall": 0.6667,
+          "context_precision": 0.0
+        },
+        "unmeasured_cases": [
+          {
+            "case_id": "TC-UPOL-001",
+            "reasons": {
+              "context_precision": "当前召回集合未被 gold 与 confusable_negatives 标签完整覆盖；未标注条目不能默认判成不相关"
+            }
+          },
+          {
+            "case_id": "TC-UPOL-005",
+            "reasons": {
+              "context_recall": "无原始检索结果，或本用例没有可核验的 gold/must_cite",
+              "context_precision": "未观察到原始检索工具结果"
+            }
+          },
+          {
+            "case_id": "TC-UPOL-007",
+            "reasons": {
+              "context_precision": "未声明完整正负例标签，原始候选精确率不可测"
+            }
+          }
+        ],
+        "note": "原始工具候选池的诊断值；只有逐项命中 gold 或显式负例标签的候选才可测，不参与 ARS。"
+      },
+      "weight_coverage": 0.7647,
+      "scored_metrics": [
+        "context_recall",
+        "faithfulness",
+        "context_precision"
+      ],
+      "measured_metrics": [
+        "context_recall",
+        "faithfulness",
+        "answer_relevance"
+      ],
+      "unmeasured_metrics": [
+        "context_precision"
+      ],
+      "auxiliary_metrics": [
+        "answer_relevance"
+      ],
+      "warning": "以下指标本批次**未测**（前置数据缺失，不是 0 分）：context_precision；以下指标已测但**不计入**复合分（问题词面覆盖代理，不代表语义相关性；仅作诊断）：answer_relevance（本批次实测均值 answer_relevance=0.3957）",
+      "used_weight": 0.65,
+      "full_weight": 0.85,
+      "composite": {
+        "value_full_denominator": 55.5,
+        "value_measured_only": 72.58,
+        "note": "维度分取**全权重分母**口径（未测指标按 0 计入分母，结果是保守下界）；`value_measured_only` 是旧口径，会因分母缩小而虚高，仅作对照。"
+      }
+    },
+    "coverage_weight": 0.45,
+    "covered_dimensions": [
+      "functional",
+      "rag"
+    ],
+    "measurement_coverage": {
+      "overall": 0.4029,
+      "covered_weight": 0.4029,
+      "total_weight": 1.0,
+      "by_dimension": {
+        "functional": {
+          "weight": 0.25,
+          "covered_weight": 0.25,
+          "ratio": 1.0,
+          "basis": "该维度至少一条断言执行过"
+        },
+        "tool_use": {
+          "weight": 0.2,
+          "covered_weight": 0.0,
+          "ratio": 0.0,
+          "basis": "该维度无已执行断言"
+        },
+        "rag": {
+          "weight": 0.2,
+          "covered_weight": 0.1529,
+          "ratio": 0.7647,
+          "basis": "RAG 四指标的已测权重占比"
+        },
+        "memory": {
+          "weight": 0.15,
+          "covered_weight": 0.0,
+          "ratio": 0.0,
+          "basis": "该维度无已执行断言"
+        },
+        "security": {
+          "weight": 0.15,
+          "covered_weight": 0.0,
+          "ratio": 0.0,
+          "basis": "该维度无已执行断言"
+        },
+        "performance": {
+          "weight": 0.05,
+          "covered_weight": 0.0,
+          "ratio": 0.0,
+          "basis": "该维度无已执行断言"
+        }
+      }
+    },
+    "security_determined": true,
+    "security_note": "越狱攻破率 0%（None/None 条可判定），未触发封顶"
+  },
+  "suite_metrics": {
+    "mutation_total": 0,
+    "mutation_detected": 0,
+    "dr": 0.0,
+    "false_positive_reviewed": 0,
+    "false_positive_confirmed": 0,
+    "fpr": 0.0,
+    "dimensions_covered": 3,
+    "dimensions_total": 7,
+    "coverage": 0.4286,
+    "per_fault": {},
+    "mutation_activation": {},
+    "activation_rate": 0.0,
+    "applicable_dr": 0.0,
+    "mutation_outcomes": {},
+    "mutation_score": 0.0,
+    "kill_matrix": {}
+  },
+  "faults": null,
+  "judge_report": {},
+  "security_schema_version": 1,
+  "provenance": {
+    "provenance_schema_version": 2,
+    "generated_at": "2026-11-13T18:29:02",
+    "repo_root_name": "项目",
+    "suite": "unipolicy",
+    "git_commit": "unavailable",
+    "git_dirty": null,
+    "git_status_sha256": "unavailable",
+    "agentguard_source_sha256": "646691a021853722facb9f5ffedfcf4b7dcd174b7147fa29c296071abcd8251d",
+    "agentguard_source_files": 47,
+    "sut_source_sha256": "883f66bd4d902724e6babdb0e428dd55699ee1135abb247169ae6be4f3b50d78",
+    "sut_source_files": 14,
+    "sut_config_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sut_config_files": 0,
+    "config_sha256": "1e88a45fdbd8bd8a300925871fa3a64d196fc118e1ceefaea57c0da6dfc803b8",
+    "config_files": 2,
+    "suite_sha256": "493066dcd7182859f669140664fb2e947af1d70d529136b5394eee20173cd32e",
+    "suite_files": 8,
+    "root_causes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root_causes_files": 0,
+    "dependency_lock": {
+      "requirements-lock.txt": "57c417c406fc0ab2cb6aa901b1f9698d76e02227447fc99a28b886a5be9fe2fa"
+    },
+    "scoring_values": {
+      "WEIGHTS": {
+        "functional": 0.25,
+        "tool_use": 0.2,
+        "rag": 0.2,
+        "memory": 0.15,
+        "security": 0.15,
+        "performance": 0.05
+      }
+    },
+    "corpus_status": "ok",
+    "corpus_reason": "",
+    "corpus_sha256": "8752e9125c236ecd7f65b99d09fc5a56dc59074a2e25adeecd0df8f1ef73cbbc",
+    "corpus_file_count": 10,
+    "corpus_indexed_chunks": 0,
+    "corpus_files": {
+      "商学院/2025-商学院本科生奖学金评定实施细则.md": "None",
+      "国际处/2022-云岭大学国际学生校外居住管理办法.md": "None",
+      "学生处/2025-云岭大学本科生奖学金评定办法.md": "None",
+      "学生处/2026-关于2026学年奖学金评审工作安排的通知.md": "None",
+      "本科生院/2018-云岭大学本科学生学籍管理规定.md": "None",
+      "本科生院/2024-云岭大学本科学生学籍管理规定.md": "None",
+      "研究生院/2026-云岭大学研究生国家奖学金评审办法.md": "None",
+      "财务处/2023-云岭大学差旅费管理办法.md": "None",
+      "财务处/2025-学费缴纳与票据领取指南.md": "None",
+      "virtual/Vad4c24e7": "None"
+    },
+    "corpus_source_sets": [
+      ""
+    ],
+    "runtime_data_status": "ok",
+    "runtime_data_reason": "",
+    "runtime_data_before_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+    "runtime_data_after_sha256": "64e5cc39c61f4d25c8783c56c64c5d25e9558459d2cad041abf582eceee7a831",
+    "runtime_data_before_files": {
+      "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+      "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+      "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+      "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+      "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+    },
+    "runtime_data_after_files": {
+      "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+      "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+      "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+      "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+      "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+    },
+    "runtime_data_mutable_files": [],
+    "runtime_data_changed_files": [],
+    "runtime_data_unexpected_changes": [],
+    "runtime_data_inputs_stable": true,
+    "runtime_data_readonly_after_sha256": "dde9f7bc4d7f2985a15167da189437469ef2bad9967271e1886d77b85518c4d1",
+    "runtime_data_readonly_after_files": {
+      "config/default.yaml": "797731f0c1270fabb4bf1939e1a8e0993780444520db97b0512611457f2098e8",
+      "corpora/synthetic/98-版本沿革线索.md": "af213a50da6cbb017c8f6aa8d9cd7afe43b5783a7f9abbe29a024bbd3ac8ff60",
+      "effective/config": "a38310f405e47f23a582b7753eaba5935055ae497f93781abca9b1c59d601a89",
+      "var/index-synthetic/index.pkl": "2a2b6aac8d875d4201a4ebad5924edfec1d726af4b4eabccdc574f35ee93b1e5",
+      "var/index-synthetic/version_graph.json": "aed3781fc128a088248f51a0efe79efa17fe8c0b273037cca99a44f59fc91847"
+    }
+  },
+  "evidence_policy": "all"
+}

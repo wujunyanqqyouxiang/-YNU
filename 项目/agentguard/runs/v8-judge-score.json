@@ -1,0 +1,25 @@
+{
+ "tool": "score_judge_benchmark",
+ "benchmark": "v8-judge-benchmark.json",
+ "samples": 119,
+ "human_labels": 0,
+ "judge_labels": 0,
+ "per_class_samples": {
+  "correct": 40,
+  "wrong_real": 2,
+  "wrong_crafted": 37,
+  "insufficient": 40
+ },
+ "blocking_problems": [
+  "人工标签 0 条 < 门槛 30",
+  "类别 `correct` 仅 0 条标注 < 5",
+  "类别 `wrong_real` 仅 0 条标注 < 5",
+  "类别 `wrong_crafted` 仅 0 条标注 < 5",
+  "类别 `insufficient` 仅 0 条标注 < 5",
+  "裁判判分缺失：要么在标注表填 `judge_label` 列，要么加 --self-score"
+ ],
+ "verdict": "未验证",
+ "reason": "人工标注尚未到位或覆盖不足，κ / 混淆矩阵 / 检出率一律不出 —— 这些数字的真值来自人工标签，标签不在就没有真值。",
+ "kappa": null,
+ "confusion_matrix": null
+}
