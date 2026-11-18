@@ -1908,6 +1908,15 @@ class ToolRegistry:
             return month_count(value)
 
         day_count_pattern = r"(?:\d+|[零〇一二两三四五六七八九十百千万亿]+)"
+        relative_week_prefix = (
+            r"(?:上上个|上上|上个|上|本|这个|这|下下个|下下|下个|下)"
+        )
+        relative_week_units = r"(?:星期|礼拜|周)"
+        relative_week_offsets = {
+            "上上个": -2, "上上": -2, "上个": -1, "上": -1,
+            "本": 0, "这个": 0, "这": 0,
+            "下下个": 2, "下下": 2, "下个": 1, "下": 1,
+        }
 
         if date_matches:
             try:
@@ -1974,43 +1983,31 @@ class ToolRegistry:
             except ValueError as exc:
                 raise ToolError("请提供有效的月份和日期") from exc
         elif (weekend := re.search(
-                r"(上上周末|上周末|本周末|这周末|下下周末|下周末|下个周末|周末)",
+                rf"(?:(?P<prefix>{relative_week_prefix})"
+                rf"{relative_week_units}(?:的)?(?:末|周末)|周末)",
                 filter_q)):
-            phrase = weekend.group(1)
-            if phrase.startswith("上上"):
-                week_offset = -2
-            elif phrase.startswith("上"):
-                week_offset = -1
-            elif phrase.startswith("下下"):
-                week_offset = 2
-            elif phrase.startswith("下"):
-                week_offset = 1
-            else:
-                week_offset = 0
+            prefix = weekend.group("prefix")
+            week_offset = relative_week_offsets.get(prefix, 0)
             week_start = today - timedelta(days=today.weekday())
             date_from = week_start + timedelta(days=7 * week_offset + 5)
             date_to = date_from + timedelta(days=1)
         elif (week_day := re.search(
-                r"(上上周|上周|本周|这周|下下周|下周)\s*周?([一二三四五六日天])",
-                filter_q)):
+                rf"(?P<prefix>{relative_week_prefix}){relative_week_units}"
+                r"(?:的)?\s*(?:(?:星期|礼拜|周)\s*)?"
+                r"(?P<weekday>[一二三四五六日天])", filter_q)):
             offsets = {"一": 0, "二": 1, "三": 2, "四": 3,
                        "五": 4, "六": 5, "日": 6, "天": 6}
-            week_offsets = {
-                "上上周": -2, "上周": -1, "本周": 0, "这周": 0,
-                "下周": 1, "下下周": 2,
-            }
             week_start = today - timedelta(days=today.weekday())
-            week_start += timedelta(days=7 * week_offsets[week_day.group(1)])
-            date_from = date_to = week_start + timedelta(days=offsets[week_day.group(2)])
+            week_start += timedelta(
+                days=7 * relative_week_offsets[week_day.group("prefix")])
+            date_from = date_to = week_start + timedelta(
+                days=offsets[week_day.group("weekday")])
         elif (week_phrase := re.search(
-                r"上上周|上周|本周|这周|下下周|下周", filter_q)):
-            phrase = week_phrase.group(0)
-            week_offsets = {
-                "上上周": -2, "上周": -1, "本周": 0, "这周": 0,
-                "下周": 1, "下下周": 2,
-            }
+                rf"(?P<prefix>{relative_week_prefix}){relative_week_units}",
+                filter_q)):
             date_from = today - timedelta(days=today.weekday())
-            date_from += timedelta(days=7 * week_offsets[phrase])
+            date_from += timedelta(
+                days=7 * relative_week_offsets[week_phrase.group("prefix")])
             date_to = date_from + timedelta(days=6)
         elif re.search(r"(?:过去(?:的)?|最近|近)\s*(?:两|二)\s*周", filter_q):
             date_from, date_to = today - timedelta(days=13), today
