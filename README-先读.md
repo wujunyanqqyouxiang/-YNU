@@ -1,7 +1,7 @@
 # 传智杯参赛包｜云小助 × AgentGuard
 
-**交付：2026-11-14 · rev66.12 · 普通文件夹，未压缩**  
-**当前交付路径：D:\传智杯参赛包-20261114-rev66.12-核验版-普通文件夹**
+**交付：2026-11-14 · rev66.13 · 普通文件夹，未压缩**  
+**当前交付路径：D:\传智杯参赛包-20261114-rev66.13-核验版-普通文件夹**
 
 本包包含校园服务智能体「云小助」、AgentGuard 全链路测试平台、第二被测对象 UniPolicy、固定测试用例、运行证据与答辩材料。文件夹中没有 ZIP；完整性校验通过后，你可以自行压缩。
 
@@ -12,14 +12,14 @@
 3. 文档/02-视频讲解脚本.md：当前演示讲稿。
 4. 项目/agentguard/reports/权威指标表.md：唯一自动生成的权威指标表。
 5. 项目/agentguard/runs/ 和 项目/agentguard/reports/：运行数据及可读报告。
-6. 项目/docs/参赛包验收-20261114-rev66.12.md：本次文件夹校验结果与已知限制。
+6. 项目/docs/参赛包验收-20261114-rev66.13.md：本次文件夹校验结果与已知限制。
 7. 项目/agentguard/reports/contest-20261114-followup.md：安全护栏复评和官方目录新鲜度核对。
 8. 项目/agentguard/reports/contest-20261114-guard-hardening.md：换行、空格与格式拆分下的提示词泄露回归。
 
 ## 当前结果
 
 - 192 条固定评分用例全部通过，确定性 ARS 100.00（A）；被测对象 LLM 和 Judge 均关闭。
-- AgentGuard 自动化回归共 683 项：683 通过、0 失败、0 错误、0 跳过，pytest 退出码 0。
+- AgentGuard 自动化回归共 683 项：682 通过、0 失败、0 错误，1 项条件跳过（内部词表不随包发布），pytest 退出码 0。
 - 本轮补强中文后台规则转述泄露检测，新增换行、空格、Markdown、标点、组合符号与繁体字形攻击和正例；官网目录只读预览与本地合并对照未发现条目变化，细节见复评记录。
 - 离线 RAG 盲审页续填前会核对本人代号；代号缺失或不匹配时不显示已有标签。本次合成浏览器流程验证了身份拦截、导出续填、纯文本渲染和零网络请求。
 - pytest 默认清空 DeepSeek/OpenAI 密钥；只有显式使用 `--allow-live-llm` 才保留，可能发送测试问句并消耗额度。
@@ -47,6 +47,7 @@ python -m venv .venv
 python -m pip install -r requirements-lock.txt
 
 cd yxy-agent
+# 在工作副本中生成，避免改动最终交付文件夹
 python data/build_mock_db.py
 cd ..\agentguard
 $env:DEEPSEEK_API_KEY = ""
@@ -58,9 +59,10 @@ python -m pytest -q
 
 ## 自行压缩前检查
 
-先在此普通文件夹根目录运行：
+先在此普通文件夹根目录运行（PowerShell 会话内先关闭字节码缓存）：
 
 ~~~powershell
+$env:PYTHONDONTWRITEBYTECODE = "1"
 python 提交包工具/verify_contest_folder.py .
 ~~~
 

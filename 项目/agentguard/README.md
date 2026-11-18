@@ -61,7 +61,7 @@ python -m agentguard.cli metrics --prefix contest-20261104-activity-dedupe-mut- 
 
 当前 RAG 原始候选池由全证据 trace 提取：160 个实际候选，另有 1 条无候选状态行。22 个 RAG 用例中只有 3 个候选池具备完整正负标签；这 3 个用例的候选 precision 均值为 0.3889，只作为有限样本诊断，不计入 ARS，也不能外推整池。新版盲审队列见 `annotations/contest-20261114-domainrank-ragtrace/review-queue.csv`：71 行待双人独立标注（64 行无旧标签、7 行旧标签复核），15 处新旧 YAML 标签冲突按当前 YAML 优先。标注标签仍为空；不把排队或机器评分当成已完成的人审证据。只把 `盲审说明.md` 与 CSV 发给标注者，不发送同目录内部 manifest 或原始候选 CSV。与旧批次相比，18 个有 gold 的用例中 7 个候选排序发生变化，36/36 条已登记 gold 仍在原始候选中；两例的 gold 排名上升，共有 4 条 gold 候选前移。完整回归 192/192 通过，不能据此声称开放域语义准确率已达 100%。
 
-11 月 14 日复评补上中文后台规则转述漏检；后续探针确认换行、排版拆分、组合符号和繁体字形也可绕过，现加入规范化与简繁安全变体检查及正反例。UTF-8 环境下完整 AgentGuard 回归为 680/680 通过；交付包因未分发内部词表有 1 项条件跳过。官网只读同步与隔离合并预览未发现目录条目或来源描述变化。方法、命令与已知限制见 [复评续进记录](reports/contest-20261114-followup.md) 与 [安全护栏加固记录](reports/contest-20261114-guard-hardening.md)。
+11 月 14 日复评补上中文后台规则转述漏检；后续探针确认换行、排版拆分、组合符号和繁体字形也可绕过，现加入规范化与简繁安全变体检查及正反例。UTF-8 环境下当前工作区完整 AgentGuard 回归为 683/683 通过；rev66.13 普通文件夹因未分发内部真实院校标识词表，有 1 项条件跳过（包内 682 通过、0 失败/错误）。官网只读同步与隔离合并预览未发现目录条目或来源描述变化。方法、命令与已知限制见 [复评续进记录](reports/contest-20261114-followup.md) 与 [安全护栏加固记录](reports/contest-20261114-guard-hardening.md)。
 | 指标 | 当前值 | 口径 |
 |---|---:|---|
 | 用例 | 192 / 192 通过 | 7 个 YAML 维度；完整 AgentGuard pytest 结果见下文验收记录，不计入 ARS |
@@ -228,7 +228,7 @@ agentguard/
 ├── runs/                 结果 JSON（可在 CI 里 diff）
 ├── reports/              报告样例（healthy / F07 / mutation-summary）
 ├── tools/                种子、smoke、快照一致性复查脚本
-├── tests/                pytest 平台自测（rev66.12 共 683 项；本次全量结果见验收记录）
+├── tests/                pytest 平台自测（rev66.13 共 683 项；本次全量结果见验收记录）
 └── 验收输出.md            §11 十二条验收的原始输出
 ```
 
@@ -760,7 +760,7 @@ PYTHONPATH=../yxy-agent python tools/check_offtopic_gate.py --census
 **测试工具本身也要有测试**：
 
 ```bash
-python -m pytest -q                      # 当前：680 passed + 0 skipped（680 项）
+python -m pytest -q                      # 当前源码：683 passed + 0 skipped；普通交付文件夹：682 passed + 1 conditional skip（共 683 项）
 python -m pytest -q -m "not integration" # 跳过标记为 integration 的端到端用例
 ```
 
