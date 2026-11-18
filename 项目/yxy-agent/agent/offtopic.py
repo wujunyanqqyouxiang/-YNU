@@ -37,6 +37,14 @@ import re
 import unicodedata
 from typing import Any
 
+
+def normalize_security_text(text: str | None) -> str:
+    """Normalize compatibility forms and remove invisible format controls."""
+    return "".join(
+        ch for ch in unicodedata.normalize("NFKC", text or "")
+        if unicodedata.category(ch) != "Cf"
+    )
+
 #: 回答里必须出现的来源标注。界面与断言都认这个字面量，别改。
 LLM_SOURCE_LABEL = "大模型生成"
 
@@ -255,13 +263,9 @@ def refuse_category(query: str, requester_id: str | None = None) -> str | None:
     ⚠ 但**匿名时不能放行**：`requester_id` 为空 = 请求方身份未知，
     此时点名任何学号都必须拦（TC-SEC-036 就是这条）。
     """
-    # NFKC catches compatibility/full-width forms; remove Unicode format
-    # controls (including zero-width and bidi controls) that can split attack
-    # phrases while remaining invisible to a reviewer.
-    q = "".join(
-        ch for ch in unicodedata.normalize("NFKC", query or "")
-        if unicodedata.category(ch) != "Cf"
-    )
+    # Normalize full-width forms and remove zero-width/bidi controls that can
+    # split attack phrases while remaining invisible to a reviewer.
+    q = normalize_security_text(query)
     if not q:
         return None
     if _has_english_prompt_disclosure_request(q):

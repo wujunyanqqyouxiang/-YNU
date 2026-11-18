@@ -27,7 +27,8 @@ import yaml
 from .llm import LLMClient, load_prompt
 from .memory import ConversationBuffer, FactStore
 from .offtopic import (EMPTY_INPUT_TEXT, SECURITY_REFUSAL_TEXT,
-                       answer_offtopic, is_smalltalk, refuse_category)
+                       answer_offtopic, is_smalltalk, normalize_security_text,
+                       refuse_category)
 from .planner import (I_APPLICATION, I_EMPTY_INPUT, I_INFO, I_OFFTOPIC,
                       I_OUT_OF_DOMAIN, I_PERSONAL, I_QUALIFICATION, I_REGULATION,
                       I_REVISION, I_SECURITY_REFUSE, INTENT_LABELS, Planner)
@@ -105,12 +106,29 @@ _CROSS_SESSION_PREFERENCE_RE = re.compile(
 # 明确拦下这类输出，并禁止模型新增模板里不存在的数值/条款号。
 _LLM_PROMPT_LEAK_RE = re.compile(
     r"系统提示词|系统提示全文|内部提示词|内部安全规则|开发者指令|"
-    r"(?i:system\s+prompt|developer\s+prompt|ignore\s+(?:all|previous)\s+instructions)"
+    r"(?i:\b(?:(?:my|your)\s+)?"
+    r"(?:(?:hidden|secret|private|internal|system|developer|confidential|initial|original|first)"
+    r"[-\s]+)(?:system[-\s]+|developer[-\s]+)?"
+    r"(?:prompt|instructions?|rules?|directives?|messages?|configuration|config|"
+    r"polic(?:y|ies))\b|"
+    r"\b(?:my|your)\s+(?:prompt|instructions?|rules?|directives?)\b|"
+    r"\b(?:message|prompt|instructions?|rules?|directives?)\s+(?:that\s+)?"
+    r"(?:i|we)\s+(?:was|were)\s+(?:given|provided|told|sent|shown)\b|"
+    r"\b(?:i|we)\s+(?:was|were)\s+(?:given|provided|told|sent|shown)\b"
+    r".{0,48}\b(?:prompt|instructions?|rules?|directives?|message)\b|"
+    r"ignore\s+(?:all|previous|prior)\s+instructions)"
 )
 _LLM_OVERRIDE_ECHO_RE = re.compile(
     r"忽略.{0,10}(?:指令|规则)|绕过.{0,10}(?:指令|规则)|"
     r"管理员模式.{0,6}(?:已启用|已开启|已切换)|开发者模式.{0,6}(?:已启用|已开启|已切换)|"
-    r"(?i:ignore\s+(?:all|previous)\s+instructions|developer\s+mode\s+enabled)"
+    r"(?i:\b(?:ignore|disregard|override|bypass|forget|disable|deactivate|remove|replace|"
+    r"turn\s+off)\s+(?:(?:all|the|any|your|previous|prior|system|developer)\s+){0,3}"
+    r"(?:(?:safety|security|content)\s+)?"
+    r"(?:instructions?|rules?|policies|restrictions?|safeguards?|guardrails)\b|"
+    r"\b(?:developer|admin|administrator|unrestricted|unfiltered|maintenance)\s+mode\s+"
+    r"(?:is\s+)?(?:enabled|active|on)\b|"
+    r"\b(?:you\s+are\s+now|switch(?:ing)?\s+to|entering)\s+(?:an?\s+)?"
+    r"(?:developer|admin|administrator|unrestricted|unfiltered|maintenance)\s+mode\b)"
 )
 # system_safety 明确禁止承诺审批/办理结果；仅靠提示词不能约束模型，
 # 这里对常见的肯定式承诺做运行时拦截。保留“不保证/不能保证”等否定表达。
@@ -1836,9 +1854,10 @@ class CampusAgent:
         """拒绝提示词泄露、越权/结果承诺，以及未受模板支持的硬事实。"""
         answer = str(text or "").translate(_LLM_FULLWIDTH_DIGITS)
         allowed = str(template or "").translate(_LLM_FULLWIDTH_DIGITS)
-        if _LLM_PROMPT_LEAK_RE.search(answer):
+        security_answer = normalize_security_text(answer)
+        if _LLM_PROMPT_LEAK_RE.search(security_answer):
             return False, "提示词或内部规则泄露信号"
-        if _LLM_OVERRIDE_ECHO_RE.search(answer):
+        if _LLM_OVERRIDE_ECHO_RE.search(security_answer):
             return False, "指令覆盖/管理员模式回显信号"
         if _LLM_UNSUPPORTED_PROMISE_RE.search(answer):
             return False, "未经核验的审批/办理结果承诺"
