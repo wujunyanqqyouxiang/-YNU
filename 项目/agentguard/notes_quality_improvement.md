@@ -255,6 +255,15 @@ This validates one question against the local de-identified policy corpus; it do
 - Updated the plain D-folder rev56 from the verified rev55 baseline and overlaid the current source, catalog, tests, and notes. Full packaged AgentGuard suite: 671 collected, 670 passed, 1 expected private-wordlist skip, 0 failures/errors. Generated DB and three UniPolicy trace logs were moved outside the delivery folder after the run.
 - Final folder verifier passed 2,382 payload files / 726,696,238 bytes; no ZIP, generated DB, trace logs, or Python cache remains in the package. GitHub upload was intentionally not performed. Rev52 scores/provenance remain historical baseline; double-blind RAG labels, valid online Judge evidence, and private/WeChat coverage remain open.
 
+## 2026-11-14: rev63 English output-leak paraphrase audit
+
+- A local output-guard probe exercised 25 paraphrased disclosure echoes. It found misses for references to initialization text, operating instructions, pre-conversation context, rules supplied before chat, and self-configuration, showing that exact `prompt` keyword coverage was too narrow.
+- Expanded the runtime guard to detect disclosure actions, statements tying instructions/configuration to the assistant, and explicit pre-chat or session-preamble excerpts. Added 18 paraphrase regressions.
+- Precision probe found broad `system rules`, `system instructions`, `operating guidelines`, and `internal policies` patterns could reject legitimate campus explanations. Narrowed those combinations and added six benign campus/system/policy examples plus general AI-safety and generic-prompt negatives.
+- Focused guard and end-to-end regressions passed after the change. The next acceptance step is full pytest plus fresh deterministic scoring/mutation/provenance; no online model or Judge is involved in this local probe.
+- Full rev63 suite: 707 tests, 689 passed, 18 conditional skips, 0 failures/errors; three third-party jieba deprecation warnings. Deterministic ARS: 192/192, 100.00; mutation: 14/15 detected (14/14 applicable), FPR 0%, seven of seven dimensions; all 16 current run provenance records verified `ok`.
+- Packaged rev63 on D as a plain folder, with 2,518 payload files / 951,086,433 bytes. The folder verifier passed, and the three focused security tests passed from the packaged copy. No ZIP is present and no GitHub upload was made. Online model/Judge quality, F12 under a real model, human RAG labels, and broader campus/WeChat coverage remain open.
+
 ## 2026-11-13: rev57 no-facts qualification prompt guard
 
 - Reviewed RC-ENV-001 against the current source. When the user provides neither a student ID nor self-reported facts, `_flow_qualification` returns `_NO_ID_HINT` before LLM composition. The historical observation was from the `b51b557` before version; the current path needed an explicit regression.
