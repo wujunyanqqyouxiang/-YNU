@@ -1,9 +1,4 @@
-# Preserve exact byte-for-byte line endings for provenance-hashed core, lock, suite, and corpus files across Windows/macOS/Linux
-项目/requirements-lock.txt -text
-知识库-脱敏/** -text
-项目/agentguard/agentguard/** -text
-项目/agentguard/suites/** -text
-项目/agentguard/runs/** -text
-项目/yxy-agent/agent/** -text
-项目/yxy-agent/configs/** -text
-项目/yxy-agent/data/** -text
+# Pin exact LF line endings for the 3 provenance-hashed files that use LF in the canonical baseline
+项目/requirements-lock.txt text eol=lf
+知识库-脱敏/农学院（资源植物研究院）/2024-云南大学资源植物研究院（农学院）2024年硕士研究生招生复试录取工作实施办法.md text eol=lf
+知识库-脱敏/农学院（资源植物研究院）/2025-云南大学农学院2025年硕士研究生复试录取工作实施细则.md text eol=lf
