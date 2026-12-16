@@ -1,0 +1,9 @@
+# Preserve exact byte-for-byte line endings for provenance-hashed core, lock, suite, and corpus files across Windows/macOS/Linux
+项目/requirements-lock.txt -text
+知识库-脱敏/** -text
+项目/agentguard/agentguard/** -text
+项目/agentguard/suites/** -text
+项目/agentguard/runs/** -text
+项目/yxy-agent/agent/** -text
+项目/yxy-agent/configs/** -text
+项目/yxy-agent/data/** -text
