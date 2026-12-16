@@ -1,0 +1,217 @@
+/* ─────────────────────────────────────────────────────────────
+   云小助 · 恋爱专区 & 塔罗玄学专区 专属美学与动态交互样式
+   自动适配 Light / Dark 主题变量，零外部依赖
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --love:#d95674; --love-soft:#fdeef2; --love-border:rgba(217,86,116,.28);
+  --oracle:#5b52d6; --oracle-soft:#eeecfc; --oracle-border:rgba(91,82,214,.28);
+  --gold:#c28e2c; --gold-soft:#fdf5e3;
+}
+html[data-theme="dark"]{
+  --love:#e05275; --love-soft:#351c25; --love-border:rgba(242,130,155,.32);
+  --oracle:#6d63e6; --oracle-soft:#252246; --oracle-border:rgba(154,148,255,.32);
+  --gold:#f0c36d; --gold-soft:#342a16;
+}
+
+.top-dev-link{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--border);background:var(--card);color:var(--muted-foreground);
+  border-radius:999px;padding:3px 10px;font-size:11.5px;text-decoration:none;flex:none;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.top-dev-link:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+
+/* ── Studio 外壳与主题横幅 ─────────────────────────────────── */
+.studio-wrap{max-width:980px;margin:0 auto;padding:10px 0 34px}
+.studio-hero{
+  position:relative;overflow:hidden;border-radius:18px;padding:20px 24px;margin-bottom:14px;
+  border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.studio-hero.love{
+  border-color:var(--love-border);
+  background:linear-gradient(125deg,var(--love-soft),var(--card) 70%);
+}
+.studio-hero.oracle{
+  border-color:var(--oracle-border);
+  background:linear-gradient(125deg,var(--oracle-soft),var(--card) 70%);
+}
+.studio-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.studio-hero.love .studio-eyebrow{color:var(--love)}
+.studio-hero.oracle .studio-eyebrow{color:var(--oracle)}
+.studio-hero h2{margin:4px 0 5px;font-size:21px;line-height:1.35}
+.studio-hero p{margin:0;color:var(--muted-foreground);font-size:12.8px;line-height:1.65;max-width:720px}
+.studio-emblem{
+  width:62px;height:62px;border-radius:18px;flex:none;display:grid;place-items:center;
+  font-size:28px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-sm);
+}
+
+/* ── 子标签导航 ────────────────────────────────────────────── */
+.studio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.studio-tab{
+  padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);
+  font-size:13px;font-weight:600;color:var(--muted-foreground);transition:border-color .15s,color .15s;
+}
+.studio-tab:hover{border-color:var(--brand);color:var(--foreground)}
+.studio-wrap.love .studio-tab.active{background:var(--love);border-color:var(--love);color:#fff}
+.studio-wrap.oracle .studio-tab.active{background:var(--oracle);border-color:var(--oracle);color:#fff}
+
+/* ── 通用表单面板与卡片 ────────────────────────────────────── */
+.st-card{
+  border:1px solid var(--border);border-radius:15px;background:var(--card);
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+}
+.st-card h3{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.st-muted{color:var(--muted-foreground);font-size:12.3px;line-height:1.6}
+.st-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st-field{margin-bottom:12px}
+.st-label{display:block;font-size:12px;font-weight:650;color:var(--muted-foreground);margin-bottom:6px}
+.st-input,.st-select,.st-textarea{
+  width:100%;border:1px solid var(--input);border-radius:10px;background:var(--background);
+  color:var(--foreground);padding:9px 11px;font:inherit;font-size:13px;outline:none;
+}
+.st-textarea{min-height:96px;resize:vertical;line-height:1.65}
+.st-input:focus,.st-select:focus,.st-textarea:focus{
+  border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent);
+}
+.pill-group{display:flex;flex-wrap:wrap;gap:6px}
+.pill-btn{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--background);
+  font-size:12px;color:var(--muted-foreground);transition:all .14s;
+}
+.pill-btn:hover{border-color:var(--brand);color:var(--foreground)}
+.studio-wrap.love .pill-btn.active{background:var(--love-soft);border-color:var(--love);color:var(--love);font-weight:700}
+.studio-wrap.oracle .pill-btn.active{background:var(--oracle-soft);border-color:var(--oracle);color:var(--oracle);font-weight:700}
+
+.st-btn-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.st-btn{
+  padding:9px 16px;border-radius:10px;font-size:13px;font-weight:650;
+  border:1px solid var(--border);background:var(--card);color:var(--foreground);transition:border-color .15s,color .15s,filter .15s;
+}
+.st-btn:hover{border-color:var(--brand);color:var(--brand)}
+.st-btn.love-primary{background:var(--love);border-color:var(--love);color:#fff}
+.st-btn.love-primary:hover{filter:brightness(.94);color:#fff}
+.st-btn.oracle-primary{background:var(--oracle);border-color:var(--oracle);color:#fff}
+.st-btn.oracle-primary:hover{filter:brightness(.94);color:#fff}
+.st-btn.sm{padding:4px 10px;font-size:11.5px;border-radius:7px}
+
+/* ── 恋爱专区结果元素 ──────────────────────────────────────── */
+.redline-box{
+  border:1.5px solid color-mix(in srgb,var(--destructive) 55%,transparent);
+  background:color-mix(in srgb,var(--destructive) 10%,transparent);
+  border-radius:13px;padding:13px 15px;margin-bottom:14px;font-size:13px;line-height:1.65;
+}
+.redline-box b{color:var(--destructive);display:block;margin-bottom:4px;font-size:14px}
+.catch-box{
+  border-left:4px solid var(--love);background:var(--love-soft);border-radius:10px;
+  padding:11px 14px;margin-bottom:14px;font-size:13px;line-height:1.7;
+}
+.meter-bar{height:8px;border-radius:999px;background:var(--muted);overflow:hidden;margin-top:5px}
+.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--love),#f59e0b);transition:width .35s ease}
+.oracle-meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--oracle),var(--gold));transition:width .35s ease}
+
+.sig-item{
+  border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:8px;
+  background:var(--background);font-size:12.5px;
+}
+.sig-head{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.sig-badge{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--border)}
+.sig-badge.IOI{color:var(--success);border-color:color-mix(in srgb,var(--success) 45%,transparent)}
+.sig-badge.IOC,.sig-badge.BRUSHOFF,.sig-badge.CONFLICT{color:var(--warning);border-color:color-mix(in srgb,var(--warning) 45%,transparent)}
+.sig-badge.REDLINE{color:var(--destructive);border-color:color-mix(in srgb,var(--destructive) 50%,transparent)}
+
+.reply-card{
+  border:1px solid var(--love-border);border-radius:13px;padding:14px;background:var(--card);
+  display:flex;flex-direction:column;gap:8px;
+}
+.reply-head{display:flex;align-items:center;gap:8px}
+.reply-tier{
+  width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;background:var(--love);color:#fff;flex:none;
+}
+.reply-text{
+  background:var(--muted);border-radius:9px;padding:10px 12px;font-size:13.2px;
+  line-height:1.65;font-weight:500;user-select:all;
+}
+
+/* ── 塔罗牌阵与 3D 翻牌 ────────────────────────────────────── */
+.tarot-fan{
+  display:grid;grid-template-columns:repeat(8,minmax(42px,52px));justify-content:center;
+  gap:8px;padding:16px 12px 12px;background:var(--background);
+  border:1px dashed var(--oracle-border);border-radius:14px;
+}
+@media(max-width:540px){
+  .tarot-fan{grid-template-columns:repeat(4,minmax(42px,56px))}
+}
+.fan-slot{
+  width:46px;height:72px;border-radius:9px;cursor:pointer;position:relative;
+  border:1.5px solid var(--oracle-border);
+  background:linear-gradient(145deg,#332e77,#1b1940);
+  color:#f0c36d;display:grid;place-items:center;font-size:16px;
+  box-shadow:0 4px 10px rgba(0,0,0,.14);transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.fan-slot:hover{transform:translateY(-8px) scale(1.04);border-color:var(--gold)}
+.fan-slot.picked{transform:translateY(-13px) scale(1.06);border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,195,109,.35)}
+.fan-slot span{font-size:10px;position:absolute;bottom:4px;opacity:.75}
+
+.tarot-cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px;
+}
+.tarot-flip-wrap{perspective:1000px;min-height:286px;cursor:pointer}
+.tarot-flip-inner{
+  position:relative;width:100%;height:100%;min-height:286px;
+  transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+.tarot-flip-wrap.flipped .tarot-flip-inner{transform:rotateY(180deg)}
+.tarot-face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:15px;padding:15px;
+  display:flex;flex-direction:column;
+}
+.tarot-back{
+  background:radial-gradient(circle at 50% 35%,#3f398f,#18163a 82%);
+  border:2px solid var(--gold);color:var(--gold);align-items:center;justify-content:center;text-align:center;
+  box-shadow:var(--shadow-md);
+}
+.tarot-front{
+  transform:rotateY(180deg);background:var(--card);border:1.5px solid var(--oracle-border);
+  box-shadow:var(--shadow-md);justify-content:space-between;overflow-y:auto;
+}
+.tarot-art{
+  width:56px;height:56px;margin:4px auto 6px;border-radius:50%;
+  display:grid;place-items:center;font-size:28px;
+  background:var(--oracle-soft);border:1px solid var(--oracle-border);
+}
+.tarot-flip-wrap.reversed .tarot-art{transform:rotate(180deg)}
+
+/* ── 铜钱与六十四卦爻象 ────────────────────────────────────── */
+.coin-row{display:flex;gap:14px;justify-content:center;margin:14px 0}
+.coin{
+  width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);
+  background:radial-gradient(circle at 32% 32%,#fae2a8,#c7922e);
+  color:#432b04;font-weight:800;font-size:15px;display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(194,142,44,.28);position:relative;
+}
+.coin.spinning{animation:coinSpin .55s linear}
+@keyframes coinSpin{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(540deg) scale(1.12)}100%{transform:rotateY(1080deg) scale(1)}}
+
+.hexagram-box{display:flex;flex-direction:column-reverse;gap:6px;padding:10px 12px;
+  background:var(--background);border:1px solid var(--border);border-radius:11px;min-width:165px}
+.yao-row{display:flex;align-items:center;gap:8px;height:14px}
+.yao-num{font-size:10.5px;color:var(--muted-foreground);width:26px;flex:none}
+.yao-bar{flex:1;height:10px;display:flex;gap:12px}
+.yao-seg{flex:1;background:var(--foreground);border-radius:3px}
+.yao-row.changing .yao-seg{background:var(--love)}
+.yao-mark{font-size:11px;font-weight:800;width:16px;text-align:center;color:var(--love)}
+
+.bazi-pillar{
+  border:1px solid var(--oracle-border);border-radius:12px;padding:12px;text-align:center;
+  background:var(--background);
+}
+.bazi-ganzhi{font-size:24px;font-weight:800;letter-spacing:4px;margin:6px 0;color:var(--oracle)}
+
+@media(max-width:740px){
+  .st-grid-2,.st-grid-3,.st-grid-4{grid-template-columns:1fr}
+  .studio-hero{flex-direction:column;align-items:flex-start}
+}

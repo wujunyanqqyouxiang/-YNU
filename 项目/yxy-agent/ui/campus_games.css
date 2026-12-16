@@ -1,0 +1,158 @@
+/* ─────────────────────────────────────────────────────────────
+   云小助 · 🎮 校园摸鱼小游戏厅样式（2048 / 贪吃蛇 / 扫雷 / 摸鱼榜）
+   自动兼容 Light / Dark 主题变量及 390px 窄屏响应式布局
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --game:#7c3aed; --game-soft:#f3e8ff; --game-border:rgba(124,58,237,.28);
+}
+html[data-theme="dark"]{
+  --game:#8b5cf6; --game-soft:#261b3d; --game-border:rgba(139,92,246,.34);
+}
+
+.studio-hero.games{border-color:var(--game-border);background:linear-gradient(125deg,var(--game-soft),var(--card) 70%)}
+.studio-hero.games .studio-eyebrow{color:var(--game)}
+.studio-wrap.games .studio-tab.active{background:var(--game);border-color:var(--game);color:#fff}
+.studio-wrap.games .pill-btn.active{background:var(--game-soft);border-color:var(--game);color:var(--game);font-weight:700}
+.st-btn.games-primary{background:var(--game);border-color:var(--game);color:#fff}
+.st-btn.games-primary:hover{filter:brightness(.94);color:#fff}
+
+/* 顶部得分条与快捷表单 */
+.game-hud{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:10px;margin-bottom:12px;padding:10px 13px;
+  border:1px solid var(--border);border-radius:12px;background:var(--background);
+}
+.game-stat-pair{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.game-stat{
+  padding:5px 12px;border-radius:9px;border:1px solid var(--border);
+  background:var(--card);text-align:center;min-width:78px;
+}
+.game-stat span{display:block;font-size:10.5px;color:var(--muted-foreground)}
+.game-stat b{font-size:16px;line-height:1.25}
+
+/* ── 云大版 2048 棋盘 ── */
+.g2048-stage{max-width:376px;margin:0 auto}
+.g2048-board{
+  position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+  padding:10px;border-radius:14px;background:#bbada0;
+  touch-action:none;user-select:none;box-shadow:var(--shadow-sm);
+}
+html[data-theme="dark"] .g2048-board{background:#2d2442}
+.g2048-tile{
+  aspect-ratio:1/1;border-radius:9px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:3px;text-align:center;
+  font-weight:800;line-height:1.15;transition:transform .1s ease;
+  background:#cdc1b4;color:#776e65;overflow:hidden;
+}
+html[data-theme="dark"] .g2048-tile.t0{background:#3a3154;color:transparent}
+.g2048-tile.t0{color:transparent}
+.g2048-tile .g-main{font-size:clamp(14px,3.6vw,21px);word-break:keep-all}
+.g2048-tile .g-sub{font-size:10px;font-weight:600;opacity:.75;margin-top:2px}
+.g2048-tile.t2{background:#eee4da;color:#776e65}
+.g2048-tile.t4{background:#ede0c8;color:#776e65}
+.g2048-tile.t8{background:#f2b179;color:#f9f6f2}
+.g2048-tile.t16{background:#f59563;color:#f9f6f2}
+.g2048-tile.t32{background:#f67c5f;color:#f9f6f2}
+.g2048-tile.t64{background:#f65e3b;color:#f9f6f2}
+.g2048-tile.t128{background:#edcf72;color:#ffffff}
+.g2048-tile.t256{background:#edcc61;color:#ffffff}
+.g2048-tile.t512{background:#edc850;color:#ffffff}
+.g2048-tile.t1024{background:#8b5cf6;color:#ffffff}
+.g2048-tile.t2048{background:#278e83;color:#ffffff}
+.g2048-tile.tbig{background:#1b3034;color:#ffffff}
+html[data-theme="dark"] .g2048-tile.t2{background:#483d63;color:#f3e8ff}
+html[data-theme="dark"] .g2048-tile.t4{background:#564778;color:#f3e8ff}
+
+/* ── 方向十字键盘（适配 2048 与 贪吃蛇） ── */
+.dpad-wrap{display:flex;justify-content:center;margin-top:12px}
+.dpad-grid{
+  display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,38px);gap:6px;
+}
+.dpad-btn{
+  border:1px solid var(--border);border-radius:9px;background:var(--card);
+  color:var(--foreground);font-size:15px;font-weight:700;display:grid;place-items:center;
+}
+.dpad-btn:hover,.dpad-btn:active{border-color:var(--game);background:var(--game-soft);color:var(--game)}
+
+/* ── 霓虹贪吃蛇 Canvas ── */
+.snake-stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.snake-canvas{
+  width:min(360px,100%);height:auto;aspect-ratio:1/1;
+  border-radius:14px;border:2px solid var(--game-border);
+  background:#0f172a;display:block;touch-action:none;
+}
+
+/* ── 经典扫雷格子 ── */
+.ms-board-scroll{overflow-x:auto;max-width:100%;padding:6px 2px}
+.ms-grid{display:grid;gap:3px;margin:0 auto;width:max-content}
+.ms-cell{
+  width:29px;height:29px;border-radius:6px;border:1px solid var(--border);
+  background:var(--muted);color:var(--foreground);
+  font-size:13px;font-weight:800;display:grid;place-items:center;padding:0;
+  transition:transform .06s;
+}
+.ms-cell:hover:not(.open){border-color:var(--game)}
+.ms-cell.open{background:var(--card);border-color:var(--border);cursor:default}
+html[data-theme="dark"] .ms-cell:not(.open){background:#2c3d38}
+html[data-theme="dark"] .ms-cell.open{background:#172321}
+.ms-cell.flagged{background:color-mix(in srgb,var(--warning) 20%,var(--muted))}
+.ms-cell.mine{background:color-mix(in srgb,var(--destructive) 25%,var(--card));color:var(--destructive)}
+.ms-cell.n1{color:#2563eb}.ms-cell.n2{color:#16a34a}.ms-cell.n3{color:#dc2626}
+.ms-cell.n4{color:#7c3aed}.ms-cell.n5{color:#b45309}.ms-cell.n6{color:#0891b2}
+.ms-cell.n7{color:#be185d}.ms-cell.n8{color:#64748b}
+html[data-theme="dark"] .ms-cell.n1{color:#60a5fa}
+html[data-theme="dark"] .ms-cell.n2{color:#4ade80}
+html[data-theme="dark"] .ms-cell.n3{color:#f87171}
+html[data-theme="dark"] .ms-cell.n4{color:#c084fc}
+
+/* ── 榜单与 GitHub 开源卡片 ── */
+.score-submit-bar{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;
+  padding:10px 12px;border-radius:11px;border:1px dashed var(--game-border);background:var(--game-soft);
+}
+.score-submit-bar .st-input{flex:1;min-width:130px;padding:7px 10px}
+.rank-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.rank-table th,.rank-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.rank-table th{color:var(--muted-foreground);font-size:11.5px;font-weight:650}
+.gh-repo-card{
+  border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--background);
+  display:flex;flex-direction:column;gap:5px;
+}
+.gh-repo-card a{color:var(--game);font-weight:700;text-decoration:none;font-size:12.5px}
+.gh-repo-card a:hover{text-decoration:underline}
+
+@media(max-width:680px){
+  .game-hud{padding:9px 10px}
+  .ms-cell{width:27px;height:27px;font-size:12px}
+}
+
+/* ── 脑力与校情趣味测试 (Tab #5) ── */
+.react-box{
+  min-height:184px;border-radius:14px;padding:20px;margin:10px auto;max-width:460px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-align:center;cursor:pointer;user-select:none;border:2px dashed var(--game-border);
+  background:var(--game-soft);color:var(--foreground);font-weight:700;transition:background .12s,border-color .12s;
+}
+.react-box.wait{background:#dc2626;border-color:#b91c1c;color:#ffffff}
+.react-box.go{background:#16a34a;border-color:#15803d;color:#ffffff}
+.react-box .rb-big{font-size:21px;line-height:1.3}
+.react-box .rb-sub{font-size:12.5px;opacity:.9;font-weight:500}
+
+.schulte-grid{display:grid;gap:7px;max-width:340px;margin:12px auto}
+.schulte-cell{
+  aspect-ratio:1/1;border-radius:10px;border:1px solid var(--border);background:var(--background);
+  color:var(--foreground);font-size:18px;font-weight:800;display:grid;place-items:center;cursor:pointer;
+}
+.schulte-cell:hover:not(.done){border-color:var(--game);background:var(--game-soft)}
+.schulte-cell.done{background:var(--game);border-color:var(--game);color:#ffffff;cursor:default}
+.schulte-cell.wrong{background:var(--destructive);border-color:var(--destructive);color:#ffffff}
+
+.quiz-card{border:1px solid var(--border);border-radius:12px;padding:13px 14px;background:var(--background);margin-bottom:10px}
+.quiz-opt{
+  display:block;width:100%;text-align:left;padding:8px 11px;margin-bottom:6px;
+  border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:12.8px;
+}
+.quiz-opt:hover{border-color:var(--game)}
+.quiz-opt.picked{border-color:var(--game);background:var(--game-soft);color:var(--game);font-weight:650}
+.quiz-res-ok{border-color:color-mix(in srgb,var(--success) 55%,transparent);background:color-mix(in srgb,var(--success) 10%,transparent)}
+.quiz-res-bad{border-color:color-mix(in srgb,var(--destructive) 55%,transparent);background:color-mix(in srgb,var(--destructive) 10%,transparent)}

@@ -1,0 +1,63 @@
+/* ─────────────────────────────────────────────────────────────
+   云小助 · 学业科研 / 求职防骗 / 宿舍生活 三大校园互动工作站样式
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --study:#0e7490; --study-soft:#e6f6fa; --study-border:rgba(14,116,144,.28);
+  --career:#b45309; --career-soft:#fef3c7; --career-border:rgba(180,83,9,.28);
+  --life:#2f855a; --life-soft:#e6f4ea; --life-border:rgba(47,133,90,.28);
+}
+html[data-theme="dark"]{
+  --study:#0284c7; --study-soft:#152e3a; --study-border:rgba(56,189,248,.32);
+  --career:#d97706; --career-soft:#342611; --career-border:rgba(251,191,36,.32);
+  --life:#1f9d63; --life-soft:#183024; --life-border:rgba(104,211,145,.32);
+}
+
+.studio-hero.study{border-color:var(--study-border);background:linear-gradient(125deg,var(--study-soft),var(--card) 70%)}
+.studio-hero.study .studio-eyebrow{color:var(--study)}
+.studio-wrap.study .studio-tab.active{background:var(--study);border-color:var(--study);color:#fff}
+.studio-wrap.study .pill-btn.active{background:var(--study-soft);border-color:var(--study);color:var(--study);font-weight:700}
+.st-btn.study-primary{background:var(--study);border-color:var(--study);color:#fff}
+
+.studio-hero.career{border-color:var(--career-border);background:linear-gradient(125deg,var(--career-soft),var(--card) 70%)}
+.studio-hero.career .studio-eyebrow{color:var(--career)}
+.studio-wrap.career .studio-tab.active{background:var(--career);border-color:var(--career);color:#fff}
+.studio-wrap.career .pill-btn.active{background:var(--career-soft);border-color:var(--career);color:var(--career);font-weight:700}
+.st-btn.career-primary{background:var(--career);border-color:var(--career);color:#fff}
+
+.studio-hero.life{border-color:var(--life-border);background:linear-gradient(125deg,var(--life-soft),var(--card) 70%)}
+.studio-hero.life .studio-eyebrow{color:var(--life)}
+.studio-wrap.life .studio-tab.active{background:var(--life);border-color:var(--life);color:#fff}
+.studio-wrap.life .pill-btn.active{background:var(--life-soft);border-color:var(--life);color:var(--life);font-weight:700}
+.st-btn.life-primary{background:var(--life);border-color:var(--life);color:#fff}
+
+.dyn-row{display:grid;grid-template-columns:1.8fr .8fr .8fr auto;gap:8px;align-items:center;margin-bottom:7px}
+.dyn-row.exam{grid-template-columns:1.5fr 1.1fr .65fr .7fr .7fr auto}
+.kpi-chip{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--background);text-align:center}
+.kpi-chip b{font-size:22px;display:block;line-height:1.25}
+.kpi-chip span{font-size:11.5px;color:var(--muted-foreground)}
+
+/* 呼吸放松圆环动画 */
+.breath-stage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:22px;border-radius:14px;border:1px dashed var(--life-border);background:var(--background);
+}
+.breath-orb{
+  width:118px;height:118px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--life),color-mix(in srgb,var(--life) 35%,transparent));
+  color:#fff;font-weight:800;font-size:16px;box-shadow:0 0 26px color-mix(in srgb,var(--life) 32%,transparent);
+  transition:transform 1.2s ease-in-out;margin:10px 0 14px;
+}
+.breath-orb.inhale{transform:scale(1.26)}
+.breath-orb.hold{transform:scale(1.26)}
+.breath-orb.exhale{transform:scale(0.86)}
+
+/* 首页分区徽标 */
+.studio-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;text-align:left;margin-bottom:14px}
+@media(max-width:980px){.studio-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .studio-featured-grid{grid-template-columns:1fr}
+  .dyn-row,.dyn-row.exam{grid-template-columns:1fr 1fr}
+}
+
+.ency-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;max-height:430px;overflow-y:auto;padding-right:4px}
+.ency-card{border:1px solid var(--border);border-radius:11px;padding:11px;background:var(--background);font-size:12px}

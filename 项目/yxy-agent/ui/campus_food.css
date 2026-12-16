@@ -1,0 +1,104 @@
+/* ─────────────────────────────────────────────────────────────
+   云小助 · 🍜 云大美食雷达（小红书 / 大众点评 / 美团 / 抖音 · 社媒溯源样式）
+   严格走 CSS 变量令牌，适配浅色/深色与 390px 移动端零溢出。
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --food:#d95d2b; --food-soft:#fff0e8; --food-border:rgba(217,93,43,.28);
+  --xhs:#ff2442; --dp:#ff6633; --mt:#d97706; --dy:#1e293b;
+}
+html[data-theme="dark"]{
+  --food:#f58a58; --food-soft:#352218; --food-border:rgba(245,138,88,.34);
+  --dy:#64748b;
+}
+
+.studio-hero.food{
+  border-color:var(--food-border);
+  background:linear-gradient(125deg,var(--food-soft),var(--card) 72%);
+}
+.studio-hero.food .studio-eyebrow{color:var(--food)}
+.studio-wrap.food .pill-btn.active{
+  background:var(--food-soft);border-color:var(--food);color:var(--food);font-weight:700;
+}
+.st-btn.food-primary{background:var(--food);border-color:var(--food);color:#fff}
+
+.food-filter-row{display:flex;flex-direction:column;gap:10px}
+.food-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr auto;gap:8px;align-items:end}
+
+.food-pager{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin-top:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--card);
+}
+
+.food-slot-card{
+  border:1px solid var(--food-border);
+  background:linear-gradient(135deg,var(--food-soft),var(--card) 74%);
+  border-radius:16px;padding:16px 18px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+}
+.food-slot-card.spinning .food-slot-title{
+  animation:foodSlotPop .42s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes foodSlotPop{
+  0%{opacity:.2;transform:translateY(8px) scale(.97)}
+  60%{opacity:1;transform:translateY(-2px) scale(1.02)}
+  100%{opacity:1;transform:none}
+}
+.food-slot-title{margin:4px 0;font-size:18px;font-weight:800;color:var(--foreground)}
+
+.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food-card{
+  position:relative;overflow:hidden;
+  border:1px solid var(--border);border-radius:15px;padding:15px 16px;
+  background:var(--card);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:8px;
+}
+.food-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.food-card-title{font-size:15.5px;font-weight:800;color:var(--foreground);line-height:1.35}
+.food-price-badge{
+  flex:0 0 auto;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;
+  background:var(--food-soft);color:var(--food);border:1px solid var(--food-border);
+}
+.food-meta-line{font-size:12px;color:var(--muted-foreground)}
+.food-plat-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.plat-pill{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;
+  display:inline-flex;align-items:center;gap:3px;
+}
+.plat-pill[data-p="小红书"]{background:var(--xhs)}
+.plat-pill[data-p="大众点评"]{background:var(--dp)}
+.plat-pill[data-p="美团"]{background:var(--mt)}
+.plat-pill[data-p="抖音"]{background:var(--dy)}
+
+.food-dishes{display:flex;flex-wrap:wrap;gap:6px}
+.food-dish-chip{
+  font-size:11.5px;padding:3px 9px;border-radius:8px;
+  background:var(--muted);color:var(--foreground);border:1px solid var(--border);
+}
+.food-excerpt{
+  margin:0;padding:9px 11px;border-radius:10px;font-size:12.3px;line-height:1.55;
+  background:var(--background);border-left:3px solid var(--food);color:var(--card-foreground);
+}
+.food-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--border)}
+.food-src-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;
+  background:var(--food);color:#fff;font-size:12px;font-weight:700;text-decoration:none;
+}
+.food-src-btn:hover{filter:brightness(1.06)}
+.food-ext-link{
+  display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;
+  border:1px solid var(--border);background:var(--background);color:var(--muted-foreground);
+  font-size:11.5px;font-weight:600;text-decoration:none;
+}
+.food-ext-link:hover{border-color:var(--food);color:var(--food)}
+
+@media(max-width:980px){
+  .food-controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:780px){
+  .food-grid{grid-template-columns:1fr}
+  .food-controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .food-controls{grid-template-columns:1fr}
+}

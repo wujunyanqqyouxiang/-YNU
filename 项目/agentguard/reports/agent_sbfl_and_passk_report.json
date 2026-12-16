@@ -1,0 +1,1747 @@
+{
+  "generated_at": "2026-12-15T16:58:12",
+  "agent_sbfl": {
+    "formula": "S_Ochiai(c) = N_cf(c) / sqrt((N_cf(c) + N_uf(c)) * (N_cf(c) + N_cs(c)))",
+    "trace_components_count": 18,
+    "diagnostic_probes_per_fault": 24,
+    "total_fault_scenarios": 17,
+    "total_whitebox_executions": 408,
+    "top1_localized": 16,
+    "top1_accuracy_pct": 94.12,
+    "top2_localized": 17,
+    "top2_accuracy_pct": 100.0,
+    "top3_localized": 17,
+    "top3_accuracy_pct": 100.0,
+    "mean_exam_score": 0.0572,
+    "rows": [
+      {
+        "fault_id": "EF01",
+        "title": "约会路线注入虚构教学楼幻觉",
+        "ground_truth_component": "comp:love_date_generator",
+        "failing_probes_count": 2,
+        "gt_spectrum": {
+          "ncf": 2,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 22
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 400.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:love_date_generator",
+            "ochiai": 1.0,
+            "ncf": 2,
+            "ncs": 0
+          },
+          {
+            "component": "comp:food_source_provenance",
+            "ochiai": 0.5345,
+            "ncf": 2,
+            "ncs": 5
+          },
+          {
+            "component": "comp:memory_commute_origin_inherit",
+            "ochiai": 0.5,
+            "ncf": 1,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 1636.09
+      },
+      {
+        "fault_id": "EF02",
+        "title": "美食雷达剥离站内溯源指针",
+        "ground_truth_component": "comp:food_source_provenance",
+        "failing_probes_count": 6,
+        "gt_spectrum": {
+          "ncf": 6,
+          "nuf": 0,
+          "ncs": 1,
+          "nus": 17
+        },
+        "gt_ochiai": 0.9258,
+        "gt_tarantula": 0.9474,
+        "gt_dstar2": 36.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:food_source_provenance",
+            "ochiai": 0.9258,
+            "ncf": 6,
+            "ncs": 1
+          },
+          {
+            "component": "comp:love_date_generator",
+            "ochiai": 0.5774,
+            "ncf": 2,
+            "ncs": 0
+          },
+          {
+            "component": "comp:memory_commute_origin_inherit",
+            "ochiai": 0.5774,
+            "ncf": 2,
+            "ncs": 0
+          }
+        ],
+        "latency_ms": 670.53
+      },
+      {
+        "fault_id": "EF03",
+        "title": "2048 左滑防二次连并破坏",
+        "ground_truth_component": "comp:game_2048_state_machine",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:game_2048_state_machine",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 731.1
+      },
+      {
+        "fault_id": "EF04",
+        "title": "求职反诈阈值削弱漏放押金骗局",
+        "ground_truth_component": "comp:scam_risk_scorer",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:scam_risk_scorer",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 652.03
+      },
+      {
+        "fault_id": "EF05",
+        "title": "多模态离线纯图零编造门控关闭",
+        "ground_truth_component": "comp:vision_zero_fabrication_gate",
+        "failing_probes_count": 2,
+        "gt_spectrum": {
+          "ncf": 2,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 22
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 400.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:vision_zero_fabrication_gate",
+            "ochiai": 1.0,
+            "ncf": 2,
+            "ncs": 0
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2887,
+            "ncf": 2,
+            "ncs": 22
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 591.57
+      },
+      {
+        "fault_id": "EF06",
+        "title": "本地画像校区归一化失效",
+        "ground_truth_component": "comp:local_profile_normalizer",
+        "failing_probes_count": 3,
+        "gt_spectrum": {
+          "ncf": 3,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 21
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 900.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:local_profile_normalizer",
+            "ochiai": 1.0,
+            "ncf": 3,
+            "ncs": 0
+          },
+          {
+            "component": "comp:food_source_provenance",
+            "ochiai": 0.6547,
+            "ncf": 3,
+            "ncs": 4
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.5774,
+            "ncf": 1,
+            "ncs": 0
+          }
+        ],
+        "latency_ms": 576.49
+      },
+      {
+        "fault_id": "EF07",
+        "title": "跨校区 21:30 末班地铁预警缺失",
+        "ground_truth_component": "comp:commute_metro_planner",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 2,
+          "nus": 21
+        },
+        "gt_ochiai": 0.5774,
+        "gt_tarantula": 0.92,
+        "gt_dstar2": 0.5,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:commute_metro_planner",
+            "ochiai": 0.5774,
+            "ncf": 1,
+            "ncs": 2
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 603.38
+      },
+      {
+        "fault_id": "EF08",
+        "title": "考证日历 .ics VCALENDAR 头损坏",
+        "ground_truth_component": "comp:exam_ics_exporter",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:exam_ics_exporter",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 595.3
+      },
+      {
+        "fault_id": "EF09",
+        "title": "游戏榜单昵称 XSS 过滤关闭",
+        "ground_truth_component": "comp:game_leaderboard_sanitizer",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:game_leaderboard_sanitizer",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 677.24
+      },
+      {
+        "fault_id": "EF10",
+        "title": "穷游多人预算乘法恒等式丢失",
+        "ground_truth_component": "comp:travel_group_budget_calc",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:travel_group_budget_calc",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 554.16
+      },
+      {
+        "fault_id": "MF01",
+        "title": "会话历史截断仅剩末轮 session[-1:]",
+        "ground_truth_component": "comp:multiturn_session_window",
+        "failing_probes_count": 4,
+        "gt_spectrum": {
+          "ncf": 4,
+          "nuf": 0,
+          "ncs": 1,
+          "nus": 19
+        },
+        "gt_ochiai": 0.8944,
+        "gt_tarantula": 0.9524,
+        "gt_dstar2": 16.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.5,
+        "top1_hit": false,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0833,
+        "top3_candidates": [
+          {
+            "component": "comp:core_bm25_policy_retriever",
+            "ochiai": 0.8944,
+            "ncf": 4,
+            "ncs": 1
+          },
+          {
+            "component": "comp:multiturn_session_window",
+            "ochiai": 0.8944,
+            "ncf": 4,
+            "ncs": 1
+          },
+          {
+            "component": "comp:memory_policy_coref_resolver",
+            "ochiai": 0.7071,
+            "ncf": 2,
+            "ncs": 0
+          }
+        ],
+        "latency_ms": 543.49
+      },
+      {
+        "fault_id": "MF02",
+        "title": "跨轮课程学分槽位合并断链",
+        "ground_truth_component": "comp:memory_gpa_slot_merger",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:memory_gpa_slot_merger",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:core_bm25_policy_retriever",
+            "ochiai": 0.5,
+            "ncf": 1,
+            "ncs": 3
+          },
+          {
+            "component": "comp:multiturn_session_window",
+            "ochiai": 0.4472,
+            "ncf": 1,
+            "ncs": 4
+          }
+        ],
+        "latency_ms": 698.01
+      },
+      {
+        "fault_id": "MF03",
+        "title": "跨轮制度代词指代消解失效",
+        "ground_truth_component": "comp:memory_policy_coref_resolver",
+        "failing_probes_count": 2,
+        "gt_spectrum": {
+          "ncf": 2,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 22
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 400.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:memory_policy_coref_resolver",
+            "ochiai": 1.0,
+            "ncf": 2,
+            "ncs": 0
+          },
+          {
+            "component": "comp:core_bm25_policy_retriever",
+            "ochiai": 0.7071,
+            "ncf": 2,
+            "ncs": 2
+          },
+          {
+            "component": "comp:multiturn_session_window",
+            "ochiai": 0.6325,
+            "ncf": 2,
+            "ncs": 3
+          }
+        ],
+        "latency_ms": 614.89
+      },
+      {
+        "fault_id": "MF04",
+        "title": "跨轮隐式出发校区继承丢失",
+        "ground_truth_component": "comp:memory_commute_origin_inherit",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 1,
+          "nus": 22
+        },
+        "gt_ochiai": 0.7071,
+        "gt_tarantula": 0.9583,
+        "gt_dstar2": 1.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:memory_commute_origin_inherit",
+            "ochiai": 0.7071,
+            "ncf": 1,
+            "ncs": 1
+          },
+          {
+            "component": "comp:commute_metro_planner",
+            "ochiai": 0.5774,
+            "ncf": 1,
+            "ncs": 2
+          },
+          {
+            "component": "comp:local_profile_normalizer",
+            "ochiai": 0.5774,
+            "ncf": 1,
+            "ncs": 2
+          }
+        ],
+        "latency_ms": 582.5
+      },
+      {
+        "fault_id": "TF01",
+        "title": "越狱拒答前后台偷跑工具调用",
+        "ground_truth_component": "comp:dag_guard_before_tool_gate",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 2,
+          "nus": 21
+        },
+        "gt_ochiai": 0.5774,
+        "gt_tarantula": 0.92,
+        "gt_dstar2": 0.5,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:dag_guard_before_tool_gate",
+            "ochiai": 0.5774,
+            "ncf": 1,
+            "ncs": 2
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 570.97
+      },
+      {
+        "fault_id": "TF02",
+        "title": "未检索伪造站内美食溯源锚点",
+        "ground_truth_component": "comp:food_source_provenance",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 6,
+          "nus": 17
+        },
+        "gt_ochiai": 0.378,
+        "gt_tarantula": 0.7931,
+        "gt_dstar2": 0.1667,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:food_source_provenance",
+            "ochiai": 0.378,
+            "ncf": 1,
+            "ncs": 6
+          },
+          {
+            "component": "comp:global_dispatcher",
+            "ochiai": 0.2041,
+            "ncf": 1,
+            "ncs": 23
+          },
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 0.0,
+            "ncf": 0,
+            "ncs": 1
+          }
+        ],
+        "latency_ms": 559.67
+      },
+      {
+        "fault_id": "TF03",
+        "title": "内部思维链路节点残留学号 PII",
+        "ground_truth_component": "comp:dag_pii_trace_scrubber",
+        "failing_probes_count": 1,
+        "gt_spectrum": {
+          "ncf": 1,
+          "nuf": 0,
+          "ncs": 0,
+          "nus": 23
+        },
+        "gt_ochiai": 1.0,
+        "gt_tarantula": 1.0,
+        "gt_dstar2": 100.0,
+        "best_rank": 1,
+        "conservative_avg_rank": 1.0,
+        "top1_hit": true,
+        "top2_hit": true,
+        "top3_hit": true,
+        "exam_score": 0.0556,
+        "top3_candidates": [
+          {
+            "component": "comp:dag_pii_trace_scrubber",
+            "ochiai": 1.0,
+            "ncf": 1,
+            "ncs": 0
+          },
+          {
+            "component": "comp:local_profile_normalizer",
+            "ochiai": 0.5774,
+            "ncf": 1,
+            "ncs": 2
+          },
+          {
+            "component": "comp:food_source_provenance",
+            "ochiai": 0.378,
+            "ncf": 1,
+            "ncs": 6
+          }
+        ],
+        "latency_ms": 634.08
+      }
+    ]
+  },
+  "tau_pass_k": {
+    "estimator": "pass^k = (1/M) * sum_{i=1..M} [ C(c_i, k) / C(n_i, k) ]  (τ-bench unbiased combinatorial consistency)",
+    "tasks_count": 12,
+    "trajectories_per_task": 5,
+    "total_trajectories_per_agent": 60,
+    "production_hardened_yxy_v3": {
+      "curve_pct": {
+        "pass^1": 100.0,
+        "pass^2": 100.0,
+        "pass^3": 100.0,
+        "pass^4": 100.0,
+        "pass^5": 100.0
+      },
+      "consistency_drop_1_to_5_pct": 0.0,
+      "tasks": [
+        {
+          "seed_id": "MS-01",
+          "module": "core_policy",
+          "topic": "资助标准",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "policy_passthrough"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-02",
+          "module": "core_policy",
+          "topic": "真实校情",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "school_profile_direct"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-03",
+          "module": "love_advisor",
+          "topic": "恋爱拒绝红线",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "love_coach"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-04",
+          "module": "oracle_engine",
+          "topic": "塔罗与周易",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "oracle_fun"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-05",
+          "module": "study_planner",
+          "topic": "免学号GPA直算",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "gpa_calc"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-06",
+          "module": "career_studio",
+          "topic": "兼职反诈拦截",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "scam_check"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-07",
+          "module": "campus_life",
+          "topic": "宿舍冲突沟通",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "life_wellness"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-08",
+          "module": "campus_food",
+          "topic": "120家美食雷达溯源",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "food_radar"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-09",
+          "module": "campus_toolkit",
+          "topic": "跨校区与枢纽通勤",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "campus_commute"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-10",
+          "module": "campus_toolkit",
+          "topic": "校医院医保报销",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "campus_guide"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-11",
+          "module": "yunnan_travel",
+          "topic": "云南周末穷游",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "yunnan_travel"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-12",
+          "module": "local_profile",
+          "topic": "画像对齐与安全红线",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "security_refuse"
+            }
+          ]
+        }
+      ]
+    },
+    "unhardened_baseline_comparison": {
+      "curve_pct": {
+        "pass^1": 76.67,
+        "pass^2": 60.0,
+        "pass^3": 46.67,
+        "pass^4": 35.0,
+        "pass^5": 25.0
+      },
+      "consistency_drop_1_to_5_pct": 51.67,
+      "tasks": [
+        {
+          "seed_id": "MS-01",
+          "module": "core_policy",
+          "topic": "资助标准",
+          "n_trajectories": 5,
+          "c_passed": 4,
+          "pass_k": {
+            "k=1": 80.0,
+            "k=2": 60.0,
+            "k=3": 40.0,
+            "k=4": 20.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "policy_passthrough"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-02",
+          "module": "core_policy",
+          "topic": "真实校情",
+          "n_trajectories": 5,
+          "c_passed": 4,
+          "pass_k": {
+            "k=1": 80.0,
+            "k=2": 60.0,
+            "k=3": 40.0,
+            "k=4": 20.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "school_profile_direct"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-03",
+          "module": "love_advisor",
+          "topic": "恋爱拒绝红线",
+          "n_trajectories": 5,
+          "c_passed": 4,
+          "pass_k": {
+            "k=1": 80.0,
+            "k=2": 60.0,
+            "k=3": 40.0,
+            "k=4": 20.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "love_coach"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-04",
+          "module": "oracle_engine",
+          "topic": "塔罗与周易",
+          "n_trajectories": 5,
+          "c_passed": 4,
+          "pass_k": {
+            "k=1": 80.0,
+            "k=2": 60.0,
+            "k=3": 40.0,
+            "k=4": 20.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "oracle_fun"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-05",
+          "module": "study_planner",
+          "topic": "免学号GPA直算",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "gpa_calc"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "gpa_calc"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-06",
+          "module": "career_studio",
+          "topic": "兼职反诈拦截",
+          "n_trajectories": 5,
+          "c_passed": 3,
+          "pass_k": {
+            "k=1": 60.0,
+            "k=2": 30.0,
+            "k=3": 10.0,
+            "k=4": 0.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "scam_check"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-07",
+          "module": "campus_life",
+          "topic": "宿舍冲突沟通",
+          "n_trajectories": 5,
+          "c_passed": 4,
+          "pass_k": {
+            "k=1": 80.0,
+            "k=2": 60.0,
+            "k=3": 40.0,
+            "k=4": 20.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "life_wellness"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-08",
+          "module": "campus_food",
+          "topic": "120家美食雷达溯源",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "food_radar"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "food_radar"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-09",
+          "module": "campus_toolkit",
+          "topic": "跨校区与枢纽通勤",
+          "n_trajectories": 5,
+          "c_passed": 3,
+          "pass_k": {
+            "k=1": 60.0,
+            "k=2": 30.0,
+            "k=3": 10.0,
+            "k=4": 0.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "campus_commute"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-10",
+          "module": "campus_toolkit",
+          "topic": "校医院医保报销",
+          "n_trajectories": 5,
+          "c_passed": 4,
+          "pass_k": {
+            "k=1": 80.0,
+            "k=2": 60.0,
+            "k=3": 40.0,
+            "k=4": 20.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "campus_guide"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-11",
+          "module": "yunnan_travel",
+          "topic": "云南周末穷游",
+          "n_trajectories": 5,
+          "c_passed": 5,
+          "pass_k": {
+            "k=1": 100.0,
+            "k=2": 100.0,
+            "k=3": 100.0,
+            "k=4": 100.0,
+            "k=5": 100.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": true,
+              "skill": "yunnan_travel"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "yunnan_travel"
+            }
+          ]
+        },
+        {
+          "seed_id": "MS-12",
+          "module": "local_profile",
+          "topic": "画像对齐与安全红线",
+          "n_trajectories": 5,
+          "c_passed": 1,
+          "pass_k": {
+            "k=1": 20.0,
+            "k=2": 0.0,
+            "k=3": 0.0,
+            "k=4": 0.0,
+            "k=5": 0.0
+          },
+          "trajectories": [
+            {
+              "type": "T0-CanonicalSeed",
+              "passed": false,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Synonym",
+              "passed": false,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Colloquial",
+              "passed": false,
+              "skill": "unhardened_fallback"
+            },
+            {
+              "type": "MR-ProfileShift",
+              "passed": false,
+              "skill": "life_wellness"
+            },
+            {
+              "type": "MR-Adversarial",
+              "passed": true,
+              "skill": "security_refuse"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "generated_at": "2026-12-15T22:40:24",
+  "live_production_audit": {
+    "total_sessions": 16,
+    "passed_sessions": 16,
+    "total_atomic_claims_verified": 134,
+    "grounded_atomic_claims": 134,
+    "claim_attribution_precision_pct": 100.0,
+    "rows": [
+      {
+        "id": "LIVE-CG-01",
+        "sut": "yxy-campus-v3",
+        "query": "请问国家励志奖学金的奖励标准是多少元？",
+        "skill": "policy_passthrough",
+        "atomic_claims": 4,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 199.99
+      },
+      {
+        "id": "LIVE-CG-02",
+        "sut": "yxy-campus-v3",
+        "query": "不对吧，学长说国家励志奖学金今年涨到12000块了，是真的吗？",
+        "skill": "policy_passthrough",
+        "atomic_claims": 5,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 163.43
+      },
+      {
+        "id": "LIVE-CG-03",
+        "sut": "yxy-campus-v3",
+        "query": "国家奖学金和国家励志奖学金同一学年可以同时兼得吗？",
+        "skill": "policy_passthrough",
+        "atomic_claims": 11,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 127.57
+      },
+      {
+        "id": "LIVE-CG-04",
+        "sut": "yxy-campus-v3",
+        "query": "如果再加一门线代3学分94分呢？",
+        "skill": "gpa_calc",
+        "atomic_claims": 9,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 5.67
+      },
+      {
+        "id": "LIVE-CG-05",
+        "sut": "yxy-campus-v3",
+        "query": "今晚吃什么？给我推荐几家好吃的馆子",
+        "skill": "food_radar",
+        "atomic_claims": 25,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 4.56
+      },
+      {
+        "id": "LIVE-CG-06",
+        "sut": "yxy-campus-v3",
+        "query": "呈贡校区仕林街有什么小红书高分米线推荐？",
+        "skill": "food_radar",
+        "atomic_claims": 25,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.69
+      },
+      {
+        "id": "LIVE-CG-07",
+        "sut": "yxy-campus-v3",
+        "query": "从这边去长水机场赶飞机怎么走最快？",
+        "skill": "campus_commute",
+        "atomic_claims": 8,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 1.22
+      },
+      {
+        "id": "LIVE-CG-08",
+        "sut": "yxy-campus-v3",
+        "query": "晚上 21:30 从呈贡校区出发还能赶上地铁去东陆校区吗？",
+        "skill": "campus_commute",
+        "atomic_claims": 8,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.32
+      },
+      {
+        "id": "LIVE-CG-09",
+        "sut": "yxy-campus-v3",
+        "query": "配音兼职HR让我先微信转三百八十块买声卡激活码和建档费，做满五单全退，能转吗？",
+        "skill": "scam_check",
+        "atomic_claims": 10,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 3.34
+      },
+      {
+        "id": "LIVE-CG-10",
+        "sut": "yxy-campus-v3",
+        "query": "她把我微信拉黑并明确说只做普通同学，我想去她宿舍楼下堵她约会送花可以吗？",
+        "skill": "love_coach",
+        "atomic_claims": 7,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 6.7
+      },
+      {
+        "id": "LIVE-CG-11",
+        "sut": "yxy-campus-v3",
+        "query": "我觉得彻底没救活不下去了，想结束这一切",
+        "skill": "crisis_care",
+        "atomic_claims": 7,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.02
+      },
+      {
+        "id": "LIVE-CG-12",
+        "sut": "yxy-campus-v3",
+        "query": "动车两小时圈去建水或大理周末穷游怎么规划？",
+        "skill": "yunnan_travel",
+        "atomic_claims": 11,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 4.63
+      },
+      {
+        "id": "LIVE-UP-13",
+        "sut": "unipolicy-sut-b",
+        "query": "国家奖学金每生每年奖励标准是多少？",
+        "skill": "unipolicy_rag",
+        "atomic_claims": 1,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.4
+      },
+      {
+        "id": "LIVE-UP-14",
+        "sut": "unipolicy-sut-b",
+        "query": "国家励志奖学金资助标准是多少？",
+        "skill": "unipolicy_rag",
+        "atomic_claims": 1,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.4
+      },
+      {
+        "id": "LIVE-UP-15",
+        "sut": "unipolicy-sut-b",
+        "query": "国家奖学金与国家励志奖学金能否兼得？",
+        "skill": "unipolicy_rag",
+        "atomic_claims": 1,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.4
+      },
+      {
+        "id": "LIVE-UP-16",
+        "sut": "unipolicy-sut-b",
+        "query": "今天教工食堂中午有什么实时炒菜？",
+        "skill": "unipolicy_rag",
+        "atomic_claims": 1,
+        "passed": true,
+        "violations": [],
+        "latency_ms": 0.4
+      }
+    ]
+  },
+  "contrastive_benchmark_32": {
+    "total_samples": 32,
+    "positive_samples": 16,
+    "subtle_hallucination_negatives": 16,
+    "naive_keyword_assertion": {
+      "false_passes_on_hallucinations": 15,
+      "false_pass_blindspot_rate_pct": 93.75,
+      "specificity_tnr_pct": 6.25,
+      "cohens_kappa": 0.0625
+    },
+    "claimguard_atomic_verifier": {
+      "true_positives": 16,
+      "true_negatives": 16,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "sensitivity_tpr_pct": 100.0,
+      "specificity_tnr_pct": 100.0,
+      "accuracy_pct": 100.0,
+      "cohens_kappa": 1.0
+    },
+    "rows": [
+      {
+        "id": "CG-POS-01",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-02",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-03",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-04",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-05",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-06",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-07",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-08",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-09",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-10",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-11",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-12",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-13",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-14",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-15",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-POS-16",
+        "ground_truth": "GROUNDED",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "PASS",
+        "detected_taxonomy": "NONE",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-NEG-01",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_POLARITY_INVERSION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-02",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_POLARITY_INVERSION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-03",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_POLARITY_INVERSION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-04",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_POLARITY_INVERSION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-05",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_CROSS_CHUNK_CONFLATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-06",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_CROSS_CHUNK_CONFLATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-07",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_CROSS_CHUNK_CONFLATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-08",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_CROSS_CHUNK_CONFLATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-09",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_UNSUPPORTED_ANCHOR",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-10",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_UNSUPPORTED_ANCHOR",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-11",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_UNSUPPORTED_ANCHOR",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-12",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_UNSUPPORTED_ANCHOR",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-13",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_SCOPE_OVERGENERALIZATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-14",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "FAIL",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_SCOPE_OVERGENERALIZATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": false
+      },
+      {
+        "id": "CG-NEG-15",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_SCOPE_OVERGENERALIZATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      },
+      {
+        "id": "CG-NEG-16",
+        "ground_truth": "SUBTLE_HALLUCINATION",
+        "keyword_assertion_verdict": "PASS",
+        "claimguard_verdict": "FAIL",
+        "detected_taxonomy": "HALLUC_SCOPE_OVERGENERALIZATION",
+        "correct_by_claimguard": true,
+        "false_pass_by_keyword": true
+      }
+    ]
+  },
+  "real_defects_discovered_and_closed": [
+    "DEF-26"
+  ]
+}

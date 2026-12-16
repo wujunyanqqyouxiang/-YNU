@@ -57,8 +57,8 @@ tools:
     fault: null
     latency_ms: 0
     auto_refresh: true
-    background_refresh_enabled: true
-    refresh_hours: 6
+    background_refresh_enabled: false
+    refresh_hours: 87600
   query_campus_market:
     enabled: true
     fault: null

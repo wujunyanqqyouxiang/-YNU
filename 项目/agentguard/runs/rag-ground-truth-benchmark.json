@@ -1,5 +1,5 @@
 {
-  "candidate_file": "D:\\传智杯参赛包-rev52-未压缩\\项目\\agentguard\\runs\\contest-20261105-releaseprep-ragtrace-candidates-reviewed.csv",
+  "candidate_file": "runs/contest-20261105-releaseprep-ragtrace-candidates-reviewed.csv",
   "total_cases_evaluated": 21,
   "overall_metrics": {
     "mean_precision_at_1": 0.7143,

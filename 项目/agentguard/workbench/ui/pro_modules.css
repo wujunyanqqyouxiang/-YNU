@@ -1,0 +1,35 @@
+/* ─────────────────────────────────────────────────────────────
+   AgentGuard Workbench v3 专业模块样式 (Modules 11–14 + Ctrl+K)
+   ───────────────────────────────────────────────────────────── */
+.cmdk-backdrop{
+  position:fixed;inset:0;z-index:200;background:rgba(12,18,22,.48);
+  display:flex;align-items:flex-start;justify-content:center;padding-top:90px;
+}
+.cmdk-backdrop[hidden]{display:none}
+.cmdk-box{
+  width:min(560px,92vw);background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.32);overflow:hidden;
+}
+.cmdk-input{
+  width:100%;padding:13px 16px;border:none;border-bottom:1px solid var(--border);
+  background:var(--surface);color:var(--fg);font-size:14px;outline:none;
+}
+.cmdk-list{max-height:340px;overflow-y:auto;padding:6px}
+.cmdk-item{
+  width:100%;text-align:left;padding:9px 12px;border-radius:9px;border:none;
+  background:transparent;color:var(--fg);display:flex;align-items:center;gap:10px;
+  cursor:pointer;font-size:13px;
+}
+.cmdk-item:hover,.cmdk-item.active{background:var(--brand-soft);color:var(--brand)}
+.cmdk-hint{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--fg-soft)}
+.route-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:9px;margin-bottom:12px}
+.route-tile{
+  border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface-2);
+  font-size:12px;display:flex;flex-direction:column;gap:4px;cursor:pointer;
+}
+.route-tile.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.route-tile.bad{border-color:var(--fail);background:var(--fail-soft)}
+.mini-2048-wrap{display:flex;flex-direction:column;gap:6px}
+.mini-2048-grid{display:grid;grid-template-columns:repeat(4,48px);gap:5px;padding:7px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.mini-2048-cell{height:38px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--surface);border:1px solid var(--border)}
+.mini-2048-cell.nz{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 35%,transparent)}

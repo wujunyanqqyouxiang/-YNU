@@ -1,0 +1,77 @@
+/* ─────────────────────────────────────────────────────────────
+   campus_super.css · 云小助 校园全能百事通 (#8) & 云南周末穷游 (#9) & 本地画像/截图预览样式
+   严格走 CSS 变量令牌，适配深浅色模式与 390px 移动端零溢出。
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --kit:#0284c7; --kit-soft:#e6f4fe; --kit-border:rgba(2,132,199,.28);
+  --trv:#7c3aed; --trv-soft:#f3edff; --trv-border:rgba(124,58,237,.28);
+}
+html[data-theme="dark"]{
+  --kit:#38bdf8; --kit-soft:#162d3d; --kit-border:rgba(56,189,248,.34);
+  --trv:#a78bfa; --trv-soft:#281e3f; --trv-border:rgba(167,139,250,.34);
+}
+
+.studio-hero.kit{border-color:var(--kit-border);background:linear-gradient(125deg,var(--kit-soft),var(--card) 72%)}
+.studio-hero.kit .studio-eyebrow{color:var(--kit)}
+.studio-wrap.kit .studio-tab.active{background:var(--kit);border-color:var(--kit);color:#fff}
+.studio-wrap.kit .pill-btn.active{background:var(--kit-soft);border-color:var(--kit);color:var(--kit);font-weight:700}
+.st-btn.kit-primary{background:var(--kit);border-color:var(--kit);color:#fff}
+
+.studio-hero.trv{border-color:var(--trv-border);background:linear-gradient(125deg,var(--trv-soft),var(--card) 72%)}
+.studio-hero.trv .studio-eyebrow{color:var(--trv)}
+.studio-wrap.trv .pill-btn.active{background:var(--trv-soft);border-color:var(--trv);color:var(--trv);font-weight:700}
+.st-btn.trv-primary{background:var(--trv);border-color:var(--trv);color:#fff}
+
+.chk-step{
+  display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:10px;
+  border:1px solid var(--border);background:var(--background);margin-bottom:7px;cursor:pointer;
+}
+.chk-step input{margin-top:3px;accent-color:var(--kit);width:15px;height:15px;flex:none}
+.chk-step.done{opacity:.7;text-decoration:line-through}
+
+.exam-card{
+  border:1px solid var(--border);border-radius:13px;padding:13px 15px;background:var(--card);
+  display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm);
+}
+.exam-days{
+  font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;
+  background:var(--kit-soft);color:var(--kit);border:1px solid var(--kit-border);white-space:nowrap;
+}
+
+.trv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trv-card{
+  border:1px solid var(--border);border-radius:15px;padding:15px 16px;background:var(--card);
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
+}
+.trv-badge{
+  font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+  background:var(--trv-soft);color:var(--trv);border:1px solid var(--trv-border);white-space:nowrap;
+}
+.trv-food-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;
+  background:var(--background);border:1px solid var(--border);font-size:11.5px;color:var(--foreground);text-decoration:none;
+}
+.trv-food-chip:hover{border-color:var(--trv);color:var(--trv)}
+
+/* ── 输入框截图直查预览条 ── */
+.vision-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;
+  padding:9px 11px;border-radius:12px;border:1px solid var(--brand);background:var(--brand-soft);
+}
+.vision-bar[hidden]{display:none}
+.vision-thumb{width:46px;height:46px;border-radius:8px;object-fit:cover;border:1px solid var(--border);background:var(--card);flex:none}
+.vision-meta{flex:1;min-width:170px;display:flex;flex-direction:column;gap:5px}
+.vision-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vision-sel,.vision-note{
+  border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground);
+  padding:4px 8px;font-size:12px;outline:none;
+}
+.vision-note{flex:1;min-width:150px}
+.cam-btn{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;
+  border:1px solid var(--border);background:var(--background);color:var(--muted-foreground);font-size:15px;
+}
+.cam-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.prof-pill-on{background:var(--brand-soft) !important;color:var(--brand) !important;border-color:var(--brand) !important;font-weight:700}
+
+@media(max-width:780px){.trv-grid{grid-template-columns:1fr}}

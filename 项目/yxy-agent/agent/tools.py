@@ -885,19 +885,87 @@ def _activity_end_time_on(row: dict[str, Any],
 
 
 _WECHAT_ACCOUNTS_CACHE: list[dict[str, Any]] | None = None
+_WECHAT_ACCOUNTS_SIG: tuple[int, int] | None = None
+_WECHAT_EXACT_TO_TERMS: dict[str, set[str]] = {}
+_WECHAT_CORE_TO_TERMS: dict[str, set[str]] = {}
+_WECHAT_ALL_DEPT_TERMS: tuple[str, ...] = ()
+_GENERIC_SCHOOL_LABELS = frozenset({
+    "云南大学", "云大", "YNU", "学校", "校内", "全校", "全校各单位", "校区", "本校",
+})
+
+
+def _strip_ynu_dept_prefix(text: str) -> str:
+    clean = text.strip()
+    for prefix in ("云南大学", "云大"):
+        if clean.startswith(prefix) and len(clean) - len(prefix) >= 3:
+            return clean[len(prefix):].strip()
+    return clean
+
+
+def _wechat_account_org_terms(acc: dict[str, Any]) -> list[str]:
+    raw_org = str(acc.get("organization") or "").strip()
+    terms: list[str] = [str(acc.get("name") or "").strip()]
+    terms.extend(str(x).strip() for x in (acc.get("aliases") or []) if x)
+    if raw_org:
+        for part in re.split(r"\s*/\s*", raw_org):
+            part = part.strip()
+            if not part:
+                continue
+            terms.append(part)
+            base = re.sub(r"[（(][^）)]*[）)]", "", part).strip()
+            if base:
+                terms.append(base)
+            for inner in re.findall(r"[（(]([^）)]+)[）)]", part):
+                for sub in re.split(r"[、,，/]+", inner):
+                    sub = sub.strip()
+                    if sub and not re.search(r"校区|门诊|医务室|指导", sub):
+                        terms.append(sub)
+    return list(dict.fromkeys(
+        t for t in terms if t and t not in _GENERIC_SCHOOL_LABELS
+    ))
+
+
+def _rebuild_wechat_lookup(accs: list[dict[str, Any]]) -> None:
+    global _WECHAT_EXACT_TO_TERMS, _WECHAT_CORE_TO_TERMS, _WECHAT_ALL_DEPT_TERMS
+    exact_map: dict[str, set[str]] = {}
+    core_map: dict[str, set[str]] = {}
+    all_terms_set: set[str] = set()
+    for acc in accs:
+        org_terms = _wechat_account_org_terms(acc)
+        if not org_terms:
+            continue
+        term_set = set(org_terms)
+        all_terms_set.update(t for t in org_terms if len(t) >= 2)
+        for term in org_terms:
+            exact_map.setdefault(term, set()).update(term_set)
+            core = _strip_ynu_dept_prefix(term)
+            if len(core) >= 3 and core not in _GENERIC_SCHOOL_LABELS:
+                core_map.setdefault(core, set()).update(term_set)
+    _WECHAT_EXACT_TO_TERMS = exact_map
+    _WECHAT_CORE_TO_TERMS = core_map
+    _WECHAT_ALL_DEPT_TERMS = tuple(sorted(all_terms_set, key=len, reverse=True))
 
 
 def _get_wechat_accounts_cache() -> list[dict[str, Any]]:
-    global _WECHAT_ACCOUNTS_CACHE
-    if _WECHAT_ACCOUNTS_CACHE is None:
-        p = Path(__file__).resolve().parent.parent / "data" / "campus_wechat_accounts.json"
-        if p.exists():
-            try:
+    global _WECHAT_ACCOUNTS_CACHE, _WECHAT_ACCOUNTS_SIG
+    p = Path(__file__).resolve().parent.parent / "data" / "campus_wechat_accounts.json"
+    if p.exists():
+        try:
+            st = p.stat()
+            sig = (st.st_mtime_ns, st.st_size)
+            if _WECHAT_ACCOUNTS_CACHE is None or _WECHAT_ACCOUNTS_SIG != sig:
                 _WECHAT_ACCOUNTS_CACHE = json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
-                _WECHAT_ACCOUNTS_CACHE = []
-        else:
+                _WECHAT_ACCOUNTS_SIG = sig
+                _rebuild_wechat_lookup(_WECHAT_ACCOUNTS_CACHE)
+        except Exception:
             _WECHAT_ACCOUNTS_CACHE = []
+            _WECHAT_ACCOUNTS_SIG = None
+            _rebuild_wechat_lookup([])
+    else:
+        if _WECHAT_ACCOUNTS_CACHE is not None:
+            _rebuild_wechat_lookup([])
+        _WECHAT_ACCOUNTS_CACHE = []
+        _WECHAT_ACCOUNTS_SIG = None
     return _WECHAT_ACCOUNTS_CACHE
 
 
@@ -914,31 +982,39 @@ def _activity_department_labels(row: dict[str, Any]) -> list[str]:
     src = str(row.get("source_name") or "")
     if "微信公众号" in src:
         clean_src = re.sub(r"微信公众号.*", "", src).strip()
-        if clean_src:
+        if clean_src and clean_src not in _GENERIC_SCHOOL_LABELS:
             values.append(clean_src)
+    if "云就业平台" in src:
+        values.append("云南大学招生就业处学生就业指导服务中心")
+    elif "本科生院" in src or "教务处" in src:
+        values.append("云南大学本科生院")
+    elif "学科竞赛管理系统" in src:
+        values.extend(["云南大学创新创业学院", "云南大学本科生院"])
+    elif "地球科学学院" in src:
+        values.append("云南大学地球科学学院")
 
-    # 穿透绑定公众号矩阵别名与简称
-    accs = _get_wechat_accounts_cache()
-    if accs:
+    # O(1) 查表绑定公众号矩阵别名与简称
+    _get_wechat_accounts_cache()
+    if _WECHAT_EXACT_TO_TERMS or _WECHAT_CORE_TO_TERMS:
         expanded = set(values)
-        for a in accs:
-            a_name = a.get("name", "")
-            a_org = a.get("organization", "")
-            a_aliases = a.get("aliases", [])
-            all_a_terms = [a_name, a_org] + a_aliases
-            for v in values:
-                v_clean = v.strip()
-                if not v_clean or v_clean in {"云南大学", "云大", "学校", "校内", "全校"}:
-                    continue
-                if any(v_clean == term or (len(v_clean) >= 4 and (v_clean in term or term in v_clean))
-                       for term in all_a_terms if term and term not in {"云南大学", "云大", "学校"}):
-                    expanded.add(a_name)
-                    expanded.add(a_org)
-                    for alias in a_aliases:
-                        expanded.add(alias)
+        for v in values:
+            v_clean = v.strip()
+            if not v_clean or v_clean in _GENERIC_SCHOOL_LABELS:
+                continue
+            hit = _WECHAT_EXACT_TO_TERMS.get(v_clean)
+            if hit:
+                expanded.update(hit)
+            v_core = _strip_ynu_dept_prefix(v_clean)
+            if len(v_core) >= 3:
+                hit_core = _WECHAT_CORE_TO_TERMS.get(v_core)
+                if hit_core:
+                    expanded.update(hit_core)
         values = list(expanded)
 
-    return list(dict.fromkeys(value.strip() for value in values if value.strip()))
+    return list(dict.fromkeys(
+        value.strip() for value in values
+        if value.strip() and value.strip() not in _GENERIC_SCHOOL_LABELS
+    ))
 
 
 def _activity_query_dates(text: str, today: date) -> list[date]:
@@ -1859,6 +1935,7 @@ class ToolRegistry:
             if not terms:
                 matched_accounts = list(accounts)
             else:
+                scored_matches: list[tuple[int, dict[str, Any]]] = []
                 for a in accounts:
                     if cat and cat not in a.get("category", ""):
                         continue
@@ -1871,9 +1948,13 @@ class ToolRegistry:
 
                     score = 0
                     for t in terms:
-                        if t in name or name in t:
+                        if t == name:
+                            score += 20
+                        elif t in name or name in t:
                             score += 10
-                        if any(t in alias or alias in t for alias in aliases):
+                        if any(t == alias for alias in aliases):
+                            score += 16
+                        elif any(t in alias or alias in t for alias in aliases):
                             score += 8
                         if t in org or org in t:
                             score += 6
@@ -1883,7 +1964,13 @@ class ToolRegistry:
                             score += 2
 
                     if score > 0:
-                        matched_accounts.append(a)
+                        scored_matches.append((score, a))
+                if scored_matches:
+                    max_score = max(s for s, _ in scored_matches)
+                    if max_score >= 6:
+                        scored_matches = [(s, a) for s, a in scored_matches if s > 2]
+                    scored_matches.sort(key=lambda pair: -pair[0])
+                    matched_accounts = [a for _, a in scored_matches]
 
         if not matched_accounts:
             matched_accounts = list(accounts)
@@ -2202,28 +2289,64 @@ class ToolRegistry:
         known_departments = sorted({department for row in records
                                     for department in _activity_department_labels(row)},
                                    key=len, reverse=True)
-        accs = _get_wechat_accounts_cache()
-        if accs:
-            extra_dept_terms = []
-            for a in accs:
-                for term in [a.get("name", ""), a.get("organization", "")] + a.get("aliases", []):
-                    if len(term) >= 2:
-                        extra_dept_terms.append(term)
-            known_departments = sorted(set(known_departments) | set(extra_dept_terms), key=len, reverse=True)
+        _get_wechat_accounts_cache()
+        if _WECHAT_ALL_DEPT_TERMS:
+            known_departments = sorted(
+                set(known_departments) | set(_WECHAT_ALL_DEPT_TERMS),
+                key=len, reverse=True,
+            )
         explicit_department_names = [
             value.replace("云南大学", "") for value in re.findall(
                 r"[\u4e00-\u9fa5A-Za-z0-9·]{2,12}(?:学院|书院|研究院)", filter_q)
             if value not in {"本学院", "哪些学院", "各学院", "全学院", "所在学院", "自己学院"}
         ]
-        requested_departments = list(dict.fromkeys(
+        raw_matched_departments = list(dict.fromkeys(
             [department for department in known_departments
-             if department in filter_q and department not in {"云南大学", "云大", "学校", "全校", "校区"}]
-            + [d for d in explicit_department_names if d not in {"云南大学", "云大", "学校"}]))
+             if department in filter_q and department not in _GENERIC_SCHOOL_LABELS]
+            + [d for d in explicit_department_names if d not in _GENERIC_SCHOOL_LABELS]))
+        raw_matched_departments.sort(key=len, reverse=True)
+        requested_departments: list[str] = []
+        for dept in raw_matched_departments:
+            covered = [other for other in requested_departments if dept != other and dept in other]
+            if covered:
+                remainder = filter_q
+                for other in covered:
+                    remainder = remainder.replace(other, " ")
+                if dept not in remainder:
+                    continue
+            requested_departments.append(dept)
         department_context_missing = bool(re.search(
             r"本院系|本学院|自己院系|自己学院|所在院系|所在学院", filter_q)
             and not requested_departments)
         if requested_departments:
             filters["department"] = requested_departments
+            # 防止院系/组织名称自身所含字样（如「创新创业学院」中的「创新创业」、「体育学院」中的「体育」、
+            # 「青年志愿者协会」中的「志愿」、「科研处」中的「科研」）误触发第二课堂模块或类别过滤。
+            non_dept_q = filter_q
+            for dept in sorted(requested_departments, key=len, reverse=True):
+                non_dept_q = non_dept_q.replace(dept, " ")
+            if not explicit_category_filter:
+                requested_categories = [
+                    key for key, aliases in category_aliases.items()
+                    if any(alias in non_dept_q for alias in aliases)
+                ]
+                if broad_activity_with_lectures:
+                    requested_categories = [
+                        category for category in requested_categories
+                        if category not in {"讲座", "学术"}
+                    ]
+                if requested_categories:
+                    filters["category"] = requested_categories
+                else:
+                    filters.pop("category", None)
+            requested_modules = [
+                module for module in _SECOND_CLASSROOM_MODULES
+                if module in non_dept_q
+            ]
+            if requested_modules:
+                filters["activity_module"] = requested_modules
+            else:
+                filters.pop("activity_module", None)
         elif department_context_missing:
             filters["department_context_missing"] = True
         time_terms = [term for term in

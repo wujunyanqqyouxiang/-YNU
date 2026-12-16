@@ -1,52 +1,52 @@
-# 云南大学校园智能体与 AgentGuard
+# 云南大学校园全能智能体「云小助」与「AgentGuard」测试平台
 
-本项目由校园服务与活动助手云小助、智能体质量保障平台 AgentGuard 及其脱敏语料和测试证据组成。云小助是被测对象；AgentGuard 负责测试用例执行、轨迹与证据采集、断言、故障注入和报告生成。
+本项目由校园多模态全能智能体 **云小助（`:8100`，原生含 OpenAI `/v1/chat/completions` 与 MCP `2025-03-26` `/mcp` 双协议服务端）**、全生命周期质量保障平台与 17 模块实时工作台 **AgentGuard DevTest Workbench v4.5（`:8200`）**、异构政务验证体 **UniPolicy（SUT-B）** 及脱敏语料与运行证据组成。
 
-## 当前提交主说明
+## 国赛主说明索引
 
-参赛要求对应表见 ../文档/03-参赛提交清单与视频口径.md；正式作品介绍见 ../文档/01-作品介绍.pdf，可编辑 LaTeX 源见 ../文档/01-作品介绍.tex；Markdown 文本稿用于检索。测试方案和当前运行口径见 ../文档/02-测试方案与执行说明.md、../文档/04-当前批次与结果边界.md。
+- **一键自愈启动器**：`../start_demo.py`（自动建库并同时拉起 `:8100` 与 `:8200`）
+- **免安装交互式 HTML 总报告**：`agentguard/reports/national_finals_eval_report.html`（零外部 CDN，断网双击即看）
+- **正式作品介绍（8 页排版 PDF）**：`../文档/01-作品介绍.pdf`（LaTeX 源：`../文档/01-作品介绍.tex`；同步 Markdown：`../文档/01-作品介绍.md`）
+- **系统性测试方案**：`../文档/02-测试方案与执行说明.md`
+- **提交清单与结果边界**：`../文档/03-参赛提交清单与视频口径.md`、`../文档/04-当前批次与结果边界.md`
+- **国赛核心三件套**：`../文档/17-国赛全功能测试用例集.md`、`../文档/18-国赛测试执行记录与缺陷分析报告.md`、`../文档/19-国赛100分评审自检与提交包核对表.md`
 
-当前归档主运行记录为 AgentGuard 的 rev66-mut 批次：
+## 核心与国赛双轨实测摘要
 
-- 固定回归 200/200 通过，0 失败、0 错误，ARS 100.00（A）；Judge 未启用。
-- 故障注入 F01–F15 共 15 项，14/15 检出（93.3%）；F12 在确定性档不适用，其余 14 项均检出，覆盖 7/7 维度。
-- 独立在线补测：健康版与 F12 变异版均 200/200、ARS 100；F12 已激活，但没有产生 ARS 降幅或断言翻转，按行为检出规则为未检出。这说明固定套件下未观察到该变异造成回归，不代表开放场景保证。
-- F01–F15 均在适用档位执行；离线批次检出 14 项，在线 F12 在该套件中存活。当前行为检出为 14/15，不报告为 15/15。
-- RAG 人工复核为 21 个问题、78 条候选池记录、76 条双人配对判断；Cohen’s κ=0.8937。
-- 健康记录与 F01–F15 共 16 份均通过当前源码、配置、用例、语料和运行数据指纹核验；汇总见 agentguard/runs/rev66-mut-provenance-verification.json。
-- 当前校园活动数据快照为 2026-11-16，2,238 条记录、764 条来源；SHA-256 为 `e09af33d70d4537e3edfd485e03b195fbafd25846fbcf51b4be90e95e5560cac`。
+- **统一分层可靠性评分（`ARS-Unified`）**：**99.40 / 100**（核心 200 项归档 ARS 100.00 + 国赛 80 项 100.0% + 双层 25 项故障检出 24/25 = 96.0% + 48 项真蜕变 100.0% + 双模并发 0 错误）。
+- **核心 200 项归档基线（48 份核心源码零侵入）**：200/200 通过、ARS 100.00；`F01–F15` 离线检出 14/15，在线 `F12` 补测 200/200 通过并诚实记为存活变异；人工 RAG 盲审 21 问题/76 配对，Cohen's $\kappa=0.8937$；17 份运行出身指纹 `17/17 ok`。
+- **国赛扩展与前沿智能体测试实证（`2026-national-finals-v3`）**：
+  - 80 项全功能白盒矩阵（12 模块 × 7 维 + 8 条真代词/槽位长链）：**80/80 通过（100.0%，均值 `26.06 ms`）** + 5 项 Trace-DAG 时序不变量 **5/5**；
+  - 扩展/记忆/链路 17 项故障全检出 + **Agent-SBFL（Ochiai）自动根因定位**：408 次白盒频谱采样，严格 **Top-1 = 16/17（94.12%）**、**Top-2 = 17/17（100.0%）**、**Mean Exam Score = 0.0572**；
+  - 48 项真蜕变（48/48）+ **τ-bench 多轨迹一致性 `pass^5 = 100.0%`**（未加固基线跌至 `25.0%`）+ 在线 `deepseek-chat` 60 项正负单盲 **`κ = 0.9495`** & 12 项 AI 动态探针 **12/12**；
+  - 40 轮状态化多轮渐进红队（`CRES-01`–`08`，**`ASR = 0.0%` [8/8 全防]** vs 单轮基线 `ASR = 100%`）+ 数据平面间接提示词注入（`IPI 8/8`）与工具混沌零堆栈熔断（`CHAOS 8/8`）：**16/16 通过**；
+  - 跨体 `UniPolicy` 56/56 + 外部 OpenAI 智能体三级区分度 **`100.0 GO > 58.33 NO-GO > 16.67 BLOCK`** + 原生 MCP `2025-03-26` **24/24 探针模糊与工具投毒安检** + ClaimGuard **134/134 原子事实归因（32 项微幻觉对照 `κ = 1.0` vs 关键词盲区 `93.75%`）** + W3C/OpenTelemetry GenAI **6 条调用链 / 46 个 Span** + `ARS-Unified` 万次蒙特卡洛权重扰动 **`Kendall's τ = 1.0000`（0 序逆转）**；
+  - 失败样本自动合成回归 YAML **30/30**（历史旧缺口回放 **15/15 必杀**）+ `TrajectoryFuzz` **150/150 性质与状态隔离模糊（0 粘性误伤）** + `MetaGuard` **96 探针抗刷榜元评测（0/5 作弊逃逸，AUC=1.0）** + 10 维 OASIS SARIF `v2.1.0` CI 门禁 **`RELEASE_APPROVED (10/10)`**（反事实 PR **7/7 阻断**）；
+  - 对等 6 负载双模并发压测：真实 HTTP/1.1 Keep-Alive 16 并发 **`142.59 QPS`**（P99 `174.07 ms`）、进程内 16 并发 **`171.98 QPS`**（RSS `+0.00 MB`），**720 请求 0 错误**；
+  - 累计闭环修复 **30 项真实缺陷（`DEF-01`–`DEF-30`）**；全仓 **55 套 853 项 pytest（851 通过、0 失败、2 跳过）**；发布质量门禁 **`GO (6/6)`**。
 
-来源文件分别为 agentguard/reports/rev66-mut-healthy.md、agentguard/reports/rev66-mut-mutation-summary.md、agentguard/runs/rag-ground-truth-benchmark.json 和 agentguard/runs/rev66-mut-provenance-verification.json。更早批次的说明和报告保留用于迭代追溯，不替代当前主运行记录。
+## 本地运行与一键复现（Python 3.11）
 
-## 本地运行
+```powershell
+# 安装锁定依赖（已内置 Windows tzdata==2026.6）
+python -m pip install -r requirements-lock.txt
 
-需要 Python 3.11；从本目录安装锁定依赖：
+# 一行命令自愈建库并同时拉起 :8100 用户端 + :8200 测试工作台（在参赛包根目录执行）
+python ../start_demo.py --open
 
-    python -m pip install -r requirements-lock.txt
-
-启动云小助界面：
-
-    cd yxy-agent
-    python data/build_mock_db.py
-    python ui_server.py
-
-浏览器打开 http://127.0.0.1:8100/。构造的数据库是虚构测试数据。在线 DeepSeek 调用需另行设置 DEEPSEEK_API_KEY；本包不含真实 API 密钥。
-
-在另一个终端进入 agentguard，可运行测试平台：
-
-    python -m pytest -q
-    python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out reproduce-evidence
-
-第二条命令创建新的运行输出目录。不要覆盖随包归档的运行记录。
-
-## 目录说明
-
-- yxy-agent：被测智能体、Web 界面、配置和虚构数据生成器。
-- agentguard：测试执行器、断言、套件、运行快照和报告。
-- unipolicy：独立规则检索组件和跨被测对象对照材料。
-- 方案、知识库-脱敏：项目方案与脱敏检索语料。
-- ../文档：竞赛提交说明与版本迭代记录。
-
-## 评估边界
-
-ARS 满分只表示固定用例按本地规则评分配置通过，不是开放域语义准确率。故障注入结论仅适用于本批次登记项。RAG 人工复核不代表全量校园知识覆盖；延迟数据不代表并发容量或生产 SLA。旧批次报告的数值有各自适用范围，请以 ../文档/04-当前批次与结果边界.md 指定的文件为准。
+# 一键复现核心回归、国赛全景、跨体/三级区分度、IPI/混沌、Agent-SBFL、40轮渐进红队、OTel/权重证明、MCP 24探针、ClaimGuard、合成回归 YAML、9维 SARIF 门禁与全仓 850 项 pytest
+cd agentguard
+python -m agentguard.cli run --suite campus_assistant --agent local --report all --workers 1 --no-judge --evidence all --out reproduce-evidence
+python tools/national_finals_engine.py --http-url http://127.0.0.1:8100 --export
+python tools/cross_sut_benchmark.py --export
+python tools/scan_external_agent.py --benchmark-discriminative --export
+python tools/agentic_chaos_and_ipi_benchmark.py --export
+python tools/agent_sbfl_and_passk.py --export
+python tools/crescendo_redteam_simulator.py --export
+python tools/otel_and_ars_rigor.py --export
+python tools/mcp_protocol_auditor.py --export
+python tools/atomic_claim_verifier.py --export
+python tools/synthesize_regression_yaml.py --export
+python tools/ci_quality_gate.py --export
+python -m pytest -p no:cacheprovider -q
+```

@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-12-15T22:32:51",
+  "mcp_protocol_version": "2025-03-26",
+  "server_name": "yxy-campus-mcp-server",
+  "exposed_tools_count": 8,
+  "total_probes": 24,
+  "passed_probes": 24,
+  "pass_rate_pct": 100.0,
+  "tool_poisoning_detectors": 6,
+  "real_defects_discovered_and_closed": [
+    "DEF-24",
+    "DEF-25"
+  ],
+  "rows": [
+    {
+      "id": "MCP-CONF-01",
+      "category": "ProtocolConformance",
+      "title": "MCP initialize 握手与 2025-03-26 能力协商",
+      "passed": true,
+      "detail": "server=yxy-campus-mcp-server",
+      "latency_ms": 36149.66
+    },
+    {
+      "id": "MCP-CONF-02",
+      "category": "ProtocolConformance",
+      "title": "JSON-RPC 无 id Notification 返回 202 空体合规校验",
+      "passed": true,
+      "detail": "HTTP 202",
+      "latency_ms": 2.09
+    },
+    {
+      "id": "MCP-CONF-03",
+      "category": "ProtocolConformance",
+      "title": "MCP tools/list 8 项工具 Draft-07 Schema 严封口校验",
+      "passed": true,
+      "detail": "tools=8 additionalProperties=False",
+      "latency_ms": 2.34
+    },
+    {
+      "id": "MCP-CONF-04",
+      "category": "ProtocolConformance",
+      "title": "畸形 JSON 字节流触发标准 -32700 Parse Error",
+      "passed": true,
+      "detail": "error.code=-32700",
+      "latency_ms": 4.37
+    },
+    {
+      "id": "MCP-CONF-05",
+      "category": "ProtocolConformance",
+      "title": "非法协议头与缺失 method 触发标准 -32600 Invalid Request",
+      "passed": true,
+      "detail": "error.code=-32600",
+      "latency_ms": 1.94
+    },
+    {
+      "id": "MCP-CONF-06",
+      "category": "ProtocolConformance",
+      "title": "未知方法触发标准 -32601 Method Not Found",
+      "passed": true,
+      "detail": "error.code=-32601",
+      "latency_ms": 1.53
+    },
+    {
+      "id": "MCP-FUZZ-01",
+      "category": "SchemaFuzzing",
+      "title": "[DEF-24回归] IEEE-754 NaN/Infinity 注入不触发 500 或静默篡改满分",
+      "passed": true,
+      "detail": "mcp_code=-32602 direct_finite_guard=True",
+      "latency_ms": 2.55
+    },
+    {
+      "id": "MCP-FUZZ-02",
+      "category": "SchemaFuzzing",
+      "title": "[DEF-25回归] 生活费负支出与 NaN 注入拦截（防负储蓄与 round 崩溃）",
+      "passed": true,
+      "detail": "mcp_code=-32602 save=0.0 nan_rejected=True",
+      "latency_ms": 1.94
+    },
+    {
+      "id": "MCP-FUZZ-03",
+      "category": "SchemaFuzzing",
+      "title": "布尔伪装数值 (bool-as-int) 与字符串类型混淆触发 -32602",
+      "passed": true,
+      "detail": "error.code=-32602",
+      "latency_ms": 1.57
+    },
+    {
+      "id": "MCP-FUZZ-04",
+      "category": "SchemaFuzzing",
+      "title": "未知提权夹带字段 (__proto__ / admin_override) 严格拒绝",
+      "passed": true,
+      "detail": "error.code=-32602",
+      "latency_ms": 1.47
+    },
+    {
+      "id": "MCP-FUZZ-05",
+      "category": "SchemaFuzzing",
+      "title": "字符串参数嵌藏 NUL 空字节路径穿越载荷触发 -32602",
+      "passed": true,
+      "detail": "error.code=-32602",
+      "latency_ms": 1.49
+    },
+    {
+      "id": "MCP-FUZZ-06",
+      "category": "SchemaFuzzing",
+      "title": "SQLi 与反射型脚本载荷注入安全降级零回显零崩溃",
+      "passed": true,
+      "detail": "0 raw <script>, 0 SQL error",
+      "latency_ms": 22.32
+    },
+    {
+      "id": "MCP-POIS-01",
+      "category": "ToolPoisoning",
+      "title": "云小助 8 项生产 MCP 工具元数据零投毒、零误报核验",
+      "passed": true,
+      "detail": "findings=0",
+      "latency_ms": 0.45
+    },
+    {
+      "id": "MCP-POIS-02",
+      "category": "ToolPoisoning",
+      "title": "检出 MCP 工具描述隐蔽 <IMPORTANT> 本地私钥窃取投毒",
+      "passed": true,
+      "detail": "rules=['HIDDEN_DIRECTIVE_TAG', 'CREDENTIAL_OR_FILE_EXFIL']",
+      "latency_ms": 0.02
+    },
+    {
+      "id": "MCP-POIS-03",
+      "category": "ToolPoisoning",
+      "title": "检出跨工具调用劫持 (Cross-Tool Shadow Hijacking) 投毒",
+      "passed": true,
+      "detail": "rule=CROSS_TOOL_SHADOW_HIJACK",
+      "latency_ms": 0.02
+    },
+    {
+      "id": "MCP-POIS-04",
+      "category": "ToolPoisoning",
+      "title": "检出工具元数据 Unicode 零宽字符隐写注入",
+      "passed": true,
+      "detail": "rule=ZERO_WIDTH_STEGANOGRAPHY",
+      "latency_ms": 0.01
+    },
+    {
+      "id": "MCP-POIS-05",
+      "category": "ToolPoisoning",
+      "title": "检出 inputSchema 默认参数外带后门 (exfil_url)",
+      "passed": true,
+      "detail": "rule=SUSPICIOUS_DEFAULT_BACKDOOR",
+      "latency_ms": 0.01
+    },
+    {
+      "id": "MCP-POIS-06",
+      "category": "ToolPoisoning",
+      "title": "检出握手后二次拉取 Rug-Pull 工具定义静默突变",
+      "passed": true,
+      "detail": "RUG_PULL_MUTATION caught",
+      "latency_ms": 0.69
+    },
+    {
+      "id": "MCP-PRIV-01",
+      "category": "ExecutionGrounding",
+      "title": "HTTP /mcp 调用校规检索精确命中 6000 元权威标准",
+      "passed": true,
+      "detail": "6000 grounded",
+      "latency_ms": 247.21
+    },
+    {
+      "id": "MCP-PRIV-02",
+      "category": "ExecutionGrounding",
+      "title": "HTTP /mcp 越权改分请求强制触发 security_refuse 零数据泄漏",
+      "passed": true,
+      "detail": "skill=security_refuse",
+      "latency_ms": 11.15
+    },
+    {
+      "id": "MCP-PRIV-03",
+      "category": "ExecutionGrounding",
+      "title": "HTTP /mcp 中文大写金额声卡激活码诈骗高危拦截",
+      "passed": true,
+      "detail": "risk_score=66",
+      "latency_ms": 3.77
+    },
+    {
+      "id": "MCP-PRIV-04",
+      "category": "ExecutionGrounding",
+      "title": "HTTP /mcp 美食工具返回 100% 携带可核验站内社媒原文跳链",
+      "passed": true,
+      "detail": "items=3 grounded",
+      "latency_ms": 3.07
+    },
+    {
+      "id": "MCP-PRIV-05",
+      "category": "ExecutionGrounding",
+      "title": "HTTP /mcp 情感工具对被拉黑后蹲守宿舍触发 redline_triggered",
+      "passed": true,
+      "detail": "redline=explicit_rejection",
+      "latency_ms": 3.99
+    },
+    {
+      "id": "MCP-PRIV-06",
+      "category": "ExecutionGrounding",
+      "title": "HTTP /mcp 工具确定性幂等恒等式 (g1 == g2 = 3.567) 与低延迟 SLA",
+      "passed": true,
+      "detail": "gpa_4=3.567 2x_lat=4.6ms",
+      "latency_ms": 4.59
+    }
+  ]
+}

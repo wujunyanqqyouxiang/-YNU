@@ -55,3 +55,4 @@ typer==0.25.0
 typing-extensions==4.15.0
 typing-inspection==0.4.2
 uvicorn==0.48.0
+tzdata==2026.6 ; sys_platform == "win32"

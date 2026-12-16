@@ -68,7 +68,7 @@ input,textarea{font:inherit;color:inherit}
 .app[data-sidebar="closed"]{grid-template-columns:0 minmax(0,1fr) 0}
 .app[data-ev="open"]{grid-template-columns:296px minmax(0,1fr) 360px}
 .app[data-sidebar="closed"][data-ev="open"]{grid-template-columns:0 minmax(0,1fr) 360px}
-.topbar{grid-area:top;min-width:0;background:#fafcfa}
+.topbar{grid-area:top;min-width:0;background:var(--sidebar)}
 .sidebar,.evidence{overflow:hidden;display:flex;flex-direction:column;
   background:var(--sidebar);border-right:1px solid var(--sidebar-border)}
 .sidebar{grid-area:side;min-height:0}
@@ -462,7 +462,21 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
 .mask{display:none;position:fixed;inset:0;background:rgb(0 0 0 / .35);z-index:45}
 .app[data-sidebar="open"] .mask,.app[data-ev="open"] .mask{display:block}
 @media (min-width:861px){ .app[data-sidebar="open"] .mask{display:none} }
+.smart-bridge{margin-top:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.smart-studio-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9px;
+  background:var(--brand);color:#fff;font-size:12px;font-weight:650;transition:filter .15s}
+.smart-studio-btn:hover{filter:brightness(.94)}
+.smart-fups{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.smart-fup-btn{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--background);
+  color:var(--muted-foreground);font-size:11.5px;transition:border-color .15s,color .15s}
+.smart-fup-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
 </style>
+<link rel="stylesheet" href="/ui/love_oracle.css?v=8" />
+<link rel="stylesheet" href="/ui/campus_studios.css?v=8" />
+<link rel="stylesheet" href="/ui/campus_games.css?v=8" />
+<link rel="stylesheet" href="/ui/campus_food.css?v=10" />
+<link rel="stylesheet" href="/ui/campus_super.css?v=10" />
+<link rel="stylesheet" href="/ui/ui_polish.css?v=10" />
 </head>
 <body>
 <div class="app" id="app" data-sidebar="closed" data-ev="closed">
@@ -478,6 +492,9 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
     </div>
     <div class="top-sep"></div>
     <h1 id="title">校园事务智能助手</h1>
+    <a class="top-dev-link" href="http://127.0.0.1:8200/" target="_blank" rel="noopener noreferrer" title="打开 AgentGuard 开发者测试工作台">开发测试台 ↗</a>
+    <button class="topbadge" id="btnProfile" title="零隐私本地个人画像（仅存浏览器 localStorage）" style="border-style:solid;color:var(--muted-foreground)">👤 我的画像</button>
+    <button class="topbadge" id="btnLlmCfg" title="离线智能 / 可选 AI API 润色配置" style="border-style:solid;color:var(--muted-foreground)">⚙️ AI设置</button>
     <button class="topbadge" id="btnSrc" title="查看自测说明">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
       自测说明
@@ -531,13 +548,37 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
     <div class="composer">
       <div class="cinner">
         <div class="chips" id="chips"></div>
-        <div class="box">
-          <textarea id="inp" rows="1" placeholder="问云南大学校情、活动或校园制度；需要自测时描述你的条件…"></textarea>
+        <div class="vision-bar" id="visionBar" hidden>
+          <img class="vision-thumb" id="visionThumb" alt="截图预览" hidden />
+          <div class="vision-meta">
+            <div class="vision-row">
+              <b style="font-size:12px" id="visionTitle">📸 多模态截图直查</b>
+              <select class="vision-sel" id="visionScene">
+                <option value="auto">智能识别场景</option>
+                <option value="scam">🛡️ 兼职/防骗安检</option>
+                <option value="schedule">📅 课表提取导入</option>
+                <option value="love">💘 恋爱聊天分析</option>
+              </select>
+              <button class="st-btn sm" id="visDemoScam" title="填入兼职刷单示例">防骗示例</button>
+              <button class="st-btn sm" id="visDemoSched" title="填入课表提取示例">课表示例</button>
+              <button class="st-btn sm" id="visDemoLove" title="填入微信聊天示例">恋爱示例</button>
+            </div>
+            <div class="vision-row">
+              <input class="vision-note" id="visionNote" placeholder="可选：补充截图核心文字摘要（离线免调视觉API也能秒解），或点击右侧示例..." />
+              <button class="st-btn sm" id="visionRun" style="background:var(--brand);border-color:var(--brand);color:#fff">📸 立即解析</button>
+              <button class="st-btn sm" id="visionClose">✕</button>
+            </div>
+          </div>
+        </div>
+        <div class="box" id="dropBox">
+          <input type="file" id="imgInp" accept="image/*" hidden />
+          <button class="cam-btn" id="btnCam" title="📸 上传/粘贴/拖入截图直查（兼职防骗/课表提取/恋爱对话）">📸</button>
+          <textarea id="inp" rows="1" placeholder="问云南大学校情、美食、交通、攻略；或粘贴/点击 📸 传入截图直查…"></textarea>
           <button class="send" id="send" title="发送">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           </button>
         </div>
-        <div class="hint">Enter 发送 · Shift+Enter 换行 · 自测只按你提供的条件比对，回答附可点开的条款原文</div>
+        <div class="hint">Enter 发送 · Shift+Enter 换行 · 支持粘贴/拖入截图 · 本地画像仅存当前浏览器</div>
       </div>
     </div>
   </main>
@@ -609,6 +650,79 @@ summary{cursor:pointer;font-size:12px;color:var(--muted-foreground)}
       </div>
     </div>
   </div>
+  <!-- 可选 AI 润色设置弹层（API Key 仅存于本次标签页 sessionStorage，绝不落盘） -->
+  <div class="modal" id="llmModal" hidden>
+    <div class="sheet">
+      <div class="mhead">
+        <b>⚙️ 云小助智能引擎 &amp; 可选大模型润色</b><span>离线已满配 · 按需增强</span>
+        <button class="icon-btn" id="llmClose" style="margin-left:auto" title="关闭">×</button>
+      </div>
+      <div class="mbody">
+        <div class="previewbox" style="margin-top:0;margin-bottom:10px">
+          <b>✅ 当前已启用全离线高智校园大脑</b>：支持挂科/转专业/体测/GPA直算、兼职反诈、宿舍三阶话术、恋爱军师、心理减压、塔罗小游戏与 7457 条制度原文精准追溯。
+        </div>
+        <div class="frow"><label>开启润色</label><div class="fctrl">
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="llmEnable" /> 使用自带 API Key 进行语言亲和润色（事实严格不变）</label>
+        </div></div>
+        <div class="frow"><label>API 地址</label><div class="fctrl">
+          <input type="text" id="llmBaseUrl" style="width:100%" value="https://api.deepseek.com" placeholder="https://api.deepseek.com" />
+        </div></div>
+        <div class="frow"><label>模型名</label><div class="fctrl">
+          <input type="text" id="llmModel" style="width:100%" value="deepseek-chat" placeholder="deepseek-chat" />
+        </div></div>
+        <div class="frow"><label>API Key</label><div class="fctrl">
+          <input type="password" id="llmKey" style="width:100%" placeholder="仅存本次浏览器 sessionStorage，关闭标签页自动清除" />
+        </div></div>
+      </div>
+      <div class="mfoot">
+        <button class="ghost2" id="llmClear">清除设置</button>
+        <button class="go" id="llmSave">保存配置</button>
+      </div>
+    </div>
+  </div>
+  <!-- 零隐私本地个人画像弹层（仅存浏览器 localStorage，不采集学号姓名、不上传服务器库） -->
+  <div class="modal" id="profileModal" hidden>
+    <div class="sheet">
+      <div class="mhead">
+        <b>👤 零隐私本地个人画像</b><span>仅存当前浏览器 · 免重复输入校区与课表</span>
+        <button class="icon-btn" id="profClose" style="margin-left:auto" title="关闭">×</button>
+      </div>
+      <div class="mbody">
+        <div class="previewbox" style="margin-top:0;margin-bottom:10px">
+          <b>🔒 隐私零收集原则</b>：绝不填写学号、姓名或手机号！仅记录非敏感的习惯偏好，使「今晚吃什么 / 交通路线 / 活动排期 / 穷游攻略」自动按你的常用校区和空闲时段个性化联动。
+        </div>
+        <div class="frow"><label>常驻校区</label><div class="fctrl" style="flex:1">
+          <select id="profCampus" style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground)">
+            <option value="">不预设（按提问判断）</option>
+            <option value="呈贡校区">呈贡校区</option>
+            <option value="东陆校区">东陆校区</option>
+          </select>
+        </div></div>
+        <div class="frow"><label>当前年级</label><div class="fctrl" style="flex:1">
+          <select id="profGrade" style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground)">
+            <option value="">暂不设定</option>
+            <option>大一</option><option>大二</option><option>大三</option><option>大四</option><option>研究生</option>
+          </select>
+        </div></div>
+        <div class="frow"><label>近期主目标</label><div class="fctrl" style="flex:1">
+          <select id="profGoal" style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground)">
+            <option value="">综合校园成长</option>
+            <option>保研深造</option><option>考研上岸</option><option>秋招实习就业</option><option>竞赛大创冲奖</option><option>考公考编</option>
+          </select>
+        </div></div>
+        <div class="frow"><label>饮食偏好</label><div class="fctrl" style="flex:1">
+          <input type="text" id="profFood" style="width:100%" placeholder="例如：米线 / 咖啡 / 微辣（可选）" />
+        </div></div>
+        <div class="frow"><label>固定周课表</label><div class="fctrl" style="flex:1">
+          <textarea id="profSched" rows="2" style="width:100%;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground);padding:6px 8px" placeholder="例如：周一 08:00-09:40；周三 14:00-16:00（活动周计划自动填入避开冲突）"></textarea>
+        </div></div>
+      </div>
+      <div class="mfoot">
+        <button class="ghost2" id="profClear">清空画像</button>
+        <button class="go" id="profSave">保存本地画像</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -633,6 +747,24 @@ const CATS = [
    icon:'<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="17" rx="2"/><path d="m9 16 2 2 4-4"/>'},
   {k:"校园集市", featureId:"market", q:"云南大学校园集市最近有哪些帖子？",
    icon:'<path d="M3 10h18l-1.5-6h-15z"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>'},
+  {k:"恋爱专区", featureId:"love", q:"恋爱专区",
+   icon:'<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/>'},
+  {k:"塔罗玄学", featureId:"oracle", q:"塔罗玄学",
+   icon:'<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>'},
+  {k:"学业科研", featureId:"study_hub", q:"学业科研",
+   icon:'<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'},
+  {k:"求职防骗", featureId:"career_hub", q:"求职防骗",
+   icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>'},
+  {k:"宿舍生活", featureId:"life_hub", q:"宿舍生活",
+   icon:'<path d="M12 22c4-4 6-8 6-12a6 6 0 10-12 0c0 4 2 8 6 12z"/>'},
+  {k:"小游戏厅", featureId:"games_hub", q:"小游戏厅",
+   icon:'<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>'},
+  {k:"美食雷达", featureId:"food_hub", q:"美食雷达",
+   icon:'<path d="M4 11h16a7 7 0 01-14 0z"/><path d="M8 18h8M15 4l3 7M12 4l1 7"/>'},
+  {k:"百事通", featureId:"campus_kit_hub", q:"校园百事通",
+   icon:'<circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2 6.4-6.4 2 2-6.4 6.4-2z"/>'},
+  {k:"云南穷游", featureId:"travel_hub", q:"云南穷游",
+   icon:'<path d="M3 18l5-8 4 5 3-4 6 7H3z"/><circle cx="8" cy="7" r="1.5"/>'},
 ];
 const FEATURES = [
   {id:"awards", title:"奖助学金政策", tag:"制度查询", category:"奖助学金",
@@ -712,7 +844,61 @@ const FEATURES = [
    intro:"制度回答会展示引用依据。点击「查看原文」可打开对应的本地收录文本，并定位到引用条款。",
      points:["回答正文下方和依据面板都有原文入口","打开后定位到对应条文","公开信息回答附学校官网来源链接"],
    examples:["国家励志奖学金的奖励标准是多少元？","国家励志奖学金的申请条件有哪些？"],
-   icon:'<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6"/>'}
+   icon:'<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6"/>'},
+  {id:"love", title:"恋爱专区", tag:"情绪·关系", category:"恋爱专区", action:"loveStudio", studioCard:true,
+   desc:"高情商聊天军师、三阶可复制话术、云大实景约会路线与 NVC 吵架改写。",
+   intro:"先接住情绪、分离事实与脑补、解码 IOI/IOC 潜台词，并给出不卑不亢的三阶话术；拒绝跪舔与纠缠，内置红线止损守则与依恋自测。",
+   points:["情绪急救 + 潜台词信号解码 + 三阶高情商回复","云大呈贡/东陆实景约会策划与微信邀约","NVC 非暴力沟通吵架改写 + 依恋与爱的语言自测"],
+   examples:["帮我分析一下TA回“刚忙完有点累”是什么意思？"],
+   icon:'<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/>'},
+  {id:"oracle", title:"塔罗与玄学专区", tag:"占卜·排盘", category:"塔罗玄学", action:"oracleStudio", studioCard:true,
+   desc:"78张韦特塔罗3D翻牌、周易64卦铜钱演卦、干支五行黄历、赛博灵签与全套图鉴。",
+   intro:"底层由纯 Python 精准排盘（78张塔罗、文王64卦三钱法、四柱干支历法），提供 3D 翻牌、本/之/互/综卦解读、赛博灵签、答案之书与 78牌/64卦图鉴查阅。",
+   points:["78 张完整韦特塔罗 · 盲盒选牌 + 3D 翻牌","周易六十四卦交互摇铜钱 + 本卦/变卦/互卦/综卦","八字干支五行、今日校园黄历、32 灵签与图鉴检索"],
+   examples:["抽取圣三角时间阵看近期学业或感情走势"],
+   icon:'<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>'},
+  {id:"study_hub", title:"学业科研工作站", tag:"绩点·期末", category:"学业科研", action:"studyStudio", studioCard:true,
+   desc:"GPA 测算与提分杠杆、期末复习排期 (.ics导出)、论文答辩模板及保研/考研路径雷达。",
+   intro:"专为期末周与大创毕业论文打造：支持多科加权 GPA 反推、按距考天数与掌握度排班导出手机日历、论文摘要与答辩高频追问公式。",
+   points:["加权 GPA 换算与提分杠杆模拟","期末复习周调度 + 一键导出 .ics 日历","论文大纲、口语改学术与保研/考研/秋招雷达"],
+   examples:["测算还剩多少学分才能达到 3.7 GPA"],
+   icon:'<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'},
+  {id:"career_hub", title:"求职简历与防骗站", tag:"求职·反诈", category:"求职防骗", action:"careerStudio", studioCard:true,
+   desc:"简历 STAR 量化诊断、25+赛道模拟面试、兼职/培训贷/租房防骗安检与套磁邮件生成。",
+   intro:"把模糊经历改成含量化结果的硬核 STAR 句式，模拟常见面试打分，并扫除大学生兼职押金、培训贷、刷单与租房定金骗局。",
+   points:["简历 STAR 量化打分与 3 版重写","8 大经典面试题草稿评估反馈","15 项兼职/培训贷/租房防骗红线扫描 + 套磁信生成"],
+   examples:["帮我检查这份兼职文案是不是培训贷骗局"],
+   icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>'},
+  {id:"life_hub", title:"宿舍人际与解压站", tag:"生活·减压", category:"宿舍生活", action:"lifeStudio", studioCard:true,
+   desc:"寝室边界沟通三阶话术、生活费体检、4-7-8呼吸+CBT减压及云大餐饮散步决策轮盘。",
+   intro:"化解宿舍作息/卫生/空调摩擦，梳理月度生活费拿铁因子，用 4-7-8 动态呼吸引导与 CBT 认知重构降温，还有呈贡/东陆美食散步盲盒。",
+   points:["三阶宿舍沟通话术 + 可复制《寝室友好公约》","月度收支健康分与省钱测算","4-7-8 动态呼吸圆环 + CBT 思绪解套 + 决策轮盘"],
+   examples:["帮我摇一摇今天在呈贡去吃哪家或去哪散步"],
+   icon:'<path d="M12 22c4-4 6-8 6-12a6 6 0 10-12 0c0 4 2 8 6 12z"/>'},
+  {id:"games_hub", title:"校园摸鱼小游戏厅", tag:"GitHub·休闲", category:"小游戏厅", action:"gamesStudio", studioCard:true,
+   desc:"2048/贪吃蛇/扫雷三合一，外加毫秒反应力、舒尔特专注格与校情闯关测试。",
+   intro:"改编自 GitHub 高星 MIT 开源 HTML5 经典游戏（2048 / html5-snake / minesweeper-html5），新增神经反应速度、专注方格与云大校情反诈答题挑战。",
+   points:["云大版 2048 + 霓虹贪吃蛇 + 首击保护经典扫雷","毫秒反应力、舒尔特专注格与云大校情 5 题闯关测试","校园每日摸鱼挑战 + 全校排行榜与 GitHub 开源致谢"],
+   examples:["课间玩一把云大版 2048 或经典扫雷放松 5 分钟"],
+   icon:'<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>'},
+  {id:"food_hub", title:"云大美食雷达", tag:"120家·溯源", category:"美食雷达", action:"foodStudio", studioCard:true,
+   desc:"汇聚 120 家呈贡/东陆小吃、食堂、滇菜、野生菌、烧烤与文林街咖啡，均可回到原文。",
+   intro:"覆盖呈贡校内食堂/仕林街/云上小镇/七彩万达斗南与东陆园西路/文林街/文化巷/篆新/南强老街 8 大热门片区共 120 家实景口碑店，支持多平台检索、价格排序、盲盒抽奖、联动约会并可直达原文出处。",
+   points:["120 家双校区（呈贡60 + 东陆60）× 8 大商圈/必吃榜图鉴","支持按商圈、场景、社媒平台、人均排序筛选 + 盲盒摇号","每家店附站内完整点评摘录页与小红书/大众点评/美团/抖音原平台跳转"],
+   examples:["呈贡仕林街有什么小红书推荐的美食？","篆新农贸市场和南强街巷有哪些必吃小吃？"],
+   icon:'<path d="M4 11h16a7 7 0 01-14 0z"/><path d="M8 18h8M15 4l3 7M12 4l1 7"/>'},
+  {id:"campus_kit_hub", title:"校园全能百事通", tag:"交通·清单", category:"百事通", action:"campusKitStudio", studioCard:true,
+   desc:"呈贡↔东陆地铁/南站/机场交通、医保/充磁/离校可勾选清单、考证日历及组队二手避坑。",
+   intro:"打通大学生高频现实刚需：双校区跨城地铁耗时与末班车预警、可保存本地进度的 6 大办事核对清单、6 项考证倒计时一键导出 .ics 日历，以及竞赛招队友卡片和二手交易防坑话术。",
+   points:["呈贡↔东陆/昆明南站/长水机场换乘方案与末班车提醒","校医院医保/一卡通/充磁/快递/离校 6 大交互式 Checklist","四六级/教资/计算机二级倒计时 .ics + 竞赛组队与二手验货"],
+   examples:["呈贡到东陆坐地铁要多久，末班车几点？"],
+   icon:'<circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2 6.4-6.4 2 2-6.4 6.4-2z"/>'},
+  {id:"travel_hub", title:"云南周末穷游站", tag:"12线·羊毛", category:"云南穷游", action:"travelStudio", studioCard:true,
+   desc:"昆明周边与动车 2 小时圈 12 条学生党省钱路线，含学生证半价与 120 家美食联动。",
+   intro:"专为云大学子挑选低预算周末出行线路：涵盖滇池海鸥、斗南花海、捞鱼河水杉、澄江化石地、抚仙湖、建水小火车、弥勒、大理与石林，联动 120 家美食雷达直达原文。",
+   points:["昆明半日/一日微旅行 × 动车 2 小时周末圈共 12 条经典路线","标明高校学生证半价门票优惠、接驳地铁与防坑贴士","每条线自动推荐顺路高分平价店铺并直达社媒原文"],
+   examples:["滇池海鸥或建水大理周末怎么穷游最省钱？"],
+   icon:'<path d="M3 18l5-8 4 5 3-4 6 7H3z"/><circle cx="8" cy="7" r="1.5"/>'}
 ];
 /* 快捷问句一律**不带学号**：本助手面向所有人，不预设「你是谁」。
    唯一需要个人情况的卡片（资格自测）由用户**自己填**成绩与条件。
@@ -726,26 +912,21 @@ const FEATURES = [
    别顺手删；标了 `demo` 才会显示成虚线，不然它看起来就是一颗坏掉的按钮。 */
 const CHIPS = [
   {q:"你好"},
-  {q:"你是谁？"},
+  {q:"帮我算一下高数4学分88分、英语2学分82分的绩点"},
+  {q:"我挂科了怎么办？还能拿奖学金或保研吗？"},
+  {q:"兼职群让我先交300元押金做刷单靠谱吗？"},
+  {q:"室友每天晚上打游戏外放到两点，怎么委婉沟通？"},
+  {q:"介绍一下云南大学"},
+  {q:"呈贡仕林街有什么小红书推荐的美食？"},
+  {q:"呈贡到东陆坐地铁要多久，末班车几点？"},
+  {q:"滇池海鸥或建水大理周末怎么穷游？"},
+  {q:"呈贡校区附近有什么好吃的或者适合散步的地方？"},
+  {q:"图书馆开放时间是什么时候？"},
   {q:"国家励志奖学金的奖励标准是多少元？"},
   {q:"国家励志奖学金的申请条件有哪些？"},
-  {q:"困难生认定的标准是什么？"},
-  {q:"综合测评的成绩是怎么计算的？"},
-  {q:"学费和住宿费的收费标准是多少？"},
-  /* 下面这几颗对应 2026-09 新增的知识库与校情数据 —— 加了语料/数据表
-     就该在界面上看得见，否则用户不会知道现在能问什么。 */
-  {q:"图书馆开放时间是什么时候？"},
+  {q:"推荐最近有哪些校园活动？"},
   {q:"一卡通丢了怎么挂失？"},
   {q:"心理咨询怎么预约？"},
-  {q:"宿舍东西坏了怎么报修？"},
-  {q:"学校有哪些学生社团？"},
-  {q:"三方协议怎么签？"},
-  {q:"介绍一下云南大学"},
-  {q:"学校是什么时候成立的？"},
-  {q:"计算机专业的录取分数线是多少？"},
-  {q:"校园里有哪些值得去的地方？"},
-  {q:"推荐最近有哪些校园活动？"},
-  {q:"看看学校近期的高光时刻。"},
   {q:"云南大学校园集市最近有哪些帖子？"},
   {q:"今天食堂有什么菜？", demo:"域外拒答演示"},
 ];
@@ -830,21 +1011,25 @@ const now = () => new Date().toTimeString().slice(0,5);
 
 /* ── 空状态 ─────────────────────────────────────────── */
 function renderEmpty(){
+  const cardHtml = f =>
+    '<button class="feature-card" data-feature="' + esc(f.id) + '">' +
+      '<span class="feature-card-top"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + f.icon +
+      '</svg></span><b>' + esc(f.title) + '</b><span class="feature-tag">' + esc(f.tag) + '</span></span>' +
+      '<p>' + esc(f.desc) + '</p><span class="feature-link">' + (f.studioCard ? '进入工作站' : '了解功能') + ' <span aria-hidden="true">→</span></span>' +
+    '</button>';
+  const studios = FEATURES.filter(f => f.studioCard);
+  const campus = FEATURES.filter(f => !f.studioCard);
   chat.innerHTML =
    '<div class="empty">' +
     '<div class="feature-banner"><div class="feature-banner-copy">' +
-      '<span class="feature-eyebrow">云小助 · 功能导航</span>' +
-      '<h2>校园事务，从这里开始</h2>' +
-      '<p>点开功能先了解用途和示例；也可以直接在下方输入问题。</p></div>' +
+      '<span class="feature-eyebrow">云小助 · 校园全能智能体工作台</span>' +
+      '<h2>校园事务与大学生活，从这里开始</h2>' +
+      '<p>上方九大互动工作站涵盖恋爱、玄学、学业、求职、生活、游戏、120家美食、交通办事清单与云南穷游；下方直查学校制度、活动与集市。</p></div>' +
       '<div class="feature-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div></div>' +
-    '<div class="feature-section-head"><b>全部功能</b><span>选择一项查看介绍</span></div>' +
-    '<div class="feature-grid">' + FEATURES.map(f =>
-      '<button class="feature-card" data-feature="' + esc(f.id) + '">' +
-        '<span class="feature-card-top"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + f.icon +
-        '</svg></span><b>' + esc(f.title) + '</b><span class="feature-tag">' + esc(f.tag) + '</span></span>' +
-        '<p>' + esc(f.desc) + '</p><span class="feature-link">了解功能 <span aria-hidden="true">→</span></span>' +
-      '</button>').join("") +
-    '</div></div>';
+    '<div class="feature-section-head"><b>✨ 大学生专属互动专区（9 大工作站）</b><span>恋爱 · 玄学 · 学业 · 求职 · 生活 · 游戏 · 美食 · 百事通 · 穷游</span></div>' +
+    '<div class="studio-featured-grid">' + studios.map(cardHtml).join("") + '</div>' +
+    '<div class="feature-section-head"><b>🏛️ 校园制度、活动与公开服务</b><span>选择一项查看介绍或自测</span></div>' +
+    '<div class="feature-grid">' + campus.map(cardHtml).join("") + '</div></div>';
   chat.querySelectorAll("[data-feature]").forEach(b => b.onclick = () => openFeature(b.dataset.feature));
 }
 function openFeature(id){
@@ -852,6 +1037,28 @@ function openFeature(id){
   if (!feature) return;
   app.dataset.activeCat = feature.category || "";
   renderCats();
+  const goHome = () => { app.dataset.activeCat = ""; renderCats(); renderEmpty(); scroll.scrollTop = 0; };
+  const studioMap = {
+    loveStudio: "renderLoveStudio",
+    oracleStudio: "renderOracleStudio",
+    studyStudio: "renderStudyStudio",
+    careerStudio: "renderCareerStudio",
+    lifeStudio: "renderLifeStudio",
+    gamesStudio: "renderGamesStudio",
+    foodStudio: "renderFoodStudio",
+    campusKitStudio: "renderCampusKitStudio",
+    travelStudio: "renderTravelStudio",
+  };
+  const fnName = studioMap[feature.action];
+  if (fnName && window.YNUStudios && typeof window.YNUStudios[fnName] === "function"){
+    window.YNUStudios[fnName](chat, {
+      onBack: goHome,
+      onOpenFeature: openFeature,
+      onAskChat: q => { goHome(); send(q); },
+    });
+    scroll.scrollTop = 0;
+    return;
+  }
   const actionText = feature.action === "selftest" ? "填写条件开始自测" :
     feature.action === "activityPlanner" ? "设置一周计划" : "直接提问";
   chat.innerHTML = '<div class="feature-page">' +
@@ -905,6 +1112,9 @@ function renderActivityPlanner(feature){
       '</div><button class="activity-plan-submit" data-plan-submit>生成一周活动计划</button>' +
       '<div class="activity-plan-result" data-plan-result aria-live="polite"></div>' +
     '</section></div>';
+  const savedSched = (getProfile().weekly_schedule || "").trim();
+  const actSchedInp = chat.querySelector("#activityPlanSchedule");
+  if (savedSched && actSchedInp && !actSchedInp.value) actSchedInp.value = savedSched;
   chat.querySelector("[data-plan-back]").onclick = () => openFeature(feature.id);
   chat.querySelector("[data-plan-submit]").onclick = async () => {
     const button = chat.querySelector("[data-plan-submit]");
@@ -999,7 +1209,7 @@ function collectEvidenceDocs(r){
   const docs = [], seen = new Set();
   for (const t of turnTrace){
     if (t.type !== "tool_result" || !t.tool
-        || !["search_regulations", "search_companion_knowledge"].includes(t.tool.name)) continue;
+        || !["search_regulations", "search_companion_knowledge", "search_campus_food"].includes(t.tool.name)) continue;
     for (const it of ((t.content || {}).items || [])){
       if (t.tool.name === "search_regulations"
           && (!latestRetrieval || !answerIds.has(it.chunk_id))) continue;
@@ -1013,7 +1223,7 @@ function collectEvidenceDocs(r){
 function sourceAnchor(it, label){
   try{
     const url = new URL(String(it.source_url || ""), location.origin);
-    if (url.origin !== location.origin || !url.pathname.startsWith("/v1/sources/")) return "";
+    if (url.origin !== location.origin || !(url.pathname.startsWith("/v1/sources/") || url.pathname.startsWith("/api/food/source/"))) return "";
     return '<a class="source-link" href="' + esc(url.pathname + url.search) +
       '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
   }catch(e){ return ""; }
@@ -1037,26 +1247,42 @@ function addAnswer(d, r){
     it, "查看" + (it.article_no ? it.article_no + "原文" : "原文") + " ↗"
   )).filter(Boolean).join("");
   if (refLinks) html += '<div class="answerrefs"><span>引用依据</span>' + refLinks + "</div>";
+  if (r.quick_studio && r.quick_studio.id){
+    html += '<div class="smart-bridge"><button class="smart-studio-btn" data-jump-studio="' + esc(r.quick_studio.id) + '">' + esc(r.quick_studio.label || "打开对应工作站 →") + '</button></div>';
+  }
+  if (Array.isArray(r.follow_ups) && r.follow_ups.length){
+    html += '<div class="smart-fups">' + r.follow_ups.map(fq =>
+      '<button class="smart-fup-btn" data-fup="' + esc(fq) + '">' + esc(fq) + '</button>'
+    ).join("") + '</div>';
+  }
   const tools = (r.tools_called || []).slice(0,4).map(t => '<span class="tag">' + esc(t) + "</span>").join(" ");
   const more = (r.tools_called || []).length > 4 ? '<span class="tag">+' + (r.tools_called.length - 4) + "</span>" : "";
   /* 回答来源标识 */
+  const smartBadge = r.llm_polished
+    ? '<span class="badge cur">AI 润色增强</span>'
+    : (r.skill && r.skill !== "policy_passthrough" ? '<span class="badge real">智能生活大脑</span>' : "");
   const srcTags =
+    smartBadge +
     ((r.tools_called || []).includes("search_regulations")
       ? '<span class="badge real">制度条款</span>' : "") +
     ((r.tools_called || []).includes("search_companion_knowledge")
       ? '<span class="badge real">伴星资料</span>' : "") +
     ((r.tools_called || []).includes("query_campus_activities")
-      ? '<span class="badge real">活动目录</span>' : "");
+      ? '<span class="badge real">活动目录</span>' : "") +
+    ((r.tools_called || []).includes("search_campus_food")
+      ? '<span class="badge real">社媒美食雷达</span>' : "");
   d.innerHTML = '<div class="acard"><div class="ahead">' +
     '<div class="el"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></div>' +
     "<b>云小助</b><span class=\"t\">" + now() + " · " + (r.steps_used || 0) + " 步" +
     (r.budget_exceeded ? " · 超预算" : "") + "</span></div>" +
     '<div class="abody">' + html + "</div>" +
-    '<div class="afoot">' + srcTags + (tools || "未调用工具") + more +
+    '<div class="afoot">' + srcTags + (tools || "离线智能协同") + more +
     '<button class="tbtn" data-act="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>回答依据</button>' +
     "</div></div>";
   evMap.set(d, r);
   d.querySelector('[data-act="ev"]').onclick = () => { showEvidence(r); openEv(); };
+  d.querySelectorAll('[data-jump-studio]').forEach(b => b.onclick = () => openFeature(b.dataset.jumpStudio));
+  d.querySelectorAll('[data-fup]').forEach(b => b.onclick = () => send(b.dataset.fup));
   scrollBottom();
 }
 function addError(d, msg){
@@ -1094,6 +1320,18 @@ function showEvidence(r){
     offtopic:"非制度问题（大模型兜底）", security_refuse:"安全红线（硬拒）",
     empty_input:"空输入"
   };
+  const SMART_INTENTS = {
+    scam_check:"求职反诈扫描", gpa_calc:"即时绩点试算",
+    career_coach:"求职/简历/邮件指导", love_coach:"恋爱与社交沟通军师",
+    life_wellness:"宿舍/消费/心理解压与校内向导", oracle_fun:"塔罗与赛博玄学觉察",
+    food_radar:"云大社媒美食雷达",
+    campus_commute:"跨校区与返站交通", campus_guide:"办事清单/考证/组队/二手",
+    yunnan_travel:"云南周末学生穷游",
+    games_arcade:"小游戏挑战引导", school_profile_direct:"云大校情官方直达",
+    campus_places_direct:"云大实景场所导览", academic_dual_track:"学业/事务双轨实操方案",
+    crisis_care:"心理危机最高优先级守护", guided_ood:"域外诚实引导",
+    greeting:"智能助手欢迎页", policy_passthrough:"制度检索直通车"
+  };
   /* 来源分档：绿=逐条可溯的制度条文，黄=掺了大模型措辞（事实已复核，
      但用词不是学校原文），灰=写死的固定话术。判据只看被测对象自己
      落的那行标记，界面不替它猜。 */
@@ -1108,7 +1346,7 @@ function showEvidence(r){
     const c = t.content || "";
     if (t.type === "thought" && /意图=/.test(c)){
       const m = c.match(/意图=(\S+)/), d = c.match(/域=(\S+)/);
-      if (m) intent = INTENTS[m[1]] || m[1]; if (d) domain = d[1];
+      if (m) intent = INTENTS[m[1]] || SMART_INTENTS[m[1]] || m[1]; if (d) domain = d[1];
     }
     /* 回答来源：显示本轮内容由制度知识库、模型措辞或固定提示提供。 */
     if (t.type === "thought" && /回答来源=/.test(c)){
@@ -1185,9 +1423,11 @@ async function send(text, category){
   addUser(text);
   const d = addThinking();
   try{
-    const res = await fetch("/v1/invoke", {
+    let llmCfg = null;
+    try { const raw = sessionStorage.getItem("yxy_llm_cfg"); if (raw) llmCfg = JSON.parse(raw); } catch(_e){}
+    const res = await fetch("/api/chat/smart", {
       method: "POST", headers: {"Content-Type": "application/json; charset=utf-8"},
-      body: JSON.stringify({session: history})
+      body: JSON.stringify({session: history, llm_config: llmCfg, user_profile: getProfile()})
     });
     if (!res.ok) throw new Error("HTTP " + res.status + " " + (await res.text()).slice(0,140));
     const r = await res.json();
@@ -1391,9 +1631,211 @@ $("#mGo").onclick = () => {
   closeModal(); closeSideIfNarrow();
   send(q, "资格自测");
 };
+$("#btnLlmCfg").onclick = () => {
+  try {
+    const raw = sessionStorage.getItem("yxy_llm_cfg");
+    if (raw){
+      const c = JSON.parse(raw);
+      $("#llmEnable").checked = !!c.enabled;
+      $("#llmBaseUrl").value = c.base_url || "https://api.deepseek.com";
+      $("#llmModel").value = c.model || "deepseek-chat";
+      $("#llmKey").value = c.api_key || "";
+    }
+  } catch(_e){}
+  $("#llmModal").hidden = false;
+};
+$("#llmClose").onclick = () => $("#llmModal").hidden = true;
+$("#llmModal").onclick = e => { if (e.target === $("#llmModal")) $("#llmModal").hidden = true; };
+$("#llmClear").onclick = () => {
+  sessionStorage.removeItem("yxy_llm_cfg");
+  $("#llmEnable").checked = false; $("#llmKey").value = ""; $("#llmModal").hidden = true;
+};
+$("#llmSave").onclick = () => {
+  sessionStorage.setItem("yxy_llm_cfg", JSON.stringify({
+    enabled: $("#llmEnable").checked,
+    base_url: ($("#llmBaseUrl").value || "https://api.deepseek.com").trim(),
+    model: ($("#llmModel").value || "deepseek-chat").trim(),
+    api_key: ($("#llmKey").value || "").trim(),
+  }));
+  $("#llmModal").hidden = true;
+};
+
+/* ── 零隐私本地个人画像（仅存 localStorage） ── */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem("ynu_profile_v1") || "{}") || {}; }
+  catch(_e){ return {}; }
+}
+function syncProfilePill(){
+  const p = getProfile();
+  const btn = $("#btnProfile");
+  if (!btn) return;
+  const tags = [p.campus ? p.campus.replace("校区","") : "", p.grade || "", p.goal ? p.goal.slice(0,2) : ""].filter(Boolean);
+  if (tags.length){
+    btn.textContent = "👤 " + tags.join("·");
+    btn.classList.add("prof-pill-on");
+  } else {
+    btn.textContent = "👤 我的画像";
+    btn.classList.remove("prof-pill-on");
+  }
+}
+$("#btnProfile").onclick = () => {
+  const p = getProfile();
+  $("#profCampus").value = p.campus || "";
+  $("#profGrade").value = p.grade || "";
+  $("#profGoal").value = p.goal || "";
+  $("#profFood").value = p.food_prefs || "";
+  $("#profSched").value = p.weekly_schedule || "";
+  $("#profileModal").hidden = false;
+};
+$("#profClose").onclick = () => $("#profileModal").hidden = true;
+$("#profileModal").onclick = e => { if (e.target === $("#profileModal")) $("#profileModal").hidden = true; };
+$("#profClear").onclick = () => {
+  localStorage.removeItem("ynu_profile_v1");
+  $("#profCampus").value = ""; $("#profGrade").value = ""; $("#profGoal").value = "";
+  $("#profFood").value = ""; $("#profSched").value = "";
+  syncProfilePill(); $("#profileModal").hidden = true;
+};
+$("#profSave").onclick = () => {
+  localStorage.setItem("ynu_profile_v1", JSON.stringify({
+    campus: $("#profCampus").value,
+    grade: $("#profGrade").value,
+    goal: $("#profGoal").value,
+    food_prefs: ($("#profFood").value || "").trim(),
+    weekly_schedule: ($("#profSched").value || "").trim(),
+  }));
+  syncProfilePill(); $("#profileModal").hidden = true;
+};
+
+/* ── 多模态截图直查（上传 / 剪贴板粘贴 / 拖拽 / 离线示例） ── */
+let pendingImgData = "", pendingImgName = "", pendingDemoId = "";
+function showVisionBar(){ $("#visionBar").hidden = false; }
+function resetVisionBar(){
+  pendingImgData = ""; pendingImgName = ""; pendingDemoId = "";
+  $("#visionThumb").hidden = true; $("#visionThumb").src = "";
+  $("#visionNote").value = ""; $("#imgInp").value = "";
+  $("#visionScene").value = "auto";
+  $("#visionTitle").textContent = "📸 多模态截图直查";
+  $("#visionBar").hidden = true;
+}
+function loadImageFile(file){
+  if (!file || !file.type || !file.type.startsWith("image/")) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    pendingImgData = String(ev.target.result || "");
+    pendingImgName = file.name || "screenshot.png";
+    pendingDemoId = "";
+    $("#visionThumb").src = pendingImgData;
+    $("#visionThumb").hidden = false;
+    $("#visionTitle").textContent = "📸 已载入：" + pendingImgName;
+    showVisionBar();
+  };
+  reader.readAsDataURL(file);
+}
+$("#btnCam").onclick = () => {
+  if ($("#visionBar").hidden) showVisionBar();
+  else $("#imgInp").click();
+};
+$("#visionClose").onclick = resetVisionBar;
+$("#imgInp").onchange = e => { if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]); };
+$("#inp").addEventListener("paste", e => {
+  const items = (e.clipboardData && e.clipboardData.items) || [];
+  for (const it of items){
+    if (it.type && it.type.startsWith("image/")){
+      e.preventDefault();
+      loadImageFile(it.getAsFile());
+      break;
+    }
+  }
+});
+const dropBox = $("#dropBox");
+dropBox.addEventListener("dragover", e => { e.preventDefault(); });
+dropBox.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]){
+    loadImageFile(e.dataTransfer.files[0]);
+  }
+});
+$("#visDemoScam").onclick = () => {
+  pendingDemoId = "demo_scam"; $("#visionScene").value = "scam";
+  $("#visionNote").value = "群主通知：足不出户做电商刷单点评日结 300 元，需先交 298 元岗前保证金和签分期培训贷协议。";
+  $("#visionTitle").textContent = "📸 示例：兼职刷单群截图";
+};
+$("#visDemoSched").onclick = () => {
+  pendingDemoId = "demo_schedule"; $("#visionScene").value = "schedule";
+  $("#visionNote").value = "高等数学 周一 08:00-09:40；数据结构 周三 14:00-16:00；大学英语 周五 10:00-11:40";
+  $("#visionTitle").textContent = "📸 示例：教务课程表截图";
+};
+$("#visDemoLove").onclick = () => {
+  pendingDemoId = "demo_love"; $("#visionScene").value = "love";
+  $("#visionNote").value = "对方：刚从泽湖散步回来哈哈哈，今天图书馆人好多呀，你们专业这周作业多不多呀？";
+  $("#visionTitle").textContent = "📸 示例：微信暧昧聊天截图";
+};
+$("#visionRun").onclick = async () => {
+  const noteText = ($("#visionNote").value || "").trim();
+  const sceneVal = $("#visionScene").value;
+  if (!pendingImgData && !noteText && !pendingDemoId){
+    $("#imgInp").click();
+    return;
+  }
+  if (!chat.querySelector(".msg")) chat.innerHTML = "";
+  addUser("📸 截图直查" + (pendingImgName ? " [" + pendingImgName + "]" : "") + (noteText ? "：" + noteText.slice(0, 60) : ""));
+  const d = addThinking();
+  try {
+    let llmCfg = null;
+    try { const raw = sessionStorage.getItem("yxy_llm_cfg"); if (raw) llmCfg = JSON.parse(raw); } catch(_e){}
+    const res = await fetch("/api/vision/analyze", {
+      method: "POST", headers: {"Content-Type": "application/json; charset=utf-8"},
+      body: JSON.stringify({
+        image_data_url: pendingImgData,
+        scene: sceneVal,
+        note_text: noteText,
+        filename: pendingImgName,
+        demo_id: pendingDemoId,
+        llm_config: llmCfg,
+      })
+    });
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.detail || ("HTTP " + res.status));
+    addAnswer(d, {
+      answer: r.answer,
+      tools_called: ["vision_intake"],
+      steps_used: 1,
+      skill: r.scene === "schedule" ? "campus_guide" : (r.scene === "love" ? "love_coach" : "scam_check"),
+      quick_studio: r.quick_studio,
+      follow_ups: r.extracted_schedule ? ["推荐最近有哪些适合我的校园活动？"] : [],
+      trace: [
+        {type:"thought", content:"意图=" + (r.scene === "schedule" ? "campus_guide" : "scam_check") + " 域=多模态截图直查"},
+        {type:"thought", content:"回答来源=" + (r.vision_llm_used ? "多模态视觉识别" : "图文摘要校验解析")},
+        {type:"final", content:r.answer}
+      ]
+    });
+    if (r.extracted_schedule){
+      const curCard = d.querySelector(".smart-bridge") || d.querySelector(".abody");
+      if (curCard){
+        const btn = document.createElement("button");
+        btn.className = "smart-studio-btn";
+        btn.style.marginTop = "8px";
+        btn.textContent = "📥 一键写入我的本地课表（自动避开活动冲突）";
+        btn.onclick = () => {
+          const p = getProfile();
+          p.weekly_schedule = r.extracted_schedule;
+          localStorage.setItem("ynu_profile_v1", JSON.stringify(p));
+          syncProfilePill();
+          btn.textContent = "✓ 已写入本地画像课表！";
+          btn.disabled = true;
+        };
+        curCard.appendChild(btn);
+      }
+    }
+    resetVisionBar();
+  } catch(e){
+    addError(d, e.message || String(e));
+  }
+};
 
 /* ── 启动 ───────────────────────────────────────────── */
 (function init(){
+  syncProfilePill();
   const saved = localStorage.getItem("yxy_theme");
   document.documentElement.dataset.theme = saved ||
     (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -1411,5 +1853,11 @@ $("#mGo").onclick = () => {
   $("#inp").focus();
 })();
 </script>
+<script src="/ui/love_oracle.js?v=10"></script>
+<script src="/ui/campus_studios.js?v=10"></script>
+<script src="/ui/campus_games.js?v=10"></script>
+<script src="/ui/campus_food.js?v=10"></script>
+<script src="/ui/campus_super.js?v=10"></script>
+<script src="/ui/ui_polish.js?v=10"></script>
 </body>
 </html>
