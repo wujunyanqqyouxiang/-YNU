@@ -286,11 +286,13 @@ def test_national_finals_docs_and_screenshots_integrity() -> None:
         "01-云小助校园活动界面.png",
         "02-AgentGuard测试报告.png",
         "03-AgentGuard终端执行结果.png",
-        "04-云小助9大工作站与本地画像首页.png",
-        "05-云大120家美食雷达与原文溯源.png",
+        "04-云小助10大工作站与本地画像首页.png",
+        "05-云大50家实名美食雷达与原文溯源.png",
         "06-多模态截图直查与本地课表写入.png",
         "07-AgentGuard工作台质量门禁GO6_6.png",
         "08-AgentGuard国赛全景80项测试与并发压测台.png",
+        "09-云小助100问人工审核闭环台.png",
+        "10-文件与模板下载站与毕业论文LaTeX模板.png",
     ):
         sp = shots_dir / shot
         assert sp.is_file() and sp.stat().st_size > 10_000, f"Missing/empty screenshot: {shot}"

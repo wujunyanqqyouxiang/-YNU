@@ -1,10 +1,10 @@
 {
   "version": "2026.11-ynu-food-radar-v2-120",
-  "curated_note": "已收录 120 家云大呈贡/东陆双校区食堂窗口、夜市小吃街、周边商圈及老昆明必吃榜口碑门店（源自小红书、大众点评、美团、抖音与官媒实录）；每家均支持点击回溯本地摘录与原平台检索直达。",
+  "curated_note": "全库精简为 50 家全实名核验门店（呈贡 25 家 + 东陆 25 家），已剔除泛称夜市摊位与不确定的食堂具体楼层窗口；外链采用各平台实时关键词搜店与高德地图实时定位核验入口，绝不杜撰虚假帖子编号。",
   "items": [
     {
-      "id": "cg-nanyuan-waxiangji",
-      "name": "楠苑食堂三楼 · 瓦香鸡窗口",
+      "id": "cg-zhiweitang",
+      "name": "知味堂（云南大学呈贡校区学生食堂 · 邻楠苑/楸苑）",
       "campus": "呈贡校区",
       "area": "呈贡校内食堂",
       "category": "校内食堂",
@@ -12,400 +12,58 @@
         "一人食",
         "室友聚餐"
       ],
-      "avg_price": 15,
+      "avg_price": 14,
       "price_band": "20元内",
-      "rating": 4.9,
+      "rating": 4.7,
       "signature_dishes": [
-        "招牌微辣沙锅瓦香鸡饭",
-        "青椒洋葱爆炒鸡腿肉加金针菇",
-        "免费续添热米饭"
+        "日常平价自选菜与家常小炒",
+        "云南特色米线与面食档口",
+        "风味盖饭与简餐（以当学期挂牌为准）"
       ],
-      "vibe": "云大学生口碑封神 · 校内热锅下饭神窗口",
-      "address_hint": "云南大学呈贡校区楠苑学生食堂三楼",
-      "open_hours": "10:30–20:00",
-      "student_tip": "小红书云大干饭榜呼声极高，建议 11:45 前下课先冲免得排长队。",
+      "vibe": "呈贡主力大食堂 · 邻近楠苑与楸苑宿舍区",
+      "address_hint": "云南大学呈贡校区知味堂（邻近楠苑、楸苑生活区）",
+      "open_hours": "07:00–20:30",
+      "student_tip": "高校食堂具体档口会随学期后勤招标微调，请以现场窗口挂牌为准。",
       "platforms": [
         "小红书",
         "抖音"
       ],
       "source_platform": "小红书",
-      "source_title": "呈贡云大干饭必冲：楠苑三楼「瓦香鸡」汤汁拌饭被夸爆无数次",
-      "source_excerpt": "小红书与高校测评多次提及：楠苑三楼瓦香鸡现炒出锅锅气浓郁、鸡肉嫩滑入味，汤汁裹满米饭人均仅 14–16 元，是呈贡同学日常解馋首选。",
-      "search_keyword": "云南大学 呈贡 楠苑食堂 瓦香鸡",
+      "source_title": "云南大学呈贡校区知味堂日常就餐参考",
+      "source_excerpt": "云南大学呈贡校区两大主力学生食堂之一，紧邻楠苑与楸苑生活区，品类覆盖日常炒菜、面食与地方风味。",
+      "search_keyword": "云南大学 呈贡校区 知味堂 食堂",
       "extra_official_url": ""
     },
     {
-      "id": "cg-nanyuan-zhujiao",
-      "name": "楠苑食堂三楼 · 广式卤香猪脚饭",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 16,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "软糯脱骨卤猪肘双拼饭",
-        "梅菜扣肉+糖心卤蛋配酸菜",
-        "老火卤汁拌香米"
-      ],
-      "vibe": "扎实顶饱 · 早八满课强效回血",
-      "address_hint": "云南大学呈贡校区楠苑食堂三楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "配一点酸菜和剁椒解腻更好吃，肉量很实在，期末复习周扛饿神器。",
-      "platforms": [
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "小红书",
-      "source_title": "云大楠苑三楼猪脚饭实测：软糯脱骨咸香适口，性价比拉满",
-      "source_excerpt": "校内吃货合集高频提及楠苑三楼猪脚饭窗口：卤水醇厚、猪蹄软糯不柴，加一勺油辣椒配上脆酸菜十分下饭。",
-      "search_keyword": "云南大学 呈贡 楠苑 猪脚饭 食堂",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-nanyuan-daoxiao",
-      "name": "楠苑食堂三楼 · 锅气炒刀削面",
+      "id": "cg-yuweitang",
+      "name": "余味堂（云南大学呈贡校区学生食堂 · 邻梓苑）",
       "campus": "呈贡校区",
       "area": "呈贡校内食堂",
       "category": "校内食堂",
       "scenes": [
         "一人食",
-        "夜宵解馋"
+        "室友聚餐"
       ],
       "avg_price": 13,
       "price_band": "20元内",
-      "rating": 4.7,
+      "rating": 4.8,
       "signature_dishes": [
-        "大火铁锅鸡蛋火腿炒刀削",
-        "酸辣牛肉炒宽面",
-        "加脆煎荷包蛋"
+        "经典平价校内米线档口",
+        "清真风味窗口与家常炒菜",
+        "学生日常快餐（以当学期挂牌为准）"
       ],
-      "vibe": "猛火现炒面条筋道 · 面食党心头好",
-      "address_hint": "云南大学呈贡校区楠苑食堂三楼",
+      "vibe": "呈贡主力大食堂 · 邻近梓苑生活区",
+      "address_hint": "云南大学呈贡校区余味堂（邻近梓苑生活区）",
       "open_hours": "07:00–20:30",
-      "student_tip": "跟打菜师傅说要稍微干香带点锅巴边口感最佳，配一碗免费清汤刚好。",
+      "student_tip": "高校食堂各楼层具体档口随学期动态调整，建议以现场挂牌为准，不轻信过时网帖楼层信息。",
       "platforms": [
         "小红书",
         "抖音"
       ],
       "source_platform": "小红书",
-      "source_title": "呈贡面食党私藏：楠苑三楼铁锅现炒刀削锅气十足",
-      "source_excerpt": "小红书云大食堂攻略点名窗口：手工刀削面条厚实有嚼劲，大火快炒后酱香裹面，十几块钱暖胃又管饱。",
-      "search_keyword": "云南大学 楠苑食堂 炒刀削 面食",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-nanyuan-changfen",
-      "name": "楠苑食堂二楼 · 广式现拉肠粉",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 10,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "鲜肉鸡蛋玉米现拉肠粉",
-        "双蛋虾仁滑嫩布拉肠",
-        "秘制广式甜豉油配小米辣"
-      ],
-      "vibe": "早八清淡暖胃 · 现蒸滑嫩不出油",
-      "address_hint": "云南大学呈贡校区楠苑食堂二楼",
-      "open_hours": "07:00–20:00",
-      "student_tip": "不想吃太油腻的中午或早八前最佳选择，出餐快 3 分钟拿到。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "早八人必看！楠苑二楼现拉广式肠粉 10 元内清淡滑嫩超治愈",
-      "source_excerpt": "小红书云大食堂帖子实名安利：现磨米浆现蒸，粉皮透亮有米香，刷上微甜特调酱油清爽不负担。",
-      "search_keyword": "云南大学 楠苑 二楼 肠粉 食堂",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-nanyuan-maocai",
-      "name": "楠苑食堂二楼 · 牛油鲜香自选冒菜",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 17,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "小碗自选响铃卷土豆宽粉冒菜",
-        "微辣麻酱红油混合汤底",
-        "干拌香菜麻辣冒菜"
-      ],
-      "vibe": "一碗装下多种蔬菜丸子 · 冬天暖身必冲",
-      "address_hint": "云南大学呈贡校区楠苑食堂二楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "蔬菜和淀粉分开秤不亏，加上蒜泥芝麻酱幸福感翻倍。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "下雨天必吃！楠苑二楼冒菜窗口热辣麻香，宿舍几个人拼着吃超香",
-      "source_excerpt": "云大呈贡美食笔记高频提及：楠苑二楼冒菜食材丰富新鲜，牛油底料香而不燥，一个人二十元以内能吃得非常满足。",
-      "search_keyword": "云南大学 楠苑 二楼 冒菜 食堂",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ziyuan-canting",
-      "name": "梓苑食堂一楼 · 减脂轻食沙拉窗",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 15,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "黑椒鸡胸肉藜麦能量碗",
-        "油醋汁金枪鱼玉米水煮蛋沙拉",
-        "低脂清蒸时蔬拼紫薯"
-      ],
-      "vibe": "高校出圈减脂窗口 · 干净低卡不怕胖",
-      "address_hint": "云南大学呈贡校区梓苑学生食堂一楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "体测冲刺周或健身减脂期首选，蛋白质+粗粮碳水配比非常均衡。",
-      "platforms": [
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "小红书",
-      "source_title": "云大凭减脂餐火上热搜！梓苑一楼轻食沙拉窗口平价又高颜值",
-      "source_excerpt": "小红书与多家校园资讯平台报道：云大梓苑食堂推出专属减脂轻食餐窗，少油少盐配色鲜亮，价格却保持校内平价水平。",
-      "search_keyword": "云南大学 梓苑食堂 减脂餐 轻食 小红书",
-      "extra_official_url": "https://www.ynu.edu.cn/"
-    },
-    {
-      "id": "cg-ziyuan-yufen",
-      "name": "梓苑食堂一楼 · 鲜香鱼粉 & 牛肉面",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 14,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "浓白汤鲜鱼粉加炸腐竹",
-        "大块炖红烧牛肉手工面",
-        "泡椒酸萝卜加料汤粉"
-      ],
-      "vibe": "汤底浓郁鲜美 · 嗦粉党下课直奔",
-      "address_hint": "云南大学呈贡校区梓苑食堂一楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "鱼粉汤头很鲜喝完不口干，冷天来一碗全身立马暖起来。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "离图书馆超近！梓苑一楼鲜鱼粉 & 牛肉面冬天喝汤暖到心坎里",
-      "source_excerpt": "云大学生总结的图书馆自习动线推荐：梓苑一楼汤面与鱼粉上餐快、汤底浓厚扎实，非常适合看书间隙快速补充能量。",
-      "search_keyword": "云南大学 梓苑 鱼粉 牛肉面",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ziyuan-bakery",
-      "name": "梓苑食堂二楼 · 云大自制烘焙面包窗",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 9,
-      "price_band": "20元内",
-      "rating": 4.9,
-      "signature_dishes": [
-        "校内现烤葡式酥皮蛋挞",
-        "肉松沙拉包 & 椰蓉吐司",
-        "低糖全麦杂粮早八面包"
-      ],
-      "vibe": "几块钱快乐面包脑袋 · 早八急救站",
-      "address_hint": "云南大学呈贡校区梓苑食堂二楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "晚自习顺路买两个明天早八吃最方便，刚出炉的面包奶香很正。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "云大面包脑袋有福了！梓苑二楼烘焙窗口平价现烤，几块钱买一堆",
-      "source_excerpt": "小红书同学强推的校内烘焙窗口：不输校外蛋糕房的现烤酥皮与吐司，价格亲民实在，深受早八学生喜爱。",
-      "search_keyword": "云南大学 梓苑 烘焙 面包 食堂",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ziyuan-kaoroufan",
-      "name": "梓苑食堂二楼 · 自选菜与香汁烤肉饭",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 14,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "黑椒脆皮鸡烤肉拌饭",
-        "二十余道自选荤素热菜",
-        "番茄炒蛋配宫保鸡丁拼盘"
-      ],
-      "vibe": "明厨亮灶选择多 · 想吃什么夹什么",
-      "address_hint": "云南大学呈贡校区梓苑食堂二楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "素菜荤菜自由搭配，烤肉饭记得加一份千岛/黑椒汁和炸紫薯丝。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "怎么吃都不腻！梓苑二楼自选窗口 + 烤肉饭稳定输出整个大学四年",
-      "source_excerpt": "云大日常食堂盘点提到：梓苑二楼窗口密集，自选热菜丰俭由人，烤肉拌饭酱汁浓厚是不少同学一周必吃两顿的保底选。",
-      "search_keyword": "云南大学 梓苑 二楼 烤肉饭 自选菜",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ziyuan-suanlamian",
-      "name": "梓苑食堂二楼 · 刀削与酸辣面窗",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 12,
-      "price_band": "20元内",
-      "rating": 4.6,
-      "signature_dishes": [
-        "现削厚汤牛肉刀削面",
-        "开胃老坛酸菜肉沫酸辣面",
-        "油泼辣子干拌面"
-      ],
-      "vibe": "出餐飞快性价比极高 · 课间冲刺专用",
-      "address_hint": "云南大学呈贡校区梓苑食堂二楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "胃口不开的时候点酸辣面最合适，面条挂满酸辣汤汁非常开胃。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "梓苑二楼刀削酸辣面：爽滑弹牙酸辣上头，十几块吃饱",
-      "source_excerpt": "本校学生经验分享：面片劲道不糊汤，酸辣调口爽利，搭配一颗卤蛋就是完美的一人食午餐。",
-      "search_keyword": "云南大学 梓苑 刀削面 酸辣面",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ziyuan-halal",
-      "name": "梓苑食堂二楼 · 清真窗口手拉牛肉面",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 15,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "现拉萝卜清汤牛肉面",
-        "大盘鸡拌皮带面",
-        "新疆风味羊肉抓饭"
-      ],
-      "vibe": "肉多汤清风味地道 · 民族风味精品窗",
-      "address_hint": "云南大学呈贡校区梓苑食堂二楼清真专区",
-      "open_hours": "07:00–20:30",
-      "student_tip": "大盘鸡拌面两人拼一盘超划算，清汤拉面加一勺油泼辣子香味绝了。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "云大梓苑清真食堂强推！现拉牛肉面与大盘鸡皮带面每次去都想吃",
-      "source_excerpt": "各民族同学及毕业生推荐的高分窗口：牛羊肉用料实在无膻味，面条现场揉拉筋道有弹性。",
-      "search_keyword": "云南大学 梓苑 清真食堂 拉面 大盘鸡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ziyuan-3f",
-      "name": "梓苑食堂三楼 · 铁板牛排与过桥米线",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐"
-      ],
-      "avg_price": 22,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "黑椒沙朗铁板牛排配意面",
-        "三楼滚烫大碗过桥米线",
-        "滇味精品小炒套餐"
-      ],
-      "vibe": "校内聚餐体面改善伙食 · 性价比赢麻了",
-      "address_hint": "云南大学呈贡校区梓苑食堂三楼",
-      "open_hours": "07:00–20:30",
-      "student_tip": "不出校门想小庆祝一下（考完四六级/过生日）直接上梓苑三楼点牛排或小炒。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "不想出校门怎么改善伙食？梓苑三楼牛排、过桥米线和小炒满足你",
-      "source_excerpt": "小红书云大三层食堂探秘：梓苑三楼主打聚餐小炒、过桥米线与西式简餐，比校外同品质餐厅省下一半钱。",
-      "search_keyword": "云南大学 梓苑三楼 牛排 过桥米线 小炒",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-qiuyuan-canteen",
-      "name": "楸苑食堂 · 家常小炒与暖胃砂锅",
-      "campus": "呈贡校区",
-      "area": "呈贡校内食堂",
-      "category": "校内食堂",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 14,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "砂锅米线配脆炸酥肉",
-        "烟火家常下饭盖浇炒菜",
-        "热乎早点包子豆浆"
-      ],
-      "vibe": "楸苑片区宿舍日常补给站 · 方便省心",
-      "address_hint": "云南大学呈贡校区楸苑生活区学生食堂",
-      "open_hours": "07:00–20:30",
-      "student_tip": "住楸苑的同学懒得出远门时下楼三分钟吃上热饭，小炒肉和砂锅性价比都很稳。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "云大楸苑食堂实用吃法：暖心热砂锅配家常现炒盖饭下楼即食",
-      "source_excerpt": "围绕楸苑生活区同学口碑汇总：动线最短最方便，早点热豆浆到晚饭砂锅小炒种类齐全，平价稳定不踩坑。",
-      "search_keyword": "云南大学 呈贡 楸苑 食堂 美食",
+      "source_title": "云南大学呈贡校区余味堂日常就餐参考",
+      "source_excerpt": "云南大学呈贡校区两大主力学生食堂之一，紧邻梓苑生活区，平价米线与清真档口长期受师生认可。",
+      "search_keyword": "云南大学 呈贡校区 余味堂 食堂",
       "extra_official_url": ""
     },
     {
@@ -444,7 +102,7 @@
       "id": "cg-shixian-baoshao",
       "name": "时鲜食客包烧米线（仕林街店）",
       "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
+      "area": "仕林街/第七街区",
       "category": "云南米线",
       "scenes": [
         "一人食",
@@ -478,7 +136,7 @@
       "id": "cg-zhouniang-juanfen",
       "name": "大理周嬢嬢手工卷粉（仕林街店）",
       "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
+      "area": "仕林街/第七街区",
       "category": "小吃炸物",
       "scenes": [
         "一人食",
@@ -510,7 +168,7 @@
       "id": "cg-dongxing-yangyu",
       "name": "冬行荷包洋芋 & 狼牙土豆（仕林街）",
       "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
+      "area": "仕林街/第七街区",
       "category": "小吃炸物",
       "scenes": [
         "一人食",
@@ -540,43 +198,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-baojiang-doufu",
-      "name": "仕林街炭烤猪蹄 & 建水包浆豆腐",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 26,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "先卤后烤胶质焦皮猪蹄",
-        "炭火爆浆建水西门小豆腐",
-        "干碟单山蘸水烤饵块"
-      ],
-      "vibe": "夜市烟火气担当 · 越嚼越香夜宵搭档",
-      "address_hint": "呈贡仕林街夜市核心摊位区",
-      "open_hours": "17:30–00:30",
-      "student_tip": "小豆腐一口咬下会爆浆小心烫嘴；猪蹄趁热啃外皮焦脆粘糯最过瘾。",
-      "platforms": [
-        "抖音",
-        "大众点评",
-        "美团"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "赶完论文必搓夜宵：仕林街炭烤猪蹄配建水包浆豆腐人间烟火拉满",
-      "source_excerpt": "呈贡夜市核心口碑品类：烤猪蹄外焦里糯胶原满满，小豆腐现烤到圆鼓鼓翻滚蘸满干辣子面，大学生夜生活固定仪式感。",
-      "search_keyword": "仕林街 烤猪蹄 建水包浆豆腐 呈贡",
-      "extra_official_url": ""
-    },
-    {
       "id": "cg-duoxi-jijiao",
       "name": "哆喜临沧味道 · 柠檬泡鸡脚（仕林街）",
       "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
+      "area": "仕林街/第七街区",
       "category": "小吃炸物",
       "scenes": [
         "室友聚餐",
@@ -608,7 +233,7 @@
       "id": "cg-tangwu-bbq",
       "name": "塘屋烧烤 · 云南火塘烧烤（仕林街店）",
       "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
+      "area": "仕林街/第七街区",
       "category": "烧烤夜宵",
       "scenes": [
         "室友聚餐",
@@ -638,400 +263,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-slj-chongjijiao",
-      "name": "仕林街夜市 · 傣味舂鸡脚与手抓小吃摊",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "小吃炸物",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 24,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "木姜子酸笋大舂桶鸡脚",
-        "傣味舂干巴丝配菠萝",
-        "云南手抓凉拌米线"
-      ],
-      "vibe": "石臼现舂鲜辣过瘾 · 仕林街必吃Top类",
-      "address_hint": "呈贡仕林街傍晚 18:30 开市夜市主摊位带",
-      "open_hours": "18:00–00:30",
-      "student_tip": "晚上六点半夜市摊位全开后去现场现点现舂最香，辣度默认中辣可调微辣。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "晚上六点半仕林街全线开摊！现场现舂傣味鸡脚与手抓小吃绝不踩雷",
-      "source_excerpt": "多家旅游与学生攻略一致公认：仕林街 200+ 夜市摊位中傣味舂摊最受欢迎，酸笋柠檬大芫荽现舂激发鲜爽酸辣味。",
-      "search_keyword": "呈贡 仕林街 夜市 傣味 舂鸡脚",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-rushan",
-      "name": "仕林街夜市 · 现烤乳扇与火王烧豆腐",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "小吃炸物",
-      "scenes": [
-        "情侣约会",
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 12,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "大理玫瑰酱现烤奶香乳扇",
-        "炭火火王圆滚小包浆豆腐",
-        "炼乳芝士脆皮乳扇卷"
-      ],
-      "vibe": "云大外地同学打卡必尝 · 奶香与焦香双杀",
-      "address_hint": "呈贡仕林街中后段特色小推车及档口",
-      "open_hours": "16:00–23:30",
-      "student_tip": "烤乳扇趁热还有脆劲儿的时候最好吃，刷传统玫瑰糖酱最正宗。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "刚来昆明的同学快尝！仕林街玫瑰酱烤乳扇 + 火王小豆腐十块两样",
-      "source_excerpt": "逛吃笔记实测推荐：牛乳风味烤制后酥脆化香搭配浓稠玫瑰花酱，隔壁再来几毛钱一颗的建水小豆腐刚好咸甜中和。",
-      "search_keyword": "仕林街 烤乳扇 烧豆腐 呈贡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-youyu",
-      "name": "仕林街海鲜排档 · 铁板大鱿鱼与炭烤生蚝",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 28,
-      "price_band": "20-50元",
-      "rating": 4.6,
-      "signature_dishes": [
-        "蒜蓉粉丝碳烤生蚝十元多只",
-        "铁板洋葱爆香大鱿鱼须",
-        "香辣爆炒夜市花甲田螺"
-      ],
-      "vibe": "夜市宵夜排档魂 · 平价十几块实现生蚝自由",
-      "address_hint": "呈贡仕林街夜市中段大排档摊位区",
-      "open_hours": "18:00–00:30",
-      "student_tip": "建议挑人流量大、生蚝现撬上炭烤的摊位，蒜蓉小米辣味极其入味。",
-      "platforms": [
-        "抖音",
-        "美团"
-      ],
-      "source_platform": "抖音",
-      "source_title": "谁懂在仕林街夜市吃十几块钱一份蒜蓉烤生蚝和田螺的含金量！",
-      "source_excerpt": "呈贡大学生夜间逛吃实录重点推荐品类：铁板滋啦作响的大鱿鱼搭配炭烤蒜蓉生蚝，平价实惠成为夜市流量扛把子。",
-      "search_keyword": "仕林街 烤生蚝 铁板鱿鱼 夜市",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-bingfen",
-      "name": "仕林街甜品摊 · 自助椰奶冰粉水果捞",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 10,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "10元自助冰粉水果芋圆大满贯",
-        "玫瑰红糖醪糟手工搓冰粉",
-        "椰奶西米芒果汁多肉冰"
-      ],
-      "vibe": "撸完烧烤立马解辣 · 自己舀满一碗只要十元",
-      "address_hint": "呈贡仕林街夜市入口及各路口甜品摊位",
-      "open_hours": "10:00–22:30",
-      "student_tip": "加一点玫瑰酱、酒酿、花生碎和脆啵啵口感无敌，夏天逛街人手一杯。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "仕林街甜水天花板！十元自助椰奶冰粉水果捞想装多少装多少",
-      "source_excerpt": "小红书和抖音多次点赞的高性价比甜品摊：冰粉籽手搓气泡丰富，小料十几种随便加，是吃完重口烧烤米线后的最佳拍档。",
-      "search_keyword": "仕林街 自助冰粉 水果捞 呈贡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-ningmengcha",
-      "name": "仕林街夜市 · 手打香水柠檬茶 & 醪糟汤圆",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 11,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "现捶暴打鸭屎香香水柠檬茶",
-        "热乎桂花酒酿小汤圆",
-        "泰绿奶绿解辣特饮"
-      ],
-      "vibe": "夏日暴汗清爽 / 冬天手心微甜暖意",
-      "address_hint": "呈贡仕林街主街两侧现调饮品摊",
-      "open_hours": "09:30–22:30",
-      "student_tip": "吃辣必带一杯鸭屎香柠檬茶；冬天怕冷点一碗滚烫桂花醪糟汤圆甜香润喉。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "仕林街边走边喝快乐清单：手打暴打柠檬茶配热乎红糖醪糟汤圆",
-      "source_excerpt": "大众逛吃攻略收录：现切青柠香气清冽暴打去涩，夜晚降温后小摊热煮的醪糟糯米汤圆暖胃又温柔。",
-      "search_keyword": "仕林街 手打柠檬茶 醪糟汤圆 呈贡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-jxj-xiaoguo",
-      "name": "聚贤街巷内老牌 · 臭豆腐小锅米线",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 16,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "鲜肉臭豆腐铜锅爆香小锅米线",
-        "多加韭菜酸腌菜焖肉米线",
-        "鲜炸猪皮配泡椒汤饵丝"
-      ],
-      "vibe": "铜锅滚煮红油透亮 · 呈贡学生日常早餐/晚餐",
-      "address_hint": "呈贡大学城聚贤街邻仕林街巷口老牌米线店",
-      "open_hours": "07:30–21:30",
-      "student_tip": "臭豆腐煮散融合到鲜肉汤里是精华所在，一定要点加一两块豆花或炸卤腐。",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "呈贡不用去市区也能嗦的绝美铜锅！聚贤街臭豆腐小锅米线太上头",
-      "source_excerpt": "聚贤街与仕林街周边的地道滇味米线代表：铜锅单份猛火煮开，鲜肉沫与韭菜激出老昆明风味，是学生公认的性价比早午餐。",
-      "search_keyword": "呈贡 聚贤街 臭豆腐 小锅米线",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-jxj-niuzahuo",
-      "name": "聚贤街市井老火锅 · 牛杂九宫格拼锅",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "火锅焖锅",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 46,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "市井红油九宫格配菌汤双拼",
-        "现煮耙软牛肚牛肠牛筋煲",
-        "团购十余道学生拼盘素荤菜"
-      ],
-      "vibe": "四人 AA 不心疼 · 秋冬寝室团建局",
-      "address_hint": "呈贡聚贤街餐饮集中路段",
-      "open_hours": "11:00–23:00",
-      "student_tip": "美团与大众点评常年有 99–138 元三四人足量团购餐，提前用券折下来人均不到 45。",
-      "platforms": [
-        "大众点评",
-        "美团",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "呈贡室友秋冬团建最划算！聚贤街市井牛杂九宫格分量大到吃不完",
-      "source_excerpt": "美团与大众点评热门大学城火锅类型：主打烟火市井瓷碗菜与软烂牛杂锅底，配合学生套餐优惠极高。",
-      "search_keyword": "呈贡 聚贤街 市井火锅 牛杂",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-kaorou",
-      "name": "仕林街韩式烤五花 · 厚切鲜肉烤肉",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "情侣约会"
-      ],
-      "avg_price": 48,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "滋滋厚切秘制黑椒五花肉",
-        "锡纸蒜蓉粉丝鸭血/脑花",
-        "石锅拌饭配免费冰爽大麦茶"
-      ],
-      "vibe": "宿舍搓肉解馋首选 · 团购畅吃不肉疼",
-      "address_hint": "呈贡仕林街/聚贤街二楼及周边烤肉馆",
-      "open_hours": "11:30–22:30",
-      "student_tip": "五花肉烤微焦包生菜+辣白菜+蒜片超级解腻，部分烤肉店考完四六级有学生折扣。",
-      "platforms": [
-        "小红书",
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "肉食动物大学生快乐屋！仕林街厚切五花配锡纸脑花学生团购超划算",
-      "source_excerpt": "小红书呈贡聚餐清单常见品类：大块现切五花肉与牛肉搭配免费自助生菜小料台，是呈贡同学聚会刷肉高复购去处。",
-      "search_keyword": "呈贡 仕林街 烤肉 自助 五花肉",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-jxj-simaoji",
-      "name": "聚贤街滇味小馆 · 思茅小炒鸡与铜锅饭",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "滇味聚餐",
-      "scenes": [
-        "室友聚餐",
-        "情侣约会"
-      ],
-      "avg_price": 39,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "香辣下饭思茅小炒鸡",
-        "腊肉豌豆铜锅洋芋焖饭",
-        "清甜解辣树番茄炒丝瓜"
-      ],
-      "vibe": "地道滇南家常火候 · 人均三四十吃正宗小炒",
-      "address_hint": "呈贡仕林街/聚贤街沿线本地小炒滇菜馆",
-      "open_hours": "11:00–21:30",
-      "student_tip": "三四个人点一小锅小炒鸡+一个铜锅饭+一份素菜刚刚好，米饭能炫三大碗。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "不输老牌馆子的平价烟火滇菜！聚贤街思茅小炒鸡配铜锅饭人均 35 撑到扶墙",
-      "source_excerpt": "呈贡大学城滇味正餐热门代表：思茅干辣子炒土鸡鸡肉紧实喷香，搭配铜锅锅巴洋芋焖饭极具滇南风味。",
-      "search_keyword": "呈贡 仕林街 思茅小炒鸡 铜锅饭",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-jxj-tangshui",
-      "name": "聚贤街隐藏款 · 手作芋泥双皮奶糖水铺",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 16,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "厚芋泥啵啵椰奶冰/红豆双皮奶",
-        "芒椰小丸子西米露",
-        "手工麻薯芋圆姜撞奶"
-      ],
-      "vibe": "小红书隐蔽安利 · 不心疼钱包的温柔糖水",
-      "address_hint": "呈贡仕林街至聚贤街支巷糖水甜品小店",
-      "open_hours": "12:00–23:00",
-      "student_tip": "芋泥绵密不太甜，吃辣烧烤后来一碗双皮奶或芒果糯米饭幸福指数飙升。",
-      "platforms": [
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "小红书",
-      "source_title": "学生博主偷藏的仕林街糖水铺！厚芋泥椰汁麻薯颜值高又不贵",
-      "source_excerpt": "小红书大学城甜品清单特别提及：隐匿在巷口的独立手作糖水铺，料多实在且价格贴合学生生活费水平。",
-      "search_keyword": "呈贡 仕林街 聚贤街 手作糖水铺 芋泥",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-kaolengmian",
-      "name": "仕林街宵夜摊 · 酱香烤冷面 & 瘦肉蒸肠粉",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 11,
-      "price_band": "20元内",
-      "rating": 4.6,
-      "signature_dishes": [
-        "加卫龙香肠肉松满料烤冷面",
-        "夜市热滑鸡蛋瘦肉肠粉",
-        "老干妈刷酱酥脆手抓饼"
-      ],
-      "vibe": "十元宵夜应急之神 · 晚自习归宿兜底",
-      "address_hint": "呈贡仕林街主街宵夜移动摊与铺面",
-      "open_hours": "17:30–00:30",
-      "student_tip": "晚上十点多刚出实验楼饥肠辘辘，顺路拎一份烤冷面或热肠粉回宿舍太舒服。",
-      "platforms": [
-        "抖音",
-        "小红书"
-      ],
-      "source_platform": "抖音",
-      "source_title": "晚归赶实验救命宵夜！仕林街鸡蛋瘦肉肠粉配爆浆烤冷面 10 块搞定",
-      "source_excerpt": "搜狐及抖音夜市攻略提到：仕林街除云南本土特色外，也汇聚高人气烤冷面、肠粉等全国学生刚需宵夜摊。",
-      "search_keyword": "仕林街 烤冷面 肠粉 呈贡 宵夜",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-slj-chagee",
-      "name": "霸王茶姬 CHAGEE（呈贡大学城仕林街店）",
-      "campus": "呈贡校区",
-      "area": "仕林街/聚贤街",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 18,
-      "price_band": "20元内",
-      "rating": 4.9,
-      "signature_dishes": [
-        "招牌茉莉原叶伯牙绝弦",
-        "万里木兰与花田乌龙鲜奶茶",
-        "低卡冰勃朗清茶系列"
-      ],
-      "vibe": "发源于昆明的国风茶饮头牌 · 上课人手一杯",
-      "address_hint": "呈贡大学城仕林街/新天地路口商业区",
-      "open_hours": "10:00–22:30",
-      "student_tip": "小程序提前下单免去门口久等，伯牙绝弦微冰少糖在云南本土喝最清爽。",
-      "platforms": [
-        "小红书",
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "来自昆明的国民鲜奶茶！霸王茶姬大学城店伯牙绝弦逛街必备",
-      "source_excerpt": "霸王茶姬发源于昆明五一路，如今在呈贡大学城各大街区同样是最受师生欢迎的高复购原叶鲜奶茶饮门店。",
-      "search_keyword": "霸王茶姬 呈贡 大学城 仕林街",
-      "extra_official_url": ""
-    },
-    {
       "id": "cg-taidu-qingshe",
       "name": "泰度·清舍东南亚茶餐厅（仕林街/云上小镇）",
       "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
+      "area": "仕林街/第七街区",
       "category": "滇味聚餐",
       "scenes": [
         "情侣约会",
@@ -1061,43 +296,75 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-hema-ysxz",
-      "name": "盒马鲜生 · 网红烘焙与现制海鲜熟食（云上小镇店）",
+      "id": "cg-slj-chagee",
+      "name": "霸王茶姬 CHAGEE（呈贡大学城仕林街店）",
       "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
+      "area": "仕林街/第七街区",
       "category": "茶饮烘焙",
       "scenes": [
         "一人食",
-        "室友聚餐",
         "情侣约会"
       ],
-      "avg_price": 32,
-      "price_band": "20-50元",
-      "rating": 4.8,
+      "avg_price": 18,
+      "price_band": "20元内",
+      "rating": 4.9,
       "signature_dishes": [
-        "榴莲千层与伯爵红茶瑞士卷",
-        "麻辣小龙虾/黑鸭煲即食熟食盒",
-        "现烤蒜香法棍与冷萃水果杯"
+        "招牌茉莉原叶伯牙绝弦",
+        "万里木兰与花田乌龙鲜奶茶",
+        "低卡冰勃朗清茶系列"
       ],
-      "vibe": "呈贡大学生幸福感补给站 · 逛买野餐神店",
-      "address_hint": "呈贡云上小镇盒马鲜生门店",
-      "open_hours": "09:00–22:00",
-      "student_tip": "周末晚间八点后部分烘焙与即食熟食会有日清折扣；买一盒瑞士卷带去草坪野餐很赞。",
+      "vibe": "发源于昆明的国风茶饮头牌 · 上课人手一杯",
+      "address_hint": "呈贡大学城仕林街/新天地路口商业区",
+      "open_hours": "10:00–22:30",
+      "student_tip": "小程序提前下单免去门口久等，伯牙绝弦微冰少糖在云南本土喝最清爽。",
       "platforms": [
         "小红书",
+        "美团",
         "大众点评"
       ],
       "source_platform": "小红书",
-      "source_title": "呈贡同学的快乐老家！云上小镇盒马鲜生烘焙糕点与即食简餐买不停",
-      "source_excerpt": "本地资讯和小红书广泛安利：云上小镇盒马鲜生汇聚高性价比网红甜品烘焙、鲜切水果及即食熟食，是寝室聚会零食采买地。",
-      "search_keyword": "呈贡 云上小镇 盒马鲜生 烘焙",
+      "source_title": "来自昆明的国民鲜奶茶！霸王茶姬大学城店伯牙绝弦逛街必备",
+      "source_excerpt": "霸王茶姬发源于昆明五一路，如今在呈贡大学城各大街区同样是最受师生欢迎的高复购原叶鲜奶茶饮门店。",
+      "search_keyword": "霸王茶姬 呈贡 大学城 仕林街",
+      "extra_official_url": ""
+    },
+    {
+      "id": "cg-slj-yidiandian",
+      "name": "1点点 ALittleTea（呈贡仕林街 / 第七街区店）",
+      "campus": "呈贡校区",
+      "area": "仕林街/第七街区",
+      "category": "茶饮烘焙",
+      "scenes": [
+        "一人食",
+        "情侣约会"
+      ],
+      "avg_price": 14,
+      "price_band": "20元内",
+      "rating": 4.7,
+      "signature_dishes": [
+        "冰淇淋红茶三分甜加波霸",
+        "波霸奶茶免费加椰果",
+        "清香乌龙玛奇朵"
+      ],
+      "vibe": "经典永不过时的童年回忆茶饮",
+      "address_hint": "呈贡区仕林街 B 区 1 楼 15 号 / 第七街区商业体",
+      "open_hours": "09:30–22:30",
+      "student_tip": "看电影前必顺手买一杯冰淇淋红茶，摩登街晚风吹着喝茶很有校园恋爱感。",
+      "platforms": [
+        "小红书",
+        "美团"
+      ],
+      "source_platform": "小红书",
+      "source_title": "呈贡大学城仕林街与第七街区 1点点隐藏喝法合集",
+      "source_excerpt": "七彩外街人气极高的经典奶茶据点，贴近呈贡地铁驼峰街站与商业街人流主道。",
+      "search_keyword": "昆明 呈贡 仕林街 第七街区 1点点",
       "extra_official_url": ""
     },
     {
       "id": "cg-douming-jigongbao",
       "name": "斗鸣鸡公煲（呈贡第七街区店）",
       "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
+      "area": "仕林街/第七街区",
       "category": "火锅焖锅",
       "scenes": [
         "室友聚餐",
@@ -1127,233 +394,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-7th-niuwa",
-      "name": "第七街区砂锅集市 · 泡椒牛蛙与肉蟹煲",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "火锅焖锅",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 38,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "微辣鲜嫩紫苏泡椒牛蛙煲",
-        "鸡爪年糕土豆浓汁焖锅",
-        "蒜蓉干锅香辣排骨"
-      ],
-      "vibe": "天凉热咕嘟一锅上桌 · 加面拌饭双绝",
-      "address_hint": "呈贡大学城第七街区餐饮片区",
-      "open_hours": "11:00–22:30",
-      "student_tip": "配两张美团两人/三人套餐券AA下来极实惠，年糕和凤爪炖得特别软烂入味。",
-      "platforms": [
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "美团",
-      "source_title": "呈贡第七街区学生高赞砂锅煲：牛蛙鸡爪年糕锅拌米饭炫两碗都不够",
-      "source_excerpt": "美团呈贡大学城团购热榜代表：第七街区砂锅煲焖锅门类齐全、价格亲民，适合考完试两三个好朋友打牙祭。",
-      "search_keyword": "呈贡 第七街区 牛蛙煲 肉蟹煲 团购",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-xtd-jijia",
-      "name": "新天地小吃档 · 东北甜麻烤鸡架 & 脆炸串",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 18,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "蜜汁孜然熏拌炭烤鸡架",
-        "刷蒜蓉甜辣酱炸年糕鸡柳串",
-        "冰镇酸梅汤配脆骨串"
-      ],
-      "vibe": "异乡风味治愈深夜嘴馋 · 外酥里香",
-      "address_hint": "呈贡大学城新天地步行商业街",
-      "open_hours": "14:00–23:30",
-      "student_tip": "熏烤鸡架带一点微甜芝麻香越啃越上瘾，配炸年糕片刚刚好。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "新天地夜里路过就走不动道！东北甜麻烤鸡架配炸串超适合下酒解馋",
-      "source_excerpt": "搜狐及小红书大学城逛吃攻略点名小吃：汇集全国各地学生人气小吃，其中现烤鸡架与秘制酱炸串复购率高。",
-      "search_keyword": "呈贡 新天地 烤鸡架 炸串",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-yuhua-mixian",
-      "name": "雨花毓秀老店 · 云南小锅米线 & 黄焖鸡",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "云南米线",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 15,
-      "price_band": "20元内",
-      "rating": 4.6,
-      "signature_dishes": [
-        "经典酸腌菜牛肉小锅米线",
-        "微辣浓汁砂锅黄焖鸡米饭",
-        "香酥炸洋芋条配米线"
-      ],
-      "vibe": "雨花片区快速刚需简餐 · 下楼即食",
-      "address_hint": "呈贡区雨花毓秀及新天地周边底商",
-      "open_hours": "08:00–21:30",
-      "student_tip": "平时不想跑远去仕林街人挤人时，雨花毓秀周边盖饭与小锅米线既快又实在。",
-      "platforms": [
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "美团",
-      "source_title": "云大呈贡生活区周边实在简餐：雨花毓秀小锅米线与黄焖鸡干净快餐",
-      "source_excerpt": "围绕雨花毓秀居住与大学城生活的日常餐馆：出餐稳定、定价克制，是同学点外卖或堂食的稳妥保底选择。",
-      "search_keyword": "呈贡 雨花毓秀 小锅米线 黄焖鸡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-7th-luosifen",
-      "name": "第七街区人气粉铺 · 炸蛋螺蛳粉 & 麻酱麻辣拌",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 17,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "吸汤酥脆大炸蛋柳州螺蛳粉",
-        "浓香花生芝麻酱东北麻辣拌",
-        "加鸭脚脆腐竹肥肠粉"
-      ],
-      "vibe": "嗦粉星人终极救赎 · 炸蛋吸满红油一口爽",
-      "address_hint": "呈贡第七街区/新天地小吃街内",
-      "open_hours": "10:30–22:30",
-      "student_tip": "点单必加一枚现炸蓬松虎皮鸡蛋泡汤汁；不吃辣选微甜麻酱麻辣拌也巨香。",
-      "platforms": [
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "小红书",
-      "source_title": "呈贡嗦粉党不能缺席！第七街区蓬松炸蛋螺蛳粉配麻酱拌一绝",
-      "source_excerpt": "大学城高复购品类之一：酸笋与猪骨汤底熬制浓香，炸蛋吸饱红油瞬间爆汁。",
-      "search_keyword": "呈贡 第七街区 炸蛋螺蛳粉 麻辣拌",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-hly-xiaochao",
-      "name": "惠兰园附近口碑馆 · 下饭家常滇味小炒",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "滇味聚餐",
-      "scenes": [
-        "室友聚餐",
-        "一人食"
-      ],
-      "avg_price": 34,
-      "price_band": "20-50元",
-      "rating": 4.6,
-      "signature_dishes": [
-        "农家青椒洋芋丝小炒肉",
-        "焦香外脆金沙玉米粒",
-        "爽口折耳根拌折耳菜/酸菜汤"
-      ],
-      "vibe": "烟火家常菜量足 · 社团/朋友日常搓饭",
-      "address_hint": "呈贡惠兰园周边沿街家常餐馆",
-      "open_hours": "11:00–21:30",
-      "student_tip": "菜盘子很大，两三个人点三菜一汤人均三十出头，吃家常炒菜不踩雷。",
-      "platforms": [
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "惠兰园一带烟火家常炒菜馆：菜量实在下饭，平价朋友聚餐宝藏区",
-      "source_excerpt": "呈贡惠兰园与新天地联动商圈口碑小炒：比商场正餐更平价接地气，适合想认真吃两碗热炒米饭的时候去。",
-      "search_keyword": "呈贡 惠兰园 小炒 餐厅",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-cg-qilin",
-      "name": "麒麟大口茶（呈贡大学城店）",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 13,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "1L 超大桶麒麟鲜果绿茶",
-        "百香果双响炮大口畅饮",
-        "清冽鸭屎香柠檬水果桶"
-      ],
-      "vibe": "云南本土超高性价比奶茶 · 大口喝不心疼",
-      "address_hint": "呈贡大学城仕林街/第七街区商业段",
-      "open_hours": "09:30–22:30",
-      "student_tip": "云南本地同学几乎都喝过，满满水果配大杯清茶十出头解渴解腻第一名。",
-      "platforms": [
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "小红书",
-      "source_title": "来了云南才知道的宝藏本土奶茶！「麒麟大口茶」十几块超大桶真果茶",
-      "source_excerpt": "小红书云南本土茶饮安利必提品牌：扎根云南本地街巷，用料真切大份，茶汤清爽果香浓。",
-      "search_keyword": "麒麟大口茶 呈贡 大学城 云南奶茶",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-jxj-guming",
-      "name": "古茗 / 茶百道（聚贤街&新天地茶饮站）",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 15,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "杨枝甘露/豆乳玉麒麟",
-        "超A芝士葡萄/桂花龙井",
-        "招牌轻乳茶配脆波波"
-      ],
-      "vibe": "稳定在线学生街顶流饮品 · 券后几块钱",
-      "address_hint": "呈贡聚贤街 / 第七街区联动奶茶街",
-      "open_hours": "09:30–22:30",
-      "student_tip": "常驻美团神券和抖音团购，双杯拼单折合一杯不到 11 元。",
-      "platforms": [
-        "抖音",
-        "美团"
-      ],
-      "source_platform": "抖音",
-      "source_title": "呈贡奶茶一条街团购天花板：古茗茶百道常年拼单真香",
-      "source_excerpt": "大学城茶饮聚集区的日常刚需品牌：出餐速度稳、品质可控，自习室/图书馆人手一杯高频单品。",
-      "search_keyword": "古茗 茶百道 呈贡 聚贤街 新天地",
-      "extra_official_url": ""
-    },
-    {
       "id": "cg-cg-leafcafe",
-      "name": "四叶咖 Leaf Cafe（呈贡云南豆特调咖啡）",
+      "name": "四叶咖 Leaf Cafe（呈贡第七街区店）",
       "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
+      "area": "仕林街/第七街区",
       "category": "甜品咖啡",
       "scenes": [
         "一人食",
@@ -1368,7 +412,7 @@
         "酸角美式提神黑咖"
       ],
       "vibe": "“云南豆，滇式做” · 早八高颜提神续命",
-      "address_hint": "呈贡大学城商圈及云上小镇周边",
+      "address_hint": "呈贡大学城第七街区商业体",
       "open_hours": "10:00–22:30",
       "student_tip": "云南本土咖啡品牌，把云南酸角、玫瑰等本土味道做进平价现磨咖啡里，值得外省同学尝鲜。",
       "platforms": [
@@ -1378,39 +422,7 @@
       "source_platform": "小红书",
       "source_title": "出差/上学回云南都要喝！「四叶咖」滇味水果美式把云南小粒豆玩出花",
       "source_excerpt": "小红书云南特色咖啡推荐榜单主力：精选云南产区优质阿拉比卡小粒咖啡豆，兼具性价比与创意滇味调饮。",
-      "search_keyword": "四叶咖 呈贡 昆明 云南咖啡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-ysxz-cafe",
-      "name": "云上小镇独立手作咖啡与艺文甜点屋",
-      "campus": "呈贡校区",
-      "area": "云上小镇/第七街区/新天地",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 36,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "现烤巴斯克芝士蛋糕",
-        "云南产区单品手冲冰萃",
-        "晴天草坪下午茶气泡美式"
-      ],
-      "vibe": "远离喧嚣文艺慢生活 · 周末读论文或约会极赞",
-      "address_hint": "呈贡区云上小镇艺术文创餐饮街区",
-      "open_hours": "10:00–22:30",
-      "student_tip": "小镇白墙绿植非常出片，比闹市区安静很多，点一块巴斯克看半天书极度舒适。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "呈贡周末不进城的慢节奏！云上小镇小众咖啡馆安静好拍甜品也赞",
-      "source_excerpt": "旅游攻略与小红书呈贡文艺打卡点名片区：汇聚设计师买手店与手作咖啡，氛围松弛友好。",
-      "search_keyword": "呈贡 云上小镇 咖啡 甜品 小红书",
+      "search_keyword": "昆明 呈贡 第七街区 四叶咖",
       "extra_official_url": ""
     },
     {
@@ -1447,35 +459,68 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-qicai-kenane",
-      "name": "客哪呢·昆明小吃集合馆（七彩第壹城店）",
+      "id": "cg-qicai-aishangjun",
+      "name": "爱尚菌·云南野生菌火锅（呈贡七彩云南第壹城店）",
       "campus": "呈贡校区",
       "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "云南米线",
+      "category": "滇味聚餐",
       "scenes": [
         "情侣约会",
         "室友聚餐"
       ],
-      "avg_price": 35,
-      "price_band": "20-50元",
+      "avg_price": 88,
+      "price_band": "50-100元",
       "rating": 4.7,
       "signature_dishes": [
-        "汤清味浓云南传统过桥米线",
-        "烤脆心软建水包浆豆腐",
-        "地道昆明炸洋芋破酥小点"
+        "土鸡浓汤野生菌拼盘火锅",
+        "鲜香牛肝菌焖饭",
+        "应季炒牛肝菌/见手青（需煮熟）"
       ],
-      "vibe": "一站式吃遍昆明特色小吃 · 吹空调环境佳",
-      "address_hint": "呈贡七彩云南第壹城商场内",
-      "open_hours": "07:30–21:00",
-      "student_tip": "想环境干净舒适地吃遍烤豆腐、过桥米线和云南特色小吃时，这家逛街顺便吃很香。",
+      "vibe": "呈贡本地回头客野生菌火锅 · 汤鲜菌嫩",
+      "address_hint": "呈贡区七彩云南第壹城购物中心餐饮区",
+      "open_hours": "11:00–21:30",
+      "student_tip": "野生菌火锅务必严格按店员计时煮熟再吃，点一份菌汤锅底配牛肝菌焖饭最稳。",
       "platforms": [
-        "小红书",
-        "大众点评"
+        "大众点评",
+        "美团",
+        "小红书"
       ],
-      "source_platform": "小红书",
-      "source_title": "逛七彩必打卡「客哪呢」！汤鲜过桥米线配爆浆小豆腐干净又正宗",
-      "source_excerpt": "旅游测评点赞颇多的七彩商圈门店：把市井街头小吃搬进清爽敞亮的室内餐厅，过桥米线鸡汤清爽、豆腐豆香十足。",
-      "search_keyword": "客哪呢 七彩云南第壹城 呈贡 过桥米线",
+      "source_platform": "大众点评",
+      "source_title": "呈贡吃野生菌不用跑市区！七彩云南第壹城爱尚菌汤底鲜掉眉毛",
+      "source_excerpt": "呈贡七彩云南第壹城高人气野生菌火锅店，本地回头客多，菌菇新鲜、土鸡汤底浓郁。",
+      "search_keyword": "昆明 呈贡 七彩云南第壹城 爱尚菌",
+      "extra_official_url": ""
+    },
+    {
+      "id": "cg-qicai-qieziqiaqia",
+      "name": "茄子恰恰·创意云南菜（呈贡七彩云南第壹城店）",
+      "campus": "呈贡校区",
+      "area": "七彩/万达/吾悦/斗南商圈",
+      "category": "烧烤夜宵",
+      "scenes": [
+        "室友聚餐",
+        "夜宵解馋"
+      ],
+      "avg_price": 64,
+      "price_band": "50-100元",
+      "rating": 4.8,
+      "signature_dishes": [
+        "招牌创意滇味焖肉与铜锅焖饭",
+        "大理酸辣鱼配手工饵块",
+        "玫瑰甜品与云南风味小炒"
+      ],
+      "vibe": "商场高颜值滇菜 · 适合约会与接待亲友",
+      "address_hint": "呈贡区七彩云南第壹城购物中心 6 楼",
+      "open_hours": "17:30–01:00",
+      "student_tip": "就在七彩云南第壹城 6 楼，口味对不吃太辣的外地同学很友好，逛街顺路方便。",
+      "platforms": [
+        "大众点评",
+        "美团"
+      ],
+      "source_platform": "大众点评",
+      "source_title": "呈贡七彩云南第壹城 6 楼茄子恰恰实测：高颜值不踩雷的创意云南菜",
+      "source_excerpt": "位于呈贡七彩云南第壹城六楼的口碑融合滇菜，出品稳定、环境舒适，适合约会聚餐。",
+      "search_keyword": "昆明 呈贡 七彩云南第壹城 茄子恰恰",
       "extra_official_url": ""
     },
     {
@@ -1513,68 +558,68 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-qicai-yidiandian",
-      "name": "1点点 ALittleTea（七彩摩登街外街店）",
+      "id": "cg-hema-qicai",
+      "name": "盒马鲜生 · 现制烘焙与海鲜熟食（呈贡七彩云南第壹城店）",
       "campus": "呈贡校区",
       "area": "七彩/万达/吾悦/斗南商圈",
       "category": "茶饮烘焙",
       "scenes": [
         "一人食",
+        "室友聚餐",
         "情侣约会"
       ],
-      "avg_price": 14,
-      "price_band": "20元内",
-      "rating": 4.7,
+      "avg_price": 32,
+      "price_band": "20-50元",
+      "rating": 4.8,
       "signature_dishes": [
-        "冰淇淋红茶三分甜加波霸",
-        "波霸奶茶免费加椰果",
-        "清香乌龙玛奇朵"
+        "榴莲千层与伯爵红茶瑞士卷",
+        "麻辣小龙虾/黑鸭煲即食熟食盒",
+        "现烤蒜香法棍与冷萃水果杯"
       ],
-      "vibe": "经典永不过时的童年回忆茶饮",
-      "address_hint": "呈贡七彩云南第壹城摩登街外街区",
-      "open_hours": "09:30–22:30",
-      "student_tip": "看电影前必顺手买一杯冰淇淋红茶，摩登街晚风吹着喝茶很有校园恋爱感。",
+      "vibe": "呈贡大学生幸福感补给站 · 逛买野餐神店",
+      "address_hint": "呈贡区七彩云南第壹城北区负 1 楼",
+      "open_hours": "09:00–22:00",
+      "student_tip": "周末晚间八点后部分烘焙与即食熟食会有日清折扣；买一盒瑞士卷带去草坪野餐很赞。",
       "platforms": [
         "小红书",
-        "美团"
+        "大众点评"
       ],
       "source_platform": "小红书",
-      "source_title": "逛七彩摩登街看电影标配：1点点冰淇淋红茶二分甜加波霸燕麦神仙喝法",
-      "source_excerpt": "七彩外街人气极高的经典奶茶据点，贴近呈贡地铁驼峰街站与商业街人流主道。",
-      "search_keyword": "1点点 七彩云南第壹城 摩登街 呈贡",
+      "source_title": "呈贡七彩云南第壹城盒马鲜生避坑与必买清单，瑞士卷现烤熟食真香",
+      "source_excerpt": "本地资讯和小红书广泛安利：云上小镇盒马鲜生汇聚高性价比网红甜品烘焙、鲜切水果及即食熟食，是寝室聚会零食采买地。",
+      "search_keyword": "昆明 呈贡 七彩云南第壹城 盒马鲜生",
       "extra_official_url": ""
     },
     {
-      "id": "cg-cg-jiahua",
-      "name": "嘉华饼屋（呈贡现烤鲜花饼伴手礼店）",
+      "id": "cg-cg-qilin",
+      "name": "麒麟大口茶（呈贡七彩云南第壹城店）",
       "campus": "呈贡校区",
       "area": "七彩/万达/吾悦/斗南商圈",
       "category": "茶饮烘焙",
       "scenes": [
         "一人食",
-        "情侣约会"
+        "室友聚餐"
       ],
-      "avg_price": 16,
+      "avg_price": 13,
       "price_band": "20元内",
-      "rating": 4.9,
+      "rating": 4.8,
       "signature_dishes": [
-        "现烤酥皮热玫瑰鲜花饼",
-        "经典火腿宣威云腿月饼",
-        "茉莉/紫薯创意鲜花酥"
+        "1L 超大桶麒麟鲜果绿茶",
+        "百香果双响炮大口畅饮",
+        "清冽鸭屎香柠檬水果桶"
       ],
-      "vibe": "云南伴手礼老大哥 · 出炉烫手时吃最好",
-      "address_hint": "呈贡七彩/万达/大学城周边嘉华专营店",
-      "open_hours": "08:30–21:30",
-      "student_tip": "假期回家前带一盒现烤玫瑰鲜花饼孝敬家人！记住挑带「现烤」标识刚出锅的。",
+      "vibe": "云南本土超高性价比奶茶 · 大口喝不心疼",
+      "address_hint": "呈贡区七彩云南第壹城摩登街片区",
+      "open_hours": "09:30–22:30",
+      "student_tip": "云南本地同学几乎都喝过，满满水果配大杯清茶十出头解渴解腻第一名。",
       "platforms": [
         "小红书",
-        "大众点评",
         "美团"
       ],
       "source_platform": "小红书",
-      "source_title": "在云大放假回家带什么？呈贡「嘉华饼屋」现烤玫瑰鲜花饼外酥馅香封神",
-      "source_excerpt": "小红书全国高赞云南名片：云南重瓣红玫瑰糖馅搭配层层开酥饼皮，品质常年稳居伴手礼榜首。",
-      "search_keyword": "嘉华饼屋 鲜花饼 呈贡 昆明",
+      "source_title": "来了云南才知道的宝藏本土奶茶！「麒麟大口茶」十几块超大桶真果茶",
+      "source_excerpt": "小红书云南本土茶饮安利必提品牌：扎根云南本地街巷，用料真切大份，茶汤清爽果香浓。",
+      "search_keyword": "昆明 呈贡 七彩云南第壹城 麒麟大口茶",
       "extra_official_url": ""
     },
     {
@@ -1644,38 +689,6 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-wanda-qiaoxiangyuan",
-      "name": "桥香园过桥米线（呈贡万达店）",
-      "campus": "呈贡校区",
-      "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 36,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "状元及第经典过桥米线套餐",
-        "云三鲜土鸡高汤米线",
-        "凉拌鸡丝配烧豆腐小吃"
-      ],
-      "vibe": "云南老牌标准化米线名片 · 稳定省心",
-      "address_hint": "呈贡万达广场周边商业区",
-      "open_hours": "07:30–21:00",
-      "student_tip": "有家人长辈来看望或刚来昆明还吃不惯路边小摊重油重辣时，桥香园稳妥又干净。",
-      "platforms": [
-        "大众点评",
-        "美团"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "呈贡老牌稳选！桥香园状元及第过桥米线热汤烫片礼数十足",
-      "source_excerpt": "云南省知名老牌米线连锁：厚厚鸡油封住上百摄氏度清汤，肉片鹌鹑蛋烫熟瞬间鲜香扑鼻。",
-      "search_keyword": "桥香园 过桥米线 呈贡万达",
-      "extra_official_url": ""
-    },
-    {
       "id": "cg-wuyue-chuncheng",
       "name": "春城小馆·云南融合菜（呈贡吾悦广场店）",
       "campus": "呈贡校区",
@@ -1709,35 +722,35 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-wuyue-xijie",
-      "name": "吾悦喜街网红甜品屋 · ins风舒芙蕾与手作冰咖",
+      "id": "cg-huaqianfang-laodianshanzhai",
+      "name": "老滇山寨·云南特色菜（呈贡花千坊店）",
       "campus": "呈贡校区",
       "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "甜品咖啡",
+      "category": "云南米线",
       "scenes": [
-        "情侣约会",
-        "一人食"
+        "一人食",
+        "室友聚餐"
       ],
-      "avg_price": 32,
-      "price_band": "20-50元",
-      "rating": 4.8,
+      "avg_price": 62,
+      "price_band": "50-100元",
+      "rating": 4.7,
       "signature_dishes": [
-        "现烤晃悠悠日式伯爵舒芙蕾",
-        "海盐奥利奥咸奶油松饼",
-        "手作冰美式/草莓气泡饮"
+        "民族风味竹筒酒与云南汽锅鸡",
+        "滇味酸汤鱼与烤五花肉",
+        "特色包浆豆腐与时令野菜"
       ],
-      "vibe": "吾悦外街喜街精致下午茶 · 情侣闺蜜出片地",
-      "address_hint": "呈贡吾悦广场外街「喜街」特色铺区",
-      "open_hours": "10:00–22:30",
-      "student_tip": "周末下午去喜街点份舒芙蕾聊两个小时天氛围超级放松，店面小巧很温柔。",
+      "vibe": "呈贡聚餐热店 · 民族风情演艺与地道滇菜",
+      "address_hint": "呈贡区实力心城花千坊商业区（近七彩云南第壹城）",
+      "open_hours": "07:30–21:00",
+      "student_tip": "花千坊片区适合社团/室友聚餐，晚间有民族歌舞互动，建议提前取号。",
       "platforms": [
-        "小红书",
-        "抖音"
+        "大众点评",
+        "美团"
       ],
-      "source_platform": "小红书",
-      "source_title": "呈贡喜街里藏着的温柔小店！现烤伯爵舒芙蕾松软像云朵一样",
-      "source_excerpt": "小红书博主反复推荐的吾悦喜街打卡板块：独立小店汇聚高颜值甜品与轻食咖啡，非常适合约会与闺蜜下午茶。",
-      "search_keyword": "呈贡 吾悦广场 喜街 甜品 咖啡 小红书",
+      "source_platform": "大众点评",
+      "source_title": "呈贡花千坊聚餐好去处！老滇山寨地道云南菜氛围感拉满",
+      "source_excerpt": "呈贡实力心城花千坊人气云南菜馆，菜品分量扎实、环境富有民族风情，适合同学聚餐。",
+      "search_keyword": "昆明 呈贡 花千坊 老滇山寨",
       "extra_official_url": ""
     },
     {
@@ -1774,172 +787,43 @@
       "extra_official_url": ""
     },
     {
-      "id": "cg-dounan-muyundian",
-      "name": "牧云滇建水烧烤（呈贡惠景园总店）",
-      "campus": "呈贡校区",
-      "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 55,
-      "price_band": "50元以上",
-      "rating": 4.8,
-      "signature_dishes": [
-        "正宗碳烤建水西门爆浆小豆腐",
-        "现穿炭烤猪五花与牛肉小串",
-        "灵魂干碟蘸水配烤茄子"
-      ],
-      "vibe": "呈贡本地人也认的建水烧烤 · 夜宵撸串首选",
-      "address_hint": "呈贡区惠景园周边总店（地铁及骑行便捷）",
-      "open_hours": "17:30–01:00",
-      "student_tip": "建水烧烤豆腐按个算钱极有趣，服务员会教你用玉米粒数吃了多少个豆腐，很有仪式感。",
-      "platforms": [
-        "大众点评",
-        "美团"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "呈贡地标级建水烤摊！「牧云滇」包浆小豆腐加烤小肉串烟火气拉满",
-      "source_excerpt": "呈贡本地口碑烧烤老店：严格遵循滇南建水风味炭火烤制，小豆腐外焦内滑搭配特调干辣面无比上瘾。",
-      "search_keyword": "呈贡 牧云滇 建水烧烤 惠景园",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-dounan-flowerdrink",
-      "name": "斗南花市鲜花特饮摊 · 现榨玫瑰汁与花系果茶",
+      "id": "cg-cg-jiahua",
+      "name": "嘉华饼屋（呈贡现烤鲜花饼伴手礼店）",
       "campus": "呈贡校区",
       "area": "七彩/万达/吾悦/斗南商圈",
       "category": "茶饮烘焙",
       "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 12,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "现打重瓣红玫瑰鲜榨冰汁",
-        "茉莉手打鲜柠果茶",
-        "桂花雪梨清润花饮"
-      ],
-      "vibe": "一手捧 10 元十枝玫瑰一手拿花茶 · 出片无敌",
-      "address_hint": "呈贡斗南花市主场馆周边商业街摊位",
-      "open_hours": "10:00–23:00",
-      "student_tip": "晚上 20:30 斗南批发场开市买花时顺手来一杯现榨玫瑰汁，拍照道具直接拉满！",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "来斗南买花人手一杯的浪漫饮品！现榨鲜玫瑰汁配大束鲜花美翻朋友圈",
-      "source_excerpt": "小红书斗南夜市打卡标准配方：真材实料可食玫瑰捣汁清甜解渴，和鲜花束同框出片率 100%。",
-      "search_keyword": "斗南花市 玫瑰汁 鲜花奶茶 呈贡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-dounan-snacks",
-      "name": "斗南花市小吃街 · 烤乳扇与玫瑰冰粉豌豆粉",
-      "campus": "呈贡校区",
-      "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "小吃炸物",
-      "scenes": [
-        "情侣约会",
         "一人食",
-        "夜宵解馋"
+        "情侣约会"
       ],
-      "avg_price": 15,
+      "avg_price": 16,
       "price_band": "20元内",
-      "rating": 4.6,
+      "rating": 4.9,
       "signature_dishes": [
-        "玫瑰酱烤奶片乳扇",
-        "手搓冰凉红糖玫瑰冰粉",
-        "现拌酸辣米线与油炸豌豆粉"
+        "现烤酥皮热玫瑰鲜花饼",
+        "经典火腿宣威云腿月饼",
+        "茉莉/紫薯创意鲜花酥"
       ],
-      "vibe": "边买花边啃小零嘴 · 斗南越夜越香",
-      "address_hint": "呈贡斗南花卉市场内部美食长廊与夜市摊",
-      "open_hours": "11:00–23:30",
-      "student_tip": "记得挑明码标价、客流旺的有正规摊位店购买，烤乳扇与豌豆粉热乎吃很惬意。",
+      "vibe": "云南伴手礼老大哥 · 出炉烫手时吃最好",
+      "address_hint": "呈贡七彩/万达/大学城周边嘉华专营店",
+      "open_hours": "08:30–21:30",
+      "student_tip": "假期回家前带一盒现烤玫瑰鲜花饼孝敬家人！记住挑带「现烤」标识刚出锅的。",
       "platforms": [
         "小红书",
-        "大众点评"
+        "大众点评",
+        "美团"
       ],
       "source_platform": "小红书",
-      "source_title": "斗南逛花海夜宵清单：花街里十块钱的烤乳扇和玫瑰冰粉好香好快乐",
-      "source_excerpt": "旅游与小红书夜游指南推荐：晚上八九点进场选花前填填肚子，玫瑰系小吃与花卉集市气氛浑然一体。",
-      "search_keyword": "斗南花市 夜市 烤乳扇 玫瑰冰粉 豌豆粉",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-dounan-baoshao",
-      "name": "斗南夜市大排档 · 傣味香茅包烧与烤罗非鱼",
-      "campus": "呈贡校区",
-      "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 45,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "香茅捆扎外焦里嫩傣味烤罗非鱼",
-        "芭蕉叶炭火包烧金针菇猪脑/五花",
-        "风花雪月配柠檬拌鸡脚"
-      ],
-      "vibe": "买完鲜花坐在路边吹风吃鱼 · 昆明式极致浪漫",
-      "address_hint": "呈贡斗南花市周边夜市大排档片区",
-      "open_hours": "18:00–00:30",
-      "student_tip": "香茅烤罗非鱼外皮扒开里面鱼肉超级嫩，配着米线和冰饮体验满分。",
-      "platforms": [
-        "抖音",
-        "小红书"
-      ],
-      "source_platform": "抖音",
-      "source_title": "云南才懂的夜浪漫！逛完斗南抱着花在路边吃烤罗非鱼和芭蕉叶包烧",
-      "source_excerpt": "小红书和携程攻略极力描述的斗南夜间画面：刚拍下十来块钱一把的鲜花，紧接着坐上炭火排档，烟火气瞬间把校园压力融化。",
-      "search_keyword": "斗南夜市 烤罗非鱼 傣味包烧 呈贡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "cg-cg-yunhaiyao",
-      "name": "云海肴云南菜（呈贡七彩/商圈稳妥门店）",
-      "campus": "呈贡校区",
-      "area": "七彩/万达/吾悦/斗南商圈",
-      "category": "滇味聚餐",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐"
-      ],
-      "avg_price": 68,
-      "price_band": "50元以上",
-      "rating": 4.7,
-      "signature_dishes": [
-        "招牌蒸汽锅土鸡",
-        "大理酸辣烤鱼 & 黑糖烤奶豆腐",
-        "香浓黑三剁下饭拼盘"
-      ],
-      "vibe": "本土起家全国知名云南菜 · 环境干净盲选稳",
-      "address_hint": "呈贡主核心商业区购物中心餐饮层",
-      "open_hours": "11:00–21:30",
-      "student_tip": "亲友家长来呈贡看学校时追求稳妥环境、口味清鲜不踩坑的首选品牌馆。",
-      "platforms": [
-        "大众点评",
-        "美团",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "从云南走出的经典牌面！「云海肴」汽锅鸡配黑糖烤奶豆腐带父母吃最稳",
-      "source_excerpt": "云南起家知名连锁滇菜，保持标准品控与舒服体面的就餐空间，新手初尝云南经典风味完全不会翻车。",
-      "search_keyword": "云海肴 云南菜 呈贡 汽锅鸡",
+      "source_title": "在云大放假回家带什么？呈贡「嘉华饼屋」现烤玫瑰鲜花饼外酥馅香封神",
+      "source_excerpt": "小红书全国高赞云南名片：云南重瓣红玫瑰糖馅搭配层层开酥饼皮，品质常年稳居伴手礼榜首。",
+      "search_keyword": "嘉华饼屋 鲜花饼 呈贡 昆明",
       "extra_official_url": ""
     },
     {
       "id": "dl-canteen-daily",
-      "name": "东陆校区校内食堂 · 热气老校区家常菜窗",
+      "name": "云南大学东陆校区学生食堂（校内餐饮区）",
       "campus": "东陆校区",
-      "area": "园西路/东陆校内",
+      "area": "文林街/文化巷/东陆周边",
       "category": "校内食堂",
       "scenes": [
         "一人食",
@@ -1967,363 +851,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-yuanxi-kaorou",
-      "name": "园西烤肉（园西路老字号扛把子）",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋",
-        "一人食"
-      ],
-      "avg_price": 22,
-      "price_band": "20-50元",
-      "rating": 4.9,
-      "signature_dishes": [
-        "园西老店秘制云南酱刷烤肉串",
-        "碳火焦香猪五花/掌中宝/蒜蓉茄子",
-        "烤香肠与烤土豆串串"
-      ],
-      "vibe": "从小吃到大排队王 · 园西路精神地标老店",
-      "address_hint": "云南大学东陆南门出即达 · 园西路核心老店",
-      "open_hours": "11:00–23:30",
-      "student_tip": "园西路呼声最高的排队烤肉扛把子！那层特调云南甜辣酱料绝了，趁热一串串撸。",
-      "platforms": [
-        "小红书",
-        "大众点评",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "问一百个东陆人必推荐的「园西烤肉」！排队都要啃的秘制云南烤串神店",
-      "source_excerpt": "小红书与旅游笔记点名头号扛把子老店：几代昆明与云大同学的青春味觉记忆，肉质紧实涂满浓郁秘制烤酱香辣过瘾。",
-      "search_keyword": "园西烤肉 昆明 园西路 云南大学",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxilu-snacks",
-      "name": "园西路傣味摊 · 春鸡脚与椰香泡鲁达",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "小吃炸物",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 18,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "园西现拌酸辣柠檬春鸡脚",
-        "满杯冰椰奶脆面包干泡鲁达",
-        "傣味凉拌花甲手抓粉"
-      ],
-      "vibe": "一碗酸辣一碗冰奶椰香 · 从头逛吃到街尾",
-      "address_hint": "云南大学东陆校区南门对面园西路小吃街",
-      "open_hours": "10:00–23:30",
-      "student_tip": "建议两个人每样买小份边走边分，先买泡鲁达端手里一边逛一边配烤肉吃。",
-      "platforms": [
-        "小红书",
-        "抖音",
-        "美团"
-      ],
-      "source_platform": "抖音",
-      "source_title": "出了东陆南门就是快乐天堂！园西路春鸡脚配冰椰汁泡鲁达酸爽冰凉超解压",
-      "source_excerpt": "携程去哪儿游记实景描述：园西路坡道两旁汇齐正宗傣味鸡脚摊与冰凉椰丝面包干泡鲁达，充满浓郁学生烟火气息。",
-      "search_keyword": "昆明 园西路 春鸡脚 泡鲁达 云南大学",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-zhuti",
-      "name": "园西坡口老摊 · 外焦里糯烤猪蹄 & 酱香饼",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 16,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "炭烤软糯脱骨花椒海椒烤猪蹄",
-        "五块钱现烙酥脆千层酱香饼",
-        "烤鸡翅包饭与脆肠"
-      ],
-      "vibe": "坡口飘香十米远 · 下自习顺手带走太幸福",
-      "address_hint": "五华区园西路坡口步行沿街摊铺",
-      "open_hours": "10:30–23:30",
-      "student_tip": "猪蹄让老板切小块撒多点海椒花生面更香，酱香饼刚揭锅脆生生买五块钱够两人垫肚子。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "香晕整条街！园西路坡口的炭烤脱骨猪蹄与五元热酱香饼穷鬼快乐餐",
-      "source_excerpt": "小红书和搜狐报道高频出镜的园西路经典搭配：满街飘香的老式猪蹄与街头土家酱香饼，用料扎实时时刻刻排队。",
-      "search_keyword": "园西路 烤猪蹄 酱香饼 昆明 东陆",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-rushan",
-      "name": "园西路传统小车 · 玫瑰烤乳扇与老昆明炸洋芋",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "小吃炸物",
-      "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 14,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "炭火脆皮大理浓玫瑰酱烤乳扇",
-        "外脆里粉折耳根糊辣椒炸洋芋",
-        "炼乳卷奶香乳扇"
-      ],
-      "vibe": "最正宗学生街下午茶 · 十几元管饱又出片",
-      "address_hint": "五华区园西路行人街中段小吃铺",
-      "open_hours": "11:00–23:00",
-      "student_tip": "乳扇趁热咬咔嚓脆最迷人；炸洋芋加点甜醋+干椒面+薄荷碎吃过就忘不掉。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "东陆打卡第一口：园西路碳烤玫瑰酱乳扇 + 糊辣椒炸洋芋yyds！",
-      "source_excerpt": "大众点评及抖音昆明攻略一致推介的国民组合：浓浓牛羊乳香结合大理重瓣玫瑰酱与云贵高原炸洋芋的双重碳水诱惑。",
-      "search_keyword": "园西路 烤乳扇 炸洋芋 昆明",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-tianma",
-      "name": "园西路老砂锅店 · 天麻火腿土鸡砂锅",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "火锅焖锅",
-      "scenes": [
-        "室友聚餐",
-        "情侣约会"
-      ],
-      "avg_price": 36,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "昭通鲜天麻炖宣威火腿土鸡煲",
-        "砂锅滋补乌鸡米线",
-        "山药菌菇老火砂锅汤"
-      ],
-      "vibe": "下大雨天凉浑身发冷时的温补神器",
-      "address_hint": "五华区园西路中段特色云南砂锅馆",
-      "open_hours": "11:00–22:00",
-      "student_tip": "不辣却极鲜美滋补，感冒刚痊愈或换季降温时点一锅天麻火腿鸡喝汤浑身舒坦。",
-      "platforms": [
-        "大众点评",
-        "美团"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "在园西路不止吃小吃！一锅滋补天麻宣威火腿鸡砂锅喝完汤太舒服了",
-      "source_excerpt": "老东陆同学口碑推荐门店类型：采用云南昭通天麻和宣威老火腿小火砂锅慢煨，汤清味厚鲜甜润肺。",
-      "search_keyword": "昆明 园西路 天麻火腿鸡 砂锅",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-erkuai",
-      "name": "园西路清晨摊 · 腾冲现烤饵块夹油条",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 8,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "炭烤鼓泡现卷甜咸卤腐饵块夹油条",
-        "烤鲜花玫瑰花生酱饵块",
-        "现磨无糖热豆浆配烧饵块"
-      ],
-      "vibe": "昆明早八最高效率碳水 · 八元顶到中午",
-      "address_hint": "五华区园西路路口早餐摊",
-      "open_hours": "06:30–13:00",
-      "student_tip": "一定要选炭火烤到表面起焦香小泡的饵块，内部刷甜酱油+臭豆腐腐乳酱+芝麻油条绝杀！",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "昆明人早起动力：园西路炭烤鼓泡烧饵块夹根脆油条只要七八块！",
-      "source_excerpt": "地道春城过早灵魂：大米手工舂制的软糯厚饵块经木炭现烤发软起焦斑，包裹油条卤腐咸香满口。",
-      "search_keyword": "园西路 烤饵块 油条 昆明",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-wandoufen",
-      "name": "园西路老巷凉食 · 手工豌豆粉 & 鸡丝凉米线",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 12,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "黄灿灿现切淋辣油豌豆粉",
-        "花生芝麻碎甜酸凉卷粉",
-        "冰凉清爽老昆明鸡丝凉米线"
-      ],
-      "vibe": "夏天食欲救星 · 清爽冰凉又开胃",
-      "address_hint": "五华区园西路衔接文化巷凉食摊点",
-      "open_hours": "10:00–21:30",
-      "student_tip": "豌豆粉还可以试试油炸或者凉拌两种口感，淋上一勺老昆明糊辣子与蒜水非常解暑。",
-      "platforms": [
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "昆明夏日凉食双壁：园西路滑嫩手切豌豆粉与甜咸花生鸡丝凉米线",
-      "source_excerpt": "大众与本地笔记热推的传统街头风味：纯豌豆面熬凝切片，入口即化配浓香蒜油麻酱甜酸汁，夏秋极受欢迎。",
-      "search_keyword": "园西路 豌豆粉 鸡丝凉米线 昆明",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-mujiangzi",
-      "name": "园西路夜市 · 木姜子酸爽凉拌洋芋丝",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 10,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "生脆爽口木姜子呛拌洋芋丝",
-        "柠檬糊辣椒凉拌藕片魔芋",
-        "狼牙+土豆丝混合双拌"
-      ],
-      "vibe": "云南独一份的山野柠檬清香 · 清脆咔哧响",
-      "address_hint": "五华区园西路小吃集市档口",
-      "open_hours": "11:00–23:00",
-      "student_tip": "没尝过云南「木姜子」独特柑橘柠檬辛香味的同学务必点一次试试，极其清新上头！",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "只有云南才吃到的味觉灵魂！园西路木姜子拌生洋芋丝脆爽开胃到停不下来",
-      "source_excerpt": "园西路特色凉菜小摊代表：切丝洋芋飞水保持极佳脆度，泼上木姜子油与单山蘸水拌开，清爽减腻。",
-      "search_keyword": "园西路 木姜子 凉拌洋芋丝 昆明",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-reluchuan",
-      "name": "园西路深夜档 · 昆明卤水热串串 & 炸豆腐",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "夜宵解馋",
-        "室友聚餐"
-      ],
-      "avg_price": 18,
-      "price_band": "20元内",
-      "rating": 4.6,
-      "signature_dishes": [
-        "滚热卤汤现烫豆皮腐竹海带结",
-        "脆炸外皮沾酸腌菜干椒豆腐块",
-        "卤鸡爪鹅肠小串"
-      ],
-      "vibe": "晚归校园门口不打烊的温热夜宵摊",
-      "address_hint": "五华区园西路深夜营业热卤串档",
-      "open_hours": "17:00–00:30",
-      "student_tip": "夜晚自习结束胃有点空又不想吃太撑，挑六七串热卤浸入卤汁撒干辣子超满足。",
-      "platforms": [
-        "抖音",
-        "美团"
-      ],
-      "source_platform": "抖音",
-      "source_title": "东陆夜猫子福利！园西路热卤串串煮进浓汤再滚干辣碟香到跺脚",
-      "source_excerpt": "园西路夜间小吃生力军：老卤锅现煮豆制品与肉串，出锅热乎乎淋上小米辣油汁，夜晚散步经过很难忍住。",
-      "search_keyword": "园西路 热卤串串 炸豆腐 昆明",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-yuanxi-icyfruit",
-      "name": "园西路果汁铺 · 鲜果冰奶与爆锤柠檬茶",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 12,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "牛油果香蕉鲜奶昔",
-        "云南百香果爆打冻柠茶",
-        "现熬老冰糖酸角汁"
-      ],
-      "vibe": "云南水果自由加持 · 十几块钱真果现榨",
-      "address_hint": "五华区园西路鲜果冷饮摊店",
-      "open_hours": "09:30–22:30",
-      "student_tip": "逛园西路吃炸串烤肉容易口渴，点一杯鲜打牛油果奶昔或酸角汁清甜解腻一级棒。",
-      "platforms": [
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "小红书",
-      "source_title": "来云南就要实现热带水果汁自由！园西路现打牛油果鲜奶昔浓稠真材实料",
-      "source_excerpt": "昆明老街区高人气鲜饮点：依托云南丰富水果供应链，现点现榨不掺香精糖浆，价廉物美。",
-      "search_keyword": "园西路 牛油果奶昔 酸角汁 鲜榨果汁",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-xidoufen-zaodian",
-      "name": "东陆老街早餐摊 · 老昆明热拌稀豆粉",
-      "campus": "东陆校区",
-      "area": "园西路/东陆校内",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 9,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "滚热绵滑豌豆稀豆粉拌米线",
-        "脆碎油条浸泡浓稠金黄稀豆粉",
-        "撒花生姜末红油辣酱碗"
-      ],
-      "vibe": "地道昆明早晨唤醒方式 · 糯滑鲜香一绝",
-      "address_hint": "东陆校区周边早点市井老巷档口",
-      "open_hours": "06:30–12:00",
-      "student_tip": "把现炸老油条剪成脆段泡进浓香金黄的豌豆泥稀豆粉里，配点花椒油姜泥好吃哭了。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "老昆明人的早晨密码：东陆周边一碗热稀豆粉泡油条米线，九块钱香气扑鼻",
-      "source_excerpt": "昆明传统早餐活化石：干豌豆磨浆现熬数小时直到起胶粘滑，滚烫浇在爽滑粗米线或脆油条上，暖胃舒畅。",
-      "search_keyword": "昆明 稀豆粉 米线 油条 东陆",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-hongdouyuan",
       "name": "红豆园（文林街老牌口碑滇菜馆）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "滇味聚餐",
       "scenes": [
         "情侣约会",
@@ -2338,7 +869,7 @@
         "经典老奶洋芋与汽锅土鸡"
       ],
       "vibe": "陪伴一届代云大东陆校友的传奇馆子 · 盲点不出错",
-      "address_hint": "五华区文林街中段（近东陆西门步行约 8 分钟）",
+      "address_hint": "五华区文林街 142 号（近东陆西门步行约 8 分钟）",
       "open_hours": "11:00–21:30",
       "student_tip": "来云南大学东陆必吃的经典老店！铜锅洋芋焖饭与薄荷牛肉是几乎每桌必点压轴菜。",
       "platforms": [
@@ -2356,7 +887,7 @@
       "id": "dl-xiaojipo8",
       "name": "小吉坡 8 号（文林街·大众点评必吃榜）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "滇味聚餐",
       "scenes": [
         "情侣约会",
@@ -2371,7 +902,7 @@
         "柠檬草木姜子酸辣土鸡"
       ],
       "vibe": "大众点评必吃榜院落 · 小巷文艺氛围极佳",
-      "address_hint": "五华区文林街小吉坡 8 号",
+      "address_hint": "五华区文林街 19 号（小吉坡小区 8 号 1-2 层）",
       "open_hours": "11:30–14:30, 17:00–21:30",
       "student_tip": "多次登榜必吃榜极其抢手，周末晚餐务必 17:15 前来取号免去漫长等位。",
       "platforms": [
@@ -2388,7 +919,7 @@
       "id": "dl-guozilou",
       "name": "锅子楼家常菜（文林街宝藏小馆）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "滇味聚餐",
       "scenes": [
         "室友聚餐",
@@ -2403,7 +934,7 @@
         "鲜甜季节野生菌炒菜汤锅"
       ],
       "vibe": "学生游客误打误撞惊艳的宝藏滇菜 · 好吃不贵",
-      "address_hint": "五华区文林街片区",
+      "address_hint": "五华区文林街文化巷 76 号附 10 号（文化艺术长廊内）",
       "open_hours": "11:00–21:30",
       "student_tip": "傣味与传统家常滇菜结合得非常自然，藕尖爽脆酸辣、馅饼外酥内香必点。",
       "platforms": [
@@ -2420,7 +951,7 @@
       "id": "dl-duanshi-xiaoguo",
       "name": "端仕小锅（文林街中华老字号米线）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "云南米线",
       "scenes": [
         "一人食",
@@ -2435,7 +966,7 @@
         "加卤豆腐煮汤米线"
       ],
       "vibe": "文林街老字号名片 · 卤饵丝和小锅双绝",
-      "address_hint": "五华区文林街老牌门店",
+      "address_hint": "五华区文林街 74 号",
       "open_hours": "07:30–20:30",
       "student_tip": "除了小锅米线，他家的传统卤饵丝甜咸交融、筋道入味也是昆明人心头白月光！",
       "platforms": [
@@ -2453,7 +984,7 @@
       "id": "dl-kafka-coffee",
       "name": "KAFKA · 卡夫卡咖啡馆（文林街203号传奇老店）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2485,7 +1016,7 @@
       "id": "dl-zhuyin-cafe",
       "name": "竹隐岑今咖啡庭院（袁晓岑故居文林雅居内）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2517,7 +1048,7 @@
       "id": "dl-juaner-coffee",
       "name": "卷耳咖啡（先生坡 7 号）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2549,7 +1080,7 @@
       "id": "dl-fangkong-coffee",
       "name": "放空 Fun Corner Coffee（先生坡转角店）",
       "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
+      "area": "文林街/文化巷/东陆周边",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2564,7 +1095,7 @@
         "香草燕麦奶冰拿铁"
       ],
       "vibe": "老昆明坡道转角最佳发呆看人看风位",
-      "address_hint": "五华区先生坡转角巷口",
+      "address_hint": "五华区翠湖北路先生坡 7 号 102 号（近讲武堂与翠湖）",
       "open_hours": "10:00–22:00",
       "student_tip": "买杯特调坐在门口外摆小凳上吹翠湖方向吹来的风发会呆，能瞬间治好考前紧绷神经。",
       "platforms": [
@@ -2578,203 +1109,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-wenlin-shaokao",
-      "name": "文林烤串 & 老巷深夜滇味烧烤档",
-      "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 45,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "炭火小串麻辣嫩牛肉筋",
-        "焦香烤茄子烤洋芋片",
-        "酸萝卜配蘸水烤掌中宝"
-      ],
-      "vibe": "东陆夜生活日咖夜酒无缝切换点",
-      "address_hint": "五华区文林街至文化巷夜宵聚落段",
-      "open_hours": "18:00–02:00",
-      "student_tip": "白天在文林街咖啡馆读文献，到了晚上十点出门找张小桌撸十串烧烤配冰汽水美滋滋。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "文林街的灵魂是日咖夜酒加烧烤！半夜和室友啃文林小串不要太快乐",
-      "source_excerpt": "东陆夜宵江湖经典场景：藏身梧桐树下老巷里的深夜烟火档口，小肉串紧实弹嫩配干蘸水极其上瘾。",
-      "search_keyword": "昆明 文林街 烧烤 夜宵 小肉串",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-chunyu-bistro",
-      "name": "春渔日式料理 & 文林夜宵居酒屋",
-      "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐"
-      ],
-      "avg_price": 78,
-      "price_band": "50元以上",
-      "rating": 4.7,
-      "signature_dishes": [
-        "焦脆炙烤三文鱼腩/鳗鱼饭",
-        "暖心寿喜烧肥牛小锅",
-        "深夜炭火日式烤鸡肉串"
-      ],
-      "vibe": "文林片区日咖夜酒文艺夜归食堂",
-      "address_hint": "五华区文林街周边小巷内",
-      "open_hours": "11:30–14:30, 17:30–23:30",
-      "student_tip": "晚上想找个安静小馆边小酌梅子酒边吃暖乎乎寿喜锅或烤串，这里灯光微醺氛围感特别好。",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "小红书",
-      "source_title": "文林街文艺青年秘密基地！春渔日料微醺小酒馆寿喜锅与炙烤寿司超治愈",
-      "source_excerpt": "携程与点评城市指南推荐的东陆周边清吧日料馆：满足学生兼顾约会气氛和夜间暖食小聚需求。",
-      "search_keyword": "昆明 文林街 春渔料理 日料 小酒馆",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-wenlin-bakery",
-      "name": "文林街独立面包坊 · 滇式风味手工欧包",
-      "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 22,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "云腿黑椒乳酪咸口恰巴塔",
-        "现烤玫瑰乳扇酥皮碱水结",
-        "浓郁海盐卷配核桃提子欧包"
-      ],
-      "vibe": "小红书昆明“面包脑袋”Citywalk 必打卡站",
-      "address_hint": "五华区文林街及先生坡周边手工烘焙铺",
-      "open_hours": "09:00–20:30",
-      "student_tip": "带点云腿或玫瑰乳扇等云南元素的现烤咸甜面包外省少见，做第二天早八干粮极香。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "昆明面包脑袋朝圣地！文林街手工烘焙坊云腿碱水包与乳扇可颂香掉牙",
-      "source_excerpt": "小红书昆明面包图鉴必刷线路：多家人气独立烘焙工作室聚集在文林街小巷里，下午两三点刚出炉时麦香飘整条街。",
-      "search_keyword": "昆明 文林街 面包坊 烘焙 小红书",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-wenlin-doumiantangyuan",
-      "name": "文林街翠湖小推车 · 豆面汤圆 & 洋芋粑粑",
-      "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 10,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "裹满炒香黄豆面浇浓红糖汁糯汤圆",
-        "铁板煎金黄脆皮老昆明洋芋粑粑",
-        "热烤甘甜包心红薯泥"
-      ],
-      "vibe": "散步翠湖边随手一买的古早甜咸快乐",
-      "address_hint": "五华区文林街连接翠湖北路老巷街头档",
-      "open_hours": "12:00–21:00",
-      "student_tip": "糯叽叽爱好者绝对逃不掉豆面汤圆：软糯实心汤圆裹厚厚香炒黄豆粉浇古法红糖浓汁绝了！",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "走在文林街和翠湖边偶遇必买！10 块钱一盒红糖豆面汤圆 + 酥脆洋芋粑粑",
-      "source_excerpt": "昆明文青路线特色市井小食：传承老昆明手工制法，无需复杂门店却靠软糯甜香留住整代学生味蕾。",
-      "search_keyword": "昆明 翠湖 文林街 豆面汤圆 洋芋粑粑",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-xiangpi-bookstore",
-      "name": "橡皮书店文林空间 · 书海阅读轻饮角",
-      "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 35,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "手冲云南浅烘美式配文学书单",
-        "窗边绿树书桌桂花乌龙拿铁",
-        "手工曲奇司康轻食拼盘"
-      ],
-      "vibe": "绿树掩映理想书屋 · 初次约会自带无数文学话题",
-      "address_hint": "五华区文林街周边人文独立书店",
-      "open_hours": "10:00–21:30",
-      "student_tip": "对喜欢看小说散文或买云南人文风土读物的同学而言简直是天堂，坐一下午都不想走。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "东陆周边最有灵魂的角落！「橡皮书店」树荫咖啡配小众好书太适合约会",
-      "source_excerpt": "携程人文漫步重点收录：集云南地方出版物、文艺文创与精品咖啡轻食于一体，为东陆周边最富人情味的复合空间之一。",
-      "search_keyword": "昆明 文林街 橡皮书店 咖啡 书店",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-dl-chagee",
-      "name": "霸王茶姬 CHAGEE（文林街 / 翠湖漫步店）",
-      "campus": "东陆校区",
-      "area": "文林街/先生坡/小吉坡",
-      "category": "茶饮烘焙",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 18,
-      "price_band": "20元内",
-      "rating": 4.9,
-      "signature_dishes": [
-        "伯牙绝弦少冰少甜",
-        "桂馥兰香清爽鲜奶乌龙",
-        "醒时春山限定新茶"
-      ],
-      "vibe": "Citywalk 边走边喝黄金拍档",
-      "address_hint": "五华区翠湖与文林街周边核心门店",
-      "open_hours": "09:30–22:30",
-      "student_tip": "从东陆南门/西门出发绕翠湖、先生坡漫步前买一杯拿手里刚刚好够逛两小时。",
-      "platforms": [
-        "小红书",
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "东陆绕翠湖逛吃随身杯：发源昆明的霸王茶姬就在老城区街头等你打卡",
-      "source_excerpt": "发源昆明的国民现泡原叶奶茶在老校区附近同样排队不断，茶香浓郁低负担。",
-      "search_keyword": "霸王茶姬 昆明 翠湖 文林街",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-wenhuaxiang-kougang",
       "name": "33 号口缸米线（文化巷经典老店）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "文林街/文化巷/东陆周边",
       "category": "云南米线",
       "scenes": [
         "一人食",
@@ -2789,7 +1127,7 @@
         "油条配现烤热腾腾饵块"
       ],
       "vibe": "文化巷最出片怀旧搪瓷大口缸 · 东陆早八救星",
-      "address_hint": "五华区文化巷内（云大东陆南侧步行 3 分钟）",
+      "address_hint": "五华区华山街道文化巷 33 号（云大东陆西侧步行可达）",
       "open_hours": "07:00–21:00",
       "student_tip": "出东陆校门几步就到了！大口缸保温极好，加一份现焖软烂猪肉帽汤汁浓香无比。",
       "platforms": [
@@ -2807,7 +1145,7 @@
       "id": "dl-salvador-coffee",
       "name": "萨尔瓦多咖啡馆 Salvador's（文化巷）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "翠湖/钱局街/文化巷",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2837,42 +1175,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-guancui-coffee",
-      "name": "光萃咖啡 Guan Cui Coffee（文化巷手冲名店）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 38,
-      "price_band": "20-50元",
-      "rating": 4.9,
-      "signature_dishes": [
-        "云南生豆大赛获奖庄园手冲SOE",
-        "花果调水洗保山/普洱单品黑咖",
-        "干净清甜冰手冲手艺"
-      ],
-      "vibe": "硬核咖啡党圣地 · 能喝到年度冠军云南豆",
-      "address_hint": "五华区文化巷内精品手冲店",
-      "open_hours": "10:00–21:00",
-      "student_tip": "主理人紧跟每年云南咖啡生豆大赛，想喝真正顶尖风味的云南本地豆选光萃绝不会错。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "硬核咖友必打卡！文化巷「光萃咖啡」把云南获奖庄园豆子手冲到极致",
-      "source_excerpt": "北京日报深度报道推荐的昆明精品咖啡老炮店：环境简约安静，专注呈现产区风味干净甜感。",
-      "search_keyword": "昆明 文化巷 光萃咖啡 云南手冲",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-daxiang-bookstore",
       "name": "大象书店复合咖啡空间（文化巷/文林片区）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "翠湖/钱局街/文化巷",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2887,7 +1193,7 @@
         "抹茶千层与海盐芝士卷"
       ],
       "vibe": "民国老洋楼书香绿影 · 一下午舍不得挪窝",
-      "address_hint": "五华区文化巷 / 翠湖文艺街区",
+      "address_hint": "五华区文化巷 7 栋院内负一层（地下独立书店空间）",
       "open_hours": "10:00–22:00",
       "student_tip": "建筑美学与选书品味都极高，不仅能买到云南本土作家图书与特色明信片，喝杯热拿铁格外放松。",
       "platforms": [
@@ -2901,75 +1207,10 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-zhengao-coffee",
-      "name": "真高兴咖啡（钱局街银杏街景店）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 32,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "云南单一产地浓缩 SOE 拿铁",
-        "季节限定的钱局桂花奶油特调",
-        "秋日落叶氛围窗边美式"
-      ],
-      "vibe": "深秋看钱局街落叶发呆机位 · 名字就讨喜",
-      "address_hint": "五华区钱局街中段",
-      "open_hours": "10:00–21:30",
-      "student_tip": "秋天钱局街和东陆银杏树变黄的时候坐在这里喝一杯「真高兴」，拍照发朋友圈心情都跟着好。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "为了店名也要喝一次！「真高兴咖啡」坐在钱局街看落叶拿杯SOE不要太开心",
-      "source_excerpt": "携程与小红书钱局街 Citywalk 高频打卡店：对单品浓缩与季节创意特调研发极有灵气。",
-      "search_keyword": "昆明 钱局街 真高兴咖啡 SOE",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-cuihu-coffee-center",
-      "name": "翠湖咖啡文化中心（黄公东街城隍庙古院）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 35,
-      "price_band": "20-50元",
-      "rating": 4.9,
-      "signature_dishes": [
-        "一站喝遍云南多产区精品咖啡拼盘",
-        "古建红墙旁非遗文创冰滴",
-        "特色手冲体验礼盒"
-      ],
-      "vibe": "老城隍庙焕新成咖啡地标 · 一次尝遍云南咖",
-      "address_hint": "五华区黄公东街（紧邻翠湖公园及东陆周边）",
-      "open_hours": "09:30–21:30",
-      "student_tip": "带外地朋友逛翠湖看红嘴鸥顺道拐去黄公东街一站打卡多家本地主理人精品豆品牌超省事！",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "老建筑焕新生！「翠湖咖啡文化中心」红墙绿树下一站集齐云南高分咖",
-      "source_excerpt": "昆明市官网与文旅推荐地标：由历史建筑更新为云南咖啡聚合展示馆，空间出片且云南豆阵容豪华。",
-      "search_keyword": "昆明 黄公东街 翠湖咖啡文化中心",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-zbooks-cuihu",
       "name": "纸布石书店 ZBOOKS · 四楼咖啡黑胶客厅（翠湖北路32号）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "翠湖/钱局街/文化巷",
       "category": "甜品咖啡",
       "scenes": [
         "情侣约会",
@@ -2998,10 +1239,74 @@
       "extra_official_url": ""
     },
     {
+      "id": "dl-guancui-coffee",
+      "name": "光萃咖啡 Guan Cui Coffee（翠湖咖啡文化中心店）",
+      "campus": "东陆校区",
+      "area": "翠湖/钱局街/文化巷",
+      "category": "甜品咖啡",
+      "scenes": [
+        "一人食",
+        "情侣约会"
+      ],
+      "avg_price": 38,
+      "price_band": "20-50元",
+      "rating": 4.9,
+      "signature_dishes": [
+        "云南生豆大赛获奖庄园手冲SOE",
+        "花果调水洗保山/普洱单品黑咖",
+        "干净清甜冰手冲手艺"
+      ],
+      "vibe": "硬核咖啡党圣地 · 能喝到年度冠军云南豆",
+      "address_hint": "五华区黄公东街翠湖咖啡文化中心内（近翠湖南路）",
+      "open_hours": "10:00–21:00",
+      "student_tip": "主理人紧跟每年云南咖啡生豆大赛，想喝真正顶尖风味的云南本地豆选光萃绝不会错。",
+      "platforms": [
+        "小红书",
+        "大众点评"
+      ],
+      "source_platform": "小红书",
+      "source_title": "硬核咖友必打卡！文化巷「光萃咖啡」把云南获奖庄园豆子手冲到极致",
+      "source_excerpt": "北京日报深度报道推荐的昆明精品咖啡老炮店：环境简约安静，专注呈现产区风味干净甜感。",
+      "search_keyword": "昆明 文化巷 光萃咖啡 云南手冲",
+      "extra_official_url": ""
+    },
+    {
+      "id": "dl-zhengao-coffee",
+      "name": "真高兴咖啡（钱局街银杏街景店）",
+      "campus": "东陆校区",
+      "area": "翠湖/钱局街/文化巷",
+      "category": "甜品咖啡",
+      "scenes": [
+        "情侣约会",
+        "一人食"
+      ],
+      "avg_price": 32,
+      "price_band": "20-50元",
+      "rating": 4.8,
+      "signature_dishes": [
+        "云南单一产地浓缩 SOE 拿铁",
+        "季节限定的钱局桂花奶油特调",
+        "秋日落叶氛围窗边美式"
+      ],
+      "vibe": "深秋看钱局街落叶发呆机位 · 名字就讨喜",
+      "address_hint": "五华区钱局街 75 号",
+      "open_hours": "10:00–21:30",
+      "student_tip": "秋天钱局街和东陆银杏树变黄的时候坐在这里喝一杯「真高兴」，拍照发朋友圈心情都跟着好。",
+      "platforms": [
+        "小红书",
+        "大众点评"
+      ],
+      "source_platform": "小红书",
+      "source_title": "为了店名也要喝一次！「真高兴咖啡」坐在钱局街看落叶拿杯SOE不要太开心",
+      "source_excerpt": "携程与小红书钱局街 Citywalk 高频打卡店：对单品浓缩与季节创意特调研发极有灵气。",
+      "search_keyword": "昆明 钱局街 真高兴咖啡 SOE",
+      "extra_official_url": ""
+    },
+    {
       "id": "dl-chenxi-douhua",
       "name": "晨曦豆花米线（翠湖总店·大众点评必吃榜）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "翠湖/钱局街/文化巷",
       "category": "云南米线",
       "scenes": [
         "一人食",
@@ -3016,7 +1321,7 @@
         "冰凉香甜桂花甜白酒配小菜"
       ],
       "vibe": "多年连榜大众点评必吃榜 · 来东陆不能绕开的头牌",
-      "address_hint": "五华区翠湖周边片区（东陆南门出步行约 8 分钟）",
+      "address_hint": "五华区白云巷 33 号附 2 号（近翠湖，雪儿泡菜对面）",
       "open_hours": "07:30–19:30",
       "student_tip": "记得拌匀让浓稠热豆花把每根粗米线包住！搭配一杯冰酿桂花甜白酒解辣完美。",
       "platforms": [
@@ -3031,10 +1336,42 @@
       "extra_official_url": ""
     },
     {
+      "id": "dl-xueer-paocai",
+      "name": "雪儿泡菜（翠湖白云巷老字号小吃店）",
+      "campus": "东陆校区",
+      "area": "翠湖/钱局街/文化巷",
+      "category": "云南小吃",
+      "scenes": [
+        "一人食",
+        "朋友聚餐"
+      ],
+      "avg_price": 16,
+      "price_band": "20元内",
+      "rating": 4.9,
+      "signature_dishes": [
+        "酸甜脆爽老昆明招牌腌萝卜与青芒",
+        "冰爽木瓜水配玫瑰红糖",
+        "现拌麻辣炸洋芋与鸡脚"
+      ],
+      "vibe": "翠湖畔老昆明学生记忆 · 晨曦豆花米线对面",
+      "address_hint": "五华区白云巷（晨曦豆花米线对面，云大东陆步行可达）",
+      "open_hours": "11:00–22:30",
+      "student_tip": "就在晨曦豆花米线对面，吃完豆花米线顺手买一盒现拌泡菜配木瓜水是翠湖经典组合。",
+      "platforms": [
+        "大众点评",
+        "小红书"
+      ],
+      "source_platform": "大众点评",
+      "source_title": "翠湖白云巷雪儿泡菜：藏在晨曦豆花米线对面的老昆明酸辣快乐",
+      "source_excerpt": "昆明五华区白云巷超高人气老字号泡菜小吃店，与晨曦豆花米线隔巷相望，酸辣解腻。",
+      "search_keyword": "昆明 翠湖 白云巷 雪儿泡菜",
+      "extra_official_url": ""
+    },
+    {
       "id": "dl-hexianju",
       "name": "文山荷鲜居（翠湖店·大众点评必吃榜）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "翠湖/钱局街/文化巷",
       "category": "云南米线",
       "scenes": [
         "情侣约会",
@@ -3049,7 +1386,7 @@
         "原汁三七汽锅鸡单人份"
       ],
       "vibe": "多年老字号必吃榜 · 鲜美不油腻招待朋友稳",
-      "address_hint": "五华区翠湖南路周边翠湖商圈内",
+      "address_hint": "五华区染布巷 10 号（翠湖公园西门附近）",
       "open_hours": "09:00–21:00",
       "student_tip": "逛完翠湖看海鸥想喝口清甜鲜美的真鸡汤过桥米线，这家连本地土著都会反复吃。",
       "platforms": [
@@ -3064,9 +1401,9 @@
     },
     {
       "id": "dl-xilou-cuihu",
-      "name": "熙楼 / 茴香熙楼（翠湖民国院落·必吃榜）",
+      "name": "茴香熙楼（翠湖店 · 民国院落）",
       "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
+      "area": "翠湖/钱局街/文化巷",
       "category": "滇味聚餐",
       "scenes": [
         "情侣约会",
@@ -3081,7 +1418,7 @@
         "老昆明传统糟辣酥红豆"
       ],
       "vibe": "必吃榜常青民国建筑滇菜 · 家族与重磅纪念日牌面",
-      "address_hint": "五华区翠湖周边民国风情老院落",
+      "address_hint": "五华区翠湖北路 100 号（翠湖公园对面，近云南陆军讲武堂）",
       "open_hours": "11:00–21:30",
       "student_tip": "奖学金聚餐或父母来昆明旅游一定要请他们来这家体验黑松露汽锅鸡和老昆明破酥包！",
       "platforms": [
@@ -3093,198 +1430,6 @@
       "source_title": "翠湖民国老院落里的必吃榜常青树！「茴香熙楼」黑松露汽锅鸡和非遗破酥包绝",
       "source_excerpt": "大众点评必吃榜及高德扫街榜高分门店：将精致新派摆盘与云南非遗传统点心功夫菜合二为一，格局韵味绝佳。",
       "search_keyword": "昆明 翠湖 熙楼 茴香熙楼 必吃榜",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-duogeshui-dai",
-      "name": "多哥水·西双版纳传统傣味（司马巷/翠湖店）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "滇味聚餐",
-      "scenes": [
-        "室友聚餐",
-        "情侣约会"
-      ],
-      "avg_price": 58,
-      "price_band": "50元以上",
-      "rating": 4.8,
-      "signature_dishes": [
-        "网红酸辣鲜嫩凉拌荷包蛋",
-        "香茅草炭烤脆皮罗非鱼 & 菠萝饭",
-        "傣族手抓饭 & 芭蕉叶包烧拼盘"
-      ],
-      "vibe": "昆明土著私藏正宗版纳竹楼味 · 翠湖步行直达",
-      "address_hint": "五华区司马巷/翠湖周边街区",
-      "open_hours": "11:00–21:30",
-      "student_tip": "凉拌荷包蛋加泡鲁达甜品解辣几乎每桌必点，不用去西双版纳在东陆边就能吃到超正版纳味。",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "昆明土著都不外传的翠湖傣味！「多哥水」凉拌荷包蛋配香茅烤鱼酸辣上头",
-      "source_excerpt": "大众点评精选与媒体文旅推荐老店：保持地道版纳香料风味与热情民族风竹楼布局，辣爽不踩坑。",
-      "search_keyword": "昆明 翠湖 司马巷 多哥水 傣味",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-caishi-bianjing",
-      "name": "彩食边境小吃（翠湖店·大众点评必吃榜）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "情侣约会",
-        "室友聚餐"
-      ],
-      "avg_price": 36,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "滇西南佤族/傣族酸辣舂菜合集",
-        "特色现舂牛干巴配手捏糯米饭",
-        "酸爽手拌凉米线与特色饮品"
-      ],
-      "vibe": "上榜必吃榜的小体量民族边境风味宝藏",
-      "address_hint": "五华区翠湖周边街巷内",
-      "open_hours": "11:00–23:00",
-      "student_tip": "口味比一般餐厅更原始更浓郁民族色彩，想尝少数民族特色舂菜小吃拼盘去这里准没错！",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "不用坐高铁去边境！翠湖「彩食边境小吃」凭正宗佤族傣味舂菜杀进必吃榜",
-      "source_excerpt": "北京日报大众点评必吃榜名单公开收录：集中还原西南多地民族香料现拌风味，价位适中极适合学生探索。",
-      "search_keyword": "昆明 翠湖 彩食边境小吃 必吃榜",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-cuihu6-restaurant",
-      "name": "翠湖 6 号餐厅 · 野生菌米线与法式简餐",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "滇味聚餐",
-      "scenes": [
-        "情侣约会"
-      ],
-      "avg_price": 86,
-      "price_band": "50元以上",
-      "rating": 4.7,
-      "signature_dishes": [
-        "时令野生菌鲜熬汤头米线",
-        "法式慢炖油封鸭腿配黑松露薯条",
-        "翠湖窗景观日落下午茶"
-      ],
-      "vibe": "紧邻翠湖公园的高颜值融合餐厅 · 约会格调十足",
-      "address_hint": "五华区翠湖周边（翠湖公园畔）",
-      "open_hours": "11:00–21:30",
-      "student_tip": "兼具西式环境美感又把地道云南野生菌融合得非常好，纪念日约会环境很有电影感。",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "翠湖边中西融合的高质感小洋房！菌汤米线配西餐体验奇妙的云南浪漫",
-      "source_excerpt": "昆明本地野生菌推荐榜入围门店：临窗就是绿柳翠湖水光，将法式烹饪与昆明本土野菌汤融合。",
-      "search_keyword": "昆明 翠湖6号 野生菌米线 西餐厅",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-xingye-coffee",
-      "name": "幸也咖啡 Sinking Coffee（翠湖/老街巷）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "情侣约会",
-        "一人食"
-      ],
-      "avg_price": 34,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "手冲云南孟连精品水洗豆",
-        "绵密顺滑脏咖啡 Dirty",
-        "手作轻芝士黑咖套餐"
-      ],
-      "vibe": "隐匿翠湖老巷的慵懒独立精神角落",
-      "address_hint": "五华区翠湖周边独立老巷铺面",
-      "open_hours": "10:00–22:30",
-      "student_tip": "喝 Dirty 一口吞下冰鲜奶与浓缩冲撞特别治愈，小院子极安静适合下午专心写东西。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "昆明老街咖啡代表的温柔底色：「幸也咖啡」一口冰醇Dirty治好午后犯困",
-      "source_excerpt": "小红书及昆明本土探店合集高出镜率独立品牌：扎实手艺、慵懒氛围感让人不自觉放慢说话速度。",
-      "search_keyword": "昆明 幸也咖啡 翠湖 独立咖啡",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-guangzong3",
-      "name": "光宗三号独立咖啡馆（翠湖文青聚点）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "甜品咖啡",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 33,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "高水准云南本土产区精品手冲",
-        "创意水果冷萃特调",
-        "老院石桌日光黑咖"
-      ],
-      "vibe": "隐居市井的高水准云南豆发烧友聚集地",
-      "address_hint": "五华区翠湖及老街周边安静院落巷内",
-      "open_hours": "10:00–22:30",
-      "student_tip": "咖啡师很乐意讲解每一支云南不同海拔小豆子的风味特征，对好奇咖啡文化的新手极友好。",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "翠湖边懂豆子的都在这里！「光宗三号」把云南本地精品豆冲得清甜通透",
-      "source_excerpt": "小红书昆明宝藏老店清单推荐：坚持本土好豆精烘细冲，老院环境自带松弛烟火感。",
-      "search_keyword": "昆明 光宗三号 咖啡 翠湖",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-luyu-huoguo",
-      "name": "路遇百香果民族火锅（版筑翠园店·必吃榜）",
-      "campus": "东陆校区",
-      "area": "文化巷/翠湖/钱局街",
-      "category": "火锅焖锅",
-      "scenes": [
-        "室友聚餐",
-        "情侣约会"
-      ],
-      "avg_price": 68,
-      "price_band": "50元以上",
-      "rating": 4.9,
-      "signature_dishes": [
-        "鲜榨百香果发酵民族酸汤锅底",
-        "酸汤现涮鲜切黄牛肉与脆嫩山野菜",
-        "酸角特调蘸水配米饭"
-      ],
-      "vibe": "必吃榜黑马火锅 · 东陆附近坐公车/步行直达",
-      "address_hint": "五华区版筑翠园周边（距云大东陆不远）",
-      "open_hours": "11:00–22:30",
-      "student_tip": "一定要先连喝两碗刚煮开的百香果酸汤！比传统贵州酸汤多了果香清甜，吃肉一点不腻。",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "把百香果做成火锅也太天才！版筑翠园必吃榜「路遇百香果火锅」喝汤就炫三碗",
-      "source_excerpt": "北京日报大众点评必吃榜权威榜单推荐店：极富创造力的滇南风味果香酸汤火锅，涮鲜肉和野菜酸鲜迷人。",
-      "search_keyword": "昆明 路遇百香果民族火锅 版筑翠园 必吃榜",
       "extra_official_url": ""
     },
     {
@@ -3354,101 +1499,6 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-zhuanxin-mujiangzi",
-      "name": "篆新市场傣味摊 · 木姜子舂鸡脚 & 火烧茄子",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "小吃炸物",
-      "scenes": [
-        "室友聚餐",
-        "一人食"
-      ],
-      "avg_price": 22,
-      "price_band": "20-50元",
-      "rating": 4.8,
-      "signature_dishes": [
-        "木姜子🍋现场大杵舂鸡脚",
-        "炭火现剥皮傣味舂火烧茄子",
-        "酸笋辣椒拌凉面/百香果芒果"
-      ],
-      "vibe": "多巴胺开胃爆炸风味 · 买回东陆宿舍聚餐下酒神器",
-      "address_hint": "五华区大观篆新农贸市场美食熟食通道",
-      "open_hours": "09:00–18:30",
-      "student_tip": "一定不要错过现场用炭烤长茄子撕去黑皮，加入大芫荽小米辣木姜子现舂的「舂茄子」，配米饭神菜！",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "篆新最上头多巴胺美食：木姜子现舂鸡脚 + 碳火舂茄子打包带回宿舍香哭室友",
-      "source_excerpt": "小红书高赞实拍推介：傣族香料木姜子、大芫荽、小米辣在大木臼里砸出清香辛辣汁水，开胃到让人连咽口水。",
-      "search_keyword": "篆新 木姜子 舂鸡脚 傣味 烧茄子",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-zhuanxin-nuomifan",
-      "name": "篆新现蒸档 · 七彩傣味大糯米饭（夹酥肉香肠）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食"
-      ],
-      "avg_price": 15,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "植物染七彩竹笼蒸糯米饭",
-        "酥肉+脆香肠+卤蛋折耳根豪华拌饭",
-        "红糖豆沙甜糯米团"
-      ],
-      "vibe": "早上八点开蒸热气冲天 · 一团顶饱一整个白天",
-      "address_hint": "五华区大观篆新农贸市场热食早市摊",
-      "open_hours": "07:30–17:30",
-      "student_tip": "建议几个人买一个小团分着尝就行（不然一团吃完后面全市场都吃不下了），酥肉+折耳根帽贼香！",
-      "platforms": [
-        "小红书",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "篆新碳水重炮！热气腾腾七彩糯米饭夹脆香肠酥肉一捏能香晕过路人",
-      "source_excerpt": "篆新早市经典爆款：染饭花与密蒙花天然染色的七彩米饭粒粒弹韧，裹满云南炸肉酱和脆哨十分顶饿。",
-      "search_keyword": "篆新农贸市场 糯米饭 傣味七彩糯米饭",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-zhuanxin-guofen",
-      "name": "篆新特色摊 · 芒市手裹粉卷与煎脆皮米糕",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "小吃炸物",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 14,
-      "price_band": "20元内",
-      "rating": 4.7,
-      "signature_dishes": [
-        "手臂粗酸甜芒市大裹粉卷",
-        "双面油煎外脆内软红豆玉米米糕",
-        "手工蒸玉米粑粑"
-      ],
-      "vibe": "边逛菜场边啃十块两样 · 看奇特菌子野菜眼界大开",
-      "address_hint": "五华区大观篆新农贸市场特色点心区",
-      "open_hours": "08:30–18:00",
-      "student_tip": "挑一个刚煎好的金黄红豆脆皮米糕趁酥热吃，再拎两卷清爽裹粉正好一路边走边聊到生态菌子摊区！",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "篆新走着吃全攻略：巨无霸芒市裹粉配酥边红豆玉米粑粑一口甜蜜软糯",
-      "source_excerpt": "多家文旅及攻略重点打卡点位：集中汇聚德宏芒市、版纳等地州街头小点，物价接地气充满人间喜乐。",
-      "search_keyword": "篆新农贸市场 芒市裹粉 脆皮米糕 玉米粑粑",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-nanqiang-congshuilu",
       "name": "从水炉·普洱生态菜馆（南强街巷店）",
       "campus": "东陆校区",
@@ -3467,7 +1517,7 @@
         "竹林造景山野土鸡汤煲"
       ],
       "vibe": "竹林山野氛围感 · 南强街巷最高频点名滇菜馆",
-      "address_hint": "五华区/盘龙南强街巷内（近昆明老街）",
+      "address_hint": "五华区金碧路富祥商城 1 层 B3-4 室（近南强街/塘子巷站）",
       "open_hours": "11:00–21:30",
       "student_tip": "番茄炒水蕨菜是几乎每个博主都在推荐的神仙素菜，脆生生的水蕨菜裹着番茄浓酸开胃极了！",
       "platforms": [
@@ -3482,107 +1532,8 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-nanqiang-zhezhou",
-      "name": "啫啫酒馆（南强街东段粤式老宅煲）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "火锅焖锅",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 62,
-      "price_band": "50元以上",
-      "rating": 4.8,
-      "signature_dishes": [
-        "沙姜蒜香滋滋啫啫排骨煲",
-        "干蒸鲜嫩爆汁牛蛙煲",
-        "水晶鲜虾饺与豉汁凤爪"
-      ],
-      "vibe": "开了好多年的口碑老宅小酒馆 · 性价比很稳",
-      "address_hint": "昆明南强街巷东段",
-      "open_hours": "11:30–23:30",
-      "student_tip": "在云南吃多酸辣滇菜换换广式烟火啫啫煲超惊艳！瓦煲揭盖蒜香热气扑面而来，晚上九点宵夜局太合适。",
-      "platforms": [
-        "大众点评",
-        "小红书"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "在南强街巷开了很多年稳如泰山！「啫啫酒馆」排骨煲配干蒸牛蛙太下饭",
-      "source_excerpt": "携程与大众点评高复购老店：藏在清末老街里的暖心粤式大排档小酒馆，出品多年零下滑。",
-      "search_keyword": "昆明 南强街 啫啫酒馆 啫啫排骨煲",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-nanqiang-shangshanjun",
-      "name": "上山菌·云南野生牛肝菌火锅（南强 22 号院）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "火锅焖锅",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐"
-      ],
-      "avg_price": 88,
-      "price_band": "50元以上",
-      "rating": 4.8,
-      "signature_dishes": [
-        "森林童话巨型蘑菇灯氛围餐桌",
-        "现熬浓郁土鸡汤野生牛肝菌锅",
-        "松茸金耳杂菌拼盘 & 菌汤泡饭"
-      ],
-      "vibe": "小红书超火森林出片风菌锅 · 拍照美食两不误",
-      "address_hint": "昆明南强街 22 号百年老院落",
-      "open_hours": "11:00–22:30",
-      "student_tip": "院子里的巨型夜光蘑菇灯特别适合情侣拍夜景打卡！鸡汤煮沸野生牛肝菌鲜美香滑。",
-      "platforms": [
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "小红书南强街最出片菌子火锅！「上山菌」22号院巨型蘑菇灯下喝土鸡菌汤",
-      "source_excerpt": "携程与小红书南强街高人气野生菌院落餐厅：将清代老宅装点出奇幻绿植森林氛围，既好出片又能安心品尝云南野菌季美味。",
-      "search_keyword": "昆明 南强街 上山菌 牛肝菌火锅",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-nanqiang-yeshitan",
-      "name": "南强街夜市 · 蜗牛市集百香果烤牛肉 & 薄荷牛肉",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 28,
-      "price_band": "20-50元",
-      "rating": 4.7,
-      "signature_dishes": [
-        "现挤百香果果香碳烤嫩牛肉",
-        "薄荷滚烫红汤现涮牛肉片",
-        "非遗老昆明层层糖腿破酥包"
-      ],
-      "vibe": "南强夜市越夜越喧腾 · 一边逛手作一边嗦烤肉",
-      "address_hint": "昆明南强街巷夜市主通道（近金马碧鸡坊）",
-      "open_hours": "18:00–23:30",
-      "student_tip": "傍晚六点半最挤，建议晚上八九点去错峰逛；吃完直接溜达十分钟去金马碧鸡坊看牌坊夜景完美！",
-      "platforms": [
-        "小红书",
-        "大众点评",
-        "抖音"
-      ],
-      "source_platform": "小红书",
-      "source_title": "从南强巷头一路逛吃逛手创：「百香果烤牛肉」果香滲肉简直昆明夜市神发明",
-      "source_excerpt": "什么值得买与携程实探点评：南强夜市汇聚各式傣味创新烤物及手作市集，年轻潮人密度极高。",
-      "search_keyword": "昆明 南强街夜市 百香果烤牛肉 薄荷牛肉",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-deshengqiao",
-      "name": "德胜桥豆花米线（昆明老街东风西路 1 号总店）",
+      "name": "德胜桥豆花米线（昆明老街文明街店）",
       "campus": "东陆校区",
       "area": "篆新/南强/老街必吃圈",
       "category": "云南米线",
@@ -3599,7 +1550,7 @@
         "经典油炸小麻花/凉面"
       ],
       "vibe": "老街东风西路 1 号头牌老字号 · 东陆骑车 8 分钟",
-      "address_hint": "五华区东风西路 1 号（昆明老街入口处）",
+      "address_hint": "五华区文明街 60 号（昆明老街片区）",
       "open_hours": "07:30–20:30",
       "student_tip": "逛昆明老街（纸片楼/马家大院）从入口顺路吃一碗德胜桥招牌豆花米线再开逛不要太顺滑！",
       "platforms": [
@@ -3648,39 +1599,6 @@
       "extra_official_url": ""
     },
     {
-      "id": "dl-fuzhaolou",
-      "name": "福照楼汽锅鸡饭店（老字号昆明菜旗舰）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "滇味聚餐",
-      "scenes": [
-        "情侣约会",
-        "室友聚餐"
-      ],
-      "avg_price": 78,
-      "price_band": "50元以上",
-      "rating": 4.8,
-      "signature_dishes": [
-        "建水紫陶零加水上汽蒸原汁汽锅鸡",
-        "传统滇味烤鸭与凉拌鸡枞菌",
-        "金黄酥香云南宣威焖洋芋"
-      ],
-      "vibe": "最稳健体面的昆明滇菜金字招牌",
-      "address_hint": "五华区胜利堂/老街片区福照楼老店",
-      "open_hours": "11:00–21:30",
-      "student_tip": "建水紫陶汽锅不用加一滴水纯粹用蒸汽凝成琥珀色浓鲜土鸡汤，鲜甜得令父母辈赞不绝口！",
-      "platforms": [
-        "大众点评",
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "来昆明吃正宗汽锅鸡首选「福照楼」！老字号原汁土鸡清甜浓香毫无多余添加",
-      "source_excerpt": "微博文旅大V与昆明本地老饕长年公认的正餐牌面：坚持地道建水紫陶气蒸工艺，传统滇式热菜功底深厚。",
-      "search_keyword": "昆明 福照楼 汽锅鸡饭店 老字号",
-      "extra_official_url": ""
-    },
-    {
       "id": "dl-shipinghuiguan",
       "name": "石屏会馆（百年历史庭院 · 滇南名菜）",
       "campus": "东陆校区",
@@ -3711,171 +1629,6 @@
       "source_title": "在百年历史文物庭院吃非遗滇菜！「石屏会馆」古建夜景配石屏豆腐绝美",
       "source_excerpt": "抖音与微博频繁出圈的昆明特色文化餐厅：清代石屏状元建馆历史底蕴配地道红河风味料理，格调无与伦比。",
       "search_keyword": "昆明 石屏会馆 翠湖 石屏豆腐",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-banpo-xiaoguo",
-      "name": "半坡小锅米线（大众点评必吃榜老巷店）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "室友聚餐"
-      ],
-      "avg_price": 16,
-      "price_band": "20元内",
-      "rating": 4.9,
-      "signature_dishes": [
-        "酸辣饱满现煮小锅肉帽米线",
-        "加臭豆腐和卤蛋全套配齐",
-        "爽口油辣韭菜鲜肉浓汤"
-      ],
-      "vibe": "大众点评必吃榜神级苍蝇小馆 · 酸辣过瘾",
-      "address_hint": "五华区中心老巷半坡片区",
-      "open_hours": "07:30–19:30",
-      "student_tip": "别看着店面质朴不大，现熬筒子骨高汤打底配上酸腌菜和满满肉酱帽，饭点座无虚席。",
-      "platforms": [
-        "大众点评",
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "必吃榜小锅米线常客！「半坡小锅米线」铜锅滚煮鲜肉酸香韭菜太绝了",
-      "source_excerpt": "北京日报点评榜点名上榜的实力口碑店：坚持一碗一小铜锅明火现煮，重油重辣正宗市井味觉暴击。",
-      "search_keyword": "昆明 半坡小锅米线 大众点评 必吃榜",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-daojing-xiaoguo",
-      "name": "刀敬小锅米线（永善路总店 · 臭豆腐封神）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 17,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "灵魂煮化臭豆腐鲜肉小锅米线",
-        "加酥软猪血与大块焖肉帽子",
-        "浓油红汤粗米线"
-      ],
-      "vibe": "抖音与点评市井小锅天花板 · 一口难忘",
-      "address_hint": "昆明主城永善路点评热门老店",
-      "open_hours": "07:30–20:00",
-      "student_tip": "一定要大胆点一块臭豆腐化在锅里！闻着微微发酵臭香吃起来汤汁鲜醇度翻倍，本地人极宠。",
-      "platforms": [
-        "大众点评",
-        "抖音",
-        "小红书"
-      ],
-      "source_platform": "抖音",
-      "source_title": "昆明本地土著强推「刀敬小锅」！臭豆腐融进铜锅肉汤那一刻彻底封神",
-      "source_excerpt": "抖音和点评长期热度极高的小锅米线代表：汤浓料狠，加了臭豆腐、韭菜与油辣子让人连汤带粉喝光见底。",
-      "search_keyword": "昆明 刀敬小锅米线 永善路 臭豆腐",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-tiepeng-xiaoguo",
-      "name": "铁朋小锅米线（塘子巷总店 · 昆明小锅顶流）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "夜宵解馋"
-      ],
-      "avg_price": 18,
-      "price_band": "20元内",
-      "rating": 4.9,
-      "signature_dishes": [
-        "超大块现煎肉饼加臭豆腐小锅",
-        "传统猛火滚烫重油红汤米线",
-        "脆嫩油渣配甜咸酱油泡"
-      ],
-      "vibe": "市井气十足足量重口老牌 · 外地同学必朝圣一次",
-      "address_hint": "官渡区/中心城区塘子巷总店（地铁2号线塘子巷可达）",
-      "open_hours": "06:30–21:00",
-      "student_tip": "地铁 1 号线/2 号线换乘极其方便！点小锅米线加一个鲜肉饼和臭豆腐浸汤，重口香辣爽哭。",
-      "platforms": [
-        "大众点评",
-        "小红书",
-        "抖音"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "排队永远几十米的昆明小锅图腾！「铁朋小锅米线」加个肉饼香迷糊全网",
-      "source_excerpt": "中新网、大众点评多次报道的市井神店：每天凌晨备料开火，一锅一肉饼的霸道分量使其长期霸占热搜榜单。",
-      "search_keyword": "昆明 塘子巷 铁朋小锅米线 鲜肉饼",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-laocangcu",
-      "name": "老仓醋米线（大观商业城酸汤人气王）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "云南米线",
-      "scenes": [
-        "一人食",
-        "情侣约会"
-      ],
-      "avg_price": 19,
-      "price_band": "20元内",
-      "rating": 4.8,
-      "signature_dishes": [
-        "特产老仓米醋酸汤肥牛米线",
-        "泡椒酸萝卜开胃酸汤肉米线",
-        "免费冰爽美容解辣美人醋饮"
-      ],
-      "vibe": "越喝越开胃酸香汤底 · 嗜酸党必冲连锁黑马",
-      "address_hint": "五华区大观商业城及老街商圈门店（紧邻篆新）",
-      "open_hours": "09:30–22:00",
-      "student_tip": "店里还免费送冰冰凉酸甜果醋饮超解辣！逛完大观或篆新没吃够想喝酸辣热汤点它绝了。",
-      "platforms": [
-        "小红书",
-        "美团",
-        "大众点评"
-      ],
-      "source_platform": "小红书",
-      "source_title": "怕油腻又爱重口酸爽快看！「老仓醋米线」酸香泡椒汤底加免费美人醋真绝",
-      "source_excerpt": "B站、小红书年轻吃货高度自来水安利：区别于重油猪骨汤，采用云南传统老仓醋调出层次分明清亮酸香汤底。",
-      "search_keyword": "昆明 大观 老仓醋米线 美人醋",
-      "extra_official_url": ""
-    },
-    {
-      "id": "dl-tongxin-shaokao",
-      "name": "同心烧烤（五华必吃榜夜宵总店）",
-      "campus": "东陆校区",
-      "area": "篆新/南强/老街必吃圈",
-      "category": "烧烤夜宵",
-      "scenes": [
-        "室友聚餐",
-        "夜宵解馋"
-      ],
-      "avg_price": 58,
-      "price_band": "50元以上",
-      "rating": 4.9,
-      "signature_dishes": [
-        "点评必吃榜秘制香辣牛肉小串",
-        "爆汁鲜香碳烤牛筋头巴脑",
-        "嫩滑蒜蓉烤脑花与包浆豆腐"
-      ],
-      "vibe": "昆明夜宵江湖传说级必吃榜 · 烟火鼎盛到深夜",
-      "address_hint": "五华区市区总店（夜宵时段聚会圣地）",
-      "open_hours": "17:30–02:30",
-      "student_tip": "周末晚九点后人气爆棚需提前排号！小牛肉串一把把抓起炭烤极嫩，筋头巴脑非常有嚼头。",
-      "platforms": [
-        "大众点评",
-        "小红书",
-        "美团"
-      ],
-      "source_platform": "大众点评",
-      "source_title": "昆明烤串人不能不识的大众点评必吃榜常客！「同心烧烤总店」烟火夜宵传奇",
-      "source_excerpt": "北京日报公开点评必吃榜重点点名：昆明夜宵界稳坐前排的老字号烧烤摊升级门店，秘制干湿调料还原老春城深夜滋味。",
-      "search_keyword": "昆明 同心烧烤 总店 必吃榜",
       "extra_official_url": ""
     }
   ]

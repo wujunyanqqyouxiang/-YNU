@@ -1525,8 +1525,8 @@ def run_http_socket_concurrency_benchmark(
     try:
         for method_p, path_p, body_p in (
             ("GET", "/v1/healthz", None),
-            ("POST", "/api/chat/smart", json.dumps({"session": ["介绍一下云南大学"]}).encode("utf-8")),
-            ("POST", "/api/chat/smart", json.dumps({"session": ["国家励志奖学金的奖励标准是多少元？"]}).encode("utf-8")),
+            ("POST", "/api/chat/smart", json.dumps({"session": ["介绍一下云南大学"], "llm_config": {"enabled": False}}).encode("utf-8")),
+            ("POST", "/api/chat/smart", json.dumps({"session": ["国家励志奖学金的奖励标准是多少元？"], "llm_config": {"enabled": False}}).encode("utf-8")),
         ):
             probe_conn = http.client.HTTPConnection(host, port, timeout=45.0)
             try:
@@ -1540,12 +1540,12 @@ def run_http_socket_concurrency_benchmark(
 
     # 与进程内 run_concurrency_benchmark 完全 1:1 对齐的 6 类真实业务负载
     endpoints: list[tuple[str, str, bytes | None]] = [
-        ("POST", "/api/chat/smart", json.dumps({"session": ["今晚吃什么？"], "user_profile": {"campus": "东陆校区"}}).encode("utf-8")),
+        ("POST", "/api/chat/smart", json.dumps({"session": ["今晚吃什么？"], "user_profile": {"campus": "东陆校区"}, "llm_config": {"enabled": False}}).encode("utf-8")),
         ("POST", "/api/food/recommend", json.dumps({"campus": "呈贡校区", "platform": "小红书", "sort_by": "price_asc", "limit": 12}).encode("utf-8")),
         ("POST", "/api/toolkit/commute", json.dumps({"origin": "呈贡校区", "destination": "东陆校区", "depart_time": "21:30"}).encode("utf-8")),
         ("POST", "/api/travel/recommend", json.dumps({"max_budget": 250, "campus": "呈贡校区"}).encode("utf-8")),
         ("POST", "/api/vision/analyze", json.dumps({"demo_id": "demo_schedule"}).encode("utf-8")),
-        ("POST", "/api/chat/smart", json.dumps({"session": ["国家励志奖学金的奖励标准是多少元？"]}).encode("utf-8")),
+        ("POST", "/api/chat/smart", json.dumps({"session": ["国家励志奖学金的奖励标准是多少元？"], "llm_config": {"enabled": False}}).encode("utf-8")),
     ]
 
     level_rows: list[dict[str, Any]] = []

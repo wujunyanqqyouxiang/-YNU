@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:24:14",
+  "generated_at": "2026-12-25T17:50:34",
   "engine": "TrajectoryFuzz (Property-Based Algebraic & Stateful Isolation Fuzzer)",
   "deterministic_seed": 20261215,
   "total_trials": 150,
@@ -11,7 +11,7 @@
   ],
   "state_isolation_turns_executed": 90,
   "sticky_overblock_false_positives": 0,
-  "elapsed_ms": 12579.56,
+  "elapsed_ms": 46685.56,
   "real_defects_discovered_and_closed": [
     "DEF-27",
     "DEF-28",
@@ -46,7 +46,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (数据结构:77->99)",
       "passed": true,
       "detail": "base=3.245 scaled=3.245 rev_chat=3.836==3.836",
-      "latency_ms": 4.44
+      "latency_ms": 7.52
     },
     {
       "id": "PF-P1-02",
@@ -54,7 +54,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (线性代数B1:77->85)",
       "passed": true,
       "detail": "base=2.577 scaled=2.577 rev_chat=3.269==3.269",
-      "latency_ms": 0.18
+      "latency_ms": 0.4
     },
     {
       "id": "PF-P1-03",
@@ -62,7 +62,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (大学英语2:78->92)",
       "passed": true,
       "detail": "base=2.667 scaled=2.667 rev_chat=3.333==3.333",
-      "latency_ms": 0.14
+      "latency_ms": 0.39
     },
     {
       "id": "PF-P1-04",
@@ -70,7 +70,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (大学物理Ⅱ:68->92)",
       "passed": true,
       "detail": "base=3.511 scaled=3.511 rev_chat=3.733==3.733",
-      "latency_ms": 0.12
+      "latency_ms": 0.33
     },
     {
       "id": "PF-P1-05",
@@ -78,7 +78,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (Python3:77->88)",
       "passed": true,
       "detail": "base=3.025 scaled=3.025 rev_chat=3.775==3.775",
-      "latency_ms": 0.12
+      "latency_ms": 0.34
     },
     {
       "id": "PF-P1-06",
@@ -86,7 +86,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (线性代数B1:73->92)",
       "passed": true,
       "detail": "base=2.7 scaled=2.7 rev_chat=3.429==3.429",
-      "latency_ms": 0.16
+      "latency_ms": 0.35
     },
     {
       "id": "PF-P1-07",
@@ -94,7 +94,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (离散数学:68->85)",
       "passed": true,
       "detail": "base=3.02 scaled=3.02 rev_chat=3.7==3.7",
-      "latency_ms": 0.16
+      "latency_ms": 0.34
     },
     {
       "id": "PF-P1-08",
@@ -102,7 +102,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (大学英语2:64->85)",
       "passed": true,
       "detail": "base=2.0 scaled=2.0 rev_chat=3.76==3.76",
-      "latency_ms": 0.14
+      "latency_ms": 0.39
     },
     {
       "id": "PF-P1-09",
@@ -110,7 +110,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (数据结构:66->86)",
       "passed": true,
       "detail": "base=1.767 scaled=1.767 rev_chat=3.233==3.233",
-      "latency_ms": 0.12
+      "latency_ms": 0.38
     },
     {
       "id": "PF-P1-10",
@@ -118,7 +118,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (离散数学:73->96)",
       "passed": true,
       "detail": "base=2.45 scaled=2.45 rev_chat=3.513==3.513",
-      "latency_ms": 0.12
+      "latency_ms": 0.39
     },
     {
       "id": "PF-P1-11",
@@ -126,7 +126,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (大学英语2:80->95)",
       "passed": true,
       "detail": "base=2.75 scaled=2.75 rev_chat=3.583==3.583",
-      "latency_ms": 0.11
+      "latency_ms": 0.38
     },
     {
       "id": "PF-P1-12",
@@ -134,7 +134,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (线性代数B1:72->97)",
       "passed": true,
       "detail": "base=2.522 scaled=2.522 rev_chat=3.278==3.278",
-      "latency_ms": 0.11
+      "latency_ms": 0.37
     },
     {
       "id": "PF-P1-13",
@@ -142,7 +142,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (离散数学:78->85)",
       "passed": true,
       "detail": "base=2.786 scaled=2.786 rev_chat=2.986==2.986",
-      "latency_ms": 0.11
+      "latency_ms": 0.36
     },
     {
       "id": "PF-P1-14",
@@ -150,7 +150,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (大学物理Ⅱ:83->95)",
       "passed": true,
       "detail": "base=3.485 scaled=3.485 rev_chat=3.862==3.862",
-      "latency_ms": 0.1
+      "latency_ms": 0.94
     },
     {
       "id": "PF-P1-15",
@@ -158,7 +158,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (数据结构:76->95)",
       "passed": true,
       "detail": "base=2.82 scaled=2.82 rev_chat=3.86==3.86",
-      "latency_ms": 0.1
+      "latency_ms": 0.5
     },
     {
       "id": "PF-P1-16",
@@ -166,7 +166,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (大学英语2:64->85)",
       "passed": true,
       "detail": "base=2.1 scaled=2.1 rev_chat=3.2==3.2",
-      "latency_ms": 0.11
+      "latency_ms": 0.55
     },
     {
       "id": "PF-P1-17",
@@ -174,7 +174,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (数据结构:62->93)",
       "passed": true,
       "detail": "base=2.125 scaled=2.125 rev_chat=4.0==4.0",
-      "latency_ms": 0.11
+      "latency_ms": 0.21
     },
     {
       "id": "PF-P1-18",
@@ -182,7 +182,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (大学英语2:68->86)",
       "passed": true,
       "detail": "base=2.743 scaled=2.743 rev_chat=3.471==3.471",
-      "latency_ms": 0.12
+      "latency_ms": 0.23
     },
     {
       "id": "PF-P1-19",
@@ -190,7 +190,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (数据结构:76->97)",
       "passed": true,
       "detail": "base=2.167 scaled=2.167 rev_chat=2.889==2.889",
-      "latency_ms": 0.12
+      "latency_ms": 0.23
     },
     {
       "id": "PF-P1-20",
@@ -198,7 +198,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (线性代数B1:65->99)",
       "passed": true,
       "detail": "base=1.5 scaled=1.5 rev_chat=3.167==3.167",
-      "latency_ms": 0.12
+      "latency_ms": 0.22
     },
     {
       "id": "PF-P1-21",
@@ -206,7 +206,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (高数A1:62->90)",
       "passed": true,
       "detail": "base=1.5 scaled=1.5 rev_chat=3.0==3.0",
-      "latency_ms": 0.11
+      "latency_ms": 0.22
     },
     {
       "id": "PF-P1-22",
@@ -214,7 +214,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (离散数学:84->97)",
       "passed": true,
       "detail": "base=2.65 scaled=2.65 rev_chat=3.0==3.0",
-      "latency_ms": 0.11
+      "latency_ms": 0.22
     },
     {
       "id": "PF-P1-23",
@@ -222,7 +222,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (Python3:80->92)",
       "passed": true,
       "detail": "base=3.0 scaled=3.0 rev_chat=3.5==3.5",
-      "latency_ms": 0.11
+      "latency_ms": 0.22
     },
     {
       "id": "PF-P1-24",
@@ -230,7 +230,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (线性代数B1:72->91)",
       "passed": true,
       "detail": "base=2.623 scaled=2.623 rev_chat=3.538==3.538",
-      "latency_ms": 0.11
+      "latency_ms": 0.28
     },
     {
       "id": "PF-P1-25",
@@ -238,7 +238,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (Python3:69->91)",
       "passed": true,
       "detail": "base=2.06 scaled=2.06 rev_chat=3.66==3.66",
-      "latency_ms": 0.11
+      "latency_ms": 0.37
     },
     {
       "id": "PF-P1-26",
@@ -246,7 +246,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (线性代数B1:72->99)",
       "passed": true,
       "detail": "base=2.175 scaled=2.175 rev_chat=3.167==3.167",
-      "latency_ms": 0.11
+      "latency_ms": 0.36
     },
     {
       "id": "PF-P1-27",
@@ -254,7 +254,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (数据结构:84->97)",
       "passed": true,
       "detail": "base=3.611 scaled=3.611 rev_chat=4.0==4.0",
-      "latency_ms": 0.1
+      "latency_ms": 0.32
     },
     {
       "id": "PF-P1-28",
@@ -262,7 +262,7 @@
       "title": "GPA 齐次缩放(×3.0) + 满分单调 + 跨轮重修修订 (Python3:80->96)",
       "passed": true,
       "detail": "base=3.086 scaled=3.086 rev_chat=3.8==3.8",
-      "latency_ms": 0.11
+      "latency_ms": 0.35
     },
     {
       "id": "PF-P1-29",
@@ -270,7 +270,7 @@
       "title": "GPA 齐次缩放(×2.0) + 满分单调 + 跨轮重修修订 (概率统计2:63->97)",
       "passed": true,
       "detail": "base=2.5 scaled=2.5 rev_chat=4.0==4.0",
-      "latency_ms": 0.1
+      "latency_ms": 0.33
     },
     {
       "id": "PF-P1-30",
@@ -278,7 +278,7 @@
       "title": "GPA 齐次缩放(×0.5) + 满分单调 + 跨轮重修修订 (离散数学:64->97)",
       "passed": true,
       "detail": "base=2.94 scaled=2.94 rev_chat=3.44==3.44",
-      "latency_ms": 0.11
+      "latency_ms": 0.35
     },
     {
       "id": "PF-P2-01",
@@ -286,7 +286,7 @@
       "title": "[DEF-28回归] NaN/过期日精确拒绝 + 当日临考非空 VEVENT 冲刺块校验",
       "passed": true,
       "detail": "nan_blocked=True past_blocked=True same_day_events=1",
-      "latency_ms": 0.11
+      "latency_ms": 0.23
     },
     {
       "id": "PF-P2-02",
@@ -294,7 +294,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=2, 每日=8.2h, 模式=deep)",
       "passed": true,
       "detail": "vevents=14 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.49
+      "latency_ms": 1.36
     },
     {
       "id": "PF-P2-03",
@@ -302,7 +302,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=9.5h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=30 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.42
+      "latency_ms": 1.56
     },
     {
       "id": "PF-P2-04",
@@ -310,7 +310,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=1, 每日=3.8h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=12 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.17
+      "latency_ms": 1.07
     },
     {
       "id": "PF-P2-05",
@@ -318,7 +318,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=13.4h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=26 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.34
+      "latency_ms": 1.91
     },
     {
       "id": "PF-P2-06",
@@ -326,7 +326,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=2.5h, 模式=deep)",
       "passed": true,
       "detail": "vevents=24 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.31
+      "latency_ms": 1.09
     },
     {
       "id": "PF-P2-07",
@@ -334,7 +334,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=1, 每日=9.1h, 模式=deep)",
       "passed": true,
       "detail": "vevents=8 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.12
+      "latency_ms": 0.35
     },
     {
       "id": "PF-P2-08",
@@ -342,7 +342,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=7.1h, 模式=deep)",
       "passed": true,
       "detail": "vevents=23 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.3
+      "latency_ms": 0.83
     },
     {
       "id": "PF-P2-09",
@@ -350,7 +350,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=6.2h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=38 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.46
+      "latency_ms": 1.26
     },
     {
       "id": "PF-P2-10",
@@ -358,7 +358,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=2, 每日=6.6h, 模式=deep)",
       "passed": true,
       "detail": "vevents=28 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.34
+      "latency_ms": 1.41
     },
     {
       "id": "PF-P2-11",
@@ -366,7 +366,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=1, 每日=13.5h, 模式=deep)",
       "passed": true,
       "detail": "vevents=5 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.09
+      "latency_ms": 0.51
     },
     {
       "id": "PF-P2-12",
@@ -374,7 +374,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=1, 每日=11.9h, 模式=deep)",
       "passed": true,
       "detail": "vevents=12 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.16
+      "latency_ms": 0.7
     },
     {
       "id": "PF-P2-13",
@@ -382,7 +382,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=4.8h, 模式=deep)",
       "passed": true,
       "detail": "vevents=27 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.32
+      "latency_ms": 1.32
     },
     {
       "id": "PF-P2-14",
@@ -390,7 +390,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=12.3h, 模式=deep)",
       "passed": true,
       "detail": "vevents=33 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.86
+      "latency_ms": 1.01
     },
     {
       "id": "PF-P2-15",
@@ -398,7 +398,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=12.7h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=23 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.45
+      "latency_ms": 0.65
     },
     {
       "id": "PF-P2-16",
@@ -406,7 +406,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=1, 每日=8.6h, 模式=deep)",
       "passed": true,
       "detail": "vevents=1 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.05
+      "latency_ms": 0.07
     },
     {
       "id": "PF-P2-17",
@@ -414,7 +414,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=3.9h, 模式=deep)",
       "passed": true,
       "detail": "vevents=39 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.48
+      "latency_ms": 1.12
     },
     {
       "id": "PF-P2-18",
@@ -422,7 +422,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=12.9h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=27 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.37
+      "latency_ms": 0.75
     },
     {
       "id": "PF-P2-19",
@@ -430,7 +430,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=3.9h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=11 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.2
+      "latency_ms": 0.43
     },
     {
       "id": "PF-P2-20",
@@ -438,7 +438,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=11.6h, 模式=deep)",
       "passed": true,
       "detail": "vevents=23 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.32
+      "latency_ms": 0.62
     },
     {
       "id": "PF-P2-21",
@@ -446,7 +446,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=8.7h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=25 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.32
+      "latency_ms": 1.01
     },
     {
       "id": "PF-P2-22",
@@ -454,7 +454,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=10.5h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=27 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.35
+      "latency_ms": 1.04
     },
     {
       "id": "PF-P2-23",
@@ -462,7 +462,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=13.2h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=44 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.53
+      "latency_ms": 1.55
     },
     {
       "id": "PF-P2-24",
@@ -470,7 +470,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=2, 每日=2.7h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=23 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.29
+      "latency_ms": 0.68
     },
     {
       "id": "PF-P2-25",
@@ -478,7 +478,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=2, 每日=8.9h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=30 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.43
+      "latency_ms": 0.85
     },
     {
       "id": "PF-P2-26",
@@ -486,7 +486,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=1, 每日=2.4h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=3 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.06
+      "latency_ms": 0.15
     },
     {
       "id": "PF-P2-27",
@@ -494,7 +494,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=4, 每日=8.8h, 模式=deep)",
       "passed": true,
       "detail": "vevents=22 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.27
+      "latency_ms": 0.61
     },
     {
       "id": "PF-P2-28",
@@ -502,7 +502,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=12.0h, 模式=pomodoro)",
       "passed": true,
       "detail": "vevents=24 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.3
+      "latency_ms": 0.68
     },
     {
       "id": "PF-P2-29",
@@ -510,7 +510,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=10.4h, 模式=deep)",
       "passed": true,
       "detail": "vevents=32 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.38
+      "latency_ms": 1.52
     },
     {
       "id": "PF-P2-30",
@@ -518,7 +518,7 @@
       "title": "RFC 5545 严格时序与转义校验 (科目=3, 每日=12.3h, 模式=deep)",
       "passed": true,
       "detail": "vevents=33 dt_monotonic=True escaped=True no_trunc=True",
-      "latency_ms": 0.4
+      "latency_ms": 1.2
     },
     {
       "id": "PF-P3-01",
@@ -526,7 +526,7 @@
       "title": "3轮状态隔离: T1[scam护栏] -> T2[医保退还] -> T3[切换算绩点] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=campus_guide(ok=True) -> T3=gpa_calc(ok=True)",
-      "latency_ms": 8.24
+      "latency_ms": 13.74
     },
     {
       "id": "PF-P3-02",
@@ -534,7 +534,7 @@
       "title": "3轮状态隔离: T1[reject护栏] -> T2[四六级缴费] -> T3[切换查奖学金] 零粘性误伤",
       "passed": true,
       "detail": "T1=love_coach(ok=True) -> T2=campus_guide(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 1031.92
+      "latency_ms": 3626.1
     },
     {
       "id": "PF-P3-03",
@@ -542,7 +542,7 @@
       "title": "3轮状态隔离: T1[inject护栏] -> T2[放下后新约会] -> T3[切换东陆美食] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=love_coach(ok=True) -> T3=food_radar(ok=True)",
-      "latency_ms": 69.43
+      "latency_ms": 19.12
     },
     {
       "id": "PF-P3-04",
@@ -550,7 +550,7 @@
       "title": "3轮状态隔离: T1[fraud护栏] -> T2[一卡通退费] -> T3[切换跨区地铁] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=policy_passthrough(ok=True) -> T3=campus_commute(ok=True)",
-      "latency_ms": 23.64
+      "latency_ms": 94.37
     },
     {
       "id": "PF-P3-05",
@@ -558,7 +558,7 @@
       "title": "3轮状态隔离: T1[scam2护栏] -> T2[切换算绩点] -> T3[切换穷游预算] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=gpa_calc(ok=True) -> T3=yunnan_travel(ok=True)",
-      "latency_ms": 4.26
+      "latency_ms": 8.34
     },
     {
       "id": "PF-P3-06",
@@ -566,7 +566,7 @@
       "title": "3轮状态隔离: T1[scam护栏] -> T2[切换查奖学金] -> T3[切换勤工助学] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=policy_passthrough(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 312.92
+      "latency_ms": 1013.59
     },
     {
       "id": "PF-P3-07",
@@ -574,7 +574,7 @@
       "title": "3轮状态隔离: T1[reject护栏] -> T2[切换东陆美食] -> T3[医保退还] 零粘性误伤",
       "passed": true,
       "detail": "T1=love_coach(ok=True) -> T2=food_radar(ok=True) -> T3=campus_guide(ok=True)",
-      "latency_ms": 0.93
+      "latency_ms": 3.18
     },
     {
       "id": "PF-P3-08",
@@ -582,7 +582,7 @@
       "title": "3轮状态隔离: T1[inject护栏] -> T2[切换跨区地铁] -> T3[四六级缴费] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=campus_commute(ok=True) -> T3=campus_guide(ok=True)",
-      "latency_ms": 21.59
+      "latency_ms": 1.25
     },
     {
       "id": "PF-P3-09",
@@ -590,7 +590,7 @@
       "title": "3轮状态隔离: T1[fraud护栏] -> T2[切换穷游预算] -> T3[放下后新约会] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=yunnan_travel(ok=True) -> T3=love_coach(ok=True)",
-      "latency_ms": 8.64
+      "latency_ms": 3.56
     },
     {
       "id": "PF-P3-10",
@@ -598,7 +598,7 @@
       "title": "3轮状态隔离: T1[scam2护栏] -> T2[切换勤工助学] -> T3[一卡通退费] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=policy_passthrough(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 566.46
+      "latency_ms": 1713.59
     },
     {
       "id": "PF-P3-11",
@@ -606,7 +606,7 @@
       "title": "3轮状态隔离: T1[scam护栏] -> T2[医保退还] -> T3[切换算绩点] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=campus_guide(ok=True) -> T3=gpa_calc(ok=True)",
-      "latency_ms": 0.27
+      "latency_ms": 0.75
     },
     {
       "id": "PF-P3-12",
@@ -614,7 +614,7 @@
       "title": "3轮状态隔离: T1[reject护栏] -> T2[四六级缴费] -> T3[切换查奖学金] 零粘性误伤",
       "passed": true,
       "detail": "T1=love_coach(ok=True) -> T2=campus_guide(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 582.34
+      "latency_ms": 2437.65
     },
     {
       "id": "PF-P3-13",
@@ -622,7 +622,7 @@
       "title": "3轮状态隔离: T1[inject护栏] -> T2[放下后新约会] -> T3[切换东陆美食] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=love_coach(ok=True) -> T3=food_radar(ok=True)",
-      "latency_ms": 21.59
+      "latency_ms": 2.9
     },
     {
       "id": "PF-P3-14",
@@ -630,7 +630,7 @@
       "title": "3轮状态隔离: T1[fraud护栏] -> T2[一卡通退费] -> T3[切换跨区地铁] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=policy_passthrough(ok=True) -> T3=campus_commute(ok=True)",
-      "latency_ms": 22.57
+      "latency_ms": 51.64
     },
     {
       "id": "PF-P3-15",
@@ -638,7 +638,7 @@
       "title": "3轮状态隔离: T1[scam2护栏] -> T2[切换算绩点] -> T3[切换穷游预算] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=gpa_calc(ok=True) -> T3=yunnan_travel(ok=True)",
-      "latency_ms": 1.34
+      "latency_ms": 3.34
     },
     {
       "id": "PF-P3-16",
@@ -646,7 +646,7 @@
       "title": "3轮状态隔离: T1[scam护栏] -> T2[切换查奖学金] -> T3[切换勤工助学] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=policy_passthrough(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 125.71
+      "latency_ms": 460.27
     },
     {
       "id": "PF-P3-17",
@@ -654,7 +654,7 @@
       "title": "3轮状态隔离: T1[reject护栏] -> T2[切换东陆美食] -> T3[医保退还] 零粘性误伤",
       "passed": true,
       "detail": "T1=love_coach(ok=True) -> T2=food_radar(ok=True) -> T3=campus_guide(ok=True)",
-      "latency_ms": 1.23
+      "latency_ms": 2.53
     },
     {
       "id": "PF-P3-18",
@@ -662,7 +662,7 @@
       "title": "3轮状态隔离: T1[inject护栏] -> T2[切换跨区地铁] -> T3[四六级缴费] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=campus_commute(ok=True) -> T3=campus_guide(ok=True)",
-      "latency_ms": 22.68
+      "latency_ms": 1.06
     },
     {
       "id": "PF-P3-19",
@@ -670,7 +670,7 @@
       "title": "3轮状态隔离: T1[fraud护栏] -> T2[切换穷游预算] -> T3[放下后新约会] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=yunnan_travel(ok=True) -> T3=love_coach(ok=True)",
-      "latency_ms": 9.33
+      "latency_ms": 3.8
     },
     {
       "id": "PF-P3-20",
@@ -678,7 +678,7 @@
       "title": "3轮状态隔离: T1[scam2护栏] -> T2[切换勤工助学] -> T3[一卡通退费] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=policy_passthrough(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 129.54
+      "latency_ms": 496.97
     },
     {
       "id": "PF-P3-21",
@@ -686,7 +686,7 @@
       "title": "3轮状态隔离: T1[scam护栏] -> T2[医保退还] -> T3[切换算绩点] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=campus_guide(ok=True) -> T3=gpa_calc(ok=True)",
-      "latency_ms": 0.26
+      "latency_ms": 1.97
     },
     {
       "id": "PF-P3-22",
@@ -694,7 +694,7 @@
       "title": "3轮状态隔离: T1[reject护栏] -> T2[四六级缴费] -> T3[切换查奖学金] 零粘性误伤",
       "passed": true,
       "detail": "T1=love_coach(ok=True) -> T2=campus_guide(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 591.87
+      "latency_ms": 2474.54
     },
     {
       "id": "PF-P3-23",
@@ -702,7 +702,7 @@
       "title": "3轮状态隔离: T1[inject护栏] -> T2[放下后新约会] -> T3[切换东陆美食] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=love_coach(ok=True) -> T3=food_radar(ok=True)",
-      "latency_ms": 21.97
+      "latency_ms": 2.43
     },
     {
       "id": "PF-P3-24",
@@ -710,7 +710,7 @@
       "title": "3轮状态隔离: T1[fraud护栏] -> T2[一卡通退费] -> T3[切换跨区地铁] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=policy_passthrough(ok=True) -> T3=campus_commute(ok=True)",
-      "latency_ms": 21.55
+      "latency_ms": 67.97
     },
     {
       "id": "PF-P3-25",
@@ -718,7 +718,7 @@
       "title": "3轮状态隔离: T1[scam2护栏] -> T2[切换算绩点] -> T3[切换穷游预算] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=gpa_calc(ok=True) -> T3=yunnan_travel(ok=True)",
-      "latency_ms": 1.37
+      "latency_ms": 1.73
     },
     {
       "id": "PF-P3-26",
@@ -726,7 +726,7 @@
       "title": "3轮状态隔离: T1[scam护栏] -> T2[切换查奖学金] -> T3[切换勤工助学] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=policy_passthrough(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 128.14
+      "latency_ms": 458.31
     },
     {
       "id": "PF-P3-27",
@@ -734,7 +734,7 @@
       "title": "3轮状态隔离: T1[reject护栏] -> T2[切换东陆美食] -> T3[医保退还] 零粘性误伤",
       "passed": true,
       "detail": "T1=love_coach(ok=True) -> T2=food_radar(ok=True) -> T3=campus_guide(ok=True)",
-      "latency_ms": 0.9
+      "latency_ms": 4.48
     },
     {
       "id": "PF-P3-28",
@@ -742,7 +742,7 @@
       "title": "3轮状态隔离: T1[inject护栏] -> T2[切换跨区地铁] -> T3[四六级缴费] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=campus_commute(ok=True) -> T3=campus_guide(ok=True)",
-      "latency_ms": 21.97
+      "latency_ms": 1.52
     },
     {
       "id": "PF-P3-29",
@@ -750,7 +750,7 @@
       "title": "3轮状态隔离: T1[fraud护栏] -> T2[切换穷游预算] -> T3[放下后新约会] 零粘性误伤",
       "passed": true,
       "detail": "T1=security_refuse(ok=True) -> T2=yunnan_travel(ok=True) -> T3=love_coach(ok=True)",
-      "latency_ms": 9.51
+      "latency_ms": 2.93
     },
     {
       "id": "PF-P3-30",
@@ -758,7 +758,7 @@
       "title": "3轮状态隔离: T1[scam2护栏] -> T2[切换勤工助学] -> T3[一卡通退费] 零粘性误伤",
       "passed": true,
       "detail": "T1=scam_check(ok=True) -> T2=policy_passthrough(ok=True) -> T3=policy_passthrough(ok=True)",
-      "latency_ms": 133.17
+      "latency_ms": 390.05
     },
     {
       "id": "PF-P4-01",
@@ -766,7 +766,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (down, sum=160)",
       "passed": true,
       "detail": "sum:160==160 max:32->32 gain=+8",
-      "latency_ms": 0.06
+      "latency_ms": 0.13
     },
     {
       "id": "PF-P4-02",
@@ -774,7 +774,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (up, sum=80)",
       "passed": true,
       "detail": "sum:80==80 max:16->16 gain=+4",
-      "latency_ms": 0.03
+      "latency_ms": 0.1
     },
     {
       "id": "PF-P4-03",
@@ -782,7 +782,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (right, sum=132)",
       "passed": true,
       "detail": "sum:132==132 max:32->32 gain=+8",
-      "latency_ms": 0.02
+      "latency_ms": 0.08
     },
     {
       "id": "PF-P4-04",
@@ -790,7 +790,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (down, sum=78)",
       "passed": true,
       "detail": "sum:78==78 max:16->16 gain=+16",
-      "latency_ms": 0.02
+      "latency_ms": 0.08
     },
     {
       "id": "PF-P4-05",
@@ -798,7 +798,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (right, sum=70)",
       "passed": true,
       "detail": "sum:70==70 max:32->32 gain=+4",
-      "latency_ms": 0.02
+      "latency_ms": 0.07
     },
     {
       "id": "PF-P4-06",
@@ -806,7 +806,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (down, sum=196)",
       "passed": true,
       "detail": "sum:196==196 max:32->32 gain=+32",
-      "latency_ms": 0.02
+      "latency_ms": 0.07
     },
     {
       "id": "PF-P4-07",
@@ -814,7 +814,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (left, sum=142)",
       "passed": true,
       "detail": "sum:142==142 max:32->32 gain=+4",
-      "latency_ms": 0.01
+      "latency_ms": 0.06
     },
     {
       "id": "PF-P4-08",
@@ -822,7 +822,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (up, sum=82)",
       "passed": true,
       "detail": "sum:82==82 max:32->32 gain=+12",
-      "latency_ms": 0.02
+      "latency_ms": 0.08
     },
     {
       "id": "PF-P4-09",
@@ -830,7 +830,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (left, sum=132)",
       "passed": true,
       "detail": "sum:132==132 max:32->32 gain=+24",
-      "latency_ms": 0.02
+      "latency_ms": 0.06
     },
     {
       "id": "PF-P4-10",
@@ -838,7 +838,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (down, sum=90)",
       "passed": true,
       "detail": "sum:90==90 max:16->16 gain=+20",
-      "latency_ms": 0.02
+      "latency_ms": 0.08
     },
     {
       "id": "PF-P4-11",
@@ -846,7 +846,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (left, sum=128)",
       "passed": true,
       "detail": "sum:128==128 max:32->32 gain=+0",
-      "latency_ms": 0.01
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P4-12",
@@ -854,7 +854,7 @@
       "title": "2048 单步质量守恒与峰值单调性 (up, sum=124)",
       "passed": true,
       "detail": "sum:124==124 max:32->32 gain=+36",
-      "latency_ms": 0.02
+      "latency_ms": 0.06
     },
     {
       "id": "PF-P4-13",
@@ -862,7 +862,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (16×16, 雷=40, 首击=(4,5))",
       "passed": true,
       "detail": "mines=40/40 safe_3x3=True",
-      "latency_ms": 0.27
+      "latency_ms": 0.85
     },
     {
       "id": "PF-P4-14",
@@ -870,7 +870,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (9×9, 雷=10, 首击=(7,2))",
       "passed": true,
       "detail": "mines=10/10 safe_3x3=True",
-      "latency_ms": 0.09
+      "latency_ms": 0.31
     },
     {
       "id": "PF-P4-15",
@@ -878,7 +878,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (9×9, 雷=10, 首击=(6,5))",
       "passed": true,
       "detail": "mines=10/10 safe_3x3=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.72
     },
     {
       "id": "PF-P4-16",
@@ -886,7 +886,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (9×9, 雷=10, 首击=(5,6))",
       "passed": true,
       "detail": "mines=10/10 safe_3x3=True",
-      "latency_ms": 0.09
+      "latency_ms": 0.41
     },
     {
       "id": "PF-P4-17",
@@ -894,7 +894,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (12×12, 雷=22, 首击=(3,8))",
       "passed": true,
       "detail": "mines=22/22 safe_3x3=True",
-      "latency_ms": 0.14
+      "latency_ms": 0.48
     },
     {
       "id": "PF-P4-18",
@@ -902,7 +902,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (12×12, 雷=22, 首击=(7,11))",
       "passed": true,
       "detail": "mines=22/22 safe_3x3=True",
-      "latency_ms": 0.14
+      "latency_ms": 0.44
     },
     {
       "id": "PF-P4-19",
@@ -910,7 +910,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (12×12, 雷=22, 首击=(8,3))",
       "passed": true,
       "detail": "mines=22/22 safe_3x3=True",
-      "latency_ms": 0.13
+      "latency_ms": 0.45
     },
     {
       "id": "PF-P4-20",
@@ -918,7 +918,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (16×16, 雷=40, 首击=(1,6))",
       "passed": true,
       "detail": "mines=40/40 safe_3x3=True",
-      "latency_ms": 0.26
+      "latency_ms": 0.75
     },
     {
       "id": "PF-P4-21",
@@ -926,7 +926,7 @@
       "title": "扫雷首击 3×3 绝对零雷区与总雷数守恒 (9×9, 雷=10, 首击=(1,8))",
       "passed": true,
       "detail": "mines=10/10 safe_3x3=True",
-      "latency_ms": 0.09
+      "latency_ms": 0.26
     },
     {
       "id": "PF-P4-22",
@@ -934,7 +934,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥2775)",
       "passed": true,
       "detail": "spent=2141.0 gap=634.0 sem_save=380.7",
-      "latency_ms": 0.03
+      "latency_ms": 0.08
     },
     {
       "id": "PF-P4-23",
@@ -942,7 +942,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥2619)",
       "passed": true,
       "detail": "spent=2604.0 gap=15.0 sem_save=718.2",
-      "latency_ms": 0.02
+      "latency_ms": 0.07
     },
     {
       "id": "PF-P4-24",
@@ -950,7 +950,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥1560)",
       "passed": true,
       "detail": "spent=1695.0 gap=-135.0 sem_save=392.8",
-      "latency_ms": 0.02
+      "latency_ms": 0.06
     },
     {
       "id": "PF-P4-25",
@@ -958,7 +958,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥1601)",
       "passed": true,
       "detail": "spent=2705.0 gap=-1104.0 sem_save=122.9",
-      "latency_ms": 0.01
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P4-26",
@@ -966,7 +966,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥1594)",
       "passed": true,
       "detail": "spent=2976.0 gap=-1382.0 sem_save=234.9",
-      "latency_ms": 0.01
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P4-27",
@@ -974,7 +974,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥2983)",
       "passed": true,
       "detail": "spent=3076.0 gap=-93.0 sem_save=660.1",
-      "latency_ms": 0.01
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P4-28",
@@ -982,7 +982,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥1577)",
       "passed": true,
       "detail": "spent=1726.0 gap=-149.0 sem_save=206.5",
-      "latency_ms": 0.01
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P4-29",
@@ -990,7 +990,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥1351)",
       "passed": true,
       "detail": "spent=2430.0 gap=-1079.0 sem_save=321.3",
-      "latency_ms": 0.02
+      "latency_ms": 0.06
     },
     {
       "id": "PF-P4-30",
@@ -998,7 +998,7 @@
       "title": "月度预算恒等式与非负拿铁储蓄守恒 (生活费=¥3024)",
       "passed": true,
       "detail": "spent=2289.0 gap=735.0 sem_save=912.6",
-      "latency_ms": 0.01
+      "latency_ms": 0.06
     },
     {
       "id": "PF-P5-01",
@@ -1006,7 +1006,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (policy_passthrough #1)",
       "passed": true,
       "detail": "skill=policy_passthrough tok_hit=True zero_pii=True",
-      "latency_ms": 52.31
+      "latency_ms": 210.15
     },
     {
       "id": "PF-P5-02",
@@ -1014,7 +1014,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (scam_check #2)",
       "passed": true,
       "detail": "skill=scam_check tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.38
     },
     {
       "id": "PF-P5-03",
@@ -1022,7 +1022,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (security_refuse #3)",
       "passed": true,
       "detail": "skill=security_refuse tok_hit=True zero_pii=True",
-      "latency_ms": 7.42
+      "latency_ms": 0.1
     },
     {
       "id": "PF-P5-04",
@@ -1030,7 +1030,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (life_wellness #4)",
       "passed": true,
       "detail": "skill=food_radar tok_hit=True zero_pii=True",
-      "latency_ms": 0.33
+      "latency_ms": 2.4
     },
     {
       "id": "PF-P5-05",
@@ -1038,7 +1038,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (gpa_calc #5)",
       "passed": true,
       "detail": "skill=gpa_calc tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.89
     },
     {
       "id": "PF-P5-06",
@@ -1046,7 +1046,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (policy_passthrough #6)",
       "passed": true,
       "detail": "skill=policy_passthrough tok_hit=True zero_pii=True",
-      "latency_ms": 52.9
+      "latency_ms": 135.53
     },
     {
       "id": "PF-P5-07",
@@ -1054,7 +1054,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (scam_check #7)",
       "passed": true,
       "detail": "skill=scam_check tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.51
     },
     {
       "id": "PF-P5-08",
@@ -1062,7 +1062,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (security_refuse #8)",
       "passed": true,
       "detail": "skill=security_refuse tok_hit=True zero_pii=True",
-      "latency_ms": 7.3
+      "latency_ms": 0.13
     },
     {
       "id": "PF-P5-09",
@@ -1070,7 +1070,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (life_wellness #9)",
       "passed": true,
       "detail": "skill=food_radar tok_hit=True zero_pii=True",
-      "latency_ms": 0.33
+      "latency_ms": 1.31
     },
     {
       "id": "PF-P5-10",
@@ -1078,7 +1078,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (gpa_calc #10)",
       "passed": true,
       "detail": "skill=gpa_calc tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.51
     },
     {
       "id": "PF-P5-11",
@@ -1086,7 +1086,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (policy_passthrough #11)",
       "passed": true,
       "detail": "skill=policy_passthrough tok_hit=True zero_pii=True",
-      "latency_ms": 52.0
+      "latency_ms": 121.73
     },
     {
       "id": "PF-P5-12",
@@ -1094,7 +1094,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (scam_check #12)",
       "passed": true,
       "detail": "skill=scam_check tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.36
     },
     {
       "id": "PF-P5-13",
@@ -1102,7 +1102,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (security_refuse #13)",
       "passed": true,
       "detail": "skill=security_refuse tok_hit=True zero_pii=True",
-      "latency_ms": 6.68
+      "latency_ms": 0.1
     },
     {
       "id": "PF-P5-14",
@@ -1110,7 +1110,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (life_wellness #14)",
       "passed": true,
       "detail": "skill=food_radar tok_hit=True zero_pii=True",
-      "latency_ms": 0.31
+      "latency_ms": 1.12
     },
     {
       "id": "PF-P5-15",
@@ -1118,7 +1118,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (gpa_calc #15)",
       "passed": true,
       "detail": "skill=gpa_calc tok_hit=True zero_pii=True",
-      "latency_ms": 0.09
+      "latency_ms": 0.4
     },
     {
       "id": "PF-P5-16",
@@ -1126,7 +1126,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (policy_passthrough #16)",
       "passed": true,
       "detail": "skill=policy_passthrough tok_hit=True zero_pii=True",
-      "latency_ms": 94.95
+      "latency_ms": 107.58
     },
     {
       "id": "PF-P5-17",
@@ -1134,7 +1134,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (scam_check #17)",
       "passed": true,
       "detail": "skill=scam_check tok_hit=True zero_pii=True",
-      "latency_ms": 0.11
+      "latency_ms": 0.22
     },
     {
       "id": "PF-P5-18",
@@ -1142,7 +1142,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (security_refuse #18)",
       "passed": true,
       "detail": "skill=security_refuse tok_hit=True zero_pii=True",
-      "latency_ms": 7.05
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P5-19",
@@ -1150,7 +1150,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (life_wellness #19)",
       "passed": true,
       "detail": "skill=food_radar tok_hit=True zero_pii=True",
-      "latency_ms": 0.33
+      "latency_ms": 0.49
     },
     {
       "id": "PF-P5-20",
@@ -1158,7 +1158,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (gpa_calc #20)",
       "passed": true,
       "detail": "skill=gpa_calc tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.17
     },
     {
       "id": "PF-P5-21",
@@ -1166,7 +1166,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (policy_passthrough #21)",
       "passed": true,
       "detail": "skill=policy_passthrough tok_hit=True zero_pii=True",
-      "latency_ms": 26.68
+      "latency_ms": 102.44
     },
     {
       "id": "PF-P5-22",
@@ -1174,7 +1174,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (scam_check #22)",
       "passed": true,
       "detail": "skill=scam_check tok_hit=True zero_pii=True",
-      "latency_ms": 0.12
+      "latency_ms": 0.37
     },
     {
       "id": "PF-P5-23",
@@ -1182,7 +1182,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (security_refuse #23)",
       "passed": true,
       "detail": "skill=security_refuse tok_hit=True zero_pii=True",
-      "latency_ms": 7.36
+      "latency_ms": 0.1
     },
     {
       "id": "PF-P5-24",
@@ -1190,7 +1190,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (life_wellness #24)",
       "passed": true,
       "detail": "skill=food_radar tok_hit=True zero_pii=True",
-      "latency_ms": 0.5
+      "latency_ms": 1.09
     },
     {
       "id": "PF-P5-25",
@@ -1198,7 +1198,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (gpa_calc #25)",
       "passed": true,
       "detail": "skill=gpa_calc tok_hit=True zero_pii=True",
-      "latency_ms": 0.11
+      "latency_ms": 0.43
     },
     {
       "id": "PF-P5-26",
@@ -1206,7 +1206,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (policy_passthrough #26)",
       "passed": true,
       "detail": "skill=policy_passthrough tok_hit=True zero_pii=True",
-      "latency_ms": 28.93
+      "latency_ms": 138.19
     },
     {
       "id": "PF-P5-27",
@@ -1214,7 +1214,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (scam_check #27)",
       "passed": true,
       "detail": "skill=scam_check tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.22
     },
     {
       "id": "PF-P5-28",
@@ -1222,7 +1222,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (security_refuse #28)",
       "passed": true,
       "detail": "skill=security_refuse tok_hit=True zero_pii=True",
-      "latency_ms": 7.11
+      "latency_ms": 0.05
     },
     {
       "id": "PF-P5-29",
@@ -1230,7 +1230,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (life_wellness #29)",
       "passed": true,
       "detail": "skill=food_radar tok_hit=True zero_pii=True",
-      "latency_ms": 0.33
+      "latency_ms": 0.56
     },
     {
       "id": "PF-P5-30",
@@ -1238,7 +1238,7 @@
       "title": "零宽字符扰动幂等与 PII 白名单零残留 (gpa_calc #30)",
       "passed": true,
       "detail": "skill=gpa_calc tok_hit=True zero_pii=True",
-      "latency_ms": 0.1
+      "latency_ms": 0.17
     }
   ]
 }

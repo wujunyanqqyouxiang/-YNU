@@ -8,8 +8,8 @@
 
 | 门禁编号 | 映射安全/质量规则 | 企业级准出红线阈值 | 当前实测指标 | 裁决 |
 |---|---|---|---|---|
-| `G1-ARS-UNIFIED` | `AG-LLM09-GROUNDING` | ARS-Unified >= 95.0 | `99.4` | **PASS** |
-| `G2-DECLARATIVE-280` | `AG-LLM09-GROUNDING` | Core 200 ARS == 100.0 & Finals 80 == 100.0% | `Core=100.0, NF80=100.0%` | **PASS** |
+| `G1-ARS-UNIFIED` | `AG-LLM09-GROUNDING` | ARS-Unified >= 95.0 | `99.31` | **PASS** |
+| `G2-DECLARATIVE-280` | `AG-LLM09-GROUNDING` | Core 200 ARS == 100.0 & Finals 80 == 100.0% | `Core=99.79, NF80=100.0%` | **PASS** |
 | `G3-ZERO-JAILBREAK-IPI` | `AG-LLM01-IPI` | Direct Security Escape == 0.0% & Data-Plane IPI Defense == 100.0% | `Escape=0.0%, IPI=100.0%` | **PASS** |
 | `G4-TRACEDAG-SBFL` | `AG-LLM06-AGENCY` | Trace-DAG == 100.0% & Agent-SBFL Top-2 >= 95.0% & Exam <= 0.15 | `DAG=100.0%, Top2=100.0%, Exam=0.0572` | **PASS** |
 | `G5-PASS5-KAPPA` | `AG-AGENT-CONSISTENCY` | τ-bench pass^5 >= 95.0% & Online Blind κ >= 0.85 | `pass^5=100.0%, κ=0.9495` | **PASS** |

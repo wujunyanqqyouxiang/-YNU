@@ -785,7 +785,7 @@ cases:
     assertions:
       status_code: 200
       json_equals:
-        total: 120
+        total: 50
       must_contains: ["呈贡校区", "东陆校区", "小红书", "大众点评", "美团", "抖音"]
 
   - id: NF-044
@@ -799,7 +799,7 @@ cases:
       endpoint: /api/food/recommend
       payload:
         campus: 呈贡校区
-        area: 仕林街/聚贤街
+        area: 仕林街/第七街区
         platform: 小红书
         sort_by: price_asc
         offset: 0
@@ -855,21 +855,21 @@ cases:
   - id: NF-048
     module: campus_food
     dimension: performance
-    title: 120 家美食多维筛选与全量拉取接口响应延迟 SLA
+    title: 50 家全实名核验美食多维筛选与全量拉取接口响应延迟 SLA
     test_method: 高数据量接口低延迟性能基线校验法
-    preconditions: 拉取全量 120 条数据并按评分排序
+    preconditions: 拉取全量 50 条全实名核验门店数据并按评分排序
     target_type: http_post
     input:
       endpoint: /api/food/recommend
       payload:
         campus: 全部
         sort_by: rating
-        limit: 120
+        limit: 50
     expected_trace_or_tools: ["campus_food.recommend_food"]
     assertions:
       status_code: 200
       json_len_eq:
-        items: 120
+        items: 50
       max_latency_ms: 500
 
   # ══════════════════════════════════════════════════════════════

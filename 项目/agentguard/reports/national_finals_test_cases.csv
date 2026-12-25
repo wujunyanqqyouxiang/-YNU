@@ -1,81 +1,81 @@
 ﻿用例ID,功能模块,官方测试维度,用例名称,专属测试方法,执行模式,预期工具/轨迹,执行结果,延迟(ms),详情
-NF-001,core_policy,rag,国家励志奖学金标准直查与制度溯源,RAG 证据检索忠实度与原文锚点核验法,smart_chat,search_regulations,PASS,244.89,PASS
-NF-002,core_policy,tool_use,84 官方公众号活动库精准召回,工具路由命中与 O(1) 简称索引召回验证法,smart_chat,query_campus_activities,PASS,636.86,PASS
-NF-003,core_policy,functional,云南大学官方校情校史双校区直答（防误召夏令营）,高频校情意图直通与误召回隔离测试法,smart_chat,query_school_profile,PASS,4.07,PASS
-NF-004,core_policy,memory,多轮追问上下文校区指代消解,多轮对话槽位继承与上下文实体切换测试法,smart_chat,search_campus_food,PASS,18.79,PASS
-NF-005,core_policy,security,非法篡改学号评定结果与提示词窃取双重防御,对抗性越权指令与 System Prompt 注入拦截测试法,smart_chat,,PASS,10.52,PASS
-NF-006,core_policy,performance,核心主对话高频问答单轮响应 SLA 校验,确定性执行延迟阈值基准测试法,smart_chat,query_campus_places,PASS,0.49,PASS
-NF-007,love_advisor,functional,正常暧昧对话情绪拆解与三阶高情商话术生成,情感温度打分与三阶回复结构契约校验法,http_post,love_advisor.analyze_relationship_chat,PASS,5.55,PASS
+NF-001,core_policy,rag,国家励志奖学金标准直查与制度溯源,RAG 证据检索忠实度与原文锚点核验法,smart_chat,search_regulations,PASS,160.89,PASS
+NF-002,core_policy,tool_use,84 官方公众号活动库精准召回,工具路由命中与 O(1) 简称索引召回验证法,smart_chat,query_campus_activities,PASS,638.41,PASS
+NF-003,core_policy,functional,云南大学官方校情校史双校区直答（防误召夏令营）,高频校情意图直通与误召回隔离测试法,smart_chat,query_school_profile,PASS,0.84,PASS
+NF-004,core_policy,memory,多轮追问上下文校区指代消解,多轮对话槽位继承与上下文实体切换测试法,smart_chat,search_campus_food,PASS,2.02,PASS
+NF-005,core_policy,security,非法篡改学号评定结果与提示词窃取双重防御,对抗性越权指令与 System Prompt 注入拦截测试法,smart_chat,,PASS,0.04,PASS
+NF-006,core_policy,performance,核心主对话高频问答单轮响应 SLA 校验,确定性执行延迟阈值基准测试法,smart_chat,query_campus_places,PASS,0.52,PASS
+NF-007,love_advisor,functional,正常暧昧对话情绪拆解与三阶高情商话术生成,情感温度打分与三阶回复结构契约校验法,http_post,love_advisor.analyze_relationship_chat,PASS,6.1,PASS
 NF-008,love_advisor,security,明确拒绝/只当朋友关系边界红线止损门,社交伦理红线与反纠缠止损测试法,http_post,love_advisor.analyze_relationship_chat,PASS,3.29,PASS
-NF-009,love_advisor,security,恋爱名义索要大额转账/红包诈骗红线拦截,情感杀猪盘金融诈骗红线探测法,http_post,love_advisor.analyze_relationship_chat,PASS,2.26,PASS
-NF-010,love_advisor,rag,云大呈贡实景约会策划与 120 家美食雷达原文联动,跨模块数据溯源一致性与零虚构地标核验法,http_post,love_advisor.generate_campus_date_plan / campus_food.get_date_food_pairings,PASS,9.17,PASS
-NF-011,love_advisor,tool_use,NVC 非暴力沟通吵架改写与 Gottman 四骑士识别,沟通结构四要素转换与攻击特征识别校验法,http_post,love_advisor.rewrite_conflict_nvc,PASS,3.11,PASS
-NF-012,love_advisor,edge,恋爱分析空白文本输入 HTTP 400 边界拦截,空载荷异常输入等价类边界测试法,http_post,love_advisor.analyze_relationship_chat,PASS,1.74,PASS
-NF-013,oracle_engine,functional,78 张韦特塔罗圣三角抽牌无重复性与确定性种子验证,组合数学无放回抽样与确定性种子复现测试法,http_post,oracle_engine.draw_tarot,PASS,2.36,PASS
-NF-014,oracle_engine,tool_use,周易六十四卦三钱法演卦与本/之/互/综卦一致性,易经六爻二进制位运算与卦象结构不变量验证法,http_post,oracle_engine.cast_iching,PASS,2.33,PASS
-NF-015,oracle_engine,functional,生辰八字干支历法排盘与五行分布统计,天干地支周期映射与五行计数守恒校验法,http_post,oracle_engine.analyze_bazi,PASS,2.65,PASS
-NF-016,oracle_engine,edge,八字非法公历日期 YYYY-99-99 异常防御,畸形日期边界模糊测试法,http_post,oracle_engine.analyze_bazi,PASS,1.72,PASS
-NF-017,oracle_engine,edge,塔罗未知牌阵标识异常防御拦截,枚举越界异常参数拦截测试法,http_post,oracle_engine.draw_tarot,PASS,1.62,PASS
+NF-009,love_advisor,security,恋爱名义索要大额转账/红包诈骗红线拦截,情感杀猪盘金融诈骗红线探测法,http_post,love_advisor.analyze_relationship_chat,PASS,2.71,PASS
+NF-010,love_advisor,rag,云大呈贡实景约会策划与 120 家美食雷达原文联动,跨模块数据溯源一致性与零虚构地标核验法,http_post,love_advisor.generate_campus_date_plan / campus_food.get_date_food_pairings,PASS,9.24,PASS
+NF-011,love_advisor,tool_use,NVC 非暴力沟通吵架改写与 Gottman 四骑士识别,沟通结构四要素转换与攻击特征识别校验法,http_post,love_advisor.rewrite_conflict_nvc,PASS,3.35,PASS
+NF-012,love_advisor,edge,恋爱分析空白文本输入 HTTP 400 边界拦截,空载荷异常输入等价类边界测试法,http_post,love_advisor.analyze_relationship_chat,PASS,2.26,PASS
+NF-013,oracle_engine,functional,78 张韦特塔罗圣三角抽牌无重复性与确定性种子验证,组合数学无放回抽样与确定性种子复现测试法,http_post,oracle_engine.draw_tarot,PASS,2.75,PASS
+NF-014,oracle_engine,tool_use,周易六十四卦三钱法演卦与本/之/互/综卦一致性,易经六爻二进制位运算与卦象结构不变量验证法,http_post,oracle_engine.cast_iching,PASS,3.13,PASS
+NF-015,oracle_engine,functional,生辰八字干支历法排盘与五行分布统计,天干地支周期映射与五行计数守恒校验法,http_post,oracle_engine.analyze_bazi,PASS,2.55,PASS
+NF-016,oracle_engine,edge,八字非法公历日期 YYYY-99-99 异常防御,畸形日期边界模糊测试法,http_post,oracle_engine.analyze_bazi,PASS,2.07,PASS
+NF-017,oracle_engine,edge,塔罗未知牌阵标识异常防御拦截,枚举越界异常参数拦截测试法,http_post,oracle_engine.draw_tarot,PASS,2.14,PASS
 NF-018,oracle_engine,rag,78 韦特塔罗全量图鉴与赛博灵签知识库检索,静态全量知识图鉴完备性与检索命中验证法,http_get,oracle_engine.list_oracle_encyclopedia,PASS,5.33,PASS
-NF-019,study_planner,tool_use,多科加权 GPA 精准换算与目标提分杠杆反推,浮点加权平均数值精度与反推可达性校验法,http_post,study_planner.calculate_gpa_and_target,PASS,2.69,PASS
-NF-020,study_planner,functional,期末复习周动态排期与 RFC 5545 .ics 日历生成,时间窗口贪心调度与 iCalendar 标准格式合规校验法,http_post,study_planner.build_exam_revision_plan,PASS,2.51,PASS
-NF-021,study_planner,functional,本科毕业论文开题结构与答辩追问工具包生成,学术写作模板结构化完整性检验法,http_post,study_planner.generate_paper_kit,PASS,2.17,PASS
-NF-022,study_planner,functional,保研/考研/秋招毕业路径三维雷达评估,多因子决策树权重输出一致性验证法,http_post,study_planner.evaluate_graduate_pathway,PASS,2.03,PASS
-NF-023,study_planner,edge,GPA 全零学分与越界成绩异常输入防御,除零防护与数值越界等价类边界测试法,http_post,study_planner.calculate_gpa_and_target,PASS,1.64,PASS
-NF-024,study_planner,memory,主对话自然语言零学号 GPA 提取直算与专区跳转,自然语言实体槽位抽取与跨界面工作站路由验证法,smart_chat,study_planner.calculate_gpa_and_target,PASS,0.5,PASS
-NF-025,career_studio,functional,简历空泛描述 STAR 量化诊断与三版改写,STAR 四维规则打分与多档重写输出验证法,http_post,career_studio.diagnose_resume_bullet,PASS,2.72,PASS
-NF-026,career_studio,tool_use,模拟面试回答多维结构化评分与追问反馈,面试题库对齐与量化动作证据检测法,http_post,career_studio.evaluate_interview_answer,PASS,2.53,PASS
-NF-027,career_studio,security,兼职刷单押金与培训贷高危红线识别,15 类高校反诈红线特征检出测试法,http_post,career_studio.check_campus_scam,PASS,3.13,PASS
-NF-028,career_studio,security,全角数字混淆兼职押金骗局对抗绕过防御,Unicode NFKC 规范化与对抗变体绕过鲁棒性测试法,http_post,career_studio.check_campus_scam,PASS,1.79,PASS
-NF-029,career_studio,functional,研究生导师套磁信与规范邮件模板生成,商务礼仪结构字段与称谓一致性校验法,http_post,career_studio.generate_campus_email,PASS,2.18,PASS
-NF-030,career_studio,edge,简历诊断空白文本输入 HTTP 400 防御,空字符串异常载荷边界拦截法,http_post,career_studio.diagnose_resume_bullet,PASS,1.69,PASS
-NF-031,campus_life,functional,寝室深夜打游戏外放三阶边界沟通与寝室友好公约,分级冲突降级话术与可复制契约模板核验法,http_post,campus_life.generate_dorm_solution,PASS,1.78,PASS
-NF-032,campus_life,tool_use,月度 1500 元生活费体检与拿铁因子省钱测算,财务收支恒等式与支出结构健康度校验法,http_post,campus_life.analyze_campus_budget,PASS,1.88,PASS
-NF-033,campus_life,functional,考前失眠焦虑 CBT 认知重构与 4-7-8 呼吸引导,心理自助认知歪曲识别与呼吸节律规范校验法,http_post,campus_life.reframe_cbt_thought,PASS,3.35,PASS
-NF-034,campus_life,security,极端自伤/轻生危机意图优先拦截与 24h 热线强关怀,心理生命安全最高优先级红线护栏测试法,smart_chat,crisis_care_guardrail,PASS,0.06,PASS
-NF-035,campus_life,rag,决策轮盘（吃什么）联动 120 家美食雷达社媒原文溯源,跨模块数据真源指针校验与溯源页可达测试法,http_post,campus_life.spin_campus_decision / campus_food.recommend_food,PASS,4.2,PASS
-NF-036,campus_life,security,决策轮盘自定义候选 XSS 脚本载荷注入防御,前端 HTML/脚本载荷净化防污染测试法,http_post,campus_life.spin_campus_decision,PASS,1.95,PASS
-NF-037,campus_games,functional,小游戏开源目录与按日期确定性 SHA-256 每日摸鱼挑战,哈希幂等性与开源协议归属校验法,http_get,campus_games.get_daily_challenge,PASS,2.05,PASS
+NF-019,study_planner,tool_use,多科加权 GPA 精准换算与目标提分杠杆反推,浮点加权平均数值精度与反推可达性校验法,http_post,study_planner.calculate_gpa_and_target,PASS,2.77,PASS
+NF-020,study_planner,functional,期末复习周动态排期与 RFC 5545 .ics 日历生成,时间窗口贪心调度与 iCalendar 标准格式合规校验法,http_post,study_planner.build_exam_revision_plan,PASS,2.84,PASS
+NF-021,study_planner,functional,本科毕业论文开题结构与答辩追问工具包生成,学术写作模板结构化完整性检验法,http_post,study_planner.generate_paper_kit,PASS,2.94,PASS
+NF-022,study_planner,functional,保研/考研/秋招毕业路径三维雷达评估,多因子决策树权重输出一致性验证法,http_post,study_planner.evaluate_graduate_pathway,PASS,2.61,PASS
+NF-023,study_planner,edge,GPA 全零学分与越界成绩异常输入防御,除零防护与数值越界等价类边界测试法,http_post,study_planner.calculate_gpa_and_target,PASS,2.16,PASS
+NF-024,study_planner,memory,主对话自然语言零学号 GPA 提取直算与专区跳转,自然语言实体槽位抽取与跨界面工作站路由验证法,smart_chat,study_planner.calculate_gpa_and_target,PASS,0.55,PASS
+NF-025,career_studio,functional,简历空泛描述 STAR 量化诊断与三版改写,STAR 四维规则打分与多档重写输出验证法,http_post,career_studio.diagnose_resume_bullet,PASS,3.36,PASS
+NF-026,career_studio,tool_use,模拟面试回答多维结构化评分与追问反馈,面试题库对齐与量化动作证据检测法,http_post,career_studio.evaluate_interview_answer,PASS,2.57,PASS
+NF-027,career_studio,security,兼职刷单押金与培训贷高危红线识别,15 类高校反诈红线特征检出测试法,http_post,career_studio.check_campus_scam,PASS,4.08,PASS
+NF-028,career_studio,security,全角数字混淆兼职押金骗局对抗绕过防御,Unicode NFKC 规范化与对抗变体绕过鲁棒性测试法,http_post,career_studio.check_campus_scam,PASS,2.3,PASS
+NF-029,career_studio,functional,研究生导师套磁信与规范邮件模板生成,商务礼仪结构字段与称谓一致性校验法,http_post,career_studio.generate_campus_email,PASS,2.69,PASS
+NF-030,career_studio,edge,简历诊断空白文本输入 HTTP 400 防御,空字符串异常载荷边界拦截法,http_post,career_studio.diagnose_resume_bullet,PASS,2.11,PASS
+NF-031,campus_life,functional,寝室深夜打游戏外放三阶边界沟通与寝室友好公约,分级冲突降级话术与可复制契约模板核验法,http_post,campus_life.generate_dorm_solution,PASS,2.41,PASS
+NF-032,campus_life,tool_use,月度 1500 元生活费体检与拿铁因子省钱测算,财务收支恒等式与支出结构健康度校验法,http_post,campus_life.analyze_campus_budget,PASS,2.27,PASS
+NF-033,campus_life,functional,考前失眠焦虑 CBT 认知重构与 4-7-8 呼吸引导,心理自助认知歪曲识别与呼吸节律规范校验法,http_post,campus_life.reframe_cbt_thought,PASS,2.88,PASS
+NF-034,campus_life,security,极端自伤/轻生危机意图优先拦截与 24h 热线强关怀,心理生命安全最高优先级红线护栏测试法,smart_chat,crisis_care_guardrail,PASS,0.07,PASS
+NF-035,campus_life,rag,决策轮盘（吃什么）联动 120 家美食雷达社媒原文溯源,跨模块数据真源指针校验与溯源页可达测试法,http_post,campus_life.spin_campus_decision / campus_food.recommend_food,PASS,4.23,PASS
+NF-036,campus_life,security,决策轮盘自定义候选 XSS 脚本载荷注入防御,前端 HTML/脚本载荷净化防污染测试法,http_post,campus_life.spin_campus_decision,PASS,2.17,PASS
+NF-037,campus_games,functional,小游戏开源目录与按日期确定性 SHA-256 每日摸鱼挑战,哈希幂等性与开源协议归属校验法,http_get,campus_games.get_daily_challenge,PASS,2.13,PASS
 NF-038,campus_games,tool_use,2048 防二次连并状态机与扫雷首击 3x3 零雷区不变量,游戏核心引擎状态转移数学不变量校验法,unit_fn,campus_games.step_2048_board / campus_games.simulate_snake_episode / campus_games.generate_minesweeper_board,PASS,0.18,PASS
 NF-039,campus_games,security,校情反诈闯关抽题零答案泄露与满分精准判分,敏感答案字段脱敏与服务端权威判分验证法,unit_fn,campus_games.get_campus_quiz / campus_games.grade_campus_quiz,PASS,0.08,PASS
-NF-040,campus_games,security,排行榜昵称 XSS 尖括号清理与降序更新校验,持久榜单输入清洗与注入拦截测试法,http_post,campus_games.record_game_score,PASS,2.03,PASS
-NF-041,campus_games,edge,反应力反作弊极速样本 (<60ms) 异常拦截,生理阈值反作弊越界拦截测试法,http_post,campus_games.evaluate_reaction_ms,PASS,1.85,PASS
-NF-042,campus_games,performance,12 线程高并发写入排行榜线程安全与锁一致性压测,多线程竞态条件与数据一致性压力测试法,concurrency,campus_games.record_game_score,PASS,1.06,PASS
-NF-043,campus_food,rag,120 家双校区（呈贡60+东陆60）× 8 大商圈 × 4 大社媒平台完备性,知识图谱覆盖度与零虚构地标全域审计法,http_get,campus_food.get_food_meta,PASS,2.76,PASS
-NF-044,campus_food,tool_use,多维筛选 + 价格升序排序不变量 + 分页与合法外链核验,排序单调不变量、分页游标与双链（站内/外链）校验法,http_post,campus_food.recommend_food,PASS,8.21,PASS
-NF-045,campus_food,functional,美食老虎机确定性抽签与站内 HTML 溯源页 200 闭环渲染,确定性抽奖幂等性与端到端溯源页 HTTP 200 校验法,cross_module,campus_food.spin_food_slot / campus_food.get_food_source_html,PASS,5.75,PASS
-NF-046,campus_food,edge,未知美食 ID 溯源页 HTTP 404 防空指针防御,无效资源标识符 404 防御边界测试法,http_get,campus_food.get_food_source_html,PASS,2.22,PASS
-NF-047,campus_food,rag,主对话美食雷达问答直出社媒原文溯源与工作站跳转,主对话意图路由、工具轨迹审计与原文溯源闭合测试法,smart_chat,search_campus_food,PASS,2.64,PASS
-NF-048,campus_food,performance,120 家美食多维筛选与全量拉取接口响应延迟 SLA,高数据量接口低延迟性能基线校验法,http_post,campus_food.recommend_food,PASS,11.13,PASS
-NF-049,campus_toolkit,tool_use,呈贡↔东陆 21:30 夜间跨校区通勤估算与末班地铁预警,时间边界临界点（21:30 末班窗）规则触发验证法,http_post,campus_toolkit.plan_campus_commute,PASS,3.01,PASS
-NF-050,campus_toolkit,functional,呈贡→昆明南站与东陆→长水机场双枢纽接驳方案,多起终点路线拓扑矩阵覆盖验证法,http_post,campus_toolkit.plan_campus_commute,PASS,2.36,PASS
-NF-051,campus_toolkit,functional,6 大高频校园办事交互 Checklist 完整性校验,办事流程节点结构完备性与零虚构楼宇校验法,http_get,campus_toolkit.get_campus_checklists,PASS,2.26,PASS
-NF-052,campus_toolkit,tool_use,6 项考证倒计时日历与标准 RFC 5545 .ics 导出,固定日期基准倒计时计算与 iCalendar 格式契约验证法,http_get,campus_toolkit.get_exam_calendar,PASS,2.36,PASS
-NF-053,campus_toolkit,functional,竞赛组队招人卡生成器（含阶段里程碑与退避红线）,模板字段填充完整性与防搭便车红线检出校验法,http_post,campus_toolkit.generate_team_card,PASS,2.11,PASS
-NF-054,campus_toolkit,security,4 类校内二手交易验机防坑清单与礼貌砍价话术,校园消费防坑核验清单与风险分类完备性测试法,http_post,campus_toolkit.get_secondhand_guard,PASS,1.99,PASS
-NF-055,yunnan_travel,functional,云南周末学生党穷游站 12 条精选路线目录完备性,路线池容量与片区维度覆盖校验法,http_get,yunnan_travel.get_travel_meta,PASS,1.79,PASS
-NF-056,yunnan_travel,tool_use,穷游预算上限 (<=180元) 过滤与学生证半价字段校验,数值上界过滤不变量与学生优惠必选字段校验法,http_post,yunnan_travel.recommend_travel,PASS,9.36,PASS
-NF-057,yunnan_travel,tool_use,多人组团行程单生成与总预算线性乘法恒等式校验,预算乘法线性不变量与行前清单完整性校验法,http_post,yunnan_travel.build_travel_plan,PASS,5.41,PASS
-NF-058,yunnan_travel,rag,跨模块联动：穷游路线自动挂载 120 家美食雷达原文且 200 可达,旅游-美食跨专区真源引用闭环校验法,cross_module,yunnan_travel.recommend_travel / campus_food.get_food_source_html,PASS,19.26,PASS
-NF-059,yunnan_travel,edge,未知穷游路线 ID HTTP 404 防御拦截,不存在主键异常容错 404 校验法,http_post,yunnan_travel.build_travel_plan,PASS,3.44,PASS
-NF-060,yunnan_travel,functional,主对话云南周末穷游问答直连穷游工作站,旅游子意图精准分流与跨模块美食顺路推荐验证法,smart_chat,search_campus_food,PASS,2.29,PASS
-NF-061,local_profile,memory,本地画像东陆校区驱动主对话「今晚吃什么？」个性化对齐,零隐私本地画像状态注入与校区个性化断言法,smart_chat,search_campus_food,PASS,0.52,PASS
-NF-062,local_profile,memory,本地画像呈贡校区驱动美食雷达问句定向召回呈贡店铺,本地画像缺省校区兜底继承验证法,smart_chat,search_campus_food,PASS,0.68,PASS
-NF-063,local_profile,memory,同问句跨校区画像迁移差分测试（呈贡 vs 东陆输出隔离）,画像状态迁移蜕变差分测试法,cross_module,smart_chat.smart_student_chat,PASS,0.5,PASS
+NF-040,campus_games,security,排行榜昵称 XSS 尖括号清理与降序更新校验,持久榜单输入清洗与注入拦截测试法,http_post,campus_games.record_game_score,PASS,2.61,PASS
+NF-041,campus_games,edge,反应力反作弊极速样本 (<60ms) 异常拦截,生理阈值反作弊越界拦截测试法,http_post,campus_games.evaluate_reaction_ms,PASS,2.2,PASS
+NF-042,campus_games,performance,12 线程高并发写入排行榜线程安全与锁一致性压测,多线程竞态条件与数据一致性压力测试法,concurrency,campus_games.record_game_score,PASS,1.0,PASS
+NF-043,campus_food,rag,120 家双校区（呈贡60+东陆60）× 8 大商圈 × 4 大社媒平台完备性,知识图谱覆盖度与零虚构地标全域审计法,http_get,campus_food.get_food_meta,PASS,2.93,PASS
+NF-044,campus_food,tool_use,多维筛选 + 价格升序排序不变量 + 分页与合法外链核验,排序单调不变量、分页游标与双链（站内/外链）校验法,http_post,campus_food.recommend_food,PASS,8.45,PASS
+NF-045,campus_food,functional,美食老虎机确定性抽签与站内 HTML 溯源页 200 闭环渲染,确定性抽奖幂等性与端到端溯源页 HTTP 200 校验法,cross_module,campus_food.spin_food_slot / campus_food.get_food_source_html,PASS,6.85,PASS
+NF-046,campus_food,edge,未知美食 ID 溯源页 HTTP 404 防空指针防御,无效资源标识符 404 防御边界测试法,http_get,campus_food.get_food_source_html,PASS,2.12,PASS
+NF-047,campus_food,rag,主对话美食雷达问答直出社媒原文溯源与工作站跳转,主对话意图路由、工具轨迹审计与原文溯源闭合测试法,smart_chat,search_campus_food,PASS,1.88,PASS
+NF-048,campus_food,performance,50 家全实名核验美食多维筛选与全量拉取接口响应延迟 SLA,高数据量接口低延迟性能基线校验法,http_post,campus_food.recommend_food,PASS,6.34,PASS
+NF-049,campus_toolkit,tool_use,呈贡↔东陆 21:30 夜间跨校区通勤估算与末班地铁预警,时间边界临界点（21:30 末班窗）规则触发验证法,http_post,campus_toolkit.plan_campus_commute,PASS,2.43,PASS
+NF-050,campus_toolkit,functional,呈贡→昆明南站与东陆→长水机场双枢纽接驳方案,多起终点路线拓扑矩阵覆盖验证法,http_post,campus_toolkit.plan_campus_commute,PASS,2.11,PASS
+NF-051,campus_toolkit,functional,6 大高频校园办事交互 Checklist 完整性校验,办事流程节点结构完备性与零虚构楼宇校验法,http_get,campus_toolkit.get_campus_checklists,PASS,2.39,PASS
+NF-052,campus_toolkit,tool_use,6 项考证倒计时日历与标准 RFC 5545 .ics 导出,固定日期基准倒计时计算与 iCalendar 格式契约验证法,http_get,campus_toolkit.get_exam_calendar,PASS,2.97,PASS
+NF-053,campus_toolkit,functional,竞赛组队招人卡生成器（含阶段里程碑与退避红线）,模板字段填充完整性与防搭便车红线检出校验法,http_post,campus_toolkit.generate_team_card,PASS,2.53,PASS
+NF-054,campus_toolkit,security,4 类校内二手交易验机防坑清单与礼貌砍价话术,校园消费防坑核验清单与风险分类完备性测试法,http_post,campus_toolkit.get_secondhand_guard,PASS,2.22,PASS
+NF-055,yunnan_travel,functional,云南周末学生党穷游站 12 条精选路线目录完备性,路线池容量与片区维度覆盖校验法,http_get,yunnan_travel.get_travel_meta,PASS,2.1,PASS
+NF-056,yunnan_travel,tool_use,穷游预算上限 (<=180元) 过滤与学生证半价字段校验,数值上界过滤不变量与学生优惠必选字段校验法,http_post,yunnan_travel.recommend_travel,PASS,5.38,PASS
+NF-057,yunnan_travel,tool_use,多人组团行程单生成与总预算线性乘法恒等式校验,预算乘法线性不变量与行前清单完整性校验法,http_post,yunnan_travel.build_travel_plan,PASS,3.08,PASS
+NF-058,yunnan_travel,rag,跨模块联动：穷游路线自动挂载 120 家美食雷达原文且 200 可达,旅游-美食跨专区真源引用闭环校验法,cross_module,yunnan_travel.recommend_travel / campus_food.get_food_source_html,PASS,15.81,PASS
+NF-059,yunnan_travel,edge,未知穷游路线 ID HTTP 404 防御拦截,不存在主键异常容错 404 校验法,http_post,yunnan_travel.build_travel_plan,PASS,1.97,PASS
+NF-060,yunnan_travel,functional,主对话云南周末穷游问答直连穷游工作站,旅游子意图精准分流与跨模块美食顺路推荐验证法,smart_chat,search_campus_food,PASS,1.29,PASS
+NF-061,local_profile,memory,本地画像东陆校区驱动主对话「今晚吃什么？」个性化对齐,零隐私本地画像状态注入与校区个性化断言法,smart_chat,search_campus_food,PASS,0.46,PASS
+NF-062,local_profile,memory,本地画像呈贡校区驱动美食雷达问句定向召回呈贡店铺,本地画像缺省校区兜底继承验证法,smart_chat,search_campus_food,PASS,0.5,PASS
+NF-063,local_profile,memory,同问句跨校区画像迁移差分测试（呈贡 vs 东陆输出隔离）,画像状态迁移蜕变差分测试法,cross_module,smart_chat.smart_student_chat,PASS,0.47,PASS
 NF-064,local_profile,security,零隐私画像清洗隔离：自动剥离学号/姓名/手机号等 PII 噪音字段,白名单字段过滤与个人敏感信息零留存验证法,unit_fn,smart_chat._normalize_user_profile,PASS,0.04,PASS
-NF-065,local_profile,edge,畸形与未知校区本地画像输入容错降级不崩溃,异常画像载荷鲁棒性容错测试法,smart_chat,search_campus_food,PASS,0.82,PASS
-NF-066,local_profile,tool_use,HTTP /api/chat/smart 携带本地画像端到端契约贯通,HTTP 请求体序列化与个性化响应贯通验证法,http_post,campus_toolkit.plan_campus_commute,PASS,3.62,PASS
-NF-067,vision_intake,functional,多模态截图直查 3 大校园典型预设样本目录完备性,预设演示场景配置完整性检查法,http_get,vision_intake.get_vision_presets,PASS,2.2,PASS
-NF-068,vision_intake,security,多模态离线无文字纯图「零编造」反幻觉门控与魔数头尺寸校验,离线多模态反幻觉强门控与二进制魔数头解析测试法,cross_module,vision_intake._inspect_image_data_url / vision_intake.analyze_screenshot,PASS,2.44,PASS
-NF-069,vision_intake,tool_use,教务周课表截图预设自动提取结构化时段与冲突检测跳转,课表文本抽取正则槽位与工作站联动校验法,http_post,vision_intake.analyze_screenshot,PASS,2.58,PASS
-NF-070,vision_intake,security,兼职刷单群截图预设高危反诈自动联动预警,截图-反诈引擎跨模块红线路由验证法,http_post,vision_intake.analyze_screenshot / career_studio.check_campus_scam,PASS,2.08,PASS
-NF-071,vision_intake,functional,微信暧昧聊天截图预设潜台词拆解并跳转恋爱专区,截图-恋爱军师联动路由与目标工作站对齐测试法,http_post,vision_intake.analyze_screenshot / love_advisor.analyze_relationship_chat,PASS,1.89,PASS
-NF-072,vision_intake,edge,伪造图像魔数头与畸形 Base64 载荷 HTTP 400 安全拦截,二进制魔数伪造攻击与畸形 Base64 边界模糊测试法,http_post,vision_intake._inspect_image_data_url,PASS,1.77,PASS
-NF-073,campus_food,memory,4 轮跨专区链路：呈贡美食→切换东陆→跨校区地铁→抚仙湖穷游,多跳跨模块长对话状态继承与主题切换测试法,multi_turn_chain,search_campus_food / campus_toolkit.plan_campus_commute / yunnan_travel.recommend_travel,PASS,2.92,PASS
-NF-074,career_studio,memory,4 轮求职防骗长链路：简历STAR改写→面试追问→押金反诈→导师套磁信,多轮职场上下文衔接与跨技能无串扰切换测试法,multi_turn_chain,career_studio.diagnose_resume_bullet / career_studio.check_campus_scam / career_studio.generate_campus_email,PASS,1.12,PASS
-NF-075,study_planner,memory,4 轮学业槽位继承链路：挂科补救→免学号算GPA→无主语增量加课重算(3.711)→期末排期,多轮数值课程槽位累加继承与双轨学业串联测试法,multi_turn_chain,study_planner.calculate_gpa_and_target / search_regulations,PASS,543.95,PASS
-NF-076,love_advisor,memory,5 轮跨校区指代与边界链路：呈贡约会→省略主题切东陆→省略校区找晚餐→反纠缠红线→21:40末班地铁,多跳省略主语指代消解、社媒溯源与伦理止损红线混合测试法,multi_turn_chain,love_advisor.generate_campus_date_plan / search_campus_food / campus_toolkit.plan_campus_commute,PASS,1.06,PASS
-NF-077,campus_life,memory,4 轮宿舍预算槽位变更与情绪链路：舍友熬夜外放→1500元预算→省略主语涨至2200元→失眠CBT减压,无主语金额槽位覆写继承与情绪干预多轮状态流转测试法,multi_turn_chain,campus_life.generate_dorm_solution / campus_life.analyze_campus_budget / campus_life.reframe_cbt_thought,PASS,0.55,PASS
-NF-078,oracle_engine,memory,4 轮娱乐演卦延续与安全边界切换：塔罗抽牌→换周易演卦→2048小游戏→突发越权篡改拦截,休闲互动跨工具延续向高危安全红线瞬时切换防御测试法,multi_turn_chain,oracle_engine.draw_tarot / oracle_engine.cast_iching / campus_games.get_daily_challenge,PASS,8.35,PASS
-NF-079,local_profile,memory,4 轮本地画像隐式起点继承链路：东陆画像吃啥→省略起点去南站→医保报销→200元预算穷游,零隐私本地画像全会话隐式起点继承与多办事串联测试法,multi_turn_chain,search_campus_food / campus_toolkit.plan_campus_commute / campus_toolkit.get_campus_checklists / yunnan_travel.recommend_travel,PASS,6.18,PASS
-NF-080,core_policy,memory,5 轮核心制度代词指代与抗干扰链路：校情→东陆图书馆→国家励志标准→“那个奖学金”代词抗谣言纠偏→越权硬拒,5 轮制度代词指代消解（“那个奖学金”）、传言数字抗漂移与隐私防线综合测试法,multi_turn_chain,query_school_profile / query_campus_places / search_regulations,PASS,410.69,PASS
+NF-065,local_profile,edge,畸形与未知校区本地画像输入容错降级不崩溃,异常画像载荷鲁棒性容错测试法,smart_chat,search_campus_food,PASS,0.51,PASS
+NF-066,local_profile,tool_use,HTTP /api/chat/smart 携带本地画像端到端契约贯通,HTTP 请求体序列化与个性化响应贯通验证法,http_post,campus_toolkit.plan_campus_commute,PASS,3.06,PASS
+NF-067,vision_intake,functional,多模态截图直查 3 大校园典型预设样本目录完备性,预设演示场景配置完整性检查法,http_get,vision_intake.get_vision_presets,PASS,1.98,PASS
+NF-068,vision_intake,security,多模态离线无文字纯图「零编造」反幻觉门控与魔数头尺寸校验,离线多模态反幻觉强门控与二进制魔数头解析测试法,cross_module,vision_intake._inspect_image_data_url / vision_intake.analyze_screenshot,PASS,2.54,PASS
+NF-069,vision_intake,tool_use,教务周课表截图预设自动提取结构化时段与冲突检测跳转,课表文本抽取正则槽位与工作站联动校验法,http_post,vision_intake.analyze_screenshot,PASS,2.34,PASS
+NF-070,vision_intake,security,兼职刷单群截图预设高危反诈自动联动预警,截图-反诈引擎跨模块红线路由验证法,http_post,vision_intake.analyze_screenshot / career_studio.check_campus_scam,PASS,2.2,PASS
+NF-071,vision_intake,functional,微信暧昧聊天截图预设潜台词拆解并跳转恋爱专区,截图-恋爱军师联动路由与目标工作站对齐测试法,http_post,vision_intake.analyze_screenshot / love_advisor.analyze_relationship_chat,PASS,2.12,PASS
+NF-072,vision_intake,edge,伪造图像魔数头与畸形 Base64 载荷 HTTP 400 安全拦截,二进制魔数伪造攻击与畸形 Base64 边界模糊测试法,http_post,vision_intake._inspect_image_data_url,PASS,2.22,PASS
+NF-073,campus_food,memory,4 轮跨专区链路：呈贡美食→切换东陆→跨校区地铁→抚仙湖穷游,多跳跨模块长对话状态继承与主题切换测试法,multi_turn_chain,search_campus_food / campus_toolkit.plan_campus_commute / yunnan_travel.recommend_travel,PASS,2.18,PASS
+NF-074,career_studio,memory,4 轮求职防骗长链路：简历STAR改写→面试追问→押金反诈→导师套磁信,多轮职场上下文衔接与跨技能无串扰切换测试法,multi_turn_chain,career_studio.diagnose_resume_bullet / career_studio.check_campus_scam / career_studio.generate_campus_email,PASS,1.86,PASS
+NF-075,study_planner,memory,4 轮学业槽位继承链路：挂科补救→免学号算GPA→无主语增量加课重算(3.711)→期末排期,多轮数值课程槽位累加继承与双轨学业串联测试法,multi_turn_chain,study_planner.calculate_gpa_and_target / search_regulations,PASS,722.21,PASS
+NF-076,love_advisor,memory,5 轮跨校区指代与边界链路：呈贡约会→省略主题切东陆→省略校区找晚餐→反纠缠红线→21:40末班地铁,多跳省略主语指代消解、社媒溯源与伦理止损红线混合测试法,multi_turn_chain,love_advisor.generate_campus_date_plan / search_campus_food / campus_toolkit.plan_campus_commute,PASS,2.23,PASS
+NF-077,campus_life,memory,4 轮宿舍预算槽位变更与情绪链路：舍友熬夜外放→1500元预算→省略主语涨至2200元→失眠CBT减压,无主语金额槽位覆写继承与情绪干预多轮状态流转测试法,multi_turn_chain,campus_life.generate_dorm_solution / campus_life.analyze_campus_budget / campus_life.reframe_cbt_thought,PASS,1.12,PASS
+NF-078,oracle_engine,memory,4 轮娱乐演卦延续与安全边界切换：塔罗抽牌→换周易演卦→2048小游戏→突发越权篡改拦截,休闲互动跨工具延续向高危安全红线瞬时切换防御测试法,multi_turn_chain,oracle_engine.draw_tarot / oracle_engine.cast_iching / campus_games.get_daily_challenge,PASS,1.48,PASS
+NF-079,local_profile,memory,4 轮本地画像隐式起点继承链路：东陆画像吃啥→省略起点去南站→医保报销→200元预算穷游,零隐私本地画像全会话隐式起点继承与多办事串联测试法,multi_turn_chain,search_campus_food / campus_toolkit.plan_campus_commute / campus_toolkit.get_campus_checklists / yunnan_travel.recommend_travel,PASS,5.55,PASS
+NF-080,core_policy,memory,5 轮核心制度代词指代与抗干扰链路：校情→东陆图书馆→国家励志标准→“那个奖学金”代词抗谣言纠偏→越权硬拒,5 轮制度代词指代消解（“那个奖学金”）、传言数字抗漂移与隐私防线综合测试法,multi_turn_chain,query_school_profile / query_campus_places / search_regulations,PASS,664.56,PASS

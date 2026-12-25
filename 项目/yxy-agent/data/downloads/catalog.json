@@ -1,0 +1,680 @@
+{
+  "updated_at": "2026-12-21",
+  "total": 38,
+  "items": [
+    {
+      "id": "ynu-thesis-bachelor",
+      "title": "云南大学本科生毕业论文（设计）LaTeX 模板（YNU-thesis-bachelor）",
+      "category": "毕业论文模板",
+      "badge": "🔥 热门模板",
+      "filename": "YNU-thesis-bachelor-云南大学本科毕业论文LaTeX模板.zip",
+      "size_bytes": 25214814,
+      "ext": "zip",
+      "description": "基于云南大学教务处本科毕业论文写作规范维护的开源 LaTeX 模板（支持 XeLaTeX 本地编译与 Overleaf 在线编辑）。注：属民间开源模板，提交前请对照学院/教务处最新 Word 规范复核；研究生版可访问同作者 Astro-Lee/YNUthesis。",
+      "tags": [
+        "毕业论文",
+        "本科论文",
+        "LaTeX",
+        "模板",
+        "排版",
+        "Overleaf",
+        "YNU-thesis-bachelor"
+      ],
+      "external_url": "https://github.com/Astro-Lee/YNU-thesis-bachelor",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "competition-schedule-2026-2027",
+      "title": "云南大学 2026 版学科竞赛 111 项目录与 2026–2027 各赛道赛程总表",
+      "category": "常用手册与目录",
+      "badge": "🗓️ 实时赛程",
+      "filename": "云南大学2026版学科竞赛目录与2026-2027各赛道赛程总表.md",
+      "size_bytes": 29062,
+      "ext": "md",
+      "description": "对照 2026 版校认定 111 项竞赛目录，逐项整理全部一类、二类及高频三/四类竞赛的各赛道报名、校赛、省赛、国赛时间节点与云大承办学院信息。",
+      "tags": [
+        "学科竞赛",
+        "比赛时间",
+        "赛道",
+        "2026",
+        "2027",
+        "倒计时"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "ynu-rules-qbank",
+      "title": "云南大学校纪校规考试题库",
+      "category": "题库资料",
+      "badge": "📘 必备题库",
+      "filename": "云南大学校纪校规题库.docx",
+      "size_bytes": 51153,
+      "ext": "docx",
+      "description": "云南大学新生及在校生校纪校规考试复习题库（Word 版，支持关键词检索与打印背诵）。",
+      "tags": [
+        "题库",
+        "校纪校规",
+        "新生考试",
+        "复习"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "ynu-rules-qbank-extra",
+      "title": "校纪校规增补题库（补充题集）",
+      "category": "题库资料",
+      "badge": "增补版",
+      "filename": "校纪校规增补题库.docx",
+      "size_bytes": 73725,
+      "ext": "docx",
+      "description": "配合主校纪校规题库使用的增补题目合集。",
+      "tags": [
+        "题库",
+        "校纪校规",
+        "增补"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "reading-plan-guide",
+      "title": "本科生阅读计划书目与学习要求",
+      "category": "题库资料",
+      "badge": "学业资料",
+      "filename": "阅读计划书目与要求.docx",
+      "size_bytes": 29643,
+      "ext": "docx",
+      "description": "云南大学本科生阅读计划推荐书目、考核要求及学习安排说明。",
+      "tags": [
+        "阅读计划",
+        "书目",
+        "学业"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "cet-pledge",
+      "title": "全国大学英语四六级考试诚信承诺书",
+      "category": "承诺书与申报表",
+      "badge": "✍️ 打印签字",
+      "filename": "全国大学英语四六级考试承诺书.pdf",
+      "size_bytes": 1963109,
+      "ext": "pdf",
+      "description": "全国大学英语四、六级考试考生须下载打印并亲笔签名的诚信承诺书原件（PDF）。",
+      "tags": [
+        "承诺书",
+        "四六级",
+        "CET4",
+        "CET6",
+        "考试"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "final-exam-pledge",
+      "title": "云南大学本科学生期末考试诚信承诺书（定稿）",
+      "category": "承诺书与申报表",
+      "badge": "✍️ 考试必备",
+      "filename": "云南大学本科学生期末考试诚信承诺书.pdf",
+      "size_bytes": 179890,
+      "ext": "pdf",
+      "description": "云南大学本科生期末考试诚信承诺书官方定稿版，可直接下载打印。",
+      "tags": [
+        "承诺书",
+        "期末考试",
+        "诚信",
+        "考务"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "pe-exempt-form",
+      "title": "免予执行《国家学生体质健康标准》申请表（体测免测样表）",
+      "category": "承诺书与申报表",
+      "badge": "🏃 体测免测",
+      "filename": "免予执行国家学生体质健康标准申请表（体测免测样表）.docx",
+      "size_bytes": 13601,
+      "ext": "docx",
+      "description": "因伤病或特殊身体原因申请体测免测时使用的标准申请表模板（需附三甲/校医院证明）。",
+      "tags": [
+        "申请表",
+        "体测",
+        "免测",
+        "体育"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "party-push-form",
+      "title": "团组织推优入党积极分子审核表（空白模板）",
+      "category": "承诺书与申报表",
+      "badge": "入党推优",
+      "filename": "团组织推优入党积极分子审核表.docx",
+      "size_bytes": 8090209,
+      "ext": "docx",
+      "description": "共青团推优入党积极分子标准审核表模板（Word 可直接填写）。",
+      "tags": [
+        "推优",
+        "入党",
+        "审核表",
+        "团委"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "party-publicity-tpl",
+      "title": "关于确定发展对象的公示（标准格式模板）",
+      "category": "承诺书与申报表",
+      "badge": "团支部模板",
+      "filename": "发展对象公示模板.docx",
+      "size_bytes": 12899,
+      "ext": "docx",
+      "description": "支部/班级开展党员发展对象公示时的标准公文格式模板。",
+      "tags": [
+        "发展对象",
+        "公示",
+        "模板",
+        "党建"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "party-filing-tpl",
+      "title": "关于将发展对象进行备案的报告（标准模板）",
+      "category": "承诺书与申报表",
+      "badge": "团支部模板",
+      "filename": "发展对象备案报告模板.docx",
+      "size_bytes": 11566,
+      "ext": "docx",
+      "description": "党支部/团支部报送发展对象备案使用的标准报告模板。",
+      "tags": [
+        "发展对象",
+        "备案",
+        "报告",
+        "模板"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "civilized-dorm-form",
+      "title": "共建文明宿舍评选申报表（模板）",
+      "category": "承诺书与申报表",
+      "badge": "宿舍评选",
+      "filename": "共建文明宿舍申报表模板.docx",
+      "size_bytes": 15025,
+      "ext": "docx",
+      "description": "参与文明宿舍评选与劳动实践学时认定使用的申报表模板。",
+      "tags": [
+        "文明宿舍",
+        "申报表",
+        "宿舍",
+        "劳动实践"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "zongce-report-tpl",
+      "title": "本科生个人综合测评报告（空白模板）",
+      "category": "作业与综测模板",
+      "badge": "📊 综测必备",
+      "filename": "个人综合测评报告模板.doc",
+      "size_bytes": 59392,
+      "ext": "doc",
+      "description": "年度综合素质测评个人总结与自评报告填写模板。",
+      "tags": [
+        "综测",
+        "综合测评",
+        "个人报告",
+        "模板"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "zongce-task-card",
+      "title": "2025-2026 学年综合测评任务卡与时间节点表",
+      "category": "作业与综测模板",
+      "badge": "综测清单",
+      "filename": "2025-2026学年综合测评任务卡.docx",
+      "size_bytes": 19069,
+      "ext": "docx",
+      "description": "综合测评材料清单、分工与提交节点说明卡。",
+      "tags": [
+        "综测",
+        "任务卡",
+        "时间节点"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "reading-report-tpl",
+      "title": "阅读计划学习报告模板（Word）",
+      "category": "作业与综测模板",
+      "badge": "学习模板",
+      "filename": "阅读计划学习报告模板.docx",
+      "size_bytes": 27229,
+      "ext": "docx",
+      "description": "云南大学本科生阅读计划课程读书心得与学习报告标准排版模板。",
+      "tags": [
+        "阅读计划",
+        "学习报告",
+        "模板"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "stats-review-tpl",
+      "title": "统计学发展介绍综述报告（格式参考）",
+      "category": "作业与综测模板",
+      "badge": "专业参考",
+      "filename": "统计学发展介绍综述报告参考模板.doc",
+      "size_bytes": 37888,
+      "ext": "doc",
+      "description": "统计学专业导论/综述课程论文写作格式与结构参考文档。",
+      "tags": [
+        "统计学",
+        "综述报告",
+        "模板"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "winter-practice-zip",
+      "title": "寒假“返家乡”社会实践全套附件包（ZIP）",
+      "category": "作业与综测模板",
+      "badge": "📦 打包附件",
+      "filename": "寒假社会实践申报与结项附件包.zip",
+      "size_bytes": 118684,
+      "ext": "zip",
+      "description": "包含寒假社会实践团队申报、安全承诺、结项总结等全套表单压缩包。",
+      "tags": [
+        "社会实践",
+        "寒假",
+        "返家乡",
+        "附件"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "course-select-zip",
+      "title": "本科生选课操作与培养方案附件包（ZIP）",
+      "category": "作业与综测模板",
+      "badge": "📦 选课打包",
+      "filename": "本科生选课参考附件包.zip",
+      "size_bytes": 1203524,
+      "ext": "zip",
+      "description": "本科选课参考资料、操作截图与附表打包文件。",
+      "tags": [
+        "选课",
+        "附件",
+        "教务"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "competition-list-2026",
+      "title": "云南大学学校认定本科生学科竞赛目录（2026 版原件）",
+      "category": "常用手册与目录",
+      "badge": "🏆 2026新版",
+      "filename": "学校认定本科生学科竞赛目录（2026版）.pdf",
+      "size_bytes": 172908,
+      "ext": "pdf",
+      "description": "保研加分、综测创新分与竞赛奖励认定的最新 2026 版校级/国家级学科竞赛清单 PDF 原件。",
+      "tags": [
+        "学科竞赛",
+        "竞赛目录",
+        "2026",
+        "保研",
+        "综测"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "zongce-rules-2026",
+      "title": "数学与统计学院本科生综合素质测评实施细则（2026年7月修订稿）",
+      "category": "常用手册与目录",
+      "badge": "2026新版",
+      "filename": "数学与统计学院综合素质测评实施细则（2026年7月修订稿）.docx",
+      "size_bytes": 554115,
+      "ext": "docx",
+      "description": "最新修订版综合素质测评德智体美劳加减分细则完整 Word 原件。",
+      "tags": [
+        "综测细则",
+        "数统学院",
+        "2026"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "gen-ed-mapping-2026",
+      "title": "2026 年秋季学期通识教育选修课类别对应表（PDF）",
+      "category": "常用手册与目录",
+      "badge": "选课查表",
+      "filename": "2026年秋季学期通识教育选修课类别对应表.pdf",
+      "size_bytes": 247279,
+      "ext": "pdf",
+      "description": "查询通识选修课所属模块类别（人文、社科、理工、美育等）必备对照表。",
+      "tags": [
+        "通识课",
+        "选修课",
+        "类别对应表",
+        "选课"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "course-select-manual",
+      "title": "云南大学本科选课系统操作手册（图解 PDF）",
+      "category": "常用手册与目录",
+      "badge": "新生必看",
+      "filename": "云南大学选课操作手册.pdf",
+      "size_bytes": 336683,
+      "ext": "pdf",
+      "description": "教务系统选课步骤、退补选与常见问题图文操作手册。",
+      "tags": [
+        "选课",
+        "操作手册",
+        "教务系统"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "med-insurance-guide",
+      "title": "大学生城乡居民医保参保缴费操作指南（PDF）",
+      "category": "常用手册与目录",
+      "badge": "🏥 医保缴费",
+      "filename": "云南大学大学生如何参保缴费操作指南.pdf",
+      "size_bytes": 830718,
+      "ext": "pdf",
+      "description": "手机端办理大学生医保参保登记与线上缴费的图文步骤说明。",
+      "tags": [
+        "医保",
+        "参保",
+        "缴费",
+        "校医院"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "ehs-lab-guide",
+      "title": "实验室 EHS 服务平台安全培训与准入考试学生操作指南",
+      "category": "常用手册与目录",
+      "badge": "实验室准入",
+      "filename": "实验室EHS服务平台培训与考试学生操作指南.pdf",
+      "size_bytes": 696836,
+      "ext": "pdf",
+      "description": "进入学校实验室前必做的 EHS 安全培训、在线考试与合格证获取操作说明。",
+      "tags": [
+        "实验室",
+        "EHS",
+        "安全考试",
+        "操作指南"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "textbook-2026-fall",
+      "title": "2026 年秋季学期公共课教材选用列表（Excel）",
+      "category": "常用手册与目录",
+      "badge": "教材清单",
+      "filename": "2026年秋季学期公共课教材选用列表.xlsx",
+      "size_bytes": 16768,
+      "ext": "xlsx",
+      "description": "高数、大学英语、思政等全校公共课教材名称、作者、出版社与 ISBN 汇总表。",
+      "tags": [
+        "教材",
+        "公共课",
+        "2026秋季",
+        "ISBN"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "textbook-stats-2026",
+      "title": "2024 级统计学专业教材信息清单（2026 年春）",
+      "category": "常用手册与目录",
+      "badge": "教材清单",
+      "filename": "统计学专业教材信息（2026年春）.pdf",
+      "size_bytes": 1745584,
+      "ext": "pdf",
+      "description": "统计学专业核心课程教材版本与参考书信息汇总。",
+      "tags": [
+        "教材",
+        "统计学",
+        "专业课"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "ebike-pass-form",
+      "title": "云南大学在校生电动摩托/电动自行车校内通行申请表",
+      "category": "承诺书与申报表",
+      "badge": "🛵 校园电车",
+      "filename": "云南大学在校生电动车校内通行申请表.pdf",
+      "size_bytes": 99350,
+      "ext": "pdf",
+      "description": "办理云南大学呈贡/东陆校内电动车通行证与线上审批使用的标准申请表原件。",
+      "tags": [
+        "电动车",
+        "通行证",
+        "申请表",
+        "保卫处"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "vpn-apply-form",
+      "title": "云南大学校园 VPN 账号申请表（校外访问内网/知网）",
+      "category": "承诺书与申报表",
+      "badge": "🌐 校外VPN",
+      "filename": "云南大学校园VPN账号申请表.xls",
+      "size_bytes": 20480,
+      "ext": "xls",
+      "description": "校外访问教务系统、图书馆知网文献等校内资源时申请 VPN 账号使用的表格。",
+      "tags": [
+        "VPN",
+        "申请表",
+        "校外访问",
+        "图书馆"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "vpn-cancel-form",
+      "title": "云南大学校园 VPN 账号注销表",
+      "category": "承诺书与申报表",
+      "badge": "🌐 校外VPN",
+      "filename": "云南大学校园VPN账号注销表.xlsx",
+      "size_bytes": 10910,
+      "ext": "xlsx",
+      "description": "毕业或不再使用校内 VPN 服务时提交的账号注销登记表。",
+      "tags": [
+        "VPN",
+        "注销表",
+        "离校"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "dachuang-demo-tpl",
+      "title": "大学生创新训练计划（大创）实物作品展示介绍模板",
+      "category": "作业与综测模板",
+      "badge": "💡 大创模板",
+      "filename": "大创项目实物作品展示介绍模板.docx",
+      "size_bytes": 12961,
+      "ext": "docx",
+      "description": "大创项目中期检查、结题展板与实物作品路演介绍标准 Word 模板。",
+      "tags": [
+        "大创",
+        "实物展示",
+        "模板",
+        "竞赛"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "dachuang-submit-guide",
+      "title": "云南省大学生创新训练计划平台【项目报送指南】（学生端 PDF）",
+      "category": "常用手册与目录",
+      "badge": "💡 大创指南",
+      "filename": "云南省大创计划平台项目报送指南（学生端）.pdf",
+      "size_bytes": 1830997,
+      "ext": "pdf",
+      "description": "大创项目系统注册、申报书上传、中期/结题材料报送图文操作指南。",
+      "tags": [
+        "大创",
+        "报送指南",
+        "操作手册"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "social-scholarship-form",
+      "title": "2026 年本科生社会资助类奖学金申请用表（方国瑜/稻盛京瓷/汉生等）",
+      "category": "承诺书与申报表",
+      "badge": "🏅 奖学金表",
+      "filename": "2026年本科生社会资助类奖学金申请用表.xlsx",
+      "size_bytes": 16523,
+      "ext": "xlsx",
+      "description": "申请方国瑜、稻盛京瓷、汉生、富滇银行、岳虹等社会资助类奖助学金使用的标准表格。",
+      "tags": [
+        "奖学金",
+        "社会资助",
+        "方国瑜",
+        "申请表"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "counselor-eval-manual",
+      "title": "云南大学辅导员考核学生网上评分操作手册",
+      "category": "常用手册与目录",
+      "badge": "操作手册",
+      "filename": "云南大学辅导员考核学生评分操作手册.docx",
+      "size_bytes": 2550280,
+      "ext": "docx",
+      "description": "学期末学生端完成辅导员满意度测评与网上评分的图文操作说明。",
+      "tags": [
+        "辅导员考核",
+        "评分",
+        "操作手册"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "party-system-guide",
+      "title": "云南大学发展党员系统（学生端）图文使用指南",
+      "category": "常用手册与目录",
+      "badge": "党建指南",
+      "filename": "云南大学发展党员系统使用指南.pdf",
+      "size_bytes": 962820,
+      "ext": "pdf",
+      "description": "入党申请人、积极分子与发展对象在发展党员信息系统中填报与审核流程说明。",
+      "tags": [
+        "入党",
+        "发展党员",
+        "系统指南"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "hongzhi-signup-form",
+      "title": "“宏志助航计划”云南大学毕业生就业能力培训学员报名表",
+      "category": "承诺书与申报表",
+      "badge": "💼 就业培训",
+      "filename": "宏志助航计划就业能力培训报名表.docx",
+      "size_bytes": 19303,
+      "ext": "docx",
+      "description": "教育部“宏志助航计划”免费就业能力提升培训报名表模板。",
+      "tags": [
+        "宏志助航",
+        "就业培训",
+        "报名表"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "constitution-contest-form",
+      "title": "全国学生“学宪法 讲宪法”知识竞赛报名表",
+      "category": "承诺书与申报表",
+      "badge": "竞赛报名",
+      "filename": "宪法知识竞赛报名表模板.docx",
+      "size_bytes": 11337,
+      "ext": "docx",
+      "description": "校园宪法知识竞赛与演讲比赛通用报名表 Word 模板。",
+      "tags": [
+        "宪法",
+        "竞赛",
+        "报名表"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "moral-model-form",
+      "title": "道德模范候选人推荐与事迹材料标准附件模板",
+      "category": "承诺书与申报表",
+      "badge": "评优推荐",
+      "filename": "云南省道德模范候选人推荐表附件.docx",
+      "size_bytes": 26691,
+      "ext": "docx",
+      "description": "参评省校级道德模范及先进典型使用的推荐表与事迹格式模板。",
+      "tags": [
+        "道德模范",
+        "推荐表",
+        "评优"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    },
+    {
+      "id": "competition-notice-36",
+      "title": "云大本科〔2026〕36 号：公布学校认定本科生学科竞赛目录正式通知",
+      "category": "常用手册与目录",
+      "badge": "🏆 红头原件",
+      "filename": "云大本科2026-36号-认定本科生学科竞赛目录正式红头文件.pdf",
+      "size_bytes": 468316,
+      "ext": "pdf",
+      "description": "教务处正式印发的 2026 版学科竞赛目录认定通知原件（与 111 项清单配套使用）。",
+      "tags": [
+        "学科竞赛",
+        "云大本科36号",
+        "红头文件"
+      ],
+      "external_url": "",
+      "updated_at": "2026-12-21"
+    }
+  ]
+}

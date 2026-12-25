@@ -307,16 +307,16 @@ def _execute_ext_case(spec: dict[str, Any]) -> tuple[bool, str]:
         cc = fm.get("campus_counts") or {}
         has_plats = {"小红书", "大众点评", "美团", "抖音"}.issubset(set(fm["platform_counts"].keys()))
         ok = (
-            fm["total"] >= 100
-            and cc.get("呈贡校区", 0) >= 50
-            and cc.get("东陆校区", 0) >= 50
+            fm["total"] >= 50
+            and cc.get("呈贡校区", 0) >= 25
+            and cc.get("东陆校区", 0) >= 25
             and len(all_rec) == fm["total"]
             and has_plats
             and _no_forbidden([fm, all_rec])
         )
         return ok, f"total={fm['total']} 呈贡={cc.get('呈贡校区')} 东陆={cc.get('东陆校区')} platforms=4"
     if cid == "EXT-FOD-02":
-        r = recommend_food(campus="呈贡校区", area="仕林街/聚贤街", platform="小红书", sort_by="price_asc", offset=0, limit=5)
+        r = recommend_food(campus="呈贡校区", area="仕林街/第七街区", platform="小红书", sort_by="price_asc", offset=0, limit=5)
         r_next = recommend_food(campus="呈贡校区", platform="小红书", offset=5, limit=5)
         prices = [x["avg_price"] for x in r["items"]]
         ok = (

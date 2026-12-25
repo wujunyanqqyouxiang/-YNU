@@ -35,12 +35,12 @@ client = TestClient(ui_server.app)
 
 def test_food_dataset_and_filters() -> None:
     meta = get_food_meta()
-    assert meta["total"] >= 120
-    assert meta["campus_counts"]["呈贡校区"] == 60
-    assert meta["campus_counts"]["东陆校区"] == 60
+    assert meta["total"] == 50
+    assert meta["campus_counts"]["呈贡校区"] == 25
+    assert meta["campus_counts"]["东陆校区"] == 25
     assert {"呈贡校区", "东陆校区"}.issubset(set(meta["campuses"]))
     assert {"小红书", "大众点评", "美团", "抖音"}.issubset(set(meta["platform_counts"].keys()))
-    assert len(meta["areas"]) >= 9  # "全部" + 8 大商圈片区
+    assert len(meta["areas"]) >= 7  # "全部" + 6 大实名核验商圈片区
 
     cg_xhs = recommend_food(campus="呈贡校区", platform="小红书", max_price=30, sort_by="price_asc", limit=15)
     assert cg_xhs["items"]
@@ -54,10 +54,10 @@ def test_food_dataset_and_filters() -> None:
         assert any(lk["url"].startswith("https://") for lk in it["source_links"])
 
     # 商圈筛选与分页测试
-    p1 = recommend_food(campus="东陆校区", area="篆新/南强/老街必吃圈", offset=0, limit=6)
-    p2 = recommend_food(campus="东陆校区", area="篆新/南强/老街必吃圈", offset=6, limit=6)
-    assert p1["matched"] == 18 and p1["has_more"] is True
-    assert len(p1["items"]) == 6 and len(p2["items"]) == 6
+    p1 = recommend_food(campus="东陆校区", area="文林街/文化巷/东陆周边", offset=0, limit=5)
+    p2 = recommend_food(campus="东陆校区", area="文林街/文化巷/东陆周边", offset=5, limit=5)
+    assert p1["matched"] == 10 and p1["has_more"] is True
+    assert len(p1["items"]) == 5 and len(p2["items"]) == 5
     assert {x["id"] for x in p1["items"]}.isdisjoint({x["id"] for x in p2["items"]})
 
     dl_date = recommend_food(campus="东陆校区", scene="情侣约会", sort_by="rating", limit=6)

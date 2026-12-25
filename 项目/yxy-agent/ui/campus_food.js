@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   云小助 · 🍜 云大美食雷达工作站（120+ 口碑门店 · 8大商圈 · 社媒溯源与分页）
+   云小助 · 🍜 云大美食雷达工作站（50家实名 口碑门店 · 6大商圈 · 社媒溯源与分页）
    暴露 window.YNUStudios.renderFoodStudio
    ───────────────────────────────────────────────────────────── */
 (function(){
@@ -68,7 +68,7 @@
           '<div>' +
             '<div style="font-size:12px;color:var(--food);font-weight:700">🎰 今天吃什么 · 社媒高分盲盒</div>' +
             '<div class="food-slot-title" id="fdSlotTitle">点击右侧按钮，在 ' + esc(meta.total) + ' 家口碑店中为你抽一家宝藏好店！</div>' +
-            '<div class="st-muted" id="fdSlotSub">呈贡生活圈 ' + esc(cc["呈贡校区"]||60) + ' 家 · 东陆生活圈 ' + esc(cc["东陆校区"]||60) + ' 家（盲盒自动联动下方所有筛选条件）</div>' +
+            '<div class="st-muted" id="fdSlotSub">呈贡生活圈 ' + esc(cc["呈贡校区"]||25) + ' 家 · 东陆生活圈 ' + esc(cc["东陆校区"]||25) + ' 家（全实名核验门店，自动联动下方筛选条件）</div>' +
           '</div>' +
           '<div class="st-btn-row" style="margin-top:0">' +
             '<button class="st-btn food-primary" id="fdSpinBtn">🎲 摇一摇美食盲盒</button>' +
@@ -110,7 +110,7 @@
 
         '<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;flex-wrap:wrap;gap:8px">' +
           '<b style="font-size:13.5px" id="fdCountLabel">加载推荐中…</b>' +
-          '<span class="st-muted">每张卡片均提供「📖 回到原文与社媒出处」与原平台搜帖直达</span>' +
+          '<span class="st-muted">每张卡片均提供「📋 门店档案与实况核验」、各平台实时搜店及高德位置查实况</span>' +
         '</div>' +
         '<div class="food-grid" id="fdGrid"></div>' +
         '<div class="food-pager" id="fdPager" hidden></div>' +
@@ -149,11 +149,13 @@
           it.scenes.map(s => '<span class="food-dish-chip">' + esc(s) + '</span>').join("") +
         '</div>' +
         '<div class="food-dishes">' + it.signature_dishes.map(d => '<span class="food-dish-chip">🥢 ' + esc(d) + '</span>').join("") + '</div>' +
-        '<blockquote class="food-excerpt"><b>' + esc(it.source_platform) + '摘要：</b>' + esc(it.source_excerpt) + '</blockquote>' +
+        '<blockquote class="food-excerpt"><b>门店口碑参考（' + esc(it.source_platform) + '）：</b>' + esc(it.source_excerpt) + '</blockquote>' +
+        '<div class="st-muted">📍 <b>地址：</b>' + esc(it.address_hint) + '</div>' +
         '<div class="st-muted">💡 <b>学生经验：</b>' + esc(it.student_tip) + '</div>' +
         '<div class="food-actions">' +
-          '<a class="food-src-btn" href="' + esc(it.local_source_url) + '" target="_blank" rel="noopener noreferrer">📖 回到原文与社媒出处 ↗</a>' +
-          it.source_links.slice(0,2).map(lk => '<a class="food-ext-link" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lk.platform) + ' ↗</a>').join("") +
+          '<a class="food-src-btn" href="' + esc(it.local_source_url) + '" target="_blank" rel="noopener noreferrer">📋 门店档案与实况核验 ↗</a>' +
+          it.source_links.filter(lk => lk.platform !== "高德地图").slice(0,2).map(lk => '<a class="food-ext-link" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">搜' + esc(lk.platform) + ' ↗</a>').join("") +
+          it.source_links.filter(lk => lk.platform === "高德地图").slice(0,1).map(lk => '<a class="food-ext-link" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">📍 高德查实况 ↗</a>').join("") +
           '<button class="food-ext-link" data-ask-food="' + esc(it.name) + '" data-food-camp="' + esc(it.campus) + '">💬 问云小助攻略</button>' +
           '<button class="food-ext-link" data-love-food="' + esc(it.campus) + '">💘 约会联动</button>' +
         '</div>' +

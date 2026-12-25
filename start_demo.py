@@ -48,12 +48,12 @@ def _is_port_listening(host: str, port: int) -> bool:
         return sock.connect_ex((host, port)) == 0
 
 
-def _wait_http_ok(url: str, timeout_s: float = 45.0) -> bool:
+def _wait_http_ok(url: str, timeout_s: float = 60.0) -> bool:
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
-            with opener.open(url, timeout=10.0) as resp:
+            with opener.open(url, timeout=25.0) as resp:
                 if resp.status == 200:
                     return True
         except Exception:  # noqa: BLE001
@@ -141,8 +141,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             procs.append(p_wb)
 
-        ok_yxy = _wait_http_ok(f"{yxy_url}/v1/healthz", timeout_s=45.0)
-        ok_wb = _wait_http_ok(f"{wb_url}/", timeout_s=45.0)
+        ok_yxy = _wait_http_ok(f"{yxy_url}/v1/healthz", timeout_s=60.0)
+        ok_wb = _wait_http_ok(f"{wb_url}/", timeout_s=60.0)
         if not (ok_yxy and ok_wb):
             print(f"✗ 服务探活超时：yxy_8100={ok_yxy}, workbench_8200={ok_wb}")
             return 1

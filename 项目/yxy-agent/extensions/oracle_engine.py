@@ -413,6 +413,131 @@ TAROT_SPREADS: dict[str, dict[str, Any]] = {
 }
 
 
+_CHALLENGING_MAJOR = {"major-12", "major-13", "major-15", "major-16", "major-18"}
+_BRIGHT_MAJOR = {"major-00", "major-01", "major-03", "major-06", "major-07", "major-08", "major-10", "major-17", "major-19", "major-21"}
+
+
+def _build_tarot_question_verdict(
+    question: str,
+    topic: str,
+    drawn_cards: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """根据用户输入的算卦议题与实际抽得的牌面，输出直面问题的清晰直断结论。"""
+    q_clean = (question or "").strip()
+    display_q = q_clean or f"当前「{topic}」方向的整体局势与推进指引"
+
+    # 基于正逆位、结果牌（最后一张）与牌面张力计算推进倾向指数 (18 ~ 95)
+    score = 62
+    for idx, c in enumerate(drawn_cards):
+        weight = 14 if idx == len(drawn_cards) - 1 else 8
+        is_rev = c["orientation"] == "reversed"
+        if not is_rev:
+            score += weight
+            if c["id"] in _BRIGHT_MAJOR:
+                score += 6
+            elif c["id"] in _CHALLENGING_MAJOR:
+                score -= 10
+        else:
+            score -= weight
+            if c["id"] in _CHALLENGING_MAJOR:
+                score -= 4
+    score = max(18, min(95, int(round(score))))
+
+    outcome = drawn_cards[-1]
+    lead = drawn_cards[0]
+    is_choice = any(k in q_clean for k in ("还是", "选哪个", "怎么选", "二选一", "换不换", "要不要换"))
+    is_yesno = any(k in q_clean for k in ("能不能", "会不会", "行不行", "好不好", "可以吗", "靠谱吗", "喜欢我吗", "要不要", "该不该", "能过吗", "吗", "？", "?"))
+
+    if score >= 74:
+        stance, badge_tone = "顺势偏吉 · 倾向积极推进", "good"
+        yn_lead = "整体牌面偏向肯定与顺畅"
+    elif score >= 48:
+        stance, badge_tone = "稳中求进 · 机遇与阻力并存", "mid"
+        yn_lead = "整体牌面呈中性偏稳、有条件可成"
+    else:
+        stance, badge_tone = "暂缓蓄势 · 宜先清堵再动", "warn"
+        yn_lead = "当前牌面提示阻力偏大，暂不宜急推硬冲"
+
+    if is_choice and len(drawn_cards) >= 2:
+        direct_answer = (
+            f"针对你问的「{display_q}」：{yn_lead}。前序牌「{lead['full_name']}（{lead['orientation_label']}）」提示当前起点侧重「{lead['keywords'][0]}」，"
+            f"而结果牌「{outcome['full_name']}（{outcome['orientation_label']}）」指向「{outcome['keywords'][0]}」——"
+            f"{'优先选择更顺应结果牌节奏、能立刻落地验证的那一侧' if score >= 55 else '两个选项都存在隐性消耗，建议先补齐关键信息再定夺，切忌情绪化拍板'}。"
+        )
+    elif is_yesno and q_clean:
+        direct_answer = (
+            f"针对你问的「{display_q}」：{yn_lead}（推进度 {score}%）。"
+            f"决定走向的结果牌落在「{outcome['full_name']}（{outcome['orientation_label']}）」，核心关键词为「{' / '.join(outcome['keywords'][:2])}」——"
+            f"{outcome['meaning']}"
+        )
+    else:
+        direct_answer = (
+            f"针对「{display_q}」的直接牌面回应：{yn_lead}（推进度 {score}%）。"
+            f"核心落点牌为「{outcome['full_name']}（{outcome['orientation_label']}）」，"
+            f"重点抓住「{outcome['keywords'][0]}」：{outcome['meaning']}"
+        )
+
+    return {
+        "question": display_q,
+        "has_custom_question": bool(q_clean),
+        "stance": stance,
+        "tone": badge_tone,
+        "score": score,
+        "anchor_card": f"{outcome['position']} · {outcome['full_name']}（{outcome['orientation_label']}）",
+        "direct_answer": direct_answer,
+        "next_step": outcome["advice"],
+    }
+
+
+def _build_iching_question_verdict(
+    question: str,
+    topic: str,
+    primary: dict[str, Any],
+    transformed: dict[str, Any] | None,
+    changing_indices: list[int],
+) -> dict[str, Any]:
+    """根据用户所问之事与本卦/之卦格局，输出清晰的白话直断结果。"""
+    q_clean = (question or "").strip()
+    display_q = q_clean or f"当前「{topic}」局势的易理推演"
+    anchor = transformed or primary
+    judgement_txt = f"{primary.get('judgement', '')} {anchor.get('judgement', '')} {anchor.get('modern_meaning', '')}"
+
+    pos_hits = sum(1 for k in ("元亨", "利贞", "大吉", "吉", "亨", "顺", "进", "兴", "通", "利涉") if k in judgement_txt)
+    neg_hits = sum(1 for k in ("凶", "险", "困", "止", "退", "剥", "否", "坎", "慎", "阻") if k in judgement_txt)
+    score = max(25, min(92, 60 + pos_hits * 7 - neg_hits * 8))
+
+    if score >= 72:
+        stance, tone = "卦象偏吉 · 顺势可为", "good"
+    elif score >= 50:
+        stance, tone = "平中带变 · 守正稳进", "mid"
+    else:
+        stance, tone = "宜守待时 · 避险蓄力", "warn"
+
+    if transformed:
+        direct_answer = (
+            f"针对你问的「{display_q}」：本卦【{primary['full_name']}】起动爻（第 {','.join(map(str, changing_indices))} 爻），"
+            f"终局走向之卦【{transformed['full_name']}】——局势正在发生实质转向，最终落脚点在于「{transformed['modern_meaning']}」"
+        )
+        anchor_label = f"之卦 · {transformed['symbol']} {transformed['full_name']}"
+    else:
+        direct_answer = (
+            f"针对你问的「{display_q}」：六爻皆静得纯本卦【{primary['full_name']}】，短期格局稳定无突变——"
+            f"直接依本卦断语落子：「{primary['modern_meaning']}」"
+        )
+        anchor_label = f"本卦 · {primary['symbol']} {primary['full_name']}"
+
+    return {
+        "question": display_q,
+        "has_custom_question": bool(q_clean),
+        "stance": stance,
+        "tone": tone,
+        "score": score,
+        "anchor_card": anchor_label,
+        "direct_answer": direct_answer,
+        "next_step": anchor.get("advice") or primary.get("advice", ""),
+    }
+
+
 def draw_tarot(
     spread_id: str = "three_time",
     question: str = "",
@@ -543,9 +668,12 @@ def draw_tarot(
         except Exception:  # noqa: BLE001
             llm_used = False
 
+    question_verdict = _build_tarot_question_verdict(question, topic, drawn_cards)
+
     md_lines = [
         f"### 🔮 塔罗占卜手账 · {spread['name']}",
         f"- 问题：{question or '（静心综合指引）'}（主题：{topic}）",
+        f"- 议题直断：**{question_verdict['stance']}**（推进度 {question_verdict['score']}%）— {question_verdict['direct_answer']}",
         f"- 主导元素：{dom_el} | 大阿卡那：{major_ratio}%",
         "",
     ]
@@ -559,6 +687,7 @@ def draw_tarot(
     return {
         "spread": {"id": spread["id"], "name": spread["name"], "desc": spread["desc"], "count": count},
         "question": question,
+        "question_verdict": question_verdict,
         "topic": topic,
         "deck_size": len(pool),
         "cards": drawn_cards,
@@ -769,9 +898,12 @@ def cast_iching(
         except Exception:  # noqa: BLE001
             llm_used = False
 
+    question_verdict = _build_iching_question_verdict(question, topic, primary, transformed, changing_indices)
+
     md_lines = [
         f"### ☯️ 周易占卜手账 · {primary['symbol']} {primary['full_name']}",
         f"- 所问之事：{question or '（诚心问局）'}",
+        f"- 议题直断：**{question_verdict['stance']}**（趋势度 {question_verdict['score']}%）— {question_verdict['direct_answer']}",
         f"- 本卦：**{primary['full_name']}** · {primary['judgement']}",
         f"- 动爻：{changing_indices or '无（六爻皆静）'}",
         f"- 之卦：{transformed['full_name'] if transformed else '同本卦'}",
@@ -781,6 +913,7 @@ def cast_iching(
 
     return {
         "question": question,
+        "question_verdict": question_verdict,
         "topic": topic,
         "throws": vals,
         "lines": lines,
@@ -1102,13 +1235,26 @@ def draw_fortune_stick(question: str = "", seed: int | None = None) -> dict[str,
     }
 
 
-def draw_answer_book(question: str = "", seed: int | None = None) -> dict[str, Any]:
-    """翻开答案之书，获取即时直觉启示卡片。"""
-    rng = random.Random(seed) if seed is not None else random.SystemRandom()
-    card = rng.choice(_BOOK_OF_ANSWERS)
+def draw_answer_book(
+    question: str = "",
+    seed: int | None = None,
+    page_number: int | None = None,
+) -> dict[str, Any]:
+    """翻开答案之书，支持手动指定 1~80 页或随机直觉翻页。"""
+    total = len(_BOOK_OF_ANSWERS)
+    if page_number is not None:
+        if not isinstance(page_number, int) or page_number < 1 or page_number > total:
+            raise ValueError(f"页码需在 1 ~ {total} 之间")
+        idx = page_number - 1
+    else:
+        rng = random.Random(seed) if seed is not None else random.SystemRandom()
+        idx = rng.randrange(total)
+    card = dict(_BOOK_OF_ANSWERS[idx])
+    card["page"] = f"P.{idx + 1:02d}"
     return {
         "question": question,
-        "total_pages": len(_BOOK_OF_ANSWERS),
+        "page_number": idx + 1,
+        "total_pages": total,
         **card,
         "disclaimer": "答案之书更像一面镜子：当你看见一句话瞬间心定或本能想反驳时，其实早已知道心里真想要的答案。",
     }

@@ -438,13 +438,167 @@ SECONDHAND_GUIDES: dict[str, dict[str, Any]] = {
 
 
 COMPETITION_PRESETS: list[str] = [
+    "中国国际大学生创新大赛（一类 · 本科生院）",
+    "“挑战杯”全国大学生课外学术科技作品竞赛（一类 · 校团委）",
+    "全国大学生职业规划大赛（二类 · 就业中心）",
+    "全国大学生数学建模竞赛（二类 · 信息学院）",
+    "全国大学生市场调查与分析大赛（二类 · 数统学院）",
+    "全国大学生数学竞赛（二类 · 数统学院）",
+    "全国大学生电子设计竞赛（二类 · 信息学院）",
+    "ACM-ICPC 国际大学生程序设计竞赛（二类 · 软件学院）",
+    "“外研社·国才杯”全国大学生外语能力大赛（二类 · 外国语学院）",
+    "全国大学生生命科学竞赛（二类 · 生命科学学院）",
+    "全国大学生统计建模大赛（三类 · 数统学院）",
+    "全国大学生电子商务“三创赛”（三类 · 工商旅院）",
+    "中国大学生计算机设计大赛 4C（三类 · 信息学院）",
+    "蓝桥杯全国软件和信息技术大赛（四类 · 信息学院）",
+    "全国大学生软件测试大赛（四类 · 软件学院）",
     "国家级/校级大学生创新创业训练计划（大创）",
-    "中国国际大学生创新大赛（互联网+）",
-    "「挑战杯」全国大学生课外学术科技作品竞赛",
-    "全国大学生数学建模竞赛（国赛 / 美赛 MCM）",
-    "计算机设计大赛 / 软件杯 / AI 智能体赛",
-    "学科英文演讲 / 商科案例分析 / 新媒体策划赛",
 ]
+
+
+def get_competitions_calendar(
+    today_str: str | None = None,
+    tier: str = "",
+    query: str = "",
+) -> dict[str, Any]:
+    """加载《云南大学学校认定本科生学科竞赛目录（2026版）》111 项全目录，实时计算各赛道剩余天数并生成 .ics 日历。"""
+    import json
+    from pathlib import Path
+
+    try:
+        base_day = dt.date.fromisoformat(today_str) if today_str else dt.date.today()
+    except ValueError:
+        base_day = dt.date.today()
+
+    data_path = Path(__file__).resolve().parents[1] / "data" / "ynu_competitions_2026.json"
+    if not data_path.is_file():
+        return {
+            "reference_date": base_day.isoformat(),
+            "total": 0,
+            "detailed_count": 0,
+            "tier_counts": {},
+            "competitions": [],
+            "ics_content": "",
+        }
+
+    raw = json.loads(data_path.read_text(encoding="utf-8"))
+    tier_f = (tier or "").strip()
+    q_f = (query or "").strip().lower()
+
+    tier_counts: dict[str, int] = {"一类": 0, "二类": 0, "三类": 0, "四类": 0}
+    enriched_all: list[dict[str, Any]] = []
+    ics_lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//YNU-CampusHelper//CompetitionCalendar2026//ZH",
+        "CALSCALE:GREGORIAN",
+    ]
+
+    for comp in raw.get("competitions", []):
+        t = str(comp.get("tier") or "")
+        if t in tier_counts:
+            tier_counts[t] += 1
+
+        tracks_out = []
+        min_days: int | None = None
+        next_date_str = ""
+        next_stage = ""
+        for tr in comp.get("tracks", []):
+            d_str = str(tr.get("date") or "")
+            days_left = None
+            urg = "参考排期"
+            try:
+                d = dt.date.fromisoformat(d_str)
+                # Auto-rollover by 1 year if an annual milestone already passed
+                while d < base_day:
+                    try:
+                        d = d.replace(year=d.year + 1)
+                    except ValueError:
+                        d = d + dt.timedelta(days=365)
+                days_left = (d - base_day).days
+                d_str = d.isoformat()
+                urg = "冲刺临近" if days_left <= 30 else ("黄金备考" if days_left <= 90 else "提前规划")
+                if min_days is None or days_left < min_days:
+                    min_days = days_left
+                    next_date_str = d_str
+                    next_stage = f"{tr.get('track', '')} · {tr.get('stage', '')}"
+            except ValueError:
+                pass
+            tracks_out.append({
+                "track": tr.get("track", ""),
+                "stage": tr.get("stage", ""),
+                "date": d_str,
+                "days_left": days_left,
+                "urgency": urg,
+                "window": tr.get("window", ""),
+            })
+
+        item = {
+            "seq": comp.get("seq"),
+            "name": comp.get("name", ""),
+            "college": comp.get("college", ""),
+            "tier": t,
+            "has_detailed_schedule": bool(comp.get("has_detailed_schedule")),
+            "official_site": comp.get("official_site", ""),
+            "cycle": comp.get("cycle", ""),
+            "tip": comp.get("tip", ""),
+            "tracks": tracks_out,
+            "next_date": next_date_str,
+            "next_stage": next_stage,
+            "days_left": min_days,
+            "urgency": (
+                "冲刺临近" if (min_days is not None and min_days <= 30)
+                else ("黄金备考" if (min_days is not None and min_days <= 90) else ("提前规划" if min_days is not None else "查学院通知"))
+            ),
+        }
+
+        if min_days is not None and next_date_str:
+            ds = next_date_str.replace("-", "")
+            d_end = (dt.date.fromisoformat(next_date_str) + dt.timedelta(days=1)).strftime("%Y%m%d")
+            ics_lines.extend([
+                "BEGIN:VEVENT",
+                f"UID:ynu-comp-{item['seq']}-{ds}@yxy",
+                f"DTSTART;VALUE=DATE:{ds}",
+                f"DTEND;VALUE=DATE:{d_end}",
+                f"SUMMARY:[{t}] {item['name']}（{next_stage}）",
+                f"DESCRIPTION:承办：{item['college']}｜{item['tip']}",
+                "END:VEVENT",
+            ])
+
+        enriched_all.append(item)
+
+    # Filter if tier/query provided
+    filtered = []
+    for it in enriched_all:
+        if tier_f and tier_f not in ("全部", "详细赛程"):
+            if it["tier"] != tier_f:
+                continue
+        elif tier_f == "详细赛程" and not it["has_detailed_schedule"]:
+            continue
+        if q_f:
+            hay = " ".join([
+                it["name"], it["college"], it["tier"], it["tip"],
+                " ".join(f"{x['track']} {x['stage']} {x['window']}" for x in it["tracks"]),
+            ]).lower()
+            if not all(tok in hay for tok in q_f.split()):
+                continue
+        filtered.append(it)
+
+    # Sort: items with live countdown sorted by days_left ascending first, then by official seq
+    filtered.sort(key=lambda x: (0 if x["days_left"] is not None else 1, x["days_left"] if x["days_left"] is not None else 99999, x["seq"] or 999))
+    ics_lines.append("END:VCALENDAR")
+
+    return {
+        "reference_date": base_day.isoformat(),
+        "source": raw.get("source", ""),
+        "total": len(filtered),
+        "catalog_total": len(enriched_all),
+        "detailed_count": sum(1 for x in enriched_all if x["has_detailed_schedule"]),
+        "tier_counts": tier_counts,
+        "competitions": filtered,
+        "ics_content": "\r\n".join(ics_lines) + "\r\n",
+    }
 
 
 def generate_team_card(
@@ -510,6 +664,7 @@ def get_toolkit_meta() -> dict[str, Any]:
         "routes_preview": [{"id": r["id"], "origin": r["origin"], "destination": r["destination"], "duration_min": r["duration_min"]} for r in COMMUTE_ROUTES],
         "checklists": CHECKLISTS,
         "exam_calendar": get_exam_calendar(),
+        "competitions_calendar": get_competitions_calendar(),
         "competition_presets": COMPETITION_PRESETS,
         "secondhand_types": list(SECONDHAND_GUIDES.keys()),
         "html_escape_ready": callable(html.escape),

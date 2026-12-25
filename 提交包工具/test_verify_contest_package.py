@@ -45,6 +45,13 @@ def test_forbidden_paths_include_secrets_databases_and_caches() -> None:
     assert not verifier.is_forbidden_member("project/README.md")
     assert verifier.is_forbidden_member("项目/unipolicy/var/index-synthetic/extra.pkl")
     assert verifier.is_forbidden_directory("项目/unipolicy/var/other-cache/")
+    assert not verifier.is_forbidden_member(
+        "项目/yxy-agent/data/downloads/files/YNU-thesis-bachelor-云南大学本科毕业论文LaTeX模板.zip"
+    )
+    assert verifier.is_forbidden_member(
+        "项目/yxy-agent/data/downloads/files/unexpected.zip"
+    )
+    assert verifier.is_forbidden_member("payload.zip")
 
 
 def test_archive_accepts_only_the_packaged_synthetic_unipolicy_cache(tmp_path: Path) -> None:

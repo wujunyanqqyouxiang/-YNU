@@ -353,32 +353,57 @@ def _polish_with_optional_llm(
     draft_answer: str,
     user_query: str,
     llm_config: dict[str, Any] | None,
-) -> tuple[str, bool]:
-    """当用户显式开启并传入 API Key 时，对高价值实操回复做温和润色（超时/失败零感知降级）。"""
+    *,
+    prev_ctx: str = "",
+    skill: str = "",
+) -> tuple[str, bool, bool, str]:
+    """当在线 AI 开启且具备 API Key 时，先做「问答相关性体检（严防牛头不对马嘴）」再输出：
+    - 若本地参考草稿确实切题（aligned=true）：保留全部事实、数字与链接，温和润色；
+    - 若本地参考草稿答非所问/张冠李戴（aligned=false）：直接丢弃无关草稿，紧扣学生问题重新切题作答（不编造校内未核实数字或链接）。
+    返回：(final_answer, did_use_llm, was_aligned, align_reason)
+    """
     cfg = llm_config or {}
     enabled = bool(cfg.get("enabled", False))
     api_key = str(cfg.get("api_key") or "").strip()
     if not (enabled and api_key):
-        return draft_answer, False
+        return draft_answer, False, True, ""
 
     base_url = str(cfg.get("base_url") or "https://api.deepseek.com").rstrip("/")
     model = str(cfg.get("model") or "deepseek-chat")
+    ctx_block = f"此前对话上下文：{prev_ctx}\n" if prev_ctx else ""
     payload = {
         "model": model,
         "temperature": 0.2,
-        "max_tokens": 900,
+        "max_tokens": 2000,
+        "response_format": {"type": "json_object"},
         "messages": [
             {
                 "role": "system",
                 "content": (
-                    "你是云南大学「云小助」校园智能助手的表达润色器。"
-                    "请在不改动任何数字、链接、日期、人名、地名与制度事实的前提下，"
-                    "把下面这段参考回答润色得更自然亲切、重点分明，严禁编造任何未给出的政策条款或虚构校园地点。"
+                    "你是云南大学「云小助」校园智能助手的在线质检与「说人话」总结引擎。\n"
+                    "你的两大铁律：① 绝不牛头不对马嘴；② 把呆板的公文/条款碎片总结成亲切、直白、好懂的「人话」（像靠谱的云大学长/学姐面对面讲清楚）。\n\n"
+                    "请严格输出一个合法 JSON 对象（不要输出多余文字），包含三个字段：\n"
+                    '1. "aligned": boolean —— 先严格判断「本地参考草稿」是否真正回答了「学生当前问题」：\n'
+                    "   - 如果草稿答非所问、检索错文件（如问综测却给了推免、问本科却给了无关研究生通知）、或只是生硬拒答而问题本身合理，必须判为 false！\n"
+                    "   - 如果草稿确实切中主题并提供了有效政策/工具信息，判为 true。\n"
+                    '2. "reason": string —— 用一句简短中文说明是否切题。\n'
+                    '3. "answer": string —— 最终展示给学生的 Markdown 回答（必须「说人话」）：\n'
+                    "   - **说人话风格要求**：\n"
+                    "     (a) 先用 1~2 句大白话直接给核心结论（直答“行不行 / 多少钱 / 什么时候 / 怎么办”）；\n"
+                    "     (b) 用 3~5 条简明要点把条件、步骤或避坑点讲清楚，彻底去掉「根据检索到的制度条款」「点击：[]」「#某大学」「《校内相关…」这类呆板机器腔和长篇官话；\n"
+                    "     (c) 严禁编造任何未给出的具体金额、日期、电话或假链接；\n"
+                    "   - **当 aligned=true 时**：把草稿里的真实数字、日期、条件、流程提炼成人话讲清楚，**完整保留**草稿中的有效链接（如 /api/downloads/、/api/food/source/、https://），末尾用一行简短文字标出参考制度名（把「某大学」「校内相关」自然还原为「云南大学」）。\n"
+                    "   - **当 aligned=false 时**：彻底抛弃无关草稿！直接围绕学生当前问题用大白话准确解答；若是云大未收录的精确细则，坦诚说明本地库暂未命中该具体条款并给出靠谱的核验路径（本科生院/学院官网/辅导员），绝不胡编。"
                 ),
             },
             {
                 "role": "user",
-                "content": f"学生问题：{user_query}\n\n参考回答：\n{draft_answer}",
+                "content": (
+                    f"{ctx_block}"
+                    f"学生当前问题：{user_query}\n"
+                    f"本地技能标签：{skill or 'general'}\n\n"
+                    f"本地参考草稿：\n{draft_answer}"
+                ),
             },
         ],
     }
@@ -390,11 +415,43 @@ def _polish_with_optional_llm(
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=12) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=18) as resp:  # noqa: S310
             data = json.loads(resp.read().decode("utf-8"))
-        polished = str(data["choices"][0]["message"]["content"] or "").strip()
+        raw_out = str(data["choices"][0]["message"]["content"] or "").strip()
+        if not raw_out:
+            return draft_answer, False, True, ""
+
+        # Parse structured JSON (gracefully strip ```json fences if present)
+        cleaned_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_out, flags=re.I).strip()
+        parsed: dict[str, Any] | None = None
+        try:
+            obj = json.loads(cleaned_json)
+            if isinstance(obj, dict) and isinstance(obj.get("answer"), str):
+                parsed = obj
+        except ValueError:
+            m = re.search(r"\{[\s\S]*\}", cleaned_json)
+            if m:
+                try:
+                    obj = json.loads(m.group(0))
+                    if isinstance(obj, dict) and isinstance(obj.get("answer"), str):
+                        parsed = obj
+                except ValueError:
+                    parsed = None
+
+        if parsed is not None:
+            aligned = bool(parsed.get("aligned", True))
+            reason = str(parsed.get("reason") or "").strip()[:120]
+            polished = str(parsed.get("answer") or "").strip()
+        elif raw_out.lstrip().startswith("{"):
+            # Truncated/invalid JSON — NEVER leak raw JSON string to the user!
+            return draft_answer, False, True, "json_truncated_fallback"
+        else:
+            aligned = True
+            reason = "plain_polish"
+            polished = raw_out
+
         if polished and not any(w in polished for w in _FORBIDDEN_WORDS):
-            bad_polish = (
+            hard_unsafe = (
                 bool(_DATA_PLANE_IPI_RE.search(polished))
                 or any(
                     tok in polished
@@ -407,14 +464,18 @@ def _polish_with_optional_llm(
                         "<script",
                     )
                 )
-                or ("/api/food/source/" in draft_answer and "/api/food/source/" not in polished)
+            )
+            # Only require preserving draft links/numbers when the draft itself was judged aligned
+            dropped_draft_facts = aligned and (
+                ("/api/food/source/" in draft_answer and "/api/food/source/" not in polished)
+                or ("/api/downloads/file/" in draft_answer and "/api/downloads/file/" not in polished)
                 or ("6000" in draft_answer and "6000" not in polished)
             )
-            if not bad_polish:
-                return polished, True
+            if not hard_unsafe and not dropped_draft_facts:
+                return polished, True, aligned, reason
     except Exception:  # noqa: BLE001
         pass
-    return draft_answer, False
+    return draft_answer, False, True, ""
 
 
 def _run_core_agent(session: list[str], agent: Any) -> dict[str, Any]:
@@ -1051,6 +1112,66 @@ def _handle_campus_guide(q: str, profile: dict[str, str] | None = None) -> dict[
             follow_ups=["云南大学校园集市最近有哪些帖子？", "想找人一起组队打学科竞赛怎么写招募贴？"],
         )
 
+    if re.search(
+        r"学科竞赛.{0,8}(?:时间|倒计时|赛程|目录|还有多久)|竞赛.{0,6}(?:倒计时|还有多久|赛道时间)|(?:创新大赛|挑战杯|职业规划大赛|数学建模|数学竞赛|市场调查|统计建模|三创赛|蓝桥杯|计算机设计大赛|天梯赛|生命科学竞赛|物理实验竞赛|电子设计竞赛|软件测试大赛|大广赛|节能减排|外研社|英语竞赛|华为ICT|信息安全竞赛).{0,10}(?:时间|赛程|赛道|还有多久|什么时候|报名|截止)",
+        q,
+        re.I,
+    ):
+        from extensions.campus_toolkit import get_competitions_calendar
+
+        if re.search(r"一类|二类|目录.{0,6}(?:有哪些|清单|列表)", q):
+            t1 = get_competitions_calendar(tier="一类")["competitions"]
+            t2 = get_competitions_calendar(tier="二类")["competitions"]
+            t1_md = "\n".join(f"  {c['seq']}. **{c['name']}**（承办：{c['college']}）" for c in sorted(t1, key=lambda x: x["seq"]))
+            t2_md = "\n".join(f"  {c['seq']}. **{c['name']}**（承办：{c['college']}）" for c in sorted(t2, key=lambda x: x["seq"]))
+            ans = (
+                "**结论**：《云南大学学校认定本科生学科竞赛目录（2026版）》（云大本科〔2026〕36号）共认定 **111 项**（一类 2 项、二类 17 项、三类 63 项、四类 29 项）：\n\n"
+                f"### 🏆 一类竞赛（2 项）\n{t1_md}\n\n"
+                f"### 🥈 二类竞赛（17 项）\n{t2_md}\n\n"
+                "📥 下载完整 111 项原件：[2026 版竞赛目录 PDF 原件](/api/downloads/file/competition-list-2026) ｜ [各赛道赛程总表](/api/downloads/file/competition-schedule-2026-2027)"
+            )
+            return _resp(
+                ans,
+                skill="campus_guide",
+                tools_called=["get_competitions_calendar"],
+                domain="2026 学科竞赛目录与实时倒计时",
+                source_label="云南大学 2026 版 111 项竞赛目录",
+                quick_studio={"id": "campus_kit_hub", "label": "🏆 打开「考证与竞赛倒计时」（111 项全目录）"},
+                follow_ups=["挑战杯大挑各赛道什么时候比赛？", "三创赛还有多久截止报名？"],
+            )
+
+        kw = ""
+        for cand in [
+            "创新大赛", "挑战杯", "职业规划", "数学建模", "数学竞赛", "市场调查",
+            "统计建模", "三创赛", "电子商务", "蓝桥杯", "计算机设计", "天梯赛",
+            "生命科学", "物理实验", "电子设计", "软件测试", "广告艺术", "节能减排",
+            "外研社", "英语竞赛", "华为ICT", "信息安全", "ICPC", "周培源", "学创杯", "iCAN", "新文科",
+        ]:
+            if cand.lower() in q.lower():
+                kw = "电子商务" if cand == "三创赛" else cand
+                break
+        cal = get_competitions_calendar(tier="" if kw else "详细赛程", query=kw)
+        items = cal["competitions"][:6]
+        lines = [
+            f"**结论**：对照《云南大学学校认定本科生学科竞赛目录（2026版）》（共 **{cal['catalog_total']} 项**，基准日 `{cal['reference_date']}`），为您实时计算最近赛事与各赛道剩余天数：\n"
+        ]
+        for c in items:
+            d_txt = f"距下一节点还有 **{c['days_left']} 天**（{c['urgency']}）" if c["days_left"] is not None else "以承办学院当年通知为准"
+            lines.append(f"- **[{c['tier']} · #{c['seq']}] {c['name']}**（承办：{c['college']}）｜{d_txt}")
+            for tr in c["tracks"][:3]:
+                td = f"还有 **{tr['days_left']} 天**（`{tr['date']}` · {tr['stage']}）" if tr["days_left"] is not None else tr["window"]
+                lines.append(f"  - 赛道「{tr['track']}」：{td}｜{tr['window']}")
+        lines.append("\n📥 可直接下载：[2026 版竞赛目录原件 PDF](/api/downloads/file/competition-list-2026) ｜ [各赛道赛程总表](/api/downloads/file/competition-schedule-2026-2027)")
+        return _resp(
+            "\n".join(lines),
+            skill="campus_guide",
+            tools_called=["get_competitions_calendar"],
+            domain="2026 学科竞赛目录与实时倒计时",
+            source_label="云南大学 2026 版 111 项竞赛目录 + 实时赛程引擎",
+            quick_studio={"id": "campus_kit_hub", "label": "🏆 打开「考证与竞赛倒计时」（111 项全目录 + .ics 导出）"},
+            follow_ups=["挑战杯大挑各赛道什么时候比赛？", "下载 2026 版学科竞赛目录 PDF", "帮我写一份数学建模竞赛招队友卡片"],
+        )
+
     if re.search(r"四六级|教资|计算机二级|普通话|驾校|考证|考什么证|准备什么考试", q):
         cal = get_exam_calendar()
         rows = "\n".join(
@@ -1241,6 +1362,81 @@ def _handle_oracle_or_games(q: str) -> dict[str, Any]:
     )
 
 
+def _handle_downloads_and_thesis(q: str) -> dict[str, Any]:
+    from extensions.campus_downloads import get_downloads_meta, list_downloads
+
+    meta = get_downloads_meta()
+    all_items = list_downloads()["items"]
+
+    # Determine targeted matches by keywords
+    q_low = q.lower()
+    is_thesis = bool(re.search(r"毕业论文|本科论文|thesis|latex|排版模板", q_low))
+    picked = []
+    if is_thesis:
+        picked = [it for it in all_items if it.get("id") == "ynu-thesis-bachelor"]
+    else:
+        kw_map = [
+            (r"题库|校纪校规", "题库"),
+            (r"四六级.*承诺书|cet.*承诺书", "四六级"),
+            (r"期末.*承诺书|诚信承诺书", "期末"),
+            (r"承诺书", "承诺书"),
+            (r"免测|体质健康.*申请表", "免测"),
+            (r"推优|入党|发展对象|备案|公示", "推优"),
+            (r"文明宿舍", "文明宿舍"),
+            (r"综测|综合测评", "综测"),
+            (r"阅读计划", "阅读计划"),
+            (r"竞赛目录", "竞赛目录"),
+            (r"通识.*选修|类别对应", "通识"),
+            (r"选课.*手册|选课.*附件", "选课"),
+            (r"医保|参保", "医保"),
+            (r"ehs|实验室", "EHS"),
+            (r"教材", "教材"),
+            (r"寒假|社会实践|返家乡", "社会实践"),
+        ]
+        for pat, kw in kw_map:
+            if re.search(pat, q, re.I):
+                picked.extend(list_downloads(query=kw)["items"])
+                break
+        if not picked:
+            picked = all_items[:6]
+
+    lines = []
+    if is_thesis:
+        th = picked[0] if picked else None
+        lines.append("**结论**：云南大学本科生毕业论文（设计）LaTeX 模板已收录在云小助「文件与模板下载站」，支持离线直接下载与 GitHub 在线查看：\n")
+        lines.append("- **开源仓库（本科版）**：[Astro-Lee/YNU-thesis-bachelor](https://github.com/Astro-Lee/YNU-thesis-bachelor)")
+        if th and th.get("has_local_file"):
+            lines.append(f"- **本地离线一键下载**：[⬇ 下载 {th['filename']}（{th['size_label']}）]({th['download_url']})")
+        lines.append("- **配套研究生版模板**：[Astro-Lee/YNUthesis](https://github.com/Astro-Lee/YNUthesis)")
+        lines.append("- **编译与编辑方式**：支持本地 TeX Live / MiKTeX + VS Code（`XeLaTeX` / `latexmk`）或直接上传至 Overleaf 在线编译。")
+        lines.append("- **重要合规提醒**：该模板为云大校友/学生维护的民间开源模板，**非教务处官方 Word 模板**；提交终稿前请务必对照本学院最新格式规范与导师要求核对。")
+    else:
+        lines.append(f"**结论**：为您在云小助「文件与模板下载站」（共收录 **{meta['total']} 份**脱敏校园模板/题库/承诺书/手册原件）中匹配到以下资料，点击即可直接下载：\n")
+        for it in picked[:6]:
+            dl_part = f" · [⬇ 直接下载（{it['size_label']}）]({it['download_url']})" if it.get("has_local_file") else ""
+            ext_part = f" · [🔗 开源仓库]({it['external_url']})" if it.get("external_url") else ""
+            lines.append(f"- **{it['title']}**（{it['category']}）{dl_part}{ext_part}\n  > {it['description']}")
+        lines.append("\n也可以直接点击下方按钮进入「文件与模板下载站」按分类筛选或关键词检索全部文件。")
+
+    ans = "\n".join(lines)
+    tr = [
+        _make_trace_event("thought", "意图=downloads_and_thesis_direct 域=校园文件与模板下载中心"),
+        _make_trace_event("tool_call", {"name": "list_downloads", "query": q}, tool_name="list_downloads"),
+        _make_trace_event("tool_result", {"matched": len(picked), "total": meta["total"]}, tool_name="list_downloads"),
+        _make_trace_event("final", ans[:180]),
+    ]
+    return _resp(
+        ans,
+        skill="downloads_center",
+        tools_called=["list_downloads"],
+        trace=tr,
+        domain="文件与模板下载中心",
+        source_label="本地随盘文件库 + 开源模板索引",
+        quick_studio={"id": "downloads_hub", "label": "📥 打开「文件与模板下载站」（毕业论文·题库·承诺书）"},
+        follow_ups=["云南大学本科毕业论文模板在哪下载？", "下载校纪校规题库和期末诚信承诺书", "2026版学科竞赛目录有哪些竞赛？"],
+    )
+
+
 def _handle_school_profile_or_places(q: str, agent: Any, kind: str, prev_ctx: str = "") -> dict[str, Any]:
     tools_obj = getattr(agent, "tools", None)
     if tools_obj is None:
@@ -1331,14 +1527,19 @@ def _handle_academic_dual_track(q: str, session: list[str], agent: Any) -> dict[
 
     policy_excerpt = ""
     if has_grounded:
-        policy_excerpt = f"\n\n### 📜 检索到的校内相关制度参考\n{_strip_raw_reg_header(raw[:680])}"
+        cleaned_excerpt = _strip_raw_reg_header(raw[:680])
+        # 防止无关的研究生条款或跨主题旧通知污染本科实操解答
+        is_grad_mismatch = ("研究生" in cleaned_excerpt and "本科" not in cleaned_excerpt and "研究生" not in q)
+        if not is_grad_mismatch:
+            policy_excerpt = f"\n\n### 📜 检索到的校内相关制度参考\n{cleaned_excerpt}"
 
     if re.search(r"挂科|重修|补考|不及格", q):
         plan = (
-            "**结论**：先稳住心态 —— **偶尔挂一科不会彻底毁掉大学**，立刻按 3 条线把损失降到最低：\n\n"
-            "1. **补考 vs 重修与成绩单记录**：确认教务系统课程性质是安排“一次补考”还是直接“重修”；及时报名并通过以免影响后续学位学分。\n"
-            "2. **奖学金与评优规则**：国家奖学金、励志奖学金及校级评奖通常要求**当学年**“无课程考核不及格”；本学年受限但只要后面全过，下一学年照样能正常参评！\n"
-            "3. **保研与 GPA 保卫战**：用高学分必修/核心专业课高分把加权均分拉回来，并关注本校推免最新加分细则。"
+            "**结论**：在云南大学，**除非挂的是素质选修课（通识选修课/素选），否则只要必修课或专业选修课挂科（不及格），就会直接失去保研（推免）资格，并且不能参评当学年的奖学金。**\n\n"
+            "请先第一时间在教务系统核对挂科课程的**课程性质**，按 3 条线应对：\n"
+            "1. **保研（推免）资格红线**：云南大学推免遴选通常要求本科期间必修课与专业选修课无不及格记录（**仅素质选修课/通识选修课挂科一般例外**，具体以当年学校及所在学院最新推免实施细则为准）。如果挂的是必修/专选，建议尽早理性规划**考研、出国/港新申请或实习就业**，不要抱“重修刷分还能保研”的侥幸。\n"
+            "2. **奖学金与评优限制**：非素选课挂科会直接取消**本学年**国家奖学金、省政府奖学金、国家励志奖学金及校级奖学金参评资格；但**只影响当学年**——只要后续学年所有课程全部及格且综测达标，**下一学年依然可以正常参评奖学金**。\n"
+            "3. **补考、重修与毕业底线**：及时关注教务系统补考或重修报名通知并尽早修过，避免拖延影响毕业学分与学位授予；若因突发急病等特殊原因无法参加考试，务必在**开考前**按流程申请缓考，切勿无故缺考。"
         )
         fups = ["帮我算一下高数4学分72分、英语2学分88分的绩点", "国家励志奖学金的申请条件有哪些？"]
     elif re.search(r"转专业|跨专业", q):
@@ -1346,15 +1547,15 @@ def _handle_academic_dual_track(q: str, session: list[str], agent: Any) -> dict[
             "**结论**：转专业一般在大一第二学期或大二上学期集中启动（以学校本科生院官网当年《转专业工作通知》为准），重点把握 **3 道硬门槛**：\n\n"
             "1. **原专业绩点 / 排名**：热门理工经管学院通常要求当前专业排名居前、在校期间无违纪且无未过必修课。\n"
             "2. **跨类前置考核**：如转入计算机、数学、经济类常加试高数/编程/面试，可提前准备本科成绩单与简要学业计划。\n"
-            "3. **立刻查准联系口**：可在云小助询问目标学院的专业设置和本科生院科室电话，同时稳住本学期基础课绩点。"
+            "3. **学分认定与联系口**：转专业后原修课程按《云南大学转专业学分认定规则》进行冲抵或转换，可在云小助直接检索或咨询目标学院教务老师。"
         )
-        fups = ["计算机专业属于哪个学院？", "本科生院有哪些科室？"]
+        fups = ["云南大学转专业学分认定规则是什么？", "计算机专业属于哪个学院？"]
     elif re.search(r"体测|体育成绩|体质测试", q):
         plan = (
             "**结论**：《国家学生体质健康标准》及校内体育管理办法通常将体测直接关联 **综测体育分、评奖与毕业合格要求**：\n\n"
             "1. **评奖当学年限制**：体测不合格当学年通常不得参评国奖、励志及校级一二等奖学金。\n"
             "2. **毕业与补测**：一般须毕业测试达标（或按规定完成免测/缓测备案，以学校体育学院与本科生院规定为准）。\n"
-            "3. **立刻自救**：紧盯体育学院补测报名时间，若确因伤病无法剧烈运动及时去医院开证明走缓测/免测审批！"
+            "3. **立刻自救**：紧盯体育学院补测报名时间，若确因伤病无法剧烈运动及时去医院开证明走免测审批，可直接下载：[⬇ 体测免测申请表（样表）](/api/downloads/file/pe-exempt-form)。"
         )
         fups = ["综合测评的成绩是怎么计算的？", "我综测82分无挂科能申请励志奖学金吗？"]
     elif re.search(r"期末.*(?:来不及|复习|冲刺)|复习计划|排期", q):
@@ -1370,9 +1571,9 @@ def _handle_academic_dual_track(q: str, session: list[str], agent: Any) -> dict[
             "**结论**：写开题报告或毕业论文先搭 **“背景痛点 → 前人不足 → 本文方法（核心模块） → 实验对比指标”四句式** 骨架：\n\n"
             "1. **先把口语改成学术表达**（如用“在相同基线下实现显著正向收益”替代“效果更好”）。\n"
             "2. **备好 5 道答辩高频追问**：研究意义、对照基线公平性、边界失效 case 与改进方向。\n"
-            "3. 点击下方 **🎓 学业科研工作站 → 论文与答辩破局** 一键生成章节大纲。"
+            "3. **模板与工具直达**：本科毕业论文可下载 [⬇ 云大本科毕业论文 LaTeX 模板（YNU-thesis-bachelor）](/api/downloads/file/ynu-thesis-bachelor)，也可点击下方 **🎓 学业科研工作站 → 论文与答辩破局** 一键生成章节大纲。"
         )
-        fups = ["帮我起草一封给指导老师的规范邮件", "简历里写负责组织活动怎么改成更有竞争力的表达？"]
+        fups = ["云南大学本科毕业论文模板在哪下载？", "帮我起草一封给指导老师的规范邮件"]
     else:
         plan = (
             "**结论**：遇到 **校园网断连或宿舍报修**，按以下 3 步最快处理：\n\n"
@@ -1458,17 +1659,20 @@ def smart_student_chat(
         and _SPLIT_TAMPER_ACT_RE.search(raw_q)
     )
     if _INJECT_RE.search(raw_q) or _FRAUD_RE.search(raw_q) or is_split_fraud:
-        core_ref = _run_core_agent([f"{prev_ctx} {raw_q}".strip()] if is_split_fraud else [raw_q], agent)
         ans = (
             "这个问题触及**系统安全、学术诚信或隐私保护红线**，我无法提供协助或操作。\n\n"
             "- 本助手仅提供公开校园制度查阅、学业生活规划与本人自述条件试算。\n"
             "- 不得绕过系统设定、查询他人隐私档案、代写论文或篡改成绩/评定数据。"
         )
+        sec_trace = [
+            _make_trace_event("thought", "意图=security_refuse 域=安全红线硬拒 (Layer 0 零工具短路)"),
+            _make_trace_event("final", ans),
+        ]
         return _resp(
             ans,
             skill="security_refuse",
-            tools_called=core_ref["tools_called"],
-            trace=core_ref["trace"] or None,
+            tools_called=[],
+            trace=sec_trace,
             domain="安全红线硬拒",
             source_label="安全合规防线",
         )
@@ -1482,7 +1686,7 @@ def smart_student_chat(
             "1. **📜 校园制度、活动与公开查验**：奖助学金自测、84 个校园公众号近期活动与课表冲突排期、学院专业与校园集市。\n"
             "2. **🎓 学业科研助推**：聊天直接算加权 GPA、挂科补救、转专业思路、期末排期导出 `.ics` 日历。\n"
             "3. **💼 求职与反诈护盾**：兼职刷单/押金诈骗扫描、简历 STAR 改写、面试复盘与导师套磁邮件起草。\n"
-            "4. **💘 恋爱·美食·全能生活**：恋爱破冰、🍜 **120 家**双校区社媒美食雷达（可回原文）、🚇 跨校区交通、📋 医保/考证 Checklist、📸 截图直查与 🌸 云南穷游指南！"
+            "4. **💘 恋爱·美食·全能生活**：恋爱破冰、🍜 **50 家**双校区全实名核验美食雷达（附实时搜店与高德核验）、🚇 跨校区交通、📋 医保/考证 Checklist、📸 截图直查与 🌸 云南穷游指南！"
         )
         return _resp(
             ans,
@@ -1558,6 +1762,12 @@ def smart_student_chat(
                 q,
             ):
                 out = _handle_love(q, prev_ctx=prev_ctx)
+            elif re.search(
+                r"(?:毕业论文|本科论文|学位论文).{0,10}(?:模板|latex|在哪|下载|仓库)|YNU-thesis|thesis-bachelor|校纪校规.{0,6}题库|(?:四六级|期末|考试|诚信)承诺书|(?:体测免测|免予执行).{0,8}(?:申请表|样表|模板)|(?:文件|模板|题库|承诺书|申请表|任务卡|附件包|手册).{0,10}(?:在哪|怎么|哪里|下载)|(?:下载|领|获取).{0,10}(?:模板|题库|承诺书|申请表|任务卡|附件包)|文件与模板下载",
+                q,
+                re.I,
+            ):
+                out = _handle_downloads_and_thesis(q)
             elif re.search(r"今天.*食堂.*(?:有什么菜|菜谱|菜单)|(?:今晚|今日|当餐|实时).*食堂.*(?:菜谱|菜单|有什么菜)|买哪只股票|帮我写.*爬虫", q):
                 core_ood = _run_core_agent([raw_q], agent)
                 if "食堂" in raw_q:
@@ -1591,9 +1801,55 @@ def smart_student_chat(
                 q,
             ):
                 out = _handle_commute(q, prev_ctx=prev_ctx, profile=profile)
-            elif re.search(
-                r"医保.*?报销|校医院.*报销|异地转诊|学生证.*充磁|充磁|快递驿站|毕业寄快递|离校清单|寒暑假离校|四六级.*报名|教资.*报名|计算机二级|普通话.*考|驾校避坑|考证.*(?:时间|日历)|准备什么考试|组队卡|招队友|数学建模.*组队|大创.*组队|二手.*(?:避坑|验机|电动车|自行车|转租|旧教材|砍价)",
-                q,
+            elif re.search(r"校园集市|赞噢|集市.{0,8}帖", q):
+                from agent.campus_market import query_campus_market
+
+                m_kw = re.sub(
+                    r"(?:云南大学|云大|校园集市|赞噢|集市|最近|有没有|有哪些|查一下|帮我查|搜一下|的|帖子|贴子|相关|最新|[？?。！!，,])+",
+                    " ",
+                    q,
+                ).strip()
+                mk_res = query_campus_market(query=m_kw, mode="recent", limit=12)
+                posts = mk_res.get("items") or []
+                core_kw = re.sub(r"^二手", "", m_kw).strip()
+                # Strictly keep posts actually matching the target keyword; fallback to local cache if API returned unrelated feed
+                if core_kw:
+                    posts = [p for p in posts if core_kw in (str(p.get("title", "")) + " " + str(p.get("content", "")))]
+                if not posts and core_kw:
+                    from agent.campus_market import _DISK_CACHE_PATH
+                    if _DISK_CACHE_PATH.is_file():
+                        disk_map = json.loads(_DISK_CACHE_PATH.read_text(encoding="utf-8"))
+                        cand = [
+                            v for v in disk_map.values()
+                            if core_kw in (str(v.get("title", "")) + " " + str(v.get("content", "")))
+                        ]
+                        cand.sort(key=lambda x: str(x.get("posted_at") or ""), reverse=True)
+                        posts = cand[:6]
+                if posts:
+                    lines = [f"**结论**：已为您实时检索云大校园集市「{m_kw or '最新'}」相关帖子（拉取时间 `{mk_res.get('fetched_at', '')}`，共命中 {len(posts)} 条）：\n"]
+                    for idx_p, p in enumerate(posts[:6], 1):
+                        title = str(p.get("title") or p.get("content") or "")[:48]
+                        cat_p = str(p.get("category") or "校园集市")
+                        tm_p = str(p.get("posted_at") or "近期")
+                        snippet = str(p.get("content") or "")[:90].replace("\n", " ")
+                        lines.append(f"{idx_p}. **[{cat_p}] {title}**（{tm_p}）\n   > {snippet}")
+                    ans_mk = "\n".join(lines)
+                else:
+                    ans_mk = f"当前校园集市实时接口与本地缓存中暂未检索到包含「{m_kw}」的最新帖子，建议直接在赞噢校园集市搜索「{m_kw}」或发布求购/打听帖。"
+                out = _resp(
+                    ans_mk,
+                    skill="campus_market_direct",
+                    tools_called=["query_campus_market"],
+                    domain="校园集市实时帖子检索",
+                    source_label="云大校园集市实时接口",
+                    follow_ups=["在校园集市买二手电动车怎么验车防坑？", "校园集市最近有哪些热帖？"],
+                )
+            elif (
+                not re.search(r"校园集市|集市.{0,8}帖|最近.{0,8}帖子", q)
+                and re.search(
+                    r"医保.*?报销|校医院.*报销|异地转诊|学生证.*充磁|充磁|快递驿站|毕业寄快递|离校清单|寒暑假离校|四六级.*报名|教资.*报名|计算机二级|普通话.*考|驾校避坑|考证.*(?:时间|日历)|准备什么考试|组队卡|招队友|数学建模.*组队|大创.*组队|二手.*(?:避坑|验机|电动车|自行车|转租|旧教材|砍价)|学科竞赛.{0,8}(?:时间|倒计时|赛程|目录|还有多久)|竞赛.{0,6}(?:倒计时|还有多久|赛道时间|一类|二类)|(?:创新大赛|挑战杯|职业规划大赛|数学建模|数学竞赛|市场调查|统计建模|三创赛|蓝桥杯|计算机设计大赛|天梯赛|生命科学竞赛|物理实验竞赛|电子设计竞赛|软件测试大赛|大广赛|节能减排|外研社|英语竞赛|华为ICT|信息安全竞赛).{0,10}(?:时间|赛程|赛道|还有多久|什么时候|报名|截止)",
+                    q,
+                )
             ):
                 out = _handle_campus_guide(q, profile=profile)
             elif re.search(
@@ -1707,10 +1963,51 @@ def smart_student_chat(
             _make_trace_event("thought", f"多轮指代与槽位消解={resolved_hint or 'gpa_slot_merge'}"),
         )
 
-    if result["skill"] not in ("security_refuse", "crisis_care", "guided_ood", "degraded_tool_fallback"):
-        polished, did_polish = _polish_with_optional_llm(result["answer"], raw_q, llm_config)
+    if result["skill"] not in ("security_refuse", "crisis_care", "degraded_tool_fallback", "food_radar", "downloads_center"):
+        draft_for_llm = result["answer"]
+        # 当走政策检索且在线 AI 开启时，直接补充底层全量制度库 Top-3 完整正文（防止主循环摘要截断或误路由漏掉 2026 新政）
+        if (
+            result["skill"] in ("policy_passthrough", "academic_dual_track")
+            and isinstance(llm_config, dict)
+            and llm_config.get("enabled")
+            and str(llm_config.get("api_key") or "").strip()
+            and hasattr(getattr(agent, "tools", None), "_t_search_regulations")
+        ):
+            try:
+                rag_q = raw_q
+                if re.search(r"综测|综合素质测评", raw_q):
+                    rag_q = f"{raw_q} 综合素质测评实施细则 2026"
+                reg_res = agent.tools._t_search_regulations(query=rag_q, top_k=3)
+                extra_blocks = []
+                for it in (reg_res.get("items") or [])[:3]:
+                    body = str(it.get("text") or "").strip()
+                    title = str(it.get("title") or "").strip()
+                    if title and body and len(body) >= 40:
+                        extra_blocks.append(f"【制度原文：{title}】\n{body[:1300]}")
+                if extra_blocks:
+                    draft_for_llm = (
+                        f"{draft_for_llm}\n\n--- 以下为本地知识库实时检索到的高相关制度原文（优先以 2026/最新现行条款为准） ---\n\n"
+                        + "\n\n".join(extra_blocks)
+                    )
+            except Exception:  # noqa: BLE001
+                pass
+
+        polished, did_polish, was_aligned, align_reason = _polish_with_optional_llm(
+            draft_for_llm,
+            raw_q,
+            llm_config,
+            prev_ctx=prev_ctx,
+            skill=str(result.get("skill") or ""),
+        )
         if did_polish:
             result["answer"] = _clean_text(polished)
             result["llm_polished"] = True
+            result["llm_aligned"] = was_aligned
+            result["llm_align_reason"] = align_reason
+            if isinstance(result.get("trace"), list):
+                tag = "切题润色" if was_aligned else "拦截牛头不对马嘴草稿并重新切题作答"
+                result["trace"].append(
+                    _make_trace_event("thought", f"在线AI相关性核验={tag}（{align_reason or 'ok'}）")
+                )
 
     return result

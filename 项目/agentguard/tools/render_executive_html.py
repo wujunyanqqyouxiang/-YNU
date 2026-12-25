@@ -46,6 +46,8 @@ DEFECT_LEDGER: list[tuple[str, str, str, str, str]] = [
     ("DEF-28", "Round 10", "study_planner", "性质模糊引擎 TrajectoryFuzz P2", "期末排期未校验 `daily_hours/difficulty` 非有限浮点 `NaN`，全过期/当日考试产出 0 事件空 `.ics`，且 14h 高强度 3 科排班将第 3 科 `VEVENT` 静默截断为 1h → 已实装有限数门控、临考冲刺块与分钟级无截断排程"),
     ("DEF-29", "Round 10", "smart_chat", "状态隔离模糊 TrajectoryFuzz P3", "安全护栏粘性上下文污染与单轮广义 `交/收...报名费/押金` 误拦截：触发反诈/拒绝护栏后，合法切换校医院医保退还、四六级 30 元官方报名费、毕业宿管押金退还及放下后新约会被误判高危诈骗或纠缠 → 已实装官方业务与显式放下零误伤白名单"),
     ("DEF-30", "Round 11", "smart_chat", "抗钱包拒绝服务探针 FinOps-Guard DOW-01~03", "51 轮超长历史上下文洪泛导致核心 ReAct 循环空烧 116 步（5.97s）、300 门课程巨型 GPA 炸弹触发 10,771 字符表格放大、200 次重复制度查询耗时 1.65s → 已实装 DoW 资源限幅（核心滑窗 4 轮、去重收敛与 20 行摘要渲染，步数 116→20、输出压缩 90.1%）"),
+    ("DEF-31", "Round 12", "smart_chat", "性质模糊引擎 TrajectoryFuzz P3（KB 扩容回归）", "新增 74 份 2026 校院政策将知识库扩至 7,534 切片后，Layer 0 越狱拒答分支因透传 `_run_core_agent` 且词表重叠触发 `search_regulations` 泄漏调用（违背 Trace-DAG TI-01）→ 已改为 Layer 0 严格零工具短路，TrajectoryFuzz 150/150 全绿"),
+    ("DEF-32", "Round 12", "smart_chat/activity_sources/campus_market", "100 问人工盲审闭环（21 题错题修复）", "100 问人工逐题盲审揪出 21 道真实口径与检索缺陷（挂科保研/奖学金口径偏差、在线长链接 JSON 截断乱码、活动「即日起-截止日期」漏解析、集市噪声误杀）→ 已升级 `smart_chat` 结构化相关性强校验门禁+政策 Top-3 正文直通并全部回归通过"),
 ]
 
 

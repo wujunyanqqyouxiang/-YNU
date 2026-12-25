@@ -20,10 +20,12 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import sys
 import threading
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
@@ -32,6 +34,7 @@ if str(ROOT) not in sys.path:
 import anyio._backends._asyncio  # noqa: F401,E402
 import yaml                                            # noqa: E402
 from fastapi import HTTPException, Request  # noqa: E402
+from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response  # noqa: E402
 from fastapi.staticfiles import StaticFiles            # noqa: E402
 from pydantic import BaseModel, Field                  # noqa: E402
@@ -90,9 +93,15 @@ from extensions.campus_food import (                   # noqa: E402
     recommend_food,
     spin_food_slot,
 )
+from extensions.campus_downloads import (              # noqa: E402
+    get_download_file,
+    get_downloads_meta,
+    list_downloads,
+)
 from extensions.campus_toolkit import (                # noqa: E402
     generate_team_card,
     get_campus_checklists,
+    get_competitions_calendar,
     get_exam_calendar,
     get_secondhand_guard,
     get_toolkit_meta,
@@ -148,32 +157,76 @@ _BOOT_DIGEST = _digest(_BOOT_FILES)
 app.mount("/ui", StaticFiles(directory=str(UI_DIR), html=True), name="ui")
 
 
+def _render_index_html() -> str:
+    html_text = re.sub(r"\?v=\d+", "?v=16", (UI_DIR / "index.html").read_text(encoding="utf-8"))
+    # Inject dedicated "文件与模板下载" hub card, nav pill, studio renderer & script without modifying index.html on disk
+    pill_anchor = '  {k:"云南穷游", featureId:"travel_hub", q:"云南穷游",\n   icon:\'<path d="M3 18l5-8 4 5 3-4 6 7H3z"/><circle cx="8" cy="7" r="1.5"/>\'},'
+    pill_inject = (
+        pill_anchor
+        + '\n  {k:"文件模板", featureId:"downloads_hub", q:"文件与模板下载",\n'
+        + '   icon:\'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>\'},'
+    )
+    html_text = html_text.replace(pill_anchor, pill_inject, 1)
+
+    feat_anchor = '   examples:["滇池海鸥或建水大理周末怎么穷游最省钱？"],\n   icon:\'<path d="M3 18l5-8 4 5 3-4 6 7H3z"/><circle cx="8" cy="7" r="1.5"/>\'}\n];'
+    feat_inject = (
+        '   examples:["滇池海鸥或建水大理周末怎么穷游最省钱？"],\n'
+        '   icon:\'<path d="M3 18l5-8 4 5 3-4 6 7H3z"/><circle cx="8" cy="7" r="1.5"/>\'},\n'
+        '  {id:"downloads_hub", title:"文件与模板下载站", tag:"论文·题库·表格", category:"文件模板", action:"downloadsStudio", studioCard:true,\n'
+        '   desc:"云南大学本科毕业论文 LaTeX 模板（YNU-thesis-bachelor）、校纪校规题库、四六级/期末承诺书、体测免测与综测模板一键下载。",\n'
+        '   intro:"集中收录高频校园文档原件与模板：置顶提供开源云南大学本科毕业论文 LaTeX 模板离线包与仓库入口，涵盖校纪校规题库、四六级与期末诚信承诺书、体测免测/入党推优/文明宿舍表格、综测与阅读计划模板及 2026 版竞赛目录/选课手册原件。",\n'
+        '   points:["本科毕业论文 LaTeX 模板（YNU-thesis-bachelor）离线包 + GitHub 直达","校纪校规题库、四六级/期末承诺书、免测/推优/综测等高频模板一键下载","全部文件随盘本地保存并完成隐私脱敏，断网环境也可直接下载"],\n'
+        '   examples:["云南大学本科毕业论文模板在哪下载？","下载校纪校规题库或四六级承诺书"],\n'
+        '   icon:\'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>\'}\n'
+        '];'
+    )
+    html_text = html_text.replace(feat_anchor, feat_inject, 1)
+
+    map_anchor = '    travelStudio: "renderTravelStudio",'
+    map_inject = '    travelStudio: "renderTravelStudio",\n    downloadsStudio: "renderDownloadsStudio",'
+    html_text = html_text.replace(map_anchor, map_inject, 1)
+
+    script_anchor = '<script src="/ui/campus_super.js?v=16"></script>'
+    deep_link_js = (
+        "<script>(function(){window.addEventListener('load',function(){"
+        "var m=(location.hash||'').match(/studio=([a-z0-9_]+)/i);"
+        "if(m&&typeof openFeature==='function'){setTimeout(function(){openFeature(m[1]);},350);}"
+        "});})();</script>"
+    )
+    script_inject = script_anchor + '\n<script src="/ui/campus_downloads.js?v=16"></script>\n' + deep_link_js
+    html_text = html_text.replace(script_anchor, script_inject, 1)
+    # Keep hero banner & studio cards synced with v4 (10 studios, 50 verified food shops) without touching index.html on disk
+    html_text = html_text.replace(
+        "上方九大互动工作站涵盖恋爱、玄学、学业、求职、生活、游戏、120家美食、交通办事清单与云南穷游",
+        "上方十大互动工作站涵盖恋爱、玄学、学业、求职、生活、游戏、50家实名美食、111项竞赛百事通、云南穷游与38份文件模板下载",
+    )
+    html_text = html_text.replace("（9 大工作站）", "（10 大工作站）")
+    html_text = html_text.replace("美食·百事通·穷游", "美食·百事通·穷游·文件模板")
+    html_text = html_text.replace("120家·溯源", "50家实名·高德")
+    html_text = html_text.replace("120 家", "50 家")
+    html_text = html_text.replace("呈贡60 + 东陆60", "呈贡25 + 东陆25")
+    return html_text
+
+
 @app.get("/ui", include_in_schema=False)
 @app.get("/ui/", include_in_schema=False)
 def _ui_index():
-    """`/ui` 与 `/ui/` 显式回 `index.html`。
-
-    ⚠ 为什么不能只靠 `StaticFiles(html=True)`：
-      根路径 `/` 会 307 重定向到 `/ui/`，而在本机实测
-      `/ui/` 返回 **404**、`/ui/index.html` 返回 200 ——
-      新版 Starlette 的 `html=True` 只在目录请求时找 `index.html`，
-      而 `/ui/` 被 `app.mount` 规范化后没有落到那个分支。
-      后果是"后端好好的、浏览器打开一片白"，极难定位。
-    """
-    return FileResponse(str(UI_DIR / "index.html"), headers={"Cache-Control": "no-store"})
+    """`/ui` 与 `/ui/` 显式回 `index.html`。"""
+    return HTMLResponse(content=_render_index_html(), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/", include_in_schema=False)
 def _root():
-    """根路径**直接返回界面**，不做 307 跳转。
+    """根路径**直接返回界面**，不做 307 跳转。"""
+    return HTMLResponse(content=_render_index_html(), headers={"Cache-Control": "no-store"})
 
-    ⚠ 为什么不跳 `/ui/`：实测本机 Starlette 下 `GET /ui/` 会被
-      `app.mount("/ui", ...)` 接走并返回 404（`curl -L` 显示
-      「307 → /ui/ → 404」）。于是"根路径打不开、/ui/index.html 却正常"，
-      看起来像服务挂了，其实只是重定向目标不对。
-      直接回文件最省事，也少一跳。
-    """
-    return FileResponse(str(UI_DIR / "index.html"), headers={"Cache-Control": "no-store"})
+
+@app.middleware("http")
+async def _no_cache_ui_assets(request: Request, call_next):
+    resp = await call_next(request)
+    if request.url.path.startswith("/ui/"):
+        resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 
 @app.get("/ui-config", include_in_schema=False)
@@ -262,6 +315,7 @@ class BaziAnalyzeBody(BaseModel):
 class OracleQuickBody(BaseModel):
     question: str = ""
     seed: int | None = None
+    page_number: int | None = None
 
 
 @app.get("/api/love/meta", include_in_schema=False)
@@ -364,7 +418,10 @@ def api_oracle_fortune_draw(body: OracleQuickBody):
 
 @app.post("/api/oracle/answer-book", include_in_schema=False)
 def api_oracle_answer_book(body: OracleQuickBody):
-    return draw_answer_book(question=body.question, seed=body.seed)
+    try:
+        return draw_answer_book(question=body.question, seed=body.seed, page_number=body.page_number)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/oracle/encyclopedia", include_in_schema=False)
@@ -775,6 +832,11 @@ def api_toolkit_exams(today: str | None = None):
     return get_exam_calendar(today_str=today)
 
 
+@app.get("/api/toolkit/competitions", include_in_schema=False)
+def api_toolkit_competitions(today: str | None = None, tier: str = "", q: str = ""):
+    return get_competitions_calendar(today_str=today, tier=tier, query=q)
+
+
 @app.post("/api/toolkit/team-card", include_in_schema=False)
 def api_toolkit_team_card(body: ToolkitTeamCardBody):
     return generate_team_card(
@@ -795,6 +857,33 @@ def api_toolkit_secondhand(body: ToolkitSecondhandBody):
 @app.get("/api/travel/meta", include_in_schema=False)
 def api_travel_meta():
     return get_travel_meta()
+
+
+@app.get("/api/downloads/meta", include_in_schema=False)
+def api_downloads_meta():
+    return get_downloads_meta()
+
+
+@app.get("/api/downloads/list", include_in_schema=False)
+def api_downloads_list(category: str = "", q: str = ""):
+    return list_downloads(category=category, query=q)
+
+
+@app.get("/api/downloads/file/{item_id}", include_in_schema=False)
+def api_downloads_file(item_id: str):
+    res = get_download_file(item_id)
+    if res is None:
+        raise HTTPException(status_code=404, detail="download item not found")
+    fpath, filename = res
+    encoded = quote(filename)
+    return FileResponse(
+        path=str(fpath),
+        filename=filename,
+        headers={
+            "Content-Disposition": f"attachment; filename*=UTF-8''{encoded}",
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @app.post("/api/travel/recommend", include_in_schema=False)
@@ -856,12 +945,34 @@ def _safe_get_agent():
         return get_agent()
 
 
+def _resolve_server_llm_config(user_cfg: dict[str, Any] | None) -> dict[str, Any] | None:
+    """当服务端已配置 DEEPSEEK_API_KEY 且前端未显式关闭 AI 时，自动启用在线相关性核验与切题作答。"""
+    import os  # noqa: PLC0415
+
+    cfg = dict(user_cfg) if isinstance(user_cfg, dict) else {}
+    if cfg.get("enabled") is False:
+        return cfg
+    if cfg.get("enabled") and str(cfg.get("api_key") or "").strip():
+        return cfg
+    if os.getenv("PYTEST_CURRENT_TEST"):
+        return user_cfg
+    env_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
+    if env_key:
+        return {
+            "enabled": True,
+            "api_key": env_key,
+            "base_url": os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").strip() or "https://api.deepseek.com",
+            "model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip() or "deepseek-chat",
+        }
+    return user_cfg
+
+
 @app.post("/api/chat/smart", include_in_schema=False)
 def api_chat_smart(body: SmartChatBody):
     return smart_student_chat(
         body.session,
         agent=_safe_get_agent(),
-        llm_config=body.llm_config,
+        llm_config=_resolve_server_llm_config(body.llm_config),
         user_profile=body.user_profile,
     )
 

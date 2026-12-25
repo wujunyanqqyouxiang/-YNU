@@ -67,7 +67,7 @@
         '<div class="studio-tabs" id="ktTabs">' +
           '<button class="studio-tab active" data-t="commute">🚇 跨校区交通 &amp; 返站</button>' +
           '<button class="studio-tab" data-t="checklist">📋 办事 Checklist</button>' +
-          '<button class="studio-tab" data-t="exams">📆 考证倒计时日历</button>' +
+          '<button class="studio-tab" data-t="exams">📆 考证与竞赛倒计时</button>' +
           '<button class="studio-tab" data-t="team">🤝 组队与二手防坑</button>' +
         '</div>' +
         '<div id="ktBody"></div>' +
@@ -195,7 +195,47 @@
 
     function drawExams(){
       const cal = meta.exam_calendar;
+      const compCal = meta.competitions_calendar || {reference_date: cal.reference_date, catalog_total: 0, detailed_count: 0, tier_counts: {}, competitions: [], ics_content: ""};
+      let compTier = "详细赛程";
+      let compQuery = "";
+
+      function tierBadgeColor(tier){
+        if (tier === "一类") return "#dc2626";
+        if (tier === "二类") return "#ea580c";
+        if (tier === "三类") return "#0284c7";
+        return "#64748b";
+      }
+
       body.innerHTML =
+        /* Section 1: 🏆 2026版云大认定学科竞赛实时倒计时 */
+        '<div class="st-card" style="border:1.5px solid #0f766e">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+            '<div>' +
+              '<h3 style="margin:0">🏆 2026 版云大认定本科生学科竞赛实时倒计时（基准日：' + esc(compCal.reference_date) + '）</h3>' +
+              '<p class="st-muted" style="margin:4px 0 0">对照《学校认定本科生学科竞赛目录（2026版）》全 <b>' + esc(compCal.catalog_total) + ' 项</b>（一类 2 / 二类 17 / 三类 63 / 四类 29），已核查 <b>' + esc(compCal.detailed_count) + ' 项核心赛事各赛道具体时间</b>并实时计算剩余天数。</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button class="st-btn kit-primary sm" id="cpDownloadIcs">📅 导出竞赛倒计时 (.ics)</button>' +
+              '<a class="st-btn sm" style="text-decoration:none" href="/api/downloads/file/competition-list-2026" download>⬇ 2026目录原件PDF</a>' +
+              '<a class="st-btn sm" style="text-decoration:none" href="/api/downloads/file/competition-schedule-2026-2027" download>⬇ 各赛道赛程总表</a>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">' +
+            '<input class="st-input" id="cpSearch" style="flex:1;min-width:220px" placeholder="🔍 搜索竞赛名 / 赛道 / 承办学院（如：数学建模、三创赛、蓝桥杯、挑战杯、数统、软件…）" />' +
+            '<span class="st-muted" id="cpCount" style="font-size:12.5px"></span>' +
+          '</div>' +
+          '<div class="studio-tabs" id="cpTabs" style="margin:10px 0 0">' +
+            '<button class="studio-tab active" data-tier="详细赛程">🔥 有实时倒计时 (' + esc(compCal.detailed_count) + ')</button>' +
+            '<button class="studio-tab" data-tier="全部">全部目录 (' + esc(compCal.catalog_total) + ')</button>' +
+            '<button class="studio-tab" data-tier="一类">一类 (' + esc((compCal.tier_counts||{})["一类"]||2) + ')</button>' +
+            '<button class="studio-tab" data-tier="二类">二类 (' + esc((compCal.tier_counts||{})["二类"]||17) + ')</button>' +
+            '<button class="studio-tab" data-tier="三类">三类 (' + esc((compCal.tier_counts||{})["三类"]||63) + ')</button>' +
+            '<button class="studio-tab" data-tier="四类">四类 (' + esc((compCal.tier_counts||{})["四类"]||29) + ')</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="cpGrid" class="st-grid-2" style="margin-bottom:18px"></div>' +
+
+        /* Section 2: 📆 大学生高频考证倒计时 */
         '<div class="st-card">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
             '<div><h3 style="margin:0">📆 大学生必考证书与节点倒计时（参考基准日：' + esc(cal.reference_date) + '）</h3>' +
@@ -206,13 +246,90 @@
         '<div class="st-grid-2">' +
           cal.exams.map(e =>
             '<article class="exam-card">' +
-              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b>' + esc(e.name) + '</b><span class="exam-days">' + esc(e.days_left) + ' 天 · ' + esc(e.urgency) + '</span></div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b>' + esc(e.name) + '</b><span class="exam-days">还有 ' + esc(e.days_left) + ' 天 · ' + esc(e.urgency) + '</span></div>' +
               '<div style="font-size:12px;color:var(--kit)">📅 参考时间：' + esc(e.next_date) + ' ｜ 📝 ' + esc(e.reg_window) + '</div>' +
               '<div class="st-muted">💡 <b>云大贴士：</b>' + esc(e.campus_tip) + '</div>' +
               '<div class="st-muted">🎯 <b>冲刺重点：</b>' + esc(e.prep_focus) + '</div>' +
             '</article>'
           ).join("") +
         '</div>';
+
+      const cpGrid = body.querySelector("#cpGrid");
+      const cpCount = body.querySelector("#cpCount");
+
+      function renderCompetitions(){
+        const q = compQuery.trim().toLowerCase();
+        const rows = (compCal.competitions || []).filter(c => {
+          if (compTier === "详细赛程" && !c.has_detailed_schedule) return false;
+          if (compTier !== "全部" && compTier !== "详细赛程" && c.tier !== compTier) return false;
+          if (!q) return true;
+          const hay = [c.name, c.college, c.tier, c.tip, (c.tracks||[]).map(t => t.track + " " + t.stage + " " + t.window).join(" ")].join(" ").toLowerCase();
+          return q.split(/\s+/).every(tok => hay.includes(tok));
+        });
+        cpCount.textContent = "匹配 " + rows.length + " 项竞赛";
+        if (!rows.length){
+          cpGrid.innerHTML = '<div class="st-card" style="grid-column:1/-1;text-align:center">未匹配到竞赛，试试换个关键词或切换「全部目录」。</div>';
+          return;
+        }
+        cpGrid.innerHTML = rows.map(c => {
+          const tc = tierBadgeColor(c.tier);
+          const daysBadge = (c.days_left !== null && c.days_left !== undefined)
+            ? '<span class="exam-days" style="' + (c.days_left <= 30 ? 'background:#dc2626;color:#fff' : '') + '">距下一节点还有 ' + esc(c.days_left) + ' 天 · ' + esc(c.urgency) + '</span>'
+            : '<span class="exam-days" style="background:rgba(100,116,139,0.14);color:#475569">查承办学院通知</span>';
+          const tracksHtml = (c.tracks && c.tracks.length)
+            ? '<div style="margin:6px 0;display:flex;flex-direction:column;gap:5px">' +
+                c.tracks.map(t =>
+                  '<div style="font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(15,118,110,0.06);border-left:3px solid ' + tc + '">' +
+                    '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap">' +
+                      '<b>赛道：' + esc(t.track) + '</b>' +
+                      (t.days_left !== null && t.days_left !== undefined
+                        ? '<span style="color:' + (t.days_left <= 30 ? '#dc2626;font-weight:700' : '#0f766e;font-weight:600') + '">⏱ 还有 ' + esc(t.days_left) + ' 天（' + esc(t.date) + ' · ' + esc(t.stage) + '）</span>'
+                        : '') +
+                    '</div>' +
+                    '<div class="st-muted" style="margin-top:2px">' + esc(t.window) + '</div>' +
+                  '</div>'
+                ).join("") +
+              '</div>'
+            : '<div class="st-muted" style="font-size:12.5px;margin:4px 0">' + esc(c.cycle) + '</div>';
+          return (
+            '<article class="exam-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+                '<div>' +
+                  '<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:' + tc + '18;color:' + tc + ';margin-right:6px">#' + esc(c.seq) + ' ' + esc(c.tier) + '</span>' +
+                  '<b>' + esc(c.name) + '</b>' +
+                '</div>' +
+                daysBadge +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--kit)">🏛 校内承办：' + esc(c.college) + (c.official_site ? ' ｜ <a href="' + esc(c.official_site) + '" target="_blank" rel="noopener" style="color:#0f766e">赛事官网 ↗</a>' : '') + '</div>' +
+              tracksHtml +
+              '<div class="st-muted" style="font-size:12.5px">💡 ' + esc(c.tip) + '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      body.querySelectorAll("#cpTabs .studio-tab").forEach(b => {
+        b.onclick = () => {
+          body.querySelectorAll("#cpTabs .studio-tab").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          compTier = b.dataset.tier || "详细赛程";
+          renderCompetitions();
+        };
+      });
+      body.querySelector("#cpSearch").addEventListener("input", e => {
+        compQuery = e.target.value || "";
+        renderCompetitions();
+      });
+      renderCompetitions();
+
+      body.querySelector("#cpDownloadIcs").onclick = () => {
+        const blob = new Blob(["\uFEFF", compCal.ics_content], {type:"text/calendar;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "云大2026学科竞赛倒计时日历.ics";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
 
       body.querySelector("#exDownload").onclick = () => {
         const blob = new Blob(["\uFEFF", cal.ics_content], {type:"text/calendar;charset=utf-8"});
@@ -317,9 +434,9 @@
         '<button class="feature-back" id="tvBack">← 返回全部功能</button>' +
         '<section class="studio-hero trv">' +
           '<div>' +
-            '<span class="studio-eyebrow">🌸 昆明半日/一日 × 动车2小时周末圈 × 120家美食联动</span>' +
+            '<span class="studio-eyebrow">🌸 昆明半日/一日 × 动车2小时周末圈 × 50家美食联动</span>' +
             '<h2>云南周末学生党穷游攻略站（共 ' + esc(meta.total) + ' 条精选路线）</h2>' +
-            '<p>专为云大学生设计低预算省钱路线：标注学生证半价羊毛、呈贡/东陆出发接驳交通与最佳拍照时段，每条线自动匹配附近 120 家云大美食雷达店铺（可直接回社媒原文）。</p>' +
+            '<p>专为云大学生设计低预算省钱路线：标注学生证半价羊毛、呈贡/东陆出发接驳交通与最佳拍照时段，每条线自动匹配附近 50 家云大美食雷达店铺（可直接回社媒原文）。</p>' +
           '</div>' +
           '<div class="studio-emblem">🌸</div>' +
         '</section>' +

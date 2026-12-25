@@ -57,6 +57,14 @@ ALLOWED_SYNTHETIC_CACHE_DIRECTORIES = frozenset({
     "项目/unipolicy/var",
     "项目/unipolicy/var/index-synthetic",
 })
+# Offline campus templates & attachment packs intentionally served by the
+# "文件与模板下载站" studio. Keep this exception strictly path-exact so arbitrary
+# nested ZIPs remain rejected.
+ALLOWED_DOWNLOAD_ARCHIVE_FILES = frozenset({
+    "项目/yxy-agent/data/downloads/files/YNU-thesis-bachelor-云南大学本科毕业论文LaTeX模板.zip",
+    "项目/yxy-agent/data/downloads/files/本科生选课参考附件包.zip",
+    "项目/yxy-agent/data/downloads/files/寒假社会实践申报与结项附件包.zip",
+})
 
 
 class VerificationError(RuntimeError):
@@ -92,6 +100,8 @@ def normalized_member_name(name: str) -> str:
 def is_forbidden_member(name: str) -> bool:
     path = PurePosixPath(name)
     if path.as_posix() in ALLOWED_SYNTHETIC_CACHE_FILES:
+        return False
+    if path.as_posix() in ALLOWED_DOWNLOAD_ARCHIVE_FILES:
         return False
     parts = path.parts
     if any(part.casefold() in FORBIDDEN_DIRS for part in parts[:-1]):

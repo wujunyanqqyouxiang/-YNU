@@ -610,6 +610,28 @@ def _infer_calendar_date(month: int, day: int, today: date) -> date:
 
 
 def _parse_event_window(time_text: str, today: date) -> tuple[str | None, str | None]:
+    from_now = re.search(
+        r"(?:即日起|现在起)\s*(?:至|到|—|–|-|~|～)\s*"
+        r"(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*(?:日|号)",
+        time_text,
+    )
+    if from_now:
+        try:
+            if from_now.group(1):
+                end = date(
+                    int(from_now.group(1)),
+                    int(from_now.group(2)),
+                    int(from_now.group(3)),
+                )
+            else:
+                end = _infer_calendar_date(
+                    int(from_now.group(2)), int(from_now.group(3)), today
+                )
+        except ValueError:
+            return None, None
+        start = today if today <= end else end
+        return start.isoformat(), end.isoformat()
+
     explicit = re.search(
         r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*(?:日|号)",
         time_text)

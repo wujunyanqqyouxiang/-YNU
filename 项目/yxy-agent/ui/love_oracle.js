@@ -512,41 +512,99 @@
       else renderSticksAndBook();
     }
 
+    function renderTarotBackSvg(){
+      return `<img src="/ui/tarot_cards/card-back.webp" alt="塔罗牌背" loading="eager" />`;
+    }
+
+    function renderTarotCardSvg(c){
+      const cid = String(c.id || "major-00").replace(/[^a-zA-Z0-9_-]/g, "");
+      return `<img src="/ui/tarot_cards/${cid}.webp" alt="${esc(c.full_name)} (${esc(c.name_en)})" loading="eager" />`;
+    }
+
+    function renderQuestionVerdictCard(v){
+      if (!v) return "";
+      const tone = v.tone || "mid";
+      const icon = tone === "good" ? "🟢" : (tone === "warn" ? "🟠" : "🟡");
+      return `<div class="oracle-verdict-card">
+        <div class="oracle-verdict-head">
+          <div class="oracle-verdict-q">🎯 所问议题直断：「${esc(v.question)}」</div>
+          <span class="oracle-verdict-pill ${esc(tone)}">${icon} ${esc(v.stance)}（${esc(v.score)}%）</span>
+        </div>
+        <div class="meter-bar" style="margin:4px 0 8px"><div class="oracle-meter-fill" style="width:${esc(v.score)}%"></div></div>
+        <div class="oracle-verdict-ans">${esc(v.direct_answer)}</div>
+        <div class="oracle-verdict-foot">
+          <span>📌 核心依据：<b>${esc(v.anchor_card)}</b></span>
+          <span>💡 首选动作：<b>${esc(v.next_step)}</b></span>
+        </div>
+      </div>`;
+    }
+
+    function openTarotModal(c){
+      const old = document.querySelector(".tarot-modal-mask");
+      if (old) old.remove();
+      const mask = document.createElement("div");
+      mask.className = "tarot-modal-mask";
+      mask.innerHTML =
+        `<div class="tarot-modal-box">
+          <button class="tarot-modal-close" aria-label="关闭">×</button>
+          <div class="tarot-modal-card${c.orientation==="reversed"?" rev":""}">${renderTarotCardSvg(c)}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+            <div class="tarot-pos-strip"><span>牌位：${esc(c.position)}</span><span class="tarot-orient-tag${c.orientation==="reversed"?" rev":""}">${esc(c.element)}元素 · ${esc(c.orientation_label)}</span></div>
+            <h3 style="margin:2px 0 0;font-size:20px">${esc(c.full_name)} <span style="font-size:13px;font-weight:500;color:var(--muted-foreground)">${esc(c.name_en)}</span></h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">${c.keywords.map(k => `<span class="sig-badge">${esc(k)}</span>`).join("")}</div>
+            <p style="margin:4px 0;font-size:13.2px;line-height:1.7">${esc(c.meaning)}</p>
+            ${c.topic_hint ? `<p class="st-muted" style="margin:0;font-size:12.5px">🎯 ${esc(c.topic_hint)}</p>` : ""}
+            <div style="padding:10px 12px;border-radius:10px;background:var(--oracle-soft);color:var(--oracle);font-size:12.8px"><b>💡 落地行动：</b>${esc(c.advice)}</div>
+          </div>
+        </div>`;
+      mask.onclick = e => { if (e.target === mask || e.target.classList.contains("tarot-modal-close")) mask.remove(); };
+      document.body.appendChild(mask);
+    }
+
     function renderTarotPanel(){
       pickedSlots = [];
       const curSpread = () => meta.spreads.find(s => s.id === selSpread) || meta.spreads[1];
       body.innerHTML =
-        '<div class="st-card">' +
-          '<h3>🃏 默念你的问题，挑选牌阵与抽牌方式</h3>' +
-          '<div class="st-field"><label class="st-label">选择经典牌阵</label><div class="pill-group" id="orSpreads">' +
-            meta.spreads.map(s => '<button class="pill-btn'+(s.id===selSpread?" active":"")+'" data-s="'+esc(s.id)+'" title="'+esc(s.desc)+'">'+esc(s.name)+' ('+s.count+'张)</button>').join("") +
-          '</div></div>' +
-          '<div class="st-grid-2">' +
-            '<div class="st-field"><label class="st-label">想聚焦的议题（选填）</label><input class="st-input" id="orTarotQ" placeholder="如：近期科研节奏/这段暧昧怎么推进？" /></div>' +
-            '<div class="st-field"><label class="st-label">议题焦点</label><div class="pill-group" id="orTopics">' +
-              meta.topics.map(t => '<button class="pill-btn'+(t===selTopic?" active":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>').join("") +
-            '</div></div>' +
-          '</div>' +
-          '<div class="st-btn-row" style="margin-bottom:12px">' +
-            '<label style="font-size:12px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="orMinor" checked /> 启用完整 78 张（取消则仅用 22 大阿卡那）</label>' +
-            '<label style="font-size:12px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="orRev" checked /> 允许逆位</label>' +
-            '<label style="font-size:12px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="orTarotLlm" /> 叠加 DeepSeek 串联解牌</label>' +
-          '</div>' +
-          '<div class="st-label" id="orPickHint">凭直觉从下方 16 张盲盒牌背点选 ' + curSpread().count + ' 张（已选 0/' + curSpread().count + '），或直接点下方“随机一键开牌”：</div>' +
-          '<div class="tarot-fan" id="orFan">' +
-            Array.from({length:16}, (_, i) => '<div class="fan-slot" data-slot="'+i+'">✦<span>#'+(i+1)+'</span></div>').join("") +
-          '</div>' +
-          '<div class="st-btn-row" style="margin-top:12px">' +
-            '<button class="st-btn oracle-primary" id="orDrawGo">✨ 一键抽牌并揭晓</button>' +
-            '<button class="st-btn sm" id="orResetPick">重洗牌背</button>' +
-          '</div>' +
-        '</div>' +
-        '<div id="orTarotOut"></div>';
+        `<div class="st-card">
+          <h3>🃏 默念你的问题，挑选牌阵与抽牌方式</h3>
+          <div class="st-field"><label class="st-label">选择经典牌阵</label><div class="pill-group" id="orSpreads">${
+            meta.spreads.map(s => `<button class="pill-btn${s.id===selSpread?" active":""}" data-s="${esc(s.id)}" title="${esc(s.desc)}">${esc(s.name)} (${s.count}张)</button>`).join("")
+          }</div></div>
+          <div class="st-grid-2">
+            <div class="st-field"><label class="st-label">想聚焦的议题（选填）</label><input class="st-input" id="orTarotQ" placeholder="如：近期科研节奏/这段暧昧怎么推进？" /></div>
+            <div class="st-field"><label class="st-label">议题焦点</label><div class="pill-group" id="orTopics">${
+              meta.topics.map(t => `<button class="pill-btn${t===selTopic?" active":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")
+            }</div></div>
+          </div>
+          <div class="st-btn-row" style="margin-bottom:12px">
+            <label style="font-size:12px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="orMinor" checked /> 启用完整 78 张（取消则仅用 22 大阿卡那）</label>
+            <label style="font-size:12px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="orRev" checked /> 允许逆位（卡面将真实倒置 180°）</label>
+            <label style="font-size:12px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="orTarotLlm" /> 叠加 DeepSeek 串联解牌</label>
+          </div>
+          <div class="st-label" id="orPickHint">凭直觉从下方 16 张盲盒牌背点选 ${curSpread().count} 张（已选 0/${curSpread().count}），或直接点下方“一键洗牌并揭晓卡面”：</div>
+          <div class="tarot-fan" id="orFan">${
+            Array.from({length:16}, (_, i) => `<div class="fan-slot" style="--i:${i}" data-slot="${i}"><span>#${i+1}</span></div>`).join("")
+          }</div>
+          <div class="st-btn-row" style="margin-top:12px">
+            <button class="st-btn oracle-primary" id="orDrawGo">✨ 一键洗牌并揭晓卡面</button>
+            <button class="st-btn sm" id="orResetPick">🔀 重洗牌背</button>
+          </div>
+        </div>
+        <div id="orTarotOut"></div>`;
+
+      const playShuffleAnim = () => new Promise(resolve => {
+        const fan = body.querySelector("#orFan");
+        if (!fan){ resolve(); return; }
+        fan.classList.remove("shuffling");
+        void fan.offsetWidth;
+        fan.classList.add("shuffling");
+        setTimeout(() => { fan.classList.remove("shuffling"); resolve(); }, 560);
+      });
 
       const refreshHint = () => {
         const need = curSpread().count;
         body.querySelector("#orPickHint").textContent =
-          "凭直觉从下方 16 张盲盒牌背点选 " + need + " 张（已选 " + pickedSlots.length + "/" + need + "），或直接点“一键抽牌并揭晓”：";
+          "凭直觉从下方 16 张盲盒牌背点选 " + need + " 张（已选 " + pickedSlots.length + "/" + need + "），或直接点“一键洗牌并揭晓卡面”：";
       };
       body.querySelectorAll("#orSpreads .pill-btn").forEach(b => b.onclick = () => {
         body.querySelectorAll("#orSpreads .pill-btn").forEach(x=>x.classList.remove("active"));
@@ -572,80 +630,110 @@
         refreshHint();
         if (pickedSlots.length === need) runTarotDraw();
       });
-      body.querySelector("#orResetPick").onclick = () => {
+      body.querySelector("#orResetPick").onclick = async () => {
         pickedSlots = [];
         body.querySelectorAll("#orFan .fan-slot").forEach(x=>x.classList.remove("picked"));
         refreshHint();
+        await playShuffleAnim();
       };
       body.querySelector("#orDrawGo").onclick = () => runTarotDraw();
 
       async function runTarotDraw(){
         const out = body.querySelector("#orTarotOut");
+        out.innerHTML = `<div class="tarot-ritual-banner">✨ 正在洗牌并凝聚星轨能量，即将逐张发牌翻转卡面…</div>`;
         try {
-          const r = await apiJson("/api/oracle/tarot/draw", {
-            method:"POST", headers:{"Content-Type":"application/json; charset=utf-8"},
-            body: JSON.stringify({
-              spread_id: selSpread,
-              question: body.querySelector("#orTarotQ").value.trim(),
-              topic: selTopic,
-              include_minor: body.querySelector("#orMinor").checked,
-              allow_reversed: body.querySelector("#orRev").checked,
-              picked_indices: pickedSlots.length ? pickedSlots : null,
-              use_llm: body.querySelector("#orTarotLlm").checked,
-            })
-          });
+          const [r] = await Promise.all([
+            apiJson("/api/oracle/tarot/draw", {
+              method:"POST", headers:{"Content-Type":"application/json; charset=utf-8"},
+              body: JSON.stringify({
+                spread_id: selSpread,
+                question: body.querySelector("#orTarotQ").value.trim(),
+                topic: selTopic,
+                include_minor: body.querySelector("#orMinor").checked,
+                allow_reversed: body.querySelector("#orRev").checked,
+                picked_indices: pickedSlots.length ? pickedSlots : null,
+                use_llm: body.querySelector("#orTarotLlm").checked,
+              })
+            }),
+            playShuffleAnim()
+          ]);
           const totalEl = r.cards.length || 1;
+          const backSvg = renderTarotBackSvg();
           out.innerHTML =
-            '<div class="st-card">' +
-              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
-                '<h3 style="margin:0">🃏 ' + esc(r.spread.name) + '（点击牌面翻转揭示）</h3>' +
-                '<button class="st-btn sm" id="orFlipAll" style="margin-left:auto">✨ 全部翻开</button>' +
-                '<button class="st-btn sm" id="orCopyMd">📋 复制 Markdown 手账</button>' +
-              '</div>' +
-              '<div class="tarot-cards-grid">' +
+            renderQuestionVerdictCard(r.question_verdict) +
+            `<div class="st-card">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h3 style="margin:0">🃏 ${esc(r.spread.name)}（3D 翻牌揭示 · 点击卡面可翻转或放大赏析）</h3>
+                <button class="st-btn sm" id="orFlipAll" style="margin-left:auto">✨ 全部翻开</button>
+                <button class="st-btn sm" id="orCopyMd">📋 复制 Markdown 手账</button>
+              </div>
+              <div class="tarot-cards-grid">${
                 r.cards.map((c, idx) =>
-                  '<div class="tarot-flip-wrap' + (c.orientation==="reversed"?" reversed":"") + '" data-flip="' + idx + '">' +
-                    '<div class="tarot-flip-inner">' +
-                      '<div class="tarot-face tarot-back"><div style="font-size:28px;margin-bottom:8px">✦</div><b>' + esc(c.position) + '</b><div style="font-size:11px;opacity:.8;margin-top:6px">轻触翻开此牌</div></div>' +
-                      '<div class="tarot-face tarot-front">' +
-                        '<div>' +
-                          '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground)"><span>' + esc(c.position) + '</span><span>' + esc(c.element) + ' · ' + esc(c.orientation_label) + '</span></div>' +
-                          '<div class="tarot-art">' + esc(c.symbol) + '</div>' +
-                          '<div style="text-align:center"><b style="font-size:15px">' + esc(c.full_name) + '</b><div style="font-size:11px;color:var(--muted-foreground)">' + esc(c.name_en) + '</div></div>' +
-                          '<div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:7px 0">' + c.keywords.map(k => '<span class="sig-badge">' + esc(k) + '</span>').join("") + '</div>' +
-                          '<p class="st-muted" style="font-size:12px;margin:4px 0">' + esc(c.meaning) + '</p>' +
-                        '</div>' +
-                        '<div style="font-size:11.5px;border-top:1px dashed var(--border);padding-top:7px;color:var(--oracle)"><b>💡 行动：</b>' + esc(c.advice) + '</div>' +
-                      '</div>' +
-                    '</div>' +
-                  '</div>'
-                ).join("") +
-              '</div>' +
-            '</div>' +
-            '<div class="st-grid-2">' +
-              '<div class="st-card"><h3>🌀 四元素能量与局势总评</h3>' +
-                '<div class="st-grid-2" style="margin-bottom:10px;font-size:12px">' +
+                  `<div class="tarot-result-col" style="--deal-i:${idx}">
+                    <div class="tarot-pos-strip"><span>${idx+1}. ${esc(c.position)}</span><span class="tarot-orient-tag${c.orientation==="reversed"?" rev":""}">${esc(c.orientation_label)}</span></div>
+                    <div class="tarot-flip-wrap${c.orientation==="reversed"?" reversed":""}" data-flip="${idx}">
+                      <div class="tarot-flip-inner">
+                        <div class="tarot-face tarot-back">${backSvg}
+                          <div class="tarot-back-caption"><b>${esc(c.position)}</b><div style="font-size:10.5px;opacity:.85;margin-top:2px">点击翻转揭示卡面</div></div>
+                        </div>
+                        <div class="tarot-face tarot-front">
+                          <div class="tarot-svg-stage">${renderTarotCardSvg(c)}<div class="tarot-foil"></div></div>
+                          <button class="tarot-zoom-chip" type="button" data-zoom="${idx}">🔍 放大卡面</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tarot-info-card">
+                      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px"><b style="font-size:14.5px">${esc(c.full_name)}</b><span style="font-size:11px;color:var(--muted-foreground)">${esc(c.name_en)}</span></div>
+                      <div style="display:flex;gap:4px;flex-wrap:wrap">${c.keywords.map(k => `<span class="sig-badge">${esc(k)}</span>`).join("")}</div>
+                      <p class="st-muted" style="font-size:12px;margin:2px 0;line-height:1.58">${esc(c.meaning)}</p>
+                      <div style="font-size:11.5px;border-top:1px dashed var(--border);padding-top:6px;margin-top:auto;color:var(--oracle)"><b>💡 行动：</b>${esc(c.advice)}</div>
+                    </div>
+                  </div>`
+                ).join("")
+              }</div>
+            </div>
+            <div class="st-grid-2">
+              <div class="st-card"><h3>🌀 四元素能量与局势总评</h3>
+                <div class="st-grid-2" style="margin-bottom:10px;font-size:12px">${
                   ["火","水","风","土"].map(el => {
                     const pct = Math.round(((r.element_balance[el] || 0) / totalEl) * 100);
-                    return '<div>' + el + '元素：<b>' + (r.element_balance[el] || 0) + '</b><div class="meter-bar"><div class="oracle-meter-fill" style="width:' + pct + '%"></div></div></div>';
-                  }).join("") +
-                '</div>' +
-                '<p class="st-muted" style="margin:0">' + esc(r.synthesis) + '</p>' +
-                (r.llm_insight ? '<div style="margin-top:10px;padding:9px;border-radius:9px;background:var(--oracle-soft);font-size:12.5px">' + esc(r.llm_insight) + '</div>' : '') +
-              '</div>' +
-              '<div class="st-card"><h3>🚀 落地建议</h3>' +
-                '<ul style="margin:0;padding-left:18px;font-size:12.8px">' + r.action_steps.map(x => '<li style="margin-bottom:6px">' + esc(x) + '</li>').join("") + '</ul>' +
-                '<p class="st-muted" style="margin:10px 0 0;font-size:11px">' + esc(r.disclaimer) + '</p>' +
-              '</div>' +
-            '</div>';
+                    return `<div>${el}元素：<b>${r.element_balance[el] || 0}</b><div class="meter-bar"><div class="oracle-meter-fill" style="width:${pct}%"></div></div></div>`;
+                  }).join("")
+                }</div>
+                <p class="st-muted" style="margin:0">${esc(r.synthesis)}</p>
+                ${r.llm_insight ? `<div style="margin-top:10px;padding:9px;border-radius:9px;background:var(--oracle-soft);font-size:12.5px">${esc(r.llm_insight)}</div>` : ""}
+              </div>
+              <div class="st-card"><h3>🚀 落地建议</h3>
+                <ul style="margin:0;padding-left:18px;font-size:12.8px">${r.action_steps.map(x => `<li style="margin-bottom:6px">${esc(x)}</li>`).join("")}</ul>
+                <p class="st-muted" style="margin:10px 0 0;font-size:11px">${esc(r.disclaimer)}<br>卡面图源：1909 Rider-Waite-Smith 经典韦特塔罗（Tarot Cards WebP Collection by Gearberry · CC BY 4.0）。</p>
+              </div>
+            </div>`;
 
-          out.querySelectorAll("[data-flip]").forEach(el => el.onclick = () => el.classList.toggle("flipped"));
-          out.querySelector("#orFlipAll").onclick = () => out.querySelectorAll("[data-flip]").forEach(el => el.classList.add("flipped"));
+          const flipWithAura = el => {
+            const wasFlipped = el.classList.contains("flipped");
+            el.classList.toggle("flipped");
+            if (!wasFlipped){
+              el.classList.remove("just-flipped");
+              void el.offsetWidth;
+              el.classList.add("just-flipped");
+            }
+          };
+          out.querySelectorAll("[data-flip]").forEach(el => el.onclick = e => {
+            if (e.target.closest("[data-zoom]")) return;
+            flipWithAura(el);
+          });
+          out.querySelectorAll("[data-zoom]").forEach(btn => btn.onclick = e => {
+            e.stopPropagation();
+            const cardObj = r.cards[Number(btn.dataset.zoom)];
+            if (cardObj) openTarotModal(cardObj);
+          });
+          out.querySelector("#orFlipAll").onclick = () => out.querySelectorAll("[data-flip]").forEach((el, i) => setTimeout(() => {
+            if (!el.classList.contains("flipped")) flipWithAura(el);
+          }, i * 160));
           out.querySelector("#orCopyMd").onclick = e => copyText(e.target, r.markdown_export);
-          // 1 秒后自动平滑翻开第一张（若单牌直接全翻），其余留作交互点翻也可一键全翻
-          setTimeout(() => out.querySelectorAll("[data-flip]").forEach((el, i) => setTimeout(() => el.classList.add("flipped"), i * 180)), 220);
+          setTimeout(() => out.querySelectorAll("[data-flip]").forEach((el, i) => setTimeout(() => flipWithAura(el), i * 320)), 420);
           pushOracleHist({ kind: "塔罗", title: r.spread.name + " · " + r.cards.map(c=>c.name_zh).join("/") });
-        } catch(e){ out.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; }
+        } catch(e){ out.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
       }
     }
 
@@ -695,6 +783,7 @@
           });
           const chg = new Set(r.changing_lines || []);
           out.innerHTML =
+            renderQuestionVerdictCard(r.question_verdict) +
             '<div class="st-card">' +
               '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">☯️ ' + esc(r.primary.symbol) + ' 第' + r.primary.number + '卦 · ' + esc(r.primary.full_name) + '</h3>' +
               '<button class="st-btn sm" id="orYiCopy" style="margin-left:auto">📋 复制卦象手账</button></div>' +
@@ -812,9 +901,17 @@
             '<button class="st-btn oracle-primary" id="orStickGo">摇一摇求签</button>' +
             '<div id="orStickOut" style="margin-top:12px"></div>' +
           '</div>' +
-          '<div class="st-card"><h3>📖 答案之书（80 页直觉翻页）</h3>' +
+          '<div class="st-card"><h3>📖 答案之书（80 页自选 / 直觉翻页）</h3>' +
             '<input class="st-input" id="orBookQ" placeholder="输入困扰你的二选一或心动疑问…" style="margin-bottom:10px" />' +
-            '<button class="st-btn oracle-primary" id="orBookGo">默念三秒翻开一页</button>' +
+            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--background);border:1px solid var(--border)">' +
+              '<label style="font-size:12px;font-weight:700;color:var(--oracle)" for="orBookPageNum">自选页码 (1–80)：</label>' +
+              '<input type="number" id="orBookPageNum" min="1" max="80" value="24" class="st-input" style="width:76px;padding:4px 8px;text-align:center;font-weight:700" />' +
+              '<input type="range" id="orBookPageRange" min="1" max="80" value="24" style="flex:1;min-width:120px;accent-color:var(--oracle)" />' +
+            '</div>' +
+            '<div class="st-btn-row" style="margin-top:0">' +
+              '<button class="st-btn oracle-primary" id="orBookGoPage">📖 翻开第 <span id="orBookBtnPg">24</span> 页</button>' +
+              '<button class="st-btn" id="orBookGo">🎲 随机直觉翻一页</button>' +
+            '</div>' +
             '<div id="orBookOut" style="margin-top:12px"></div>' +
           '</div>' +
         '</div>' +
@@ -844,23 +941,52 @@
         } catch(e){ out.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; }
       };
 
-      body.querySelector("#orBookGo").onclick = async () => {
+      const pgNumInput = body.querySelector("#orBookPageNum");
+      const pgRange = body.querySelector("#orBookPageRange");
+      const pgBtnSpan = body.querySelector("#orBookBtnPg");
+      const syncPageVal = raw => {
+        const v = Math.max(1, Math.min(80, parseInt(raw, 10) || 1));
+        pgNumInput.value = String(v);
+        pgRange.value = String(v);
+        pgBtnSpan.textContent = String(v);
+        return v;
+      };
+      pgNumInput.oninput = () => syncPageVal(pgNumInput.value);
+      pgRange.oninput = () => syncPageVal(pgRange.value);
+
+      const openBookPage = async (manualPage) => {
         const out = body.querySelector("#orBookOut");
         try {
+          const payload = { question: body.querySelector("#orBookQ").value.trim() };
+          if (manualPage !== null && manualPage !== undefined) payload.page_number = syncPageVal(manualPage);
           const r = await apiJson("/api/oracle/answer-book", {
             method:"POST", headers:{"Content-Type":"application/json; charset=utf-8"},
-            body: JSON.stringify({ question: body.querySelector("#orBookQ").value.trim() })
+            body: JSON.stringify(payload)
           });
+          if (r.page_number) syncPageVal(r.page_number);
+          const curP = r.page_number || 1;
+          const prevP = curP > 1 ? curP - 1 : 80;
+          const nextP = curP < 80 ? curP + 1 : 1;
           out.innerHTML =
-            '<div style="padding:18px;border-radius:12px;border:1.5px solid var(--oracle-border);background:var(--oracle-soft);text-align:center">' +
-              '<div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px">' + esc(r.page) + ' / 答案之书</div>' +
-              '<div style="font-size:16px;font-weight:750;margin:8px 0;line-height:1.5">「' + esc(r.answer) + '」</div>' +
-              '<div class="st-muted">' + esc(r.sub) + '</div>' +
+            '<div class="tarot-result-col" style="padding:18px;border-radius:14px;border:1.5px solid #e4bc69;background:var(--oracle-soft);text-align:center">' +
+              (r.question ? '<div style="font-size:12px;color:var(--muted-foreground);margin-bottom:4px">所问：「' + esc(r.question) + '」</div>' : '') +
+              '<div style="font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:1.2px">第 ' + esc(curP) + ' / ' + esc(r.total_pages || 80) + ' 页 · ' + esc(r.page) + ' · 答案之书</div>' +
+              '<div style="font-size:17px;font-weight:800;margin:10px 0;line-height:1.55">「' + esc(r.answer) + '」</div>' +
+              '<div class="st-muted" style="margin-bottom:10px">' + esc(r.sub) + '</div>' +
+              '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">' +
+                '<button class="st-btn sm" id="orBookPrev">← 上一页 (第' + prevP + '页)</button>' +
+                '<button class="st-btn sm" id="orBookNext">下一页 (第' + nextP + '页) →</button>' +
+              '</div>' +
             '</div>';
-          pushOracleHist({ kind: "答案之书", title: r.page + " · " + r.answer.slice(0,12) });
+          out.querySelector("#orBookPrev").onclick = () => openBookPage(prevP);
+          out.querySelector("#orBookNext").onclick = () => openBookPage(nextP);
+          pushOracleHist({ kind: "答案之书", title: "第" + curP + "页 · " + r.answer.slice(0,12) });
           drawHist();
         } catch(e){ out.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; }
       };
+
+      body.querySelector("#orBookGoPage").onclick = () => openBookPage(syncPageVal(pgNumInput.value));
+      body.querySelector("#orBookGo").onclick = () => openBookPage(null);
     }
 
     function renderEncyclopedia(){

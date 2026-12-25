@@ -559,16 +559,22 @@ def query_campus_market(query: str = "", mode: str = "recent", limit: int = 8,
                     seen_id.add(p["thread_id"])
                     merged.append(p)
 
-        # 严格相关性过滤：绝不返回与目标主题风马牛不相及的无关贴
+        # 严格相关性过滤：绝不返回与目标主题风马牛不相及的无关贴，同时绝不误杀用户查二手/寻物
         is_avoid = bool(re.search(r"避雷|避坑|严格|卡人|坑|点名|不讲理|挂科", query))
         is_teacher_ask = bool(re.search(r"老师|教师|谁教|任课|授课|教得|给分|怎么选|哪个好|评教|避雷|避坑", query))
+        is_secondhand_ask = bool(re.search(r"二手|闲置|出二手|求购|转让|出售|买一个|收一个", query))
+        is_lost_found_ask = bool(re.search(r"失物|招领|丢了|捡到|遗失|寻物|寻失主", query))
         verified_posts = []
         for p in merged:
             haystack = f"{p['title']} {p['content']}"
             cat_name = p.get("category", "")
             if _PURE_TEST_NOISE_RE.search(haystack):
                 continue
-            if re.search(r"失物招领|招募兼职|急招老师|家教老师|教高中|教初中|出二手|求购二手|转让", haystack):
+            if re.search(r"招募兼职|急招老师|家教老师|教高中|教初中", haystack):
+                continue
+            if (cat == "venue" or is_teacher_ask) and not is_secondhand_ask and re.search(r"出二手|求购二手|转让", haystack):
+                continue
+            if (cat == "venue" or is_teacher_ask) and not is_lost_found_ask and re.search(r"失物招领", haystack):
                 continue
 
             # 针对场地/球馆预约的过滤：剔除二手买卖、物品遗失寻物，保留订场、约场、借场、球友拼场贴
@@ -590,6 +596,9 @@ def query_campus_market(query: str = "", mode: str = "recent", limit: int = 8,
             # 若询问具体科目/项目，必须真实命中该关键词
             if core == "体育":
                 if not re.search(r"体育|体测|体能|跑步|体育老师|体育课", haystack):
+                    continue
+            elif cat == "network":
+                if not re.search(r"校园网|WiFi|wifi|校园卡|一卡通", haystack):
                     continue
             elif core not in ("老师", "选修", "课", "学校", "课程") and len(core) >= 2:
                 if core not in haystack:

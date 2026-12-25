@@ -43,10 +43,17 @@ def _build_source_links(item: dict[str, Any]) -> list[dict[str, str]]:
             continue
         links.append({
             "platform": plat,
-            "label": f"在{plat}查看原帖/评价 ↗",
+            "label": f"在{plat}实时搜店/评价 ↗",
             "url": meta["template"].format(kw=kw_enc),
             "color": meta["color"],
         })
+    amap_kw = quote(f"昆明 {item.get('name', '').split('（')[0].strip()} {item.get('address_hint', '')[:24]}", safe="")
+    links.append({
+        "platform": "高德地图",
+        "label": "高德实时查位置/营业 ↗",
+        "url": f"https://ditu.amap.com/search?query={amap_kw}",
+        "color": "#0284c7",
+    })
     official_url = str(item.get("extra_official_url") or "").strip()
     if official_url.startswith("https://"):
         links.append({
@@ -407,7 +414,7 @@ def get_food_source_html(food_id: str) -> str | None:
     </div>
 
     <div class="box">
-      <h3>📖 社媒原文与探店摘录（主来源：{e(it['source_platform'])}）</h3>
+      <h3>📋 门店口碑档案与核验摘要（主参考：{e(it['source_platform'])}）</h3>
       <p style="margin:0 0 8px;font-weight:700">{e(it['source_title'])}</p>
       <p style="margin:0;font-size:14px">{e(it['source_excerpt'])}</p>
     </div>
@@ -425,11 +432,11 @@ def get_food_source_html(food_id: str) -> str | None:
       </div>
     </div>
 
-    <h4 style="margin:18px 0 8px;font-size:14px;color:#1b3034">🔗 回到社媒原平台查看原帖与实时门店评价：</h4>
+    <h4 style="margin:18px 0 8px;font-size:14px;color:#1b3034">🔗 回到社媒原平台实时搜店 &amp; 高德核验实时营业状态：</h4>
     <div class="links">{jump_buttons}</div>
 
     <p class="notice">
-      溯源说明：本页提供云小助已收录的公开探店摘录（编号 <code>{e(it['id'])}</code>），并为您直连小红书、大众点评、美团、抖音对应门店与话题检索页，绝不伪造虚构帖子编号；门店实际营业时间及优惠套餐请以原平台实时页面为准。
+      透明度说明：因小红书、大众点评、美团、抖音等平台存在登录墙与动态防爬 Token，本页外链均采用<strong>对应平台实时关键词搜店入口</strong>与<strong>高德地图实时定位核验</strong>（编号 <code>{e(it['id'])}</code>），绝不杜撰虚假帖子链接；门店最新营业状态、搬迁或菜价变动请以高德与各平台实时搜索页为准。
     </p>
   </article>
 </body>
